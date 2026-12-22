@@ -25,20 +25,25 @@ describe('createPrintManifest', () => {
       template: { key: 'standard-9', version: 1 },
       profile: standardInsertProfile,
       paper: 'a4',
-      gapMode: 'continuous',
-      masterPixels,
+      artworks: [{ gapMode: 'continuous', masterFile: 'master.png', masterPixels }],
       layout: createSheetLayout(paperSizes.a4, trim, windows.length),
-      panels: windows.map((window) => ({ fileName: 'panel.png', pocket: 2, window })),
+      panels: windows.map((window) => ({
+        artwork: 1,
+        fileName: 'panel.png',
+        pocket: 2,
+        window,
+      })),
     });
 
     expect(manifest).toMatchObject({
       template: { key: 'standard-9', version: 1 },
       profile: { key: 'standard-insert', version: 1, verificationStatus: 'unverified' },
-      masterPixels: { width: 1500, height: 1050 },
+      artworks: [{ masterPixels: { width: 1500, height: 1050 } }],
       sheetCount: 1,
     });
     expect(manifest.panels).toEqual([
       {
+        artwork: 1,
         fileName: 'panel.png',
         pocket: 2,
         row: 1,

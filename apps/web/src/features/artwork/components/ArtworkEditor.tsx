@@ -1,6 +1,5 @@
 import type { Binder, PageFace } from '@bindercraft/domain';
-import { Page, PageHeading } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { Page } from '@features/binder/components/common/Page.styles';
 
 import { getDefaultSelection } from '../data/getDefaultSelection';
 import { useArtworkDesign } from '../hooks/useArtworkDesign';
@@ -8,17 +7,11 @@ import { useArtworkImage } from '../hooks/useArtworkImage';
 import { useDesignSaving } from '../hooks/useDesignSaving';
 import { useLeaveGuard } from '../hooks/useLeaveGuard';
 import type { FaceArtwork, SavedDesign } from '../types/design';
-import {
-  Controls,
-  EditorLayout,
-  EditorSubtitle,
-  EditorTitle,
-  PreviewStage,
-} from './ArtworkEditor.styles';
+import { Controls, EditorLayout, PreviewStage } from './ArtworkEditor.styles';
 import { ArtworkFace } from './ArtworkFace';
-import { BackToBinder } from './BackToBinder';
 import { DesignActions } from './DesignActions';
 import { DesignSwitcher } from './DesignSwitcher';
+import { EditorHeading } from './EditorHeading';
 import { ExportPanel } from './ExportPanel';
 import { ImageControls } from './ImageControls';
 import { LeaveDialog } from './LeaveDialog';
@@ -46,9 +39,8 @@ export const ArtworkEditor = ({
   onOpen,
   saved,
 }: ArtworkEditorProps) => {
-  const taken = artworks.flatMap(({ design }) =>
-    design.id === designId ? [] : design.region,
-  );
+  const others = artworks.filter(({ design }) => design.id !== designId);
+  const taken = others.flatMap(({ design }) => design.region);
   const { error, image, load } = useArtworkImage(saved?.original);
   const {
     framing,
@@ -94,15 +86,12 @@ export const ArtworkEditor = ({
 
   return (
     <Page>
-      <PageHeading>
-        <div>
-          <EditorTitle>{messages.artwork.title}</EditorTitle>
-          <EditorSubtitle>
-            {messages.artwork.subtitle(leafNumber, face.side)}
-          </EditorSubtitle>
-        </div>
-        <BackToBinder hasUnsavedChanges={saving.isChanged} href={binderHref} />
-      </PageHeading>
+      <EditorHeading
+        binderHref={binderHref}
+        hasUnsavedChanges={saving.isChanged}
+        leafNumber={leafNumber}
+        side={face.side}
+      />
       <EditorLayout>
         <PreviewStage>
           <ArtworkFace
@@ -133,12 +122,14 @@ export const ArtworkEditor = ({
           <DesignActions binderHref={binderHref} saving={saving} />
           <ExportPanel
             binder={binder}
+            face={face}
             framing={framing}
             gapMode={gapMode}
+            geometry={geometry}
             image={image}
             leafNumber={leafNumber}
+            others={others}
             plan={plan}
-            side={face.side}
           />
         </Controls>
       </EditorLayout>

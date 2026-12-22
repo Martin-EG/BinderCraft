@@ -1,15 +1,14 @@
 import type { ManifestInput } from '../types/print';
 
 export const createPrintManifest = ({
-  gapMode,
+  artworks,
   layout,
-  masterPixels,
   panels,
   paper,
   profile,
   template,
 }: ManifestInput) => ({
-  schemaVersion: 1,
+  schemaVersion: 2,
   unit: 'mm',
   template: { key: template.key, version: template.version },
   profile: {
@@ -18,11 +17,15 @@ export const createPrintManifest = ({
     verificationStatus: profile.verificationStatus,
   },
   ppi: profile.ppi,
-  gapMode,
   paper,
   sheetCount: layout.sheetCount,
-  masterPixels,
-  panels: panels.map(({ fileName, pocket, window }, index) => ({
+  artworks: artworks.map(({ gapMode, masterFile, masterPixels }) => ({
+    gapMode,
+    masterFile,
+    masterPixels,
+  })),
+  panels: panels.map(({ artwork, fileName, pocket, window }, index) => ({
+    artwork,
     fileName,
     pocket,
     row: window.position.row + 1,

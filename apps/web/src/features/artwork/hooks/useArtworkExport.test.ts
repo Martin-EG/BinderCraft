@@ -1,53 +1,44 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { testTemplate } from '@bindercraft/domain/testing';
 import { renderFeatureHook } from '@features/binder/testing/renderFeature';
 
-import { createArtworkPlan } from '../data/createArtworkPlan';
 import { downloadFile } from '../data/downloadFile';
-import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { artworkBinder } from '../testing/artworkFixture';
+import { createPrintDesign } from '../testing/createPrintDesign';
+import type { PrintDesign } from '../types/print';
 import { useArtworkExport } from './useArtworkExport';
 
 vi.mock('../data/downloadFile', () => ({ downloadFile: vi.fn() }));
 
-const plan = createArtworkPlan({
-  face: artworkFace,
-  gapMode: 'continuous',
-  geometry: testTemplate.geometry,
-  region: [{ row: 0, column: 0 }],
-});
-
-const createInput = (width: number) => {
-  if (!plan) throw new Error('Expected a plan');
-  return {
+const createInput = (design: PrintDesign) =>
+  ({
     binder: artworkBinder,
+    designs: [design],
     format: 'pdf',
-    framing: { zoom: 1, focusX: 0.5, focusY: 0.5 },
     leafNumber: 1,
-    plan,
-    settings: { gapMode: 'continuous', paper: 'a4' },
+    paper: 'a4',
     side: 'front',
-    source: createSplitCanvas(width, 10, ['red']),
-  } as const;
-};
+  }) as const;
 
 beforeEach(() => vi.mocked(downloadFile).mockClear());
 
 describe('useArtworkExport', () => {
   it('downloads the finished file', async () => {
     const { result } = renderFeatureHook(() => useArtworkExport());
-    await result.current.mutateAsync(createInput(10));
+    await result.current.mutateAsync(createInput(createPrintDesign()));
 
     expect(downloadFile).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ name: 'bindercraft-leaf-1-front.pdf' }),
     );
   });
 
-  it('downloads nothing when rendering fails', async () => {
+  it('downloads nothing when an image is unavailable', async () => {
     const { result } = renderFeatureHook(() => useArtworkExport());
+    const openSource = () => Promise.reject(new Error('Offline'));
 
-    await expect(result.current.mutateAsync(createInput(0))).rejects.toThrow();
+    await expect(
+      result.current.mutateAsync(createInput(createPrintDesign({ openSource }))),
+    ).rejects.toThrow('Offline');
     expect(downloadFile).not.toHaveBeenCalled();
   });
 });

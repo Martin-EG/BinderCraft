@@ -209,6 +209,11 @@ export const messages = {
     exportTitle: 'Test print',
     exportNotice:
       'Pocket sizes are estimates and have not been checked on a real binder. Print one test page before using good paper.',
+    pageResolution: (ppi: number) => `All artwork prints at ${ppi} PPI or more.`,
+    lowPageResolution: (ppi: number) =>
+      `Some artwork prints at ${ppi} PPI and may look soft. Use a larger image or less zoom for 300 PPI.`,
+    printScope: 'What to print',
+    printScopes: { design: 'This artwork', page: 'Whole page' },
     paper: 'Paper',
     papers: { a4: 'A4', letter: 'US Letter' },
     insertCount: (count: number) => `${count} ${count === 1 ? 'insert' : 'inserts'}`,

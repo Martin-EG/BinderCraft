@@ -1,30 +1,41 @@
 import { useState } from 'react';
 
-import type { Binder, FaceSide } from '@bindercraft/domain';
-import type { ArtworkFraming, CropPlan } from '@bindercraft/geometry';
+import type { Binder, PageFace } from '@bindercraft/domain';
+import type { ArtworkFraming, CropPlan, PocketGridGeometry } from '@bindercraft/geometry';
 import type { GapMode, PaperKey } from '@bindercraft/print';
 import { Button, ChoiceGroup } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
 import { messages } from '@i18n/messages';
 
+import { toEditedPrintDesign } from '../data/toEditedPrintDesign';
+import { toSavedPrintDesign } from '../data/toSavedPrintDesign';
 import { useArtworkExport } from '../hooks/useArtworkExport';
-import type { ArtworkImage, ExportFormat } from '../types/artwork';
+import type { ArtworkImage } from '../types/artwork';
+import type { FaceArtwork } from '../types/design';
+import type { PrintScope } from '../types/print';
 import { Panel, PanelNote, PanelTitle } from './Panel.styles';
 import { ResolutionNote } from './ResolutionNote';
 
 interface ExportPanelProps {
   readonly binder: Binder;
+  readonly face: PageFace;
   readonly framing: ArtworkFraming;
   readonly gapMode: GapMode;
+  readonly geometry: PocketGridGeometry;
   readonly image: ArtworkImage | null;
   readonly leafNumber: number;
+  readonly others: readonly FaceArtwork[];
   readonly plan: CropPlan | null;
-  readonly side: FaceSide;
 }
 
 const paperChoices = (['letter', 'a4'] as const).map((value) => ({
   value,
   label: messages.artwork.papers[value],
+}));
+
+const scopeChoices = (['page', 'design'] as const).map((value) => ({
+  value,
+  label: messages.artwork.printScopes[value],
 }));
 
 const downloads = [
@@ -34,41 +45,44 @@ const downloads = [
 
 export const ExportPanel = ({
   binder,
+  face,
   framing,
   gapMode,
+  geometry,
   image,
   leafNumber,
+  others,
   plan,
-  side,
 }: ExportPanelProps) => {
   const [paper, setPaper] = useState<PaperKey>('letter');
+  const [scope, setScope] = useState<PrintScope>('page');
   const { isError, isPending, mutate, variables } = useArtworkExport();
-  const insertCount = plan?.windows.length ?? 0;
-  const isReady = image !== null && insertCount > 0;
-
-  const exportArtwork = (format: ExportFormat) => {
-    if (!image || !plan) return;
-    mutate({
-      binder,
-      format,
-      framing,
-      leafNumber,
-      plan,
-      settings: { gapMode, paper },
-      side,
-      source: image.source,
-    });
-  };
+  const edited = toEditedPrintDesign({ framing, gapMode, image, plan });
+  const saved = others.flatMap(
+    ({ design }) => toSavedPrintDesign(design, face, geometry) ?? [],
+  );
+  const designs = [...(edited ? [edited] : []), ...(scope === 'page' ? saved : [])];
+  const insertCount = designs.reduce(
+    (sum, { plan: { windows } }) => sum + windows.length,
+    0,
+  );
+  const isReady = designs.length > 0;
 
   const getReadiness = (): string => {
-    if (insertCount === 0) return messages.artwork.noInserts;
-    return image ? messages.artwork.insertCount(insertCount) : messages.artwork.noImage;
+    if (isReady) return messages.artwork.insertCount(insertCount);
+    return plan?.windows.length ? messages.artwork.noImage : messages.artwork.noInserts;
   };
 
-  const resolutionNote =
-    isReady && plan ? (
-      <ResolutionNote framing={framing} masterMm={plan.masterMm} source={image.source} />
+  const scopeChoice =
+    saved.length > 0 ? (
+      <ChoiceGroup
+        choices={scopeChoices}
+        legend={messages.artwork.printScope}
+        onChange={setScope}
+        value={scope}
+      />
     ) : null;
+  const resolutionNote = isReady ? <ResolutionNote designs={designs} /> : null;
   const errorNotice = isError ? (
     <Notice role="alert">{messages.artwork.exportError}</Notice>
   ) : null;
@@ -77,6 +91,7 @@ export const ExportPanel = ({
     <Panel aria-label={messages.artwork.exportTitle}>
       <PanelTitle>{messages.artwork.exportTitle}</PanelTitle>
       <PanelNote>{messages.artwork.exportNotice}</PanelNote>
+      {scopeChoice}
       <ChoiceGroup
         choices={paperChoices}
         legend={messages.artwork.paper}
@@ -91,7 +106,9 @@ export const ExportPanel = ({
           disabled={!isReady || isPending}
           isLoading={isPending && variables.format === format}
           key={format}
-          onClick={() => exportArtwork(format)}
+          onClick={() =>
+            mutate({ binder, designs, format, leafNumber, paper, side: face.side })
+          }
           variant={variant}
         >
           {label}

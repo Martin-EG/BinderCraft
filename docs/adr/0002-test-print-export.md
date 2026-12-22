@@ -9,6 +9,11 @@ fit test needs printed panels, so a clearly labeled test export is required firs
 
 ## Decisions
 
+- An export covers the whole page by default, or only the artwork being edited.
+  Inserts from every design share sheets in pocket order. The edited design prints
+  as shown, even before it is saved. Other designs print from their saved originals.
+- Manifest version 2 lists every artwork with its master file and gap mode, and each
+  insert names its artwork.
 - Export is presented as a test print. The app, PDF and manifest state that the
   `standard-insert` profile is unverified. This replaces the ADR 0001 restriction.
 - Rendering runs in the browser because there is no worker yet. Images never

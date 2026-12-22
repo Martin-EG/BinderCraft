@@ -29,8 +29,6 @@ A design could be exported but not reopened or seen inside its binder.
 
 ## Known gaps
 
-- Each design is exported on its own. A page with several designs needs one
-  download for each.
 - Images can remain in storage after a failed cleanup or an account deletion. They
   stay private. A scheduled cleanup job is needed before launch.
 - There is no storage quota for each account.

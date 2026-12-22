@@ -1,6 +1,6 @@
 import type { Binder, FaceSide } from '@bindercraft/domain';
 import { getPocketNumber, getTemplate } from '@bindercraft/domain';
-import type { ArtworkFraming, CropPlan } from '@bindercraft/geometry';
+import type { PaperKey } from '@bindercraft/print';
 import {
   createPrintManifest,
   createPrintPdf,
@@ -12,49 +12,56 @@ import {
 } from '@bindercraft/print';
 import { messages } from '@i18n/messages';
 
-import type { DownloadFile, ExportFormat, ExportSettings } from '../types/artwork';
-import { encodePng } from './encodePng';
-import { renderMaster } from './renderMaster';
+import type { DownloadFile, ExportFormat } from '../types/artwork';
+import type { PrintDesign } from '../types/print';
+import { renderPrintDesign } from './renderPrintDesign';
 
 export interface ArtworkExportInput {
   readonly binder: Pick<Binder, 'templateKey' | 'templateVersion'>;
+  readonly designs: readonly PrintDesign[];
   readonly format: ExportFormat;
-  readonly framing: ArtworkFraming;
   readonly leafNumber: number;
-  readonly plan: CropPlan;
-  readonly settings: ExportSettings;
+  readonly paper: PaperKey;
   readonly side: FaceSide;
-  readonly source: ImageBitmap | HTMLCanvasElement;
 }
 
 export const createArtworkExport = async ({
   binder,
+  designs,
   format,
-  framing,
   leafNumber,
-  plan,
-  settings,
+  paper,
   side,
-  source,
 }: ArtworkExportInput): Promise<DownloadFile> => {
-  const { ppi, trim } = standardInsertProfile;
   const template = getTemplate(binder.templateKey, binder.templateVersion);
-  const layout = createSheetLayout(paperSizes[settings.paper], trim, plan.windows.length);
-  const master = renderMaster(source, plan, framing);
-  const baseName = `bindercraft-leaf-${leafNumber}-${side}`;
+  const isPage = designs.length > 1;
+  const baseName = `bindercraft-leaf-${leafNumber}-${side}${isPage ? '-page' : ''}`;
 
-  const panels = await Promise.all(
-    plan.windows.map(async (window) => {
-      const pocket = getPocketNumber(template.geometry, window.position);
-      return {
-        fileName: getPanelFileName(leafNumber, side, window.position),
-        label: messages.artwork.pdfPanel(leafNumber, side, pocket),
-        png: await encodePng(master, window.pixels, ppi),
-        pocket,
-        window,
-      };
-    }),
-  );
+  // Large images are rendered one at a time to limit memory use.
+  const rendered = [];
+  for (const design of designs) {
+    rendered.push({ design, ...(await renderPrintDesign(design, format === 'zip')) });
+  }
+
+  const panels = rendered
+    .flatMap(({ design, inserts }, designIndex) =>
+      design.plan.windows.flatMap((window, index) => {
+        const png = inserts[index];
+        if (!png) return [];
+        const pocket = getPocketNumber(template.geometry, window.position);
+        return {
+          artwork: designIndex + 1,
+          fileName: getPanelFileName(leafNumber, side, window.position),
+          label: messages.artwork.pdfPanel(leafNumber, side, pocket),
+          png,
+          pocket,
+          window,
+        };
+      }),
+    )
+    .toSorted((first, second) => first.pocket - second.pocket);
+  const { trim } = standardInsertProfile;
+  const layout = createSheetLayout(paperSizes[paper], trim, panels.length);
   const pdf = await createPrintPdf(panels, layout, {
     title: messages.artwork.pdfTitle,
     instructions: messages.artwork.pdfInstructions,
@@ -64,19 +71,28 @@ export const createArtworkExport = async ({
     return { bytes: pdf, mimeType: 'application/pdf', name: `${baseName}.pdf` };
   }
 
+  const getMasterFile = (index: number): string =>
+    isPage ? `master-${index + 1}.png` : 'master.png';
   const manifest = createPrintManifest({
-    ...settings,
+    artworks: designs.map(({ gapMode, plan }, index) => ({
+      gapMode,
+      masterFile: getMasterFile(index),
+      masterPixels: plan.masterPixels,
+    })),
     layout,
-    masterPixels: plan.masterPixels,
     panels,
+    paper,
     profile: standardInsertProfile,
     template,
   });
-  const masterRect = { left: 0, top: 0, right: master.width, bottom: master.height };
   const bytes = createZip({
     'print.pdf': pdf,
-    'master.png': await encodePng(master, masterRect, ppi),
     'manifest.json': new TextEncoder().encode(JSON.stringify(manifest, null, 2)),
+    ...Object.fromEntries(
+      rendered.flatMap(({ master }, index) =>
+        master ? [[getMasterFile(index), master]] : [],
+      ),
+    ),
     ...Object.fromEntries(
       panels.map(({ fileName, png }) => [`inserts/${fileName}`, png]),
     ),

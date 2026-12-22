@@ -2,37 +2,36 @@ import { unzipSync } from 'fflate';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
-import { testTemplate } from '@bindercraft/domain/testing';
 import { readPngSize } from '@bindercraft/print';
 
-import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { artworkBinder } from '../testing/artworkFixture';
+import { createPrintDesign } from '../testing/createPrintDesign';
 import type { ExportFormat } from '../types/artwork';
+import type { PrintDesign } from '../types/print';
 import { createArtworkExport } from './createArtworkExport';
-import { createArtworkPlan } from './createArtworkPlan';
 
-const createExport = (format: ExportFormat) => {
-  const plan = createArtworkPlan({
-    face: artworkFace,
-    gapMode: 'continuous',
-    geometry: testTemplate.geometry,
-    region: [
-      { row: 0, column: 0 },
-      { row: 0, column: 1 },
-      { row: 1, column: 0 },
-    ],
-  });
-  if (!plan) throw new Error('Expected a plan');
-  return createArtworkExport({
+const wide = createPrintDesign({
+  region: [
+    { row: 0, column: 0 },
+    { row: 0, column: 1 },
+    { row: 1, column: 0 },
+  ],
+});
+
+const createExport = (format: ExportFormat, designs: readonly PrintDesign[] = [wide]) =>
+  createArtworkExport({
     binder: artworkBinder,
+    designs,
     format,
-    framing: { zoom: 1, focusX: 0.5, focusY: 0.5 },
     leafNumber: 1,
-    plan,
-    settings: { gapMode: 'continuous', paper: 'letter' },
+    paper: 'letter',
     side: 'front',
-    source: createSplitCanvas(150, 210, ['red', 'blue']),
   });
+
+const readZip = (bytes: Uint8Array) => {
+  const files = unzipSync(bytes);
+  const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json']));
+  return { files, manifest };
 };
 
 describe('createArtworkExport', () => {
@@ -47,9 +46,7 @@ describe('createArtworkExport', () => {
   });
 
   it('bundles only printable inserts with their manifest', async () => {
-    const file = await createExport('zip');
-    const files = unzipSync(file.bytes);
-    const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json']));
+    const { files, manifest } = readZip((await createExport('zip')).bytes);
     const inserts = Object.keys(files).filter((name) => name.startsWith('inserts/'));
 
     expect(Object.keys(files).toSorted()).toEqual([
@@ -67,9 +64,32 @@ describe('createArtworkExport', () => {
     );
     expect(manifest).toMatchObject({
       template: { key: 'compact-4', version: 1 },
-      gapMode: 'continuous',
+      artworks: [{ gapMode: 'continuous', masterFile: 'master.png' }],
       paper: 'letter',
       panels: [{ pocket: 1 }, { pocket: 2 }],
+    });
+  });
+
+  it('shares sheets between artworks in pocket order', async () => {
+    const last = createPrintDesign({ region: [{ row: 1, column: 1 }] });
+    const first = createPrintDesign({
+      gapMode: 'compensated',
+      region: [{ row: 0, column: 0 }],
+    });
+    const file = await createExport('zip', [last, first]);
+    const { files, manifest } = readZip(file.bytes);
+
+    expect(file.name).toBe('bindercraft-leaf-1-front-page.zip');
+    expect(Object.keys(files)).toEqual(
+      expect.arrayContaining(['master-1.png', 'master-2.png']),
+    );
+    expect(manifest).toMatchObject({
+      sheetCount: 1,
+      artworks: [{ gapMode: 'continuous' }, { gapMode: 'compensated' }],
+      panels: [
+        { artwork: 2, pocket: 1 },
+        { artwork: 1, pocket: 4 },
+      ],
     });
   });
 });

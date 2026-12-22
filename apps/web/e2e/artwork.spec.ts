@@ -7,8 +7,11 @@ import { PDFDocument } from 'pdf-lib';
 
 import { test } from './support/test';
 
-const createCheckerboard = async (page: Page): Promise<Buffer> => {
-  const dataUrl = await page.evaluate(() => {
+const createCheckerboard = async (
+  page: Page,
+  lightColor = 'rgb(250, 190, 60)',
+): Promise<Buffer> => {
+  const dataUrl = await page.evaluate((light) => {
     const cell = 75;
     const canvas = document.createElement('canvas');
     canvas.width = 1500;
@@ -18,12 +21,12 @@ const createCheckerboard = async (page: Page): Promise<Buffer> => {
     for (let row = 0; row < canvas.height / cell; row += 1) {
       for (let column = 0; column < canvas.width / cell; column += 1) {
         const isDark = (row + column) % 2 === 0;
-        context.fillStyle = isDark ? 'rgb(20, 40, 120)' : 'rgb(250, 190, 60)';
+        context.fillStyle = isDark ? 'rgb(20, 40, 120)' : light;
         context.fillRect(column * cell, row * cell, cell, cell);
       }
     }
     return canvas.toDataURL('image/png');
-  });
+  }, lightColor);
   return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
 };
 
@@ -150,7 +153,7 @@ test('places different images on one page', async ({ page }) => {
     .setInputFiles({
       name: 'second.png',
       mimeType: 'image/png',
-      buffer: await createCheckerboard(page),
+      buffer: await createCheckerboard(page, 'rgb(240, 90, 110)'),
     });
   await expect(page.getByText('second.png')).toBeVisible();
   await page.getByRole('button', { name: 'Save design' }).click();
@@ -161,6 +164,25 @@ test('places different images on one page', async ({ page }) => {
   await expect(
     page.getByRole('button', { exact: true, name: 'Artwork 2' }),
   ).toBeVisible();
+
+  await expect(page.getByRole('radio', { name: 'Whole page' })).toBeChecked();
+  await expect(page.getByText('4 inserts')).toBeVisible();
+  const { bytes } = await download(page, 'Download PNGs and PDF');
+  const files = unzipSync(bytes);
+  const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json']));
+  const pdf = await PDFDocument.load(files['print.pdf'] ?? new Uint8Array());
+  expect(pdf.getPageCount()).toBe(1);
+  expect(
+    manifest.panels.map(({ artwork, pocket }: Record<string, number>) => [
+      pocket,
+      artwork,
+    ]),
+  ).toEqual([
+    [1, 1],
+    [2, 1],
+    [4, 2],
+    [5, 2],
+  ]);
 
   await page.getByRole('link', { name: 'Back to binder' }).click();
   const artworks = page.getByRole('button', { name: /^Pocket \d, artwork$/ });

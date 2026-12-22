@@ -41,10 +41,14 @@ export interface ManifestInput {
   readonly template: { readonly key: string; readonly version: number };
   readonly profile: PrintProfile;
   readonly paper: PaperKey;
-  readonly gapMode: GapMode;
-  readonly masterPixels: { readonly width: number; readonly height: number };
+  readonly artworks: readonly {
+    readonly gapMode: GapMode;
+    readonly masterFile: string;
+    readonly masterPixels: { readonly width: number; readonly height: number };
+  }[];
   readonly layout: SheetLayout;
   readonly panels: readonly {
+    readonly artwork: number;
     readonly fileName: string;
     readonly pocket: number;
     readonly window: CropWindow;

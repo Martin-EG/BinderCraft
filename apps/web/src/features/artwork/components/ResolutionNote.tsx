@@ -1,22 +1,24 @@
-import type { ArtworkFraming, SizeMm } from '@bindercraft/geometry';
-import { getCoverRect, getEffectivePpi } from '@bindercraft/geometry';
 import { standardInsertProfile } from '@bindercraft/print';
 import { messages } from '@i18n/messages';
 
+import { getLowestPpi } from '../data/getLowestPpi';
+import type { PrintDesign } from '../types/print';
 import { AttentionNote, PanelNote } from './Panel.styles';
 
 interface ResolutionNoteProps {
-  readonly framing: ArtworkFraming;
-  readonly masterMm: SizeMm;
-  readonly source: Pick<ImageBitmap, 'width' | 'height'>;
+  readonly designs: readonly PrintDesign[];
 }
 
-export const ResolutionNote = ({ framing, masterMm, source }: ResolutionNoteProps) => {
-  const printedWidth = getCoverRect(source, masterMm, framing).width;
-  const effectivePpi = getEffectivePpi(source.width, printedWidth);
+export const ResolutionNote = ({ designs }: ResolutionNoteProps) => {
+  const ppi = getLowestPpi(designs);
+  const { lowPageResolution, lowResolution, pageResolution, resolution } =
+    messages.artwork;
+  const isPage = designs.length > 1;
 
-  if (effectivePpi < standardInsertProfile.ppi) {
-    return <AttentionNote>{messages.artwork.lowResolution(effectivePpi)}</AttentionNote>;
+  if (ppi < standardInsertProfile.ppi) {
+    const describeLow = isPage ? lowPageResolution : lowResolution;
+    return <AttentionNote>{describeLow(ppi)}</AttentionNote>;
   }
-  return <PanelNote>{messages.artwork.resolution(effectivePpi)}</PanelNote>;
+  const describe = isPage ? pageResolution : resolution;
+  return <PanelNote>{describe(ppi)}</PanelNote>;
 };

@@ -1,4 +1,4 @@
-import type { FileBytes, GapMode, PaperKey } from '@bindercraft/print';
+import type { FileBytes } from '@bindercraft/print';
 
 export type ImageErrorCode = 'type' | 'size' | 'damaged';
 
@@ -20,9 +20,4 @@ export interface DownloadFile {
   readonly bytes: FileBytes;
   readonly name: string;
   readonly mimeType: string;
-}
-
-export interface ExportSettings {
-  readonly gapMode: GapMode;
-  readonly paper: PaperKey;
 }

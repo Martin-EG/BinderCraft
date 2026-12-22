@@ -11,33 +11,44 @@ import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createImageFile } from '../testing/createImageFile';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { testDesign } from '../testing/designFixture';
 import { ExportPanel } from './ExportPanel';
 
 vi.mock('../data/downloadFile', () => ({ downloadFile: vi.fn() }));
+
+const other = {
+  design: { ...testDesign, region: [{ row: 1, column: 1 }] },
+  previewUrl: 'https://files/other',
+};
 
 const setup = (overrides: Partial<ComponentProps<typeof ExportPanel>> = {}) => {
   const source = createSplitCanvas(100, 100, ['red']) as unknown as ImageBitmap;
   return renderFeature(
     <ExportPanel
       binder={artworkBinder}
+      face={artworkFace}
       framing={{ zoom: 1, focusX: 0.5, focusY: 0.5 }}
       gapMode="compensated"
+      geometry={testTemplate.geometry}
       image={{ source, file: createImageFile(), url: 'blob:art' }}
       leafNumber={1}
+      others={[]}
       plan={createArtworkPlan({
         face: artworkFace,
         gapMode: 'compensated',
         geometry: testTemplate.geometry,
         region: [{ row: 0, column: 0 }],
       })}
-      side="front"
       {...overrides}
     />,
   );
 };
 
 beforeEach(() => vi.mocked(downloadFile).mockReset());
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe('ExportPanel', () => {
   it('states that physical fit is unverified', () => {
@@ -70,6 +81,35 @@ describe('ExportPanel', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent(reason);
     screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled());
+  });
+
+  it('prints the whole page or only the current artwork', async () => {
+    const close = vi.fn();
+    vi.stubGlobal('createImageBitmap', async () =>
+      Object.assign(createSplitCanvas(300, 200, ['blue']), { close }),
+    );
+    setup({ others: [other] });
+    expect(screen.getByRole('radio', { name: 'Whole page' })).toBeChecked();
+    expect(screen.getByRole('status')).toHaveTextContent('2 inserts');
+    expect(screen.getByText(/Some artwork prints at/)).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Download PDF' }));
+    await waitFor(() =>
+      expect(downloadFile).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ name: 'bindercraft-leaf-1-front-page.pdf' }),
+      ),
+    );
+    expect(close).toHaveBeenCalledOnce();
+
+    await userEvent.click(screen.getByRole('radio', { name: 'This artwork' }));
+    expect(screen.getByRole('status')).toHaveTextContent('1 insert');
+  });
+
+  it('prints saved artwork while new artwork has no image', () => {
+    setup({ image: null, others: [other] });
+
+    expect(screen.getByRole('status')).toHaveTextContent('1 insert');
+    expect(screen.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   });
 
   it('reports a failed export', async () => {
