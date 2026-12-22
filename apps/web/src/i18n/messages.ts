@@ -81,6 +81,54 @@ export const messages = {
       `${first} and ${second} will trade pockets.`,
     swap: 'Swap',
   },
+  artwork: {
+    open: 'Design art',
+    title: 'Art across pockets',
+    subtitle: (leaf: number, side: 'front' | 'back') =>
+      `Leaf ${leaf} · ${side}. Choose the pockets your image should cover.`,
+    back: 'Back to binder',
+    faceMissing: 'This page no longer exists',
+    faceMissingDescription: 'Its leaf was removed from the binder.',
+    pocketIncluded: (pocket: number) => `Pocket ${pocket}, included`,
+    pocketExcluded: (pocket: number) => `Pocket ${pocket}, not included`,
+    pocketReserved: (pocket: number, card: string) =>
+      `Pocket ${pocket}, reserved for ${card}`,
+    image: 'Image',
+    imageHint: 'JPEG, PNG or WebP, up to 30 MB. It stays on this device.',
+    imageErrors: {
+      type: 'Choose a JPEG, PNG or WebP image.',
+      size: 'Choose an image up to 30 MB and 60 megapixels.',
+      damaged: 'This image could not be read. Try another file.',
+    },
+    zoom: 'Zoom',
+    horizontal: 'Horizontal position',
+    vertical: 'Vertical position',
+    gap: 'Space between pockets',
+    gapModes: {
+      compensated: { label: 'Hide behind seams', description: 'Lines up in the binder' },
+      continuous: { label: 'Keep all artwork', description: 'Lines up on a table' },
+    },
+    resolution: (ppi: number) => `Prints at ${ppi} PPI.`,
+    lowResolution: (ppi: number) =>
+      `Prints at ${ppi} PPI and may look soft. Use a larger image or less zoom for 300 PPI.`,
+    exportTitle: 'Test print',
+    exportNotice:
+      'Pocket sizes are estimates and have not been checked on a real binder. Print one test page before using good paper.',
+    paper: 'Paper',
+    papers: { a4: 'A4', letter: 'US Letter' },
+    insertCount: (count: number) => `${count} ${count === 1 ? 'insert' : 'inserts'}`,
+    noInserts: 'Include at least one empty pocket.',
+    noImage: 'Choose an image to export.',
+    downloadPdf: 'Download PDF',
+    downloadZip: 'Download PNGs and PDF',
+    exportError: 'The files could not be created. Try again.',
+    pdfTitle: 'BinderCraft test print',
+    pdfInstructions:
+      'Print at actual size (100%). Turn off fit to page. Pocket fit is not yet verified.',
+    pdfCalibration: 'Measure this line before cutting. It must be exactly 100 mm.',
+    pdfPanel: (leaf: number, side: 'front' | 'back', pocket: number) =>
+      `Leaf ${leaf} ${side}, pocket ${pocket}`,
+  },
   cards: {
     title: 'Cards',
     search: 'Search cards',

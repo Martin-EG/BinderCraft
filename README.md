@@ -29,6 +29,7 @@ To run browser tests with an installed Chrome, set `PLAYWRIGHT_CHANNEL=chrome`.
 - `apps/web`: Next.js application and binder feature.
 - `packages/geometry`: millimeter, pixel, point and crop calculations.
 - `packages/domain`: binder rules, templates and commands.
+- `packages/print`: sheet layout, PDF, PNG metadata, ZIP and manifest.
 - `packages/contracts`: validation schemas for stored and exchanged data.
 - `packages/config`: ESLint configuration and project rules.
 - `shared`: design tokens, themes and reusable UI.

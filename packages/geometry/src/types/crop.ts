@@ -17,6 +17,7 @@ export interface CropPlanInput {
 
 export interface CropWindow {
   readonly position: PocketPosition;
+  readonly originMm: { readonly x: number; readonly y: number };
   readonly pixels: PixelRect;
   readonly trim: SizeMm;
 }

@@ -1,0 +1,114 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { unzipSync } from 'fflate';
+import { readFile } from 'node:fs/promises';
+import { PDFDocument } from 'pdf-lib';
+
+const createCheckerboard = async (page: Page): Promise<Buffer> => {
+  const dataUrl = await page.evaluate(() => {
+    const cell = 75;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1500;
+    canvas.height = 1050;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas is unavailable');
+    for (let row = 0; row < canvas.height / cell; row += 1) {
+      for (let column = 0; column < canvas.width / cell; column += 1) {
+        const isDark = (row + column) % 2 === 0;
+        context.fillStyle = isDark ? 'rgb(20, 40, 120)' : 'rgb(250, 190, 60)';
+        context.fillRect(column * cell, row * cell, cell, cell);
+      }
+    }
+    return canvas.toDataURL('image/png');
+  });
+  return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
+};
+
+const openArtwork = async (page: Page) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Artwork');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page
+    .getByLabel('Image', { exact: true })
+    .last()
+    .setInputFiles({
+      name: 'checkerboard.png',
+      mimeType: 'image/png',
+      buffer: await createCheckerboard(page),
+    });
+  await expect(page.getByText('2 inserts')).toBeVisible();
+};
+
+const download = async (page: Page, name: string) => {
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name }).click();
+  const file = await pending;
+  return { bytes: await readFile(await file.path()), name: file.suggestedFilename() };
+};
+
+test('exports aligned inserts from one image', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('radio', { name: /Keep all artwork/ }).check();
+  await expect(page.getByText('Prints at 300 PPI.')).toBeVisible();
+  const { bytes, name } = await download(page, 'Download PNGs and PDF');
+  const files = unzipSync(bytes);
+  const inserts = ['column-1', 'column-2'].map(
+    (column) => files[`inserts/leaf-01-front-row-1-${column}.png`],
+  );
+
+  expect(name).toBe('bindercraft-leaf-1-front.zip');
+  const edges = await page.evaluate(
+    async (images) =>
+      Promise.all(
+        images.map(async (image) => {
+          const bitmap = await createImageBitmap(new Blob([new Uint8Array(image)]));
+          const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+          const context = canvas.getContext('2d');
+          context?.drawImage(bitmap, 0, 0);
+          const readColor = (x: number, y: number) => [
+            ...(context?.getImageData(x, y, 1, 1).data ?? []),
+          ];
+          return {
+            size: [bitmap.width, bitmap.height],
+            left: readColor(0, 10),
+            right: readColor(bitmap.width - 1, 10),
+          };
+        }),
+      ),
+    inserts.map((insert) => [...(insert ?? [])]),
+  );
+  const dark = [20, 40, 120, 255];
+  const light = [250, 190, 60, 255];
+
+  expect(edges).toEqual([
+    { size: [750, 1050], left: dark, right: light },
+    { size: [750, 1050], left: dark, right: light },
+  ]);
+});
+
+test('downloads exact A4 and Letter documents', async ({ page }) => {
+  await openArtwork(page);
+  for (const [paper, width, height] of [
+    ['US Letter', 612, 792],
+    ['A4', 595.2756, 841.8898],
+  ] as const) {
+    await page.getByRole('radio', { name: paper }).check();
+    const { bytes } = await download(page, 'Download PDF');
+    const [sheet] = (await PDFDocument.load(bytes)).getPages();
+
+    expect(sheet?.getWidth()).toBeCloseTo(width, 3);
+    expect(sheet?.getHeight()).toBeCloseTo(height, 3);
+  }
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`has an accessible artwork screen in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await openArtwork(page);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+
+    expect(violations.map(({ id, nodes }) => ({ id, html: nodes[0]?.html }))).toEqual([]);
+  });
+}

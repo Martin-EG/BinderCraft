@@ -53,6 +53,7 @@ describe('createCropPlan', () => {
     const plan = createPlan({ pitch: { x: 68.58, y: 93.98 } });
 
     expect(plan.masterPixels.width).toBe(1560);
+    expect(plan.windows[1]?.originMm).toEqual({ x: 68.58, y: 0 });
     expect(plan.windows[1]?.pixels).toMatchObject({ left: 810, right: 1560 });
   });
 

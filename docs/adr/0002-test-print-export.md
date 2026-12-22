@@ -1,0 +1,29 @@
+# ADR 0002: Test print export
+
+Date: 2026-12-22. Status: accepted.
+
+## Context
+
+ADR 0001 kept print export unavailable until pockets were measured. The physical
+fit test needs printed panels, so a clearly labeled test export is required first.
+
+## Decisions
+
+- Export is presented as a test print. The app, PDF and manifest state that the
+  `standard-insert` profile is unverified. This replaces the ADR 0001 restriction.
+- Rendering runs in the browser because there is no worker yet. Images never
+  leave the device. `packages/print` has no UI dependency and can move to a worker.
+- One master is rendered at 300 PPI and cropped without resizing. PDF trim comes
+  from millimeters, not raster dimensions.
+- Transparent artwork prints on white. Bleed is zero.
+
+## Known gaps
+
+- Designs are not saved and artwork is not placed in the binder.
+- The ZIP does not yet contain the pocket map or assembly preview.
+
+## Release gate
+
+Measure the calibration line and trim with a ruler. Trim error must not exceed
+0.5 mm. Cut the panels, insert them and check continuity. Create new template and
+profile versions with measured values before marking them verified.

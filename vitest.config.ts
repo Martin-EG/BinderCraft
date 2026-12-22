@@ -25,7 +25,7 @@ export default defineConfig({
         functions: 90,
         statements: 90,
         branches: 85,
-        'packages/{geometry,domain,contracts}/src/**': {
+        'packages/{geometry,domain,contracts,print}/src/**': {
           lines: 100,
           functions: 100,
           statements: 100,

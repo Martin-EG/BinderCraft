@@ -1,0 +1,17 @@
+{
+  "name": "@bindercraft/print",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@bindercraft/geometry": "workspace:*",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1"
+  }
+}

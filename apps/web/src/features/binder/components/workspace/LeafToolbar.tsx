@@ -5,14 +5,16 @@ import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
+import { NavigationLink } from '../common/NavigationLink';
 import { LeafLabel, Toolbar } from './LeafToolbar.styles';
 
 interface LeafToolbarProps {
+  readonly artworkHref: string;
   readonly leafIndex: number;
   readonly side: FaceSide;
 }
 
-export const LeafToolbar = ({ leafIndex, side }: LeafToolbarProps) => {
+export const LeafToolbar = ({ artworkHref, leafIndex, side }: LeafToolbarProps) => {
   const { hasContent, leafCount, moveLeaf, removeLeaf } = useLeafActions();
   const [isConfirming, setIsConfirming] = useState(false);
   const leafNumber = leafIndex + 1;
@@ -58,6 +60,9 @@ export const LeafToolbar = ({ leafIndex, side }: LeafToolbarProps) => {
   return (
     <Toolbar>
       <LeafLabel>{messages.workspace.face(leafNumber, side)}</LeafLabel>
+      <NavigationLink href={artworkHref} size="compact" variant="quiet">
+        {messages.artwork.open}
+      </NavigationLink>
       {actions.map(({ isDisabled, label, run }) => (
         <Button
           aria-label={messages.workspace.leafAction(label, leafNumber)}

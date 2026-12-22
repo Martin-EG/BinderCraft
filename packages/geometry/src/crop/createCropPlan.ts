@@ -32,6 +32,7 @@ export const createCropPlan = (input: CropPlanInput): CropPlan => {
     return {
       position,
       trim,
+      originMm: { x: left, y: top },
       pixels: {
         left: mmToPixels(left, ppi),
         top: mmToPixels(top, ppi),

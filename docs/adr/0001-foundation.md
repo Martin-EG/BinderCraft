@@ -22,8 +22,8 @@ components. Clearing browser data deletes these binders.
 ## Template measurements
 
 The 9, 6 and 4 pocket templates use nominal estimates and are marked
-`unverified`. They are suitable for on-screen layout only. Print export must stay
-unavailable until the pockets are measured and a physical fit test passes.
+`unverified`. ADR 0002 limits their print export to labeled test prints until a
+physical fit test passes.
 
 ## Tooling constraints
 

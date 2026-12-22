@@ -24,7 +24,12 @@ export const SpreadView = () => {
   );
   const toolbarElements = pages.map(({ face, key, leafIndex }) =>
     face ? (
-      <LeafToolbar key={key} leafIndex={leafIndex} side={face.side} />
+      <LeafToolbar
+        artworkHref={`/binders/${binder.id}/art/${face.id}`}
+        key={key}
+        leafIndex={leafIndex}
+        side={face.side}
+      />
     ) : (
       <div key={key} />
     ),
