@@ -3,6 +3,7 @@ import { RangeField } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { getPositionRange } from '../data/getPositionRange';
+import { MAX_SCALE, MIN_SCALE } from '../data/layerLimits';
 import { resizeLayer } from '../data/resizeLayer';
 import type { EditedLayer, LayerSettings } from '../types/layer';
 
@@ -15,7 +16,7 @@ interface LayerFieldsProps {
 export const LayerFields = ({ artboard, layer, onChange }: LayerFieldsProps) => {
   const range = getPositionRange(layer, artboard);
   const placementFields = [
-    { key: 'scale', max: 400, min: 10, unit: '%' },
+    { key: 'scale', max: MAX_SCALE, min: MIN_SCALE, unit: '%' },
     { key: 'x', ...range.x, unit: '%' },
     { key: 'y', ...range.y, unit: '%' },
     { key: 'rotation', max: 180, min: -180, unit: '°' },

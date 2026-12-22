@@ -304,6 +304,7 @@ test('combines text and a background color', async ({ page }) => {
   await expect(page.getByRole('textbox', { name: 'Text' })).toHaveValue('HHHH\nHH');
   const { bytes } = await download(page, 'Download PNGs and PDF');
   const printed = unzipSync(bytes)['inserts/leaf-01-front-row-1-column-1.png'];
+  await page.getByRole('button', { name: 'Lock HHHH' }).click();
   const insert = page.getByRole('button', { name: 'Pocket 1, included' });
   await insert.scrollIntoViewIfNeeded();
   const preview = await insert.locator('> span').screenshot();
@@ -347,11 +348,13 @@ test('drags a layer on the page and undoes it', async ({ page }) => {
   const area = await pocket.boundingBox();
   if (!before || !area) throw new Error('Expected text on the page');
   const start = { x: before.x + 6, y: before.y + before.height / 2 };
+  await page.keyboard.down('Alt');
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
   await page.mouse.move(start.x - 20, start.y + 20, { steps: 4 });
   await page.mouse.move(start.x - 30, start.y + 40, { steps: 4 });
   await page.mouse.up();
+  await page.keyboard.up('Alt');
 
   const after = await text.boundingBox();
   expect((after?.x ?? 0) - before.x).toBeCloseTo(-30, -0.5);
@@ -366,6 +369,55 @@ test('drags a layer on the page and undoes it', async ({ page }) => {
   await expect(position).toHaveValue('50');
   await page.keyboard.press('ControlOrMeta+Shift+z');
   await expect(position).not.toHaveValue('50');
+});
+
+test('snaps, resizes and rotates a layer on the page', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('button', { name: 'Add text' }).click();
+  const getSlider = (name: string) => page.getByRole('slider', { name });
+  await getSlider('Horizontal position').fill('56');
+  await page.getByRole('button', { name: 'Pocket 1, included' }).scrollIntoViewIfNeeded();
+  const getCenter = async (selector: string) => {
+    const box = await page.locator(selector).first().boundingBox();
+    if (!box) throw new Error(`Expected ${selector}`);
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  const move = async (selector: string, x: number, y: number) => {
+    const start = await getCenter(selector);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(start.x + x, start.y + y, { steps: 5 });
+  };
+  const area = await page.getByRole('group', { name: 'Leaf 1 · front' }).boundingBox();
+  const pixelsPerPercent = ((area?.width ?? 0) / 240) * 1.335;
+
+  await move('button svg text', -6 * pixelsPerPercent - 3, 0);
+  await expect(page.locator('line')).not.toHaveCount(0);
+  await page.mouse.up();
+  await expect(page.locator('line')).toHaveCount(0);
+  await expect(getSlider('Horizontal position')).toHaveValue('50');
+
+  await move('button svg text', 30, 0);
+  await page.mouse.up();
+  await expect(getSlider('Horizontal position')).not.toHaveValue('50');
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(getSlider('Horizontal position')).toHaveValue('50');
+
+  await move('[data-handle="2"]', 40, 20);
+  await page.mouse.up();
+  expect(Number(await getSlider('Size').inputValue())).toBeGreaterThan(110);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(getSlider('Size')).toHaveValue('100');
+
+  const corner = await getCenter('[data-handle="2"]');
+  const opposite = await getCenter('[data-handle="0"]');
+  const handle = await getCenter('[data-handle="rotate"]');
+  const center = { x: (corner.x + opposite.x) / 2, y: (corner.y + opposite.y) / 2 };
+  const radius = center.y - handle.y;
+  await move('[data-handle="rotate"]', center.x + radius - handle.x, radius);
+  await page.mouse.up();
+  await expect(getSlider('Rotation')).toHaveValue('90');
+  await expect(page.getByRole('button', { name: 'Pocket 1, included' })).toBeVisible();
 });
 
 test('drags a layer with a finger without scrolling', async ({ isMobile, page }) => {

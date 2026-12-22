@@ -1,6 +1,7 @@
 export const sizes = {
   controlCompact: '2.25rem',
   control: '2.75rem',
+  handle: '1.5rem',
   icon: '1.25rem',
   iconLarge: '3rem',
   swatch: '2rem',

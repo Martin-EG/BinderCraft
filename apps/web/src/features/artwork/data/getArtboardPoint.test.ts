@@ -36,7 +36,18 @@ describe('getArtboardPoint', () => {
     },
   );
 
-  it('ignores gaps and pockets without artwork', () => {
+  it('continues across the gap between two inserts', () => {
+    const plan = createPlan('compensated');
+    const first = getCenter(0);
+    const second = getCenter(1);
+    const middle = { x: (first.x + second.x) / 2, y: first.y };
+
+    const point = getArtboardPoint(middle, geometry, plan);
+    expect(point?.x).toBeCloseTo(plan.masterMm.width / 2);
+    expect(point?.y).toBeCloseTo(plan.masterMm.height / 2);
+  });
+
+  it('ignores the page margin and pockets without artwork', () => {
     const plan = createPlan('compensated');
 
     expect(getArtboardPoint({ x: 0, y: 0 }, geometry, plan)).toBeNull();

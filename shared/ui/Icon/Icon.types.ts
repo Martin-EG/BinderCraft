@@ -5,6 +5,7 @@ export type IconName =
   | 'image'
   | 'lock'
   | 'pencil'
+  | 'rotate'
   | 'text'
   | 'unlock'
   | 'upload';

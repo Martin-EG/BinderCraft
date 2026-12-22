@@ -3,6 +3,7 @@ import type { PointMm, SizeMm } from '@bindercraft/geometry';
 import type { EditedLayer } from '../types/layer';
 import { getPlacedBounds } from './getPlacedBounds';
 import { isMovable } from './isMovable';
+import { rotatePoint } from './rotatePoint';
 
 const isPointInLayer = (
   layer: EditedLayer,
@@ -10,13 +11,12 @@ const isPointInLayer = (
   artboard: SizeMm,
 ): boolean => {
   const { height, width, x, y } = getPlacedBounds(layer, artboard);
-  const angle = (-layer.rotation * Math.PI) / 180;
-  const offset = { x: point.x - (x + width / 2), y: point.y - (y + height / 2) };
-  const unrotated = {
-    x: offset.x * Math.cos(angle) - offset.y * Math.sin(angle),
-    y: offset.x * Math.sin(angle) + offset.y * Math.cos(angle),
-  };
-  return Math.abs(unrotated.x) <= width / 2 && Math.abs(unrotated.y) <= height / 2;
+  const center = { x: x + width / 2, y: y + height / 2 };
+  const unrotated = rotatePoint(point, center, -layer.rotation);
+  return (
+    Math.abs(unrotated.x - center.x) <= width / 2 &&
+    Math.abs(unrotated.y - center.y) <= height / 2
+  );
 };
 
 export const findLayerAt = (

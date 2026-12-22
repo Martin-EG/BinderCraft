@@ -7,7 +7,7 @@ describe.each([
   ['light', lightColors],
   ['dark', darkColors],
 ])('%s theme contrast', (_, colors) => {
-  const { binder, border, card, interactive, status, surface, text } = colors;
+  const { artwork, binder, border, card, interactive, status, surface, text } = colors;
 
   it.each([
     ['primary text', text.primary, surface.canvas],
@@ -34,6 +34,8 @@ describe.each([
     ['focus ring', border.focus, surface.canvas],
     ['control border', border.control, surface.default],
     ['pocket selection', binder.selection, binder.page],
+    ['alignment guide', artwork.guide, binder.pocket],
+    ['layer handle', artwork.handle, artwork.paper],
     ['pocket border', binder.pocketBorder, binder.page],
   ])('%s meets 3:1', (_name, foreground, background) => {
     expect(getContrastRatio(foreground, background)).toBeGreaterThanOrEqual(3);

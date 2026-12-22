@@ -21,6 +21,7 @@ export const palette = {
   crimson600: '#b3203d',
   crimson700: '#8f1730',
   crimson950: '#3c1420',
+  magenta400: '#ff4fc3',
   forest500: '#1f7a5c',
   violet500: '#6b4bc4',
   graphite500: '#3b4152',

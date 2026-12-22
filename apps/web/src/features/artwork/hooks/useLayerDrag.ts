@@ -1,13 +1,16 @@
 import type { MouseEvent, PointerEvent } from 'react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import type { CropPlan, PocketGridGeometry, PointMm } from '@bindercraft/geometry';
-import { getFaceSize } from '@bindercraft/geometry';
 import { createId } from '@features/binder/data/createId';
 
 import { findLayerAt } from '../data/findLayerAt';
 import { getArtboardPoint } from '../data/getArtboardPoint';
+import { getSnapLines } from '../data/getSnapLines';
 import { moveLayer } from '../data/moveLayer';
+import { snapLayer } from '../data/snapLayer';
+import { toPointerPoint } from '../data/toPointerPoint';
+import type { ActiveGuides } from '../types/guides';
 import type { EditedLayer } from '../types/layer';
 import type { useLayers } from './useLayers';
 
@@ -25,19 +28,17 @@ interface Drag {
   readonly startClient: { readonly x: number; readonly y: number };
 }
 
+const SNAP_PX = 6;
 const THRESHOLD_PX = 5;
 
 export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
   const drag = useRef<Drag | null>(null);
   const hasMoved = useRef(false);
+  const [guides, setGuides] = useState<ActiveGuides | null>(null);
 
-  const toFacePoint = (event: PointerEvent<HTMLElement>): PointMm => {
-    const { left, top, width } = event.currentTarget.getBoundingClientRect();
-    const mmPerPixel = getFaceSize(geometry).width / width;
-    return {
-      x: (event.clientX - left) * mmPerPixel,
-      y: (event.clientY - top) * mmPerPixel,
-    };
+  const endDrag = () => {
+    drag.current = null;
+    setGuides(null);
   };
 
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
@@ -45,7 +46,7 @@ export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
     drag.current = null;
     hasMoved.current = false;
     if (!plan) return;
-    const start = toFacePoint(event);
+    const start = toPointerPoint(event, event.currentTarget, geometry);
     const point = getArtboardPoint(start, geometry, plan);
     const layer = point && findLayerAt(stack.layers, point, plan.masterMm);
     if (!layer) return;
@@ -61,7 +62,7 @@ export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (!drag.current || !plan || drag.current.pointerId !== event.pointerId) return;
     if (event.buttons === 0) {
-      drag.current = null;
+      endDrag();
       return;
     }
     const { group, layer, start, startClient } = drag.current;
@@ -73,13 +74,19 @@ export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
       event.currentTarget.setPointerCapture(event.pointerId);
       stack.select(layer.id);
     }
-    const point = toFacePoint(event);
+    const point = toPointerPoint(event, event.currentTarget, geometry);
     const moved = { x: point.x - start.x, y: point.y - start.y };
-    stack.change(layer.id, moveLayer(layer, plan.masterMm, moved), group);
-  };
-
-  const endDrag = () => {
-    drag.current = null;
+    const position = moveLayer(layer, plan.masterMm, moved);
+    // Holding Alt places a layer freely.
+    const tolerance = event.altKey ? -1 : SNAP_PX * point.mmPerPixel;
+    const snapped = snapLayer(
+      { ...layer, ...position },
+      plan.masterMm,
+      getSnapLines(plan),
+      tolerance,
+    );
+    setGuides(snapped.guides);
+    stack.change(layer.id, snapped.position, group);
   };
 
   // The browser also sends a click after a drag, which would toggle the pocket.
@@ -89,11 +96,14 @@ export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
   };
 
   return {
-    onClickCapture,
-    onDragStart: (event: { preventDefault: () => void }) => event.preventDefault(),
-    onPointerCancel: endDrag,
-    onPointerDown,
-    onPointerMove,
-    onPointerUp: endDrag,
+    guides,
+    handlers: {
+      onClickCapture,
+      onDragStart: (event: { preventDefault: () => void }) => event.preventDefault(),
+      onPointerCancel: endDrag,
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: endDrag,
+    },
   };
 };

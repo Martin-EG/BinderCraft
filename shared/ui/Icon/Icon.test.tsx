@@ -11,6 +11,7 @@ describe('Icon', () => {
     'image',
     'lock',
     'pencil',
+    'rotate',
     'text',
     'unlock',
     'upload',

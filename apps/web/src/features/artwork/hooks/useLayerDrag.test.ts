@@ -12,9 +12,10 @@ it('prevents native dragging and lets ordinary clicks through', () => {
   );
   const preventDefault = vi.fn();
   const stopPropagation = vi.fn();
-  result.current.onDragStart({ preventDefault });
-  result.current.onClickCapture({ detail: 1, stopPropagation } as never);
+  result.current.handlers.onDragStart({ preventDefault });
+  result.current.handlers.onClickCapture({ detail: 1, stopPropagation } as never);
 
+  expect(result.current.guides).toBeNull();
   expect(preventDefault).toHaveBeenCalledOnce();
   expect(stopPropagation).not.toHaveBeenCalled();
 });

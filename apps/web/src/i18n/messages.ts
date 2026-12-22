@@ -166,7 +166,8 @@ export const messages = {
   },
   layers: {
     title: 'Layers',
-    order: 'The first layer is on top. Drag a layer on the page to move it.',
+    order:
+      'The first layer is on top. Drag a layer on the page to move it, or use its handles to resize and rotate it.',
     limit: 'A design can have up to 8 layers.',
     imageName: 'Image',
     textName: 'Text',

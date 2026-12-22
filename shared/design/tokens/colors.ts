@@ -20,7 +20,11 @@ const coverColors = {
   violet: palette.violet500,
 };
 
-const artworkColors = { paper: palette.white };
+const artworkColors = {
+  guide: palette.magenta400,
+  handle: palette.cobalt600,
+  paper: palette.white,
+};
 
 const cardColors = {
   aqua: palette.aqua200,

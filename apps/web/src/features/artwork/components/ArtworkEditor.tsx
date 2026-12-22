@@ -87,7 +87,12 @@ export const ArtworkEditor = ({
       />
       <EditorLayout>
         <PreviewStage>
-          <LayerDragArea geometry={geometry} plan={plan} stack={stack}>
+          <LayerDragArea
+            geometry={geometry}
+            plan={plan}
+            selected={stack.selected}
+            stack={stack}
+          >
             <ArtworkFace
               artworks={artworks}
               designId={designId}

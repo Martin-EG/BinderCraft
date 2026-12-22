@@ -30,6 +30,6 @@ This extends the studio from ADR 0009 and ADR 0010.
 ## Known gaps
 
 - History exists only while the editor is open.
-- Layers cannot be resized or rotated on the page, and there are no alignment guides.
+- Guides and handles followed in ADR 0012.
 - If artwork covers all pockets on a phone, scrolling must start outside the pockets.
   Locking all layers also makes the pockets scroll again.

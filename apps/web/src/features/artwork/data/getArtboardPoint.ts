@@ -1,20 +1,19 @@
 import type { CropPlan, PocketGridGeometry, PointMm } from '@bindercraft/geometry';
 import { getPocketRect } from '@bindercraft/geometry';
 
-// Inserts are centered in their pockets, and gaps can be missing on the artboard.
+// Each pocket also covers half of the gap around it, so a layer over a gap can be used.
 export const getArtboardPoint = (
   { x, y }: PointMm,
   geometry: PocketGridGeometry,
   { windows }: CropPlan,
 ): PointMm | null => {
+  const { pitch } = geometry;
   for (const { originMm, position, trim } of windows) {
     const pocket = getPocketRect(geometry, position);
     const offset = { x: x - pocket.x, y: y - pocket.y };
     const isInside =
-      offset.x >= 0 &&
-      offset.y >= 0 &&
-      offset.x <= pocket.width &&
-      offset.y <= pocket.height;
+      Math.abs(offset.x - pocket.width / 2) <= pitch.x / 2 &&
+      Math.abs(offset.y - pocket.height / 2) <= pitch.y / 2;
     if (isInside) {
       return {
         x: originMm.x + offset.x - (pocket.width - trim.width) / 2,

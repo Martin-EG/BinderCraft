@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
@@ -29,7 +29,12 @@ const setup = (layers: readonly EditedLayer[] = [createEditedLayer()], region = 
     region: region ? testDesign.region : [],
   });
   renderWithDesign(
-    <LayerDragArea geometry={geometry} plan={plan} stack={{ change, layers, select }}>
+    <LayerDragArea
+      geometry={geometry}
+      plan={plan}
+      selected={layers[0] ?? null}
+      stack={{ change, layers, select }}
+    >
       <button aria-pressed onClick={onToggle} type="button">
         Pocket
       </button>
@@ -53,11 +58,13 @@ describe('LayerDragArea', () => {
     fireEvent.pointerDown(target, { ...pressed, ...start });
     fireEvent.pointerMove(target, {
       ...pressed,
+      altKey: true,
       clientX: start.clientX + 13.35,
       clientY: start.clientY,
     });
     fireEvent.pointerMove(target, {
       ...pressed,
+      altKey: true,
       clientX: start.clientX + 26.7,
       clientY: start.clientY,
     });
@@ -74,6 +81,30 @@ describe('LayerDragArea', () => {
 
     fireEvent.click(target, { detail: 1 });
     expect(onToggle).toHaveBeenCalledOnce();
+  });
+
+  it('snaps to the center and shows a guide while dragging', () => {
+    const target = setup([createEditedLayer({ x: 60 })]);
+    fireEvent.pointerDown(target, { ...pressed, ...start });
+    fireEvent.pointerMove(target, {
+      ...pressed,
+      clientX: start.clientX - 12,
+      clientY: start.clientY,
+    });
+    expect(change).toHaveBeenLastCalledWith('layer', { x: 50, y: 50 }, expect.anything());
+    expect(document.querySelectorAll('line')).toHaveLength(2);
+
+    fireEvent.pointerUp(target, pressed);
+    expect(document.querySelectorAll('line')).toHaveLength(0);
+  });
+
+  it('frames only a layer that can be changed', () => {
+    setup([createEditedLayer({ isLocked: true })]);
+    expect(document.querySelector('[data-handle]')).toBeNull();
+    cleanup();
+
+    setup();
+    expect(document.querySelectorAll('[data-handle]')).toHaveLength(5);
   });
 
   it('treats a small movement as a click', () => {
