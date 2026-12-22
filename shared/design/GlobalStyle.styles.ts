@@ -52,7 +52,8 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   button,
-  input {
+  input,
+  select {
     font: inherit;
   }
 
