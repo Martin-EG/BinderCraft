@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+docs/*.md
+CLAUDE.md
+.next
+.turbo
+coverage
+storybook-static
+playwright-report
+test-results
+next-env.d.ts

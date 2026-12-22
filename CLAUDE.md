@@ -1,0 +1,67 @@
+# BinderCraft Agent Guide
+
+## Project context
+
+BinderCraft is a responsive web application for planning, arranging and
+designing physical trading-card binders. The product includes a 2D binder
+editor, an interactive 3D binder viewer, a layered creative studio, AI-assisted
+extended art, print-ready exports and private sharing.
+
+Read these documents before making changes:
+
+- `docs/PRD.md` — product requirements and architecture direction.
+- `docs/CODE-RULES.md` — mandatory code organization and implementation rules.
+- `docs/DESIGN-LIBRARY.md` — shared UI, tokens and styling rules.
+- `docs/TESTING.md` — mandatory test strategy and release gates.
+
+## Non-negotiable implementation rules
+
+- Give every file, component, hook, selector, store, type module and utility one
+  primary responsibility.
+- Keep every `.tsx` file containing React components at or below 150 lines.
+- Keep complex rendering decisions outside returned JSX in clearly named values.
+- Follow the flow `Data layer -> Hooks -> Components`.
+- Keep types in the separate `types/` directory.
+- Put reusable cross-feature code and shared UI in `shared/`.
+- Do not duplicate existing functions, hooks, selectors, utilities or components.
+- Alphabetize imports within groups and separate groups with exactly one blank
+  line.
+- Use `styled-components` for styling and consume the shared theme and tokens.
+- Use token-first development for every visual value; do not hardcode visual
+  values in components when a token should express them.
+- Support both light and dark themes through the same semantic token contract.
+- Add a Storybook story for every shared UI component.
+- Avoid comments. If a comment is essential, keep it to two lines or fewer and
+  explain the reason or constraint rather than restating the code.
+
+## Working method
+
+1. Read the relevant product and project rules before editing.
+2. Search the existing code for reusable logic before creating new code.
+3. Keep domain logic, data access, hooks, components and shared UI in their
+   defined boundaries.
+4. Add or update tests with every behavior change.
+5. Write tests before or alongside the implementation; never defer them to a
+   later change. Every component, hook and function must have its own test file,
+   and implementation and tests must be committed together.
+6. Run the narrowest relevant validation first, then the full project checks.
+7. Do not weaken tests, lint rules or type checks to make a change pass.
+8. Preserve unrelated user changes and avoid destructive operations.
+
+## High-risk areas
+
+Give additional care and explicit tests to:
+
+- Front/back face identity and pocket numbering.
+- Millimeter, pixel, PDF-point and 3D coordinate transforms.
+- 2D/3D parity and WebGL fallback behavior.
+- Artwork crops, gap compensation and reserved-card exclusion.
+- Print dimensions, PDF manifests and physical fit.
+- Credit reservations, ledger invariants and idempotency.
+- Authorization, signed asset URLs and share revocation.
+- AI generation review, retries and duplicate-charge prevention.
+
+## Completion standard
+
+A change is complete only when its implementation, tests, accessibility behavior,
+documentation and relevant validation all agree with the project rules.
