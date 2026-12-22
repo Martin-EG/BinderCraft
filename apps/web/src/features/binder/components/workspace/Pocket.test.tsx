@@ -45,4 +45,11 @@ describe('Pocket', () => {
     expect(pocket).toHaveAttribute('aria-pressed', 'true');
     expect(pocket).toHaveAttribute('draggable', 'true');
   });
+
+  it('shows artwork without making it draggable', () => {
+    const { pocket } = renderPocket({ artwork: <img alt="" src="blob:art" /> });
+
+    expect(pocket).toHaveAccessibleName('Pocket 3, artwork');
+    expect(pocket).toHaveAttribute('draggable', 'false');
+  });
 });

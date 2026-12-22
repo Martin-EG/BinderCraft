@@ -1,0 +1,71 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import type { ArtworkStorage } from '../types/design';
+
+const BUCKET = 'artwork';
+const PREVIEW_URL_SECONDS = 3600;
+
+export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkStorage => {
+  const getBucket = () => getClient().storage.from(BUCKET);
+
+  const getPaths = async (assetId: string) => {
+    const { data, error } = await getClient().auth.getSession();
+    if (error) throw error;
+    if (!data.session) throw new Error('Authentication required');
+    const folder = `${data.session.user.id}/${assetId}`;
+    return { original: `${folder}/original`, preview: `${folder}/preview` };
+  };
+
+  return {
+    copy: async (assetId, newAssetId) => {
+      const source = await getPaths(assetId);
+      const target = await getPaths(newAssetId);
+      const results = await Promise.all([
+        getBucket().copy(source.original, target.original),
+        getBucket().copy(source.preview, target.preview),
+      ]);
+      results.forEach(({ error }) => {
+        if (error) throw error;
+      });
+    },
+    downloadOriginal: async (assetId) => {
+      const { original } = await getPaths(assetId);
+      const { data, error } = await getBucket().download(original);
+      if (error) throw error;
+      return new File([data], 'original', { type: data.type });
+    },
+    getPreviewUrls: async (assetIds) => {
+      if (assetIds.length === 0) return {};
+      const paths = await Promise.all(assetIds.map(getPaths));
+      const { data, error } = await getBucket().createSignedUrls(
+        paths.map(({ preview }) => preview),
+        PREVIEW_URL_SECONDS,
+      );
+      if (error) throw error;
+      return Object.fromEntries(
+        data.flatMap(({ signedUrl }, index) => {
+          const assetId = assetIds[index];
+          return assetId && signedUrl ? [[assetId, signedUrl]] : [];
+        }),
+      );
+    },
+    remove: async (assetIds) => {
+      if (assetIds.length === 0) return;
+      const paths = await Promise.all(assetIds.map(getPaths));
+      const { error } = await getBucket().remove(
+        paths.flatMap(({ original, preview }) => [original, preview]),
+      );
+      if (error) throw error;
+    },
+    upload: async (assetId, files) => {
+      const paths = await getPaths(assetId);
+      const results = await Promise.all([
+        getBucket().upload(paths.original, files.original),
+        getBucket().upload(paths.preview, files.preview),
+      ]);
+      results.forEach(({ error }) => {
+        if (error) throw error;
+      });
+    },
+  };
+};

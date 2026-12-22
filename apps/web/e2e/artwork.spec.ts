@@ -105,6 +105,46 @@ test('downloads exact A4 and Letter documents', async ({ page }) => {
   }
 });
 
+test('saves, reopens, duplicates and removes a design', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('radio', { name: /Keep all artwork/ }).check();
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await expect(page.getByRole('button', { name: 'Remove design' })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /Keep all artwork/ })).toBeChecked();
+  await expect(page.getByText('2 inserts')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to binder' }).click();
+  const pocket = page.getByRole('button', { name: 'Pocket 1, artwork' });
+  await expect(pocket).toBeVisible();
+  await expect
+    .poll(() =>
+      pocket.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBe(1500);
+
+  await page.goto('/');
+  await page.getByRole('button', { name: /Duplicate/ }).click();
+  await page.getByRole('link', { name: /Artwork copy/ }).click();
+  await expect(pocket).toBeVisible();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { name: 'Remove design' }).click();
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByRole('button', { name: 'Pocket 1, empty' })).toBeVisible();
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Open Artwork', exact: true }).click();
+  await expect(pocket).toBeVisible();
+});
+
+test('asks before leaving an unsaved design', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('button', { name: 'Back to binder' }).click();
+  await page.getByRole('button', { name: 'Leave' }).click();
+
+  await expect(page.getByRole('button', { name: 'Pocket 1, empty' })).toBeVisible();
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`has an accessible artwork screen in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });

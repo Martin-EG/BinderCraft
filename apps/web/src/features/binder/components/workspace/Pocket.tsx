@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import type { RelativeRect } from '@bindercraft/geometry';
@@ -7,6 +8,7 @@ import { CardFace } from '../common/CardFace';
 import { PocketButton, PocketNumber } from './Pocket.styles';
 
 interface PocketProps {
+  readonly artwork?: ReactNode;
   readonly card: { readonly id: string; readonly name: string } | null;
   readonly isSelected: boolean;
   readonly number: number;
@@ -17,6 +19,7 @@ interface PocketProps {
 }
 
 export const Pocket = ({
+  artwork = null,
   card,
   isSelected,
   number,
@@ -26,13 +29,14 @@ export const Pocket = ({
   rect,
 }: PocketProps) => {
   const [isDropTarget, setIsDropTarget] = useState(false);
-  const label = card
-    ? messages.workspace.pocketFilled(number, card.name)
+  const emptyLabel = artwork
+    ? messages.workspace.pocketArtwork(number)
     : messages.workspace.pocketEmpty(number);
+  const label = card ? messages.workspace.pocketFilled(number, card.name) : emptyLabel;
   const content = card ? (
     <CardFace cardId={card.id} name={card.name} />
   ) : (
-    <PocketNumber>{number}</PocketNumber>
+    (artwork ?? <PocketNumber>{number}</PocketNumber>)
   );
 
   return (

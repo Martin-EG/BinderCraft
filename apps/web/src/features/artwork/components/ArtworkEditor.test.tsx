@@ -5,12 +5,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/binder/testing/renderFeature';
 
+import { designRepository } from '../data/designRepository';
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createImageFile } from '../testing/createImageFile';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { ArtworkEditor } from './ArtworkEditor';
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('../data/downloadFile', () => ({ downloadFile: vi.fn() }));
 
 beforeEach(() => {
@@ -33,7 +35,12 @@ describe('ArtworkEditor', () => {
     expect(await screen.findByText(/may look soft/)).toBeVisible();
     expect(await getAxeViolations(container)).toEqual([]);
 
+    await userEvent.click(screen.getByRole('button', { name: 'Save design' }));
+    expect(await screen.findByRole('button', { name: 'Remove design' })).toBeVisible();
+    expect(await designRepository.list(artworkBinder.id)).toHaveLength(1);
+
     await userEvent.click(screen.getByRole('button', { name: 'Pocket 4, not included' }));
+    expect(screen.getByText('Not saved yet')).toBeVisible();
     expect(screen.getByText('3 inserts')).toBeVisible();
 
     await userEvent.click(screen.getByRole('button', { name: 'Download PDF' }));

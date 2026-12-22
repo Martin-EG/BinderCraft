@@ -1,0 +1,32 @@
+import { createId } from '@features/binder/data/createId';
+
+import type { ArtworkImage } from '../types/artwork';
+import { artworkStorage } from './artworkStorage';
+import { createPreview } from './createPreview';
+import { discardAsset } from './discardAsset';
+
+// Retrying a save must send the same asset so the server can recognize it.
+const uploadedAssets = new WeakMap<File, string>();
+
+export const artworkUploads = {
+  discard: async (file: File): Promise<void> => {
+    const assetId = uploadedAssets.get(file);
+    uploadedAssets.delete(file);
+    if (assetId) await discardAsset(assetId);
+  },
+  upload: async ({ file, source }: ArtworkImage): Promise<string> => {
+    const uploadedId = uploadedAssets.get(file);
+    if (uploadedId) return uploadedId;
+
+    const assetId = createId();
+    const preview = await createPreview(source);
+    try {
+      await artworkStorage.upload(assetId, { original: file, preview });
+    } catch (error) {
+      await discardAsset(assetId);
+      throw error;
+    }
+    uploadedAssets.set(file, assetId);
+    return assetId;
+  },
+};

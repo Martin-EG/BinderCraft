@@ -32,6 +32,13 @@ const SELECT_CARDS = `
     'id', id, 'name', name, 'setName', set_name, 'collectorNumber', collector_number
   ) order by created_at desc), '[]') as result from user_cards`;
 
+const SELECT_DESIGNS = `
+  select coalesce(json_agg(json_build_object(
+    'faceId', page_face_id, 'assetId', asset_id, 'width', pixel_width,
+    'height', pixel_height, 'region', region, 'gapMode', gap_mode, 'zoom', zoom,
+    'horizontal', horizontal, 'vertical', vertical, 'revision', revision
+  )), '[]') as result from face_designs where binder_id = $1`;
+
 const toErrorResponse = (error: unknown): ApiResponse => {
   const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
   const statuses: Readonly<Record<string, number>> = { '42501': 403, PT409: 409 };
@@ -58,6 +65,21 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const document = JSON.stringify(body.document);
           const sql = 'select save_binder($1::jsonb) as result';
           return { status: 200, body: await run(userId, sql, [document]) };
+        }
+        case 'GET /face_designs': {
+          const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');
+          return { status: 200, body: await run(userId, SELECT_DESIGNS, [binderId]) };
+        }
+        case 'DELETE /face_designs': {
+          const faceId = url.searchParams.get('page_face_id')?.replace('eq.', '');
+          const sql = 'delete from face_designs where page_face_id = $1';
+          await run(userId, sql, [faceId]);
+          return { status: 204 };
+        }
+        case 'POST /rpc/save_face_design': {
+          const design = JSON.stringify(body.design);
+          const sql = 'select save_face_design($1::jsonb) as result';
+          return { status: 200, body: await run(userId, sql, [design]) };
         }
         case 'GET /user_cards':
           return { status: 200, body: await run(userId, SELECT_CARDS) };

@@ -40,3 +40,15 @@ HTMLDialogElement.prototype.showModal ??= function showModal() {
 HTMLDialogElement.prototype.close ??= function close() {
   this.open = false;
 };
+
+vi.mock('./apps/web/src/features/artwork/data/designRepository', async () => {
+  const { createMemoryDesignRepository } =
+    await import('./apps/web/src/features/artwork/testing/createMemoryArtwork');
+  return { designRepository: createMemoryDesignRepository(localStorage) };
+});
+
+vi.mock('./apps/web/src/features/artwork/data/artworkStorage', async () => {
+  const { createMemoryArtworkStorage } =
+    await import('./apps/web/src/features/artwork/testing/createMemoryArtwork');
+  return { artworkStorage: createMemoryArtworkStorage(localStorage) };
+});

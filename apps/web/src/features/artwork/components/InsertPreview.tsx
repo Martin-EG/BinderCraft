@@ -1,14 +1,18 @@
 import type { ArtworkFraming, CropWindow, SizeMm } from '@bindercraft/geometry';
 import { getCoverRect, toRelativeRect } from '@bindercraft/geometry';
 
-import type { ArtworkImage } from '../types/artwork';
 import { InsertImage, InsertWindow } from './InsertPreview.styles';
+
+interface PreviewImage {
+  readonly source: Pick<ImageBitmap, 'height' | 'width'>;
+  readonly url: string;
+}
 
 interface InsertPreviewProps {
   readonly aperture: SizeMm;
   readonly cropWindow: CropWindow;
   readonly framing: ArtworkFraming;
-  readonly image: ArtworkImage;
+  readonly image: PreviewImage;
   readonly masterMm: SizeMm;
 }
 

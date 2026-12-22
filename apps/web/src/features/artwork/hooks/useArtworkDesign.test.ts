@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
+import { testDesign } from '../testing/designFixture';
 import { useArtworkDesign } from './useArtworkDesign';
 
 const setup = () => renderHook(() => useArtworkDesign(artworkBinder, artworkFace));
@@ -12,6 +13,15 @@ describe('useArtworkDesign', () => {
 
     expect(result.current.plan?.windows).toHaveLength(2);
     expect(result.current.framing).toEqual({ zoom: 1, focusX: 0.5, focusY: 0.5 });
+  });
+
+  it('restores saved settings', () => {
+    const { result } = renderHook(() =>
+      useArtworkDesign(artworkBinder, artworkFace, testDesign),
+    );
+
+    expect(result.current.region).toEqual(testDesign.region);
+    expect(result.current.framing).toEqual({ zoom: 1.5, focusX: 0.25, focusY: 0.75 });
   });
 
   it('toggles pockets and handles an empty region', () => {

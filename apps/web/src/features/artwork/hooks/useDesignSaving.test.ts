@@ -1,0 +1,59 @@
+import { act, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+
+import { designRepository } from '../data/designRepository';
+import { createTestImage } from '../testing/createTestImage';
+import { testDesign } from '../testing/designFixture';
+import { useDesignSaving } from './useDesignSaving';
+
+const createInput = () => ({
+  binderId: 'binder',
+  faceId: testDesign.faceId,
+  image: createTestImage(),
+  initial: null,
+  settings: testDesign,
+});
+
+const setup = (overrides = {}) => {
+  const input = { ...createInput(), ...overrides };
+  return renderFeatureHook(() => useDesignSaving(input));
+};
+
+beforeEach(() => localStorage.clear());
+afterEach(() => vi.restoreAllMocks());
+
+describe('useDesignSaving', () => {
+  it('saves and then removes a design', async () => {
+    const { result } = setup();
+    expect(result.current).toMatchObject({ canSave: true, isSaved: false });
+
+    act(() => result.current.save());
+    await waitFor(() => expect(result.current.isSaved).toBe(true));
+    expect(result.current.isChanged).toBe(false);
+
+    await act(() => result.current.remove());
+    expect(await designRepository.list('binder')).toEqual([]);
+  });
+
+  it('separates conflicts from other failures', async () => {
+    await designRepository.save({ ...testDesign, revision: 0 });
+    const conflict = setup();
+    act(() => conflict.result.current.save());
+    await waitFor(() => expect(conflict.result.current.hasConflict).toBe(true));
+
+    vi.spyOn(designRepository, 'save').mockRejectedValue(new Error('Offline'));
+    const offline = setup();
+    act(() => offline.result.current.save());
+    await waitFor(() => expect(offline.result.current.hasSaveError).toBe(true));
+    expect(offline.result.current).toMatchObject({ canSave: true, hasConflict: false });
+  });
+
+  it('requires an image and a pocket', () => {
+    expect(setup({ image: null }).result.current.canSave).toBe(false);
+    expect(
+      setup({ settings: { ...testDesign, region: [] } }).result.current.canSave,
+    ).toBe(false);
+  });
+});

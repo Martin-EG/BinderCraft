@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createImageFile } from '../testing/createImageFile';
@@ -20,12 +20,20 @@ describe('useArtworkImage', () => {
     decode.mockResolvedValue(bitmap);
     const { result, unmount } = renderHook(() => useArtworkImage());
     await act(() => result.current.load(createImageFile()));
-    expect(result.current.image).toEqual({ source: bitmap, url: 'blob:art' });
+    expect(result.current.image).toMatchObject({ source: bitmap, url: 'blob:art' });
 
     unmount();
 
     expect(bitmap.close).toHaveBeenCalledOnce();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:art');
+  });
+
+  it('opens a saved image', async () => {
+    decode.mockResolvedValue(createBitmap());
+    const file = createImageFile();
+    const { result } = renderHook(() => useArtworkImage(file));
+
+    await waitFor(() => expect(result.current.image?.file).toBe(file));
   });
 
   it('keeps the current image after an invalid choice', async () => {

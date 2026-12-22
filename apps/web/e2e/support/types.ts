@@ -14,3 +14,14 @@ export interface AuthService {
   readonly getUserId: (token: string | null) => string | null;
   readonly handle: (request: ApiRequest) => Promise<ApiResponse>;
 }
+
+export interface StorageRequest extends Omit<ApiRequest, 'body'> {
+  readonly bytes: Buffer;
+  readonly contentType: string;
+}
+
+export interface StorageResponse {
+  readonly bytes: Buffer;
+  readonly contentType: string;
+  readonly status: number;
+}

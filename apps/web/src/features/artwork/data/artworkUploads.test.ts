@@ -1,0 +1,38 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { createTestImage } from '../testing/createTestImage';
+import { artworkStorage } from './artworkStorage';
+import { artworkUploads } from './artworkUploads';
+
+const listAssets = () => JSON.parse(localStorage.getItem('cloud:assets') ?? '[]');
+
+beforeEach(() => localStorage.clear());
+afterEach(() => vi.restoreAllMocks());
+
+describe('artworkUploads', () => {
+  it('uploads each file once until it is discarded', async () => {
+    const image = createTestImage();
+    const assetId = await artworkUploads.upload(image);
+    expect(await artworkUploads.upload(image)).toBe(assetId);
+    expect(listAssets()).toEqual([assetId]);
+
+    await artworkUploads.discard(image.file);
+    expect(listAssets()).toEqual([]);
+    expect(await artworkUploads.upload(image)).not.toBe(assetId);
+  });
+
+  it('cleans up a partial upload', async () => {
+    vi.spyOn(artworkStorage, 'upload').mockRejectedValue(new Error('Offline'));
+    const remove = vi.spyOn(artworkStorage, 'remove');
+
+    await expect(artworkUploads.upload(createTestImage())).rejects.toThrow('Offline');
+    expect(remove).toHaveBeenCalledOnce();
+  });
+
+  it('ignores files that were never uploaded', async () => {
+    const remove = vi.spyOn(artworkStorage, 'remove');
+    await artworkUploads.discard(createTestImage().file);
+
+    expect(remove).not.toHaveBeenCalled();
+  });
+});

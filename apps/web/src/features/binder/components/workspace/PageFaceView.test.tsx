@@ -2,6 +2,8 @@ import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { designRepository } from '@features/artwork/data/designRepository';
+import { testDesign } from '@features/artwork/testing/designFixture';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
 import { renderFeature } from '../../testing/renderFeature';
@@ -52,5 +54,17 @@ describe('PageFaceView', () => {
       column: 0,
     });
     expect(selection).toBeNull();
+  });
+
+  it('shows saved artwork beneath cards', async () => {
+    await designRepository.save({ ...testDesign, revision: 0 });
+    renderFace();
+
+    expect(
+      await screen.findByRole('button', { name: 'Pocket 1, artwork' }),
+    ).toBeVisible();
+    expect(
+      await screen.findByRole('button', { name: 'Pocket 2, Mossfang' }),
+    ).toBeVisible();
   });
 });

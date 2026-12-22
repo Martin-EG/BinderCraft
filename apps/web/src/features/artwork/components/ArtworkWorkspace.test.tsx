@@ -1,11 +1,14 @@
 import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { binderRepository } from '@features/binder/data/binderRepository';
 import { renderFeature } from '@features/binder/testing/renderFeature';
 
+import { designRepository } from '../data/designRepository';
 import { artworkBinder } from '../testing/artworkFixture';
 import { ArtworkWorkspace } from './ArtworkWorkspace';
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 beforeEach(async () => {
   localStorage.clear();
@@ -30,5 +33,17 @@ describe('ArtworkWorkspace', () => {
 
     expect(await screen.findByRole('heading', { name: title })).toBeVisible();
     expect(screen.getByRole('link')).toHaveAttribute('href', href);
+  });
+
+  it('does not open an empty editor over a design that failed to load', async () => {
+    const list = vi
+      .spyOn(designRepository, 'list')
+      .mockRejectedValue(new Error('Offline'));
+    renderFeature(<ArtworkWorkspace binderId="binder" faceId="leaf-0-front" />);
+
+    expect(
+      await screen.findByRole('heading', { name: 'This design could not be opened' }),
+    ).toBeVisible();
+    list.mockRestore();
   });
 });

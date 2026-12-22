@@ -1,0 +1,103 @@
+import type { TestDatabase } from '@bindercraft/database/testing';
+
+import type { StorageRequest, StorageResponse } from './types';
+
+type StorageHandler = (
+  request: StorageRequest,
+  userId: string | null,
+) => Promise<StorageResponse>;
+
+const OBJECT_PATH = '/storage/v1/object/';
+const toJson = (body: unknown, status = 200): StorageResponse => ({
+  bytes: Buffer.from(JSON.stringify(body)),
+  contentType: 'application/json',
+  status,
+});
+
+export const createStorageService = (database: TestDatabase): StorageHandler => {
+  const files = new Map<string, Blob>();
+  const query = async (userId: string | null, sql: string, values: unknown[]) =>
+    database.runAs(userId, async (transaction) => {
+      const { rows } = await transaction.query<{ name: string }>(sql, values);
+      return rows.map(({ name }) => name);
+    });
+  const listReadable = (userId: string | null, names: string[]) =>
+    query(userId, 'select name from storage.objects where name = any($1)', [names]);
+
+  const add = async (userId: string | null, name: string, file: Blob) => {
+    await query(
+      userId,
+      `insert into storage.objects (bucket_id, name) values ('artwork', $1)`,
+      [name],
+    );
+    files.set(name, file);
+    return toJson({ Key: `artwork/${name}` });
+  };
+
+  const send = async (file: Blob | undefined): Promise<StorageResponse> =>
+    file
+      ? {
+          bytes: Buffer.from(await file.arrayBuffer()),
+          contentType: file.type,
+          status: 200,
+        }
+      : toJson({ message: 'Object not found' }, 404);
+
+  const upload = async (request: StorageRequest, userId: string | null, name: string) => {
+    const form = await new Response(new Uint8Array(request.bytes), {
+      headers: { 'Content-Type': request.contentType },
+    }).formData();
+    const file = form.get('');
+    if (!(file instanceof Blob)) return toJson({ message: 'Missing file' }, 400);
+    return add(userId, name, file);
+  };
+
+  const handle: StorageHandler = async (request, userId) => {
+    const path = request.url.pathname.replace(OBJECT_PATH, '');
+    const name = path.replace(/^(sign\/)?artwork\//, '');
+    const readBody = () => JSON.parse(request.bytes.toString());
+
+    if (request.method === 'GET') {
+      if (path.startsWith('sign/')) return send(files.get(name));
+      const [readable] = await listReadable(userId, [name]);
+      return send(readable === undefined ? undefined : files.get(readable));
+    }
+    if (request.method === 'DELETE') {
+      const removed = await query(
+        userId,
+        'delete from storage.objects where name = any($1) returning name',
+        [readBody().prefixes],
+      );
+      removed.forEach((removedName) => files.delete(removedName));
+      return toJson(removed.map((removedName) => ({ name: removedName })));
+    }
+    if (path === 'copy') {
+      const { destinationKey, sourceKey } = readBody();
+      const [readable] = await listReadable(userId, [sourceKey]);
+      const file = files.get(readable ?? '');
+      return file ? add(userId, destinationKey, file) : send(undefined);
+    }
+    if (path === 'sign/artwork') {
+      const { paths } = readBody();
+      const readable = await listReadable(userId, paths);
+      return toJson(
+        paths.map((requested: string) => ({
+          path: requested,
+          error: readable.includes(requested) ? null : 'Not found',
+          signedURL: readable.includes(requested)
+            ? `/object/sign/artwork/${requested}?token=test`
+            : null,
+        })),
+      );
+    }
+    return upload(request, userId, name);
+  };
+
+  return async (request, userId) => {
+    try {
+      return await handle(request, userId);
+    } catch (error) {
+      return toJson({ message: String(error) }, 400);
+    }
+  };
+};

@@ -1,16 +1,7 @@
-import { useEffect } from 'react';
-
 import { useWorkspaceStore } from '../data/workspaceStore';
+import { useLeaveWarning } from './useLeaveWarning';
 
-export const useUnsavedChangesWarning = (): void => {
-  const hasUnsavedChanges = useWorkspaceStore(
-    ({ session }) => session?.history.present !== session?.savedBinder,
+export const useUnsavedChangesWarning = (): void =>
+  useLeaveWarning(
+    useWorkspaceStore(({ session }) => session?.history.present !== session?.savedBinder),
   );
-
-  useEffect(() => {
-    if (!hasUnsavedChanges) return undefined;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [hasUnsavedChanges]);
-};

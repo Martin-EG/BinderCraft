@@ -32,9 +32,8 @@ one Supabase project for both. There is no API server yet.
 - Email links must open in the browser that requested them (PKCE).
 - The built-in Supabase email service is for testing. Configure custom SMTP before
   inviting users.
-- The first migration was applied through the SQL Editor. Before using
-  `supabase db push`, run
-  `supabase migration repair --status applied 20261222190000`.
+- Migrations were applied through the SQL Editor. Before using `supabase db push`,
+  run `supabase migration repair --status applied 20261222190000 20261222230000`.
 - Leaving the workspace while offline can lose the last unsaved edit. Closing the
   tab shows a warning.
 - Backups are not configured.

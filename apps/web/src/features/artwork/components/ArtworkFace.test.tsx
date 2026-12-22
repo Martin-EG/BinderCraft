@@ -7,6 +7,7 @@ import { renderFeature } from '@features/binder/testing/renderFeature';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { artworkFace } from '../testing/artworkFixture';
+import { createImageFile } from '../testing/createImageFile';
 import { ArtworkFace } from './ArtworkFace';
 
 const region = [
@@ -22,6 +23,7 @@ describe('ArtworkFace', () => {
     const onToggle = vi.fn();
     const image = {
       source: { width: 100, height: 100 } as ImageBitmap,
+      file: createImageFile(),
       url: 'blob:art',
     };
     const { container } = renderFeature(

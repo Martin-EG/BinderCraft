@@ -1,7 +1,9 @@
+import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { messages } from '@i18n/messages';
 
 import { useSpread } from '../../hooks/useSpread';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
+import { Notice } from '../common/Page.styles';
 import { LeafToolbar } from './LeafToolbar';
 import { PageFaceView } from './PageFaceView';
 import { SpreadNavigator } from './SpreadNavigator';
@@ -10,6 +12,7 @@ import { InsideCover, LeafToolbars, OpenBinder, Stage } from './SpreadView.style
 export const SpreadView = () => {
   const { binder } = useWorkspaceBinder();
   const { left, right } = useSpread();
+  const { hasError } = useBinderArtwork(binder.id);
   const pages = [
     { ...left, key: 'left' },
     { ...right, key: 'right' },
@@ -35,8 +38,13 @@ export const SpreadView = () => {
     ),
   );
 
+  const artworkError = hasError ? (
+    <Notice role="alert">{messages.artwork.loadError}</Notice>
+  ) : null;
+
   return (
     <Stage aria-label={binder.name}>
+      {artworkError}
       <OpenBinder $color={binder.coverColor}>{pageElements}</OpenBinder>
       <LeafToolbars>{toolbarElements}</LeafToolbars>
       <SpreadNavigator />

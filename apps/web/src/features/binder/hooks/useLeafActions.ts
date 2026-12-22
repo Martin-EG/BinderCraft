@@ -1,4 +1,5 @@
 import { createLeaf, hasLeafContent } from '@bindercraft/domain';
+import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 
 import { createId } from '../data/createId';
 import { useWorkspaceStore } from '../data/workspaceStore';
@@ -9,6 +10,7 @@ export const useLeafActions = () => {
   const execute = useWorkspaceStore((state) => state.execute);
   const goToSpread = useWorkspaceStore((state) => state.goToSpread);
   const spreadIndex = useWorkspaceStore((state) => state.spreadIndex);
+  const { getArtwork } = useBinderArtwork(binder.id);
   const { leaves } = binder;
 
   const addLeaf = () => {
@@ -30,7 +32,9 @@ export const useLeafActions = () => {
 
   const hasContent = (index: number): boolean => {
     const leaf = leaves[index];
-    return leaf !== undefined && hasLeafContent(leaf);
+    if (!leaf) return false;
+    const hasArtwork = [leaf.front, leaf.back].some(({ id }) => getArtwork(id) !== null);
+    return hasArtwork || hasLeafContent(leaf);
   };
 
   return {

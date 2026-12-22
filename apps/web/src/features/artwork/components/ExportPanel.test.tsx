@@ -9,6 +9,7 @@ import { renderFeature } from '@features/binder/testing/renderFeature';
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
+import { createImageFile } from '../testing/createImageFile';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { ExportPanel } from './ExportPanel';
 
@@ -21,7 +22,7 @@ const setup = (overrides: Partial<ComponentProps<typeof ExportPanel>> = {}) => {
       binder={artworkBinder}
       framing={{ zoom: 1, focusX: 0.5, focusY: 0.5 }}
       gapMode="compensated"
-      image={{ source, url: 'blob:art' }}
+      image={{ source, file: createImageFile(), url: 'blob:art' }}
       leafNumber={1}
       plan={createArtworkPlan({
         face: artworkFace,

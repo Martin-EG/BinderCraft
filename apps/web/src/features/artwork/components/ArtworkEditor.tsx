@@ -1,10 +1,11 @@
 import type { Binder, PageFace } from '@bindercraft/domain';
-import { NavigationLink } from '@features/binder/components/common/NavigationLink';
 import { Page, PageHeading } from '@features/binder/components/common/Page.styles';
 import { messages } from '@i18n/messages';
 
 import { useArtworkDesign } from '../hooks/useArtworkDesign';
 import { useArtworkImage } from '../hooks/useArtworkImage';
+import { useDesignSaving } from '../hooks/useDesignSaving';
+import type { SavedDesign } from '../types/design';
 import {
   Controls,
   EditorLayout,
@@ -13,6 +14,8 @@ import {
   PreviewStage,
 } from './ArtworkEditor.styles';
 import { ArtworkFace } from './ArtworkFace';
+import { BackToBinder } from './BackToBinder';
+import { DesignActions } from './DesignActions';
 import { ExportPanel } from './ExportPanel';
 import { ImageControls } from './ImageControls';
 
@@ -20,10 +23,16 @@ interface ArtworkEditorProps {
   readonly binder: Binder;
   readonly face: PageFace;
   readonly leafNumber: number;
+  readonly saved?: SavedDesign | null;
 }
 
-export const ArtworkEditor = ({ binder, face, leafNumber }: ArtworkEditorProps) => {
-  const { error, image, load } = useArtworkImage();
+export const ArtworkEditor = ({
+  binder,
+  face,
+  leafNumber,
+  saved = null,
+}: ArtworkEditorProps) => {
+  const { error, image, load } = useArtworkImage(saved?.original);
   const {
     framing,
     framingPercent,
@@ -34,7 +43,15 @@ export const ArtworkEditor = ({ binder, face, leafNumber }: ArtworkEditorProps) 
     setFramingPercent,
     setGapMode,
     togglePocket,
-  } = useArtworkDesign(binder, face);
+  } = useArtworkDesign(binder, face, saved?.design);
+  const binderHref = `/binders/${binder.id}`;
+  const saving = useDesignSaving({
+    binderId: binder.id,
+    faceId: face.id,
+    image,
+    initial: saved,
+    settings: { framing: framingPercent, gapMode, region },
+  });
 
   return (
     <Page>
@@ -45,9 +62,7 @@ export const ArtworkEditor = ({ binder, face, leafNumber }: ArtworkEditorProps) 
             {messages.artwork.subtitle(leafNumber, face.side)}
           </EditorSubtitle>
         </div>
-        <NavigationLink href={`/binders/${binder.id}`} variant="secondary">
-          {messages.artwork.back}
-        </NavigationLink>
+        <BackToBinder hasUnsavedChanges={saving.isChanged} href={binderHref} />
       </PageHeading>
       <EditorLayout>
         <PreviewStage>
@@ -72,6 +87,7 @@ export const ArtworkEditor = ({ binder, face, leafNumber }: ArtworkEditorProps) 
             onGapModeChange={setGapMode}
             onSelectFile={load}
           />
+          <DesignActions binderHref={binderHref} saving={saving} />
           <ExportPanel
             binder={binder}
             framing={framing}

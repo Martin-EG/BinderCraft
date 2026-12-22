@@ -3,6 +3,7 @@ import type { FileBytes, GapMode, PaperKey } from '@bindercraft/print';
 export type ImageErrorCode = 'type' | 'size' | 'damaged';
 
 export interface ArtworkImage {
+  readonly file: File;
   readonly source: ImageBitmap;
   readonly url: string;
 }

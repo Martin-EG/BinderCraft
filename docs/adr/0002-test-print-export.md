@@ -19,7 +19,7 @@ fit test needs printed panels, so a clearly labeled test export is required firs
 
 ## Known gaps
 
-- Designs are not saved and artwork is not placed in the binder.
+- Designs were not saved in this delivery. See `0004-saved-artwork-designs.md`.
 - The ZIP does not yet contain the pocket map or assembly preview.
 
 ## Release gate

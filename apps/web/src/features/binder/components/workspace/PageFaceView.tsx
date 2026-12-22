@@ -7,6 +7,8 @@ import {
 } from '@bindercraft/domain';
 import type { PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
+import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedArtwork';
+import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { messages } from '@i18n/messages';
 
 import { useCardName } from '../../hooks/useCardName';
@@ -21,7 +23,8 @@ interface PageFaceViewProps {
 }
 
 export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
-  const { template } = useWorkspaceBinder();
+  const { binder, template } = useWorkspaceBinder();
+  const artwork = useBinderArtwork(binder.id).getArtwork(face.id);
   const geometry = getFaceGeometry(template.geometry, face.side);
   const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
   const getCardName = useCardName();
@@ -38,6 +41,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
 
     return (
       <Pocket
+        artwork={artwork && renderPlacedArtwork(artwork, face, geometry, position)}
         card={card}
         isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
         key={`${position.row}-${position.column}`}

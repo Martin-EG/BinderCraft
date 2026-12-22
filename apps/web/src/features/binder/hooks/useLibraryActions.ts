@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { Binder } from '@bindercraft/domain';
-import { duplicateBinder, normalizeBinderName } from '@bindercraft/domain';
+import { normalizeBinderName } from '@bindercraft/domain';
 
 import { binderRepository } from '../data/binderRepository';
-import { createId } from '../data/createId';
+import { duplicateBinderWithArtwork } from '../data/duplicateBinderWithArtwork';
+import { removeBinderWithArtwork } from '../data/removeBinderWithArtwork';
 import { binderKeys } from './binderKeys';
 
 interface NamedBinder {
@@ -18,10 +19,10 @@ export const useLibraryActions = () => {
 
   const duplicate = useMutation({
     mutationFn: ({ binder, name }: NamedBinder) =>
-      binderRepository.save(duplicateBinder(binder, name, createId)),
+      duplicateBinderWithArtwork(binder, name),
     onSettled,
   });
-  const remove = useMutation({ mutationFn: binderRepository.remove, onSettled });
+  const remove = useMutation({ mutationFn: removeBinderWithArtwork, onSettled });
   const rename = useMutation({
     mutationFn: ({ binder, name }: NamedBinder) =>
       binderRepository.save({ ...binder, name: normalizeBinderName(name) }),
