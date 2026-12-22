@@ -1,18 +1,27 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 3100;
+import { appPort, supabaseUrl } from './e2e/support/config';
+
+const environment = {
+  NEXT_DIST_DIR: '.next-e2e',
+  NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'test-key',
+};
 const channel = process.env.PLAYWRIGHT_CHANNEL;
 const channelOption = channel ? { channel } : {};
 
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/support/startSupabase.ts',
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  use: { baseURL: `http://localhost:${port}`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${appPort}`, trace: 'retain-on-failure' },
   webServer: {
-    command: `pnpm start --port ${port}`,
-    url: `http://localhost:${port}`,
+    command: `pnpm build && pnpm start --port ${appPort}`,
+    env: environment,
+    timeout: 120_000,
+    url: `http://localhost:${appPort}`,
     reuseExistingServer: false,
   },
   projects: [

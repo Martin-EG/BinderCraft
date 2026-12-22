@@ -2,9 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { binderRepository } from '../data/binderRepository';
+import { flushWorkspace } from '../data/flushWorkspace';
+import { readAfterSave } from '../data/pendingSave';
 import { useWorkspaceStore } from '../data/workspaceStore';
 import { binderKeys } from './binderKeys';
 import { useAutosave } from './useAutosave';
+import { useUnsavedChangesWarning } from './useUnsavedChangesWarning';
 
 type SessionStatus = 'loading' | 'missing' | 'error' | 'ready';
 
@@ -25,16 +28,20 @@ export const useWorkspaceSession = (binderId: string): WorkspaceSessionControls 
     refetch,
   } = useQuery({
     queryKey: binderKeys.detail(binderId),
-    queryFn: () => binderRepository.get(binderId),
+    queryFn: () => readAfterSave(() => binderRepository.get(binderId)),
     gcTime: 0,
     retry: false,
     staleTime: Infinity,
   });
   useAutosave();
+  useUnsavedChangesWarning();
 
   useEffect(() => {
     if (binder) open(binder);
-    return close;
+    return () => {
+      void flushWorkspace(binderRepository);
+      close();
+    };
   }, [binder, close, open]);
 
   const reload = async () => {

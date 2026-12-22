@@ -10,6 +10,7 @@ import { NavigationLink } from '../common/NavigationLink';
 import { Notice, Page, PageHeading, PageTitle } from '../common/Page.styles';
 import { BinderGrid } from './BinderLibrary.styles';
 import { BinderTile } from './BinderTile';
+import { LocalImportNotice } from './LocalImportNotice';
 
 export const BinderLibrary = () => {
   const { data: binders, isError } = useBinders();
@@ -56,6 +57,7 @@ export const BinderLibrary = () => {
         <PageTitle>{messages.library.title}</PageTitle>
         {headingAction}
       </PageHeading>
+      <LocalImportNotice />
       {actionError}
       {renderContent()}
     </Page>

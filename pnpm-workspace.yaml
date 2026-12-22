@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - shared
+  - supabase
 allowBuilds:
   esbuild: true
   sharp: false

@@ -23,7 +23,7 @@ describe('useWorkspaceSession', () => {
   });
 
   it('reports missing and damaged binders', async () => {
-    localStorage.setItem('bindercraft:binder:broken', '{');
+    localStorage.setItem('cloud:bindercraft:binder:broken', '{');
     const missing = renderFeatureHook(() => useWorkspaceSession('missing'));
     const damaged = renderFeatureHook(() => useWorkspaceSession('broken'));
 

@@ -7,6 +7,26 @@ configure({ asyncUtilTimeout: 5000 });
 
 afterEach(cleanup);
 
+vi.mock('./apps/web/src/features/binder/data/binderRepository', async () => {
+  const { createLocalBinderRepository } =
+    await import('./apps/web/src/features/binder/data/createLocalBinderRepository');
+  const { createCloudStorage } =
+    await import('./apps/web/src/features/binder/testing/createCloudStorage');
+  return {
+    binderRepository: createLocalBinderRepository(() => createCloudStorage(localStorage)),
+  };
+});
+
+vi.mock('./apps/web/src/features/binder/data/cardRepository', async () => {
+  const { createLocalCardRepository } =
+    await import('./apps/web/src/features/binder/data/createLocalCardRepository');
+  const { createCloudStorage } =
+    await import('./apps/web/src/features/binder/testing/createCloudStorage');
+  return {
+    cardRepository: createLocalCardRepository(() => createCloudStorage(localStorage)),
+  };
+});
+
 vi.stubGlobal('matchMedia', (query: string) => ({
   matches: false,
   media: query,

@@ -1,7 +1,7 @@
 pnpm-lock.yaml
 docs/*.md
 CLAUDE.md
-.next
+.next*
 .turbo
 coverage
 storybook-static

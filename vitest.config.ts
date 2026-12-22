@@ -38,7 +38,7 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['packages/**/*.test.{ts,js}'],
+          include: ['{packages,supabase}/**/*.test.{ts,js}'],
         },
       },
       {

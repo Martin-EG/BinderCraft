@@ -45,7 +45,7 @@ describe('CardPicker', () => {
   });
 
   it('reports damaged card storage', async () => {
-    localStorage.setItem('bindercraft:cards', '{}');
+    localStorage.setItem('cloud:bindercraft:cards', '{}');
     renderFeature(<CardPicker />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');

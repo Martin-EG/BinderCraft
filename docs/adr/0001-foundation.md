@@ -10,14 +10,13 @@ UI live in a root `shared/` workspace package, as `CODE-RULES.md` and
 
 ## Authentication
 
-Supabase Auth will provide accounts and sessions. It is not integrated yet.
-Whether Supabase also hosts PostgreSQL and private storage is still open.
+Supabase Auth provides accounts and sessions. ADR 0003 covers the integration and
+database.
 
 ## First delivery persistence
 
-Binders and cards are stored in the browser through repository interfaces with
-revision checks. An API implementation can replace them without changing
-components. Clearing browser data deletes these binders.
+Superseded by ADR 0003. Binders and cards were first stored in the browser through
+repository interfaces; those interfaces now read and write Supabase.
 
 ## Template measurements
 

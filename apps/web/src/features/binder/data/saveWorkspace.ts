@@ -1,4 +1,5 @@
 import type { BinderRepository } from '../types/repository';
+import { trackSave } from './pendingSave';
 import { RevisionConflictError } from './RevisionConflictError';
 import { useWorkspaceStore } from './workspaceStore';
 
@@ -11,10 +12,10 @@ export const saveWorkspace = async (repository: BinderRepository): Promise<void>
 
   useWorkspaceStore.setState({ saveStatus: 'saving' });
   try {
-    const { revision } = await repository.save({
-      ...present,
-      revision: session.revision,
-    });
+    const { revision } = await trackSave(
+      present,
+      repository.save({ ...present, revision: session.revision }),
+    );
     if (!isSameSession()) return;
     useWorkspaceStore.setState((state) => ({
       saveStatus: 'saved',

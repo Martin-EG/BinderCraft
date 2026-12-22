@@ -1,9 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { unzipSync } from 'fflate';
 import { readFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
+
+import { test } from './support/test';
 
 const createCheckerboard = async (page: Page): Promise<Buffer> => {
   const dataUrl = await page.evaluate(() => {

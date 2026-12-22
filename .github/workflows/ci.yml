@@ -41,5 +41,4 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @bindercraft/web exec playwright install --with-deps chromium
-      - run: pnpm build
       - run: pnpm test:e2e

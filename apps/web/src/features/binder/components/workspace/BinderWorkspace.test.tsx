@@ -59,7 +59,7 @@ describe('BinderWorkspace', () => {
     ['missing', 'Binder not found'],
     ['broken', 'This binder could not be opened'],
   ])('explains a %s binder', async (binderId, title) => {
-    localStorage.setItem('bindercraft:binder:broken', '{');
+    localStorage.setItem('cloud:bindercraft:binder:broken', '{');
     renderFeature(<BinderWorkspace binderId={binderId} />);
 
     expect(await screen.findByRole('heading', { name: title })).toBeVisible();

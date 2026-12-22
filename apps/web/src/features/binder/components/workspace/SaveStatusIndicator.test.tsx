@@ -17,7 +17,7 @@ describe('SaveStatusIndicator', () => {
   it('stays quiet when saved', () => {
     renderFeature(<SaveStatusIndicator onReload={vi.fn()} />);
 
-    expect(screen.getByRole('status')).toHaveTextContent('Saved in this browser');
+    expect(screen.getByRole('status')).toHaveTextContent('Saved');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe('SaveStatusIndicator', () => {
     renderFeature(<SaveStatusIndicator onReload={vi.fn()} />);
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-    expect(await screen.findByText('Saved in this browser')).toBeVisible();
+    expect(await screen.findByText('Saved')).toBeVisible();
   });
 
   it('offers the latest version after a conflict', async () => {

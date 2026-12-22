@@ -1,0 +1,18 @@
+{
+  "name": "@bindercraft/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./testing": "./testing/createTestDatabase.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@bindercraft/domain": "workspace:*",
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^24.19.5",
+    "vitest": "^5.1.2"
+  }
+}

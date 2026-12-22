@@ -30,7 +30,7 @@ export const createEslintConfig = () =>
     {
       ignores: [
         '**/node_modules/**',
-        '**/.next/**',
+        '**/.next*/**',
         '**/.turbo/**',
         '**/coverage/**',
         '**/storybook-static/**',

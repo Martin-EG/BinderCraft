@@ -3,7 +3,10 @@ import { describe, expect, it, vi } from 'vitest';
 
 import RootLayout, { metadata } from './layout';
 
-vi.mock('next/navigation', () => ({ useServerInsertedHTML: vi.fn() }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+  useServerInsertedHTML: vi.fn(),
+}));
 
 describe('RootLayout', () => {
   it('renders the language, shell and page', () => {

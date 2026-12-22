@@ -1,0 +1,104 @@
+import type { TestDatabase } from '@bindercraft/database/testing';
+
+import type { ApiRequest, ApiResponse, AuthService } from './types';
+
+interface Account {
+  readonly email: string;
+  readonly id: string;
+  isConfirmed: boolean;
+  password: string;
+}
+
+const SESSION_SECONDS = 3600;
+const encode = (value: unknown): string =>
+  Buffer.from(JSON.stringify(value)).toString('base64url');
+
+const toUser = ({ email, id }: Account) => ({
+  id,
+  email,
+  aud: 'authenticated',
+  role: 'authenticated',
+  app_metadata: {},
+  user_metadata: {},
+  created_at: new Date().toISOString(),
+});
+
+const fail = (code: string): ApiResponse => ({
+  status: 400,
+  body: { code, error_code: code, msg: code },
+});
+
+export const createAuthService = (database: TestDatabase): AuthService => {
+  const accounts = new Map<string, Account>();
+  const sessions = new Map<string, Account>();
+
+  const addAccount = async (body: ApiRequest['body'], isConfirmed: boolean) => {
+    const email = String(body.email);
+    const id = await database.addUser();
+    const account = { email, id, isConfirmed, password: String(body.password) };
+    accounts.set(email, account);
+    return account;
+  };
+
+  const openSession = (account: Account | undefined): ApiResponse => {
+    if (!account) return fail('invalid_credentials');
+    const expiresAt = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
+    const claims = { sub: account.id, exp: expiresAt, jti: crypto.randomUUID() };
+    const token = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(claims)}.${encode('test')}`;
+    sessions.set(token, account);
+    return {
+      status: 200,
+      body: {
+        access_token: token,
+        token_type: 'bearer',
+        expires_in: SESSION_SECONDS,
+        expires_at: expiresAt,
+        refresh_token: token,
+        user: toUser(account),
+      },
+    };
+  };
+
+  const grantSession = ({ body, url }: ApiRequest): ApiResponse => {
+    const grantType = url.searchParams.get('grant_type');
+    if (grantType === 'refresh_token') {
+      return openSession(sessions.get(String(body.refresh_token)));
+    }
+    if (grantType === 'pkce') {
+      const account = accounts.get(String(body.auth_code));
+      if (account) account.isConfirmed = true;
+      return openSession(account);
+    }
+    const account = accounts.get(String(body.email));
+    if (!account || account.password !== body.password)
+      return fail('invalid_credentials');
+    return account.isConfirmed ? openSession(account) : fail('email_not_confirmed');
+  };
+
+  return {
+    getUserId: (token) => sessions.get(token ?? '')?.id ?? null,
+    handle: async (request) => {
+      const { body, method, token, url } = request;
+      const account = sessions.get(token ?? '');
+      switch (url.pathname) {
+        case '/test/accounts':
+          return { status: 201, body: toUser(await addAccount(body, true)) };
+        case '/auth/v1/signup':
+          return { status: 200, body: toUser(await addAccount(body, false)) };
+        case '/auth/v1/token':
+          return grantSession(request);
+        case '/auth/v1/recover':
+          return { status: 200, body: {} };
+        case '/auth/v1/logout':
+          sessions.delete(token ?? '');
+          return { status: 204 };
+        case '/auth/v1/user':
+          if (!account) return { status: 401, body: { code: 'bad_jwt', msg: 'bad_jwt' } };
+          if (method === 'PUT') account.password = String(body.password);
+          return { status: 200, body: toUser(account) };
+        default:
+          return { status: 404, body: { msg: url.pathname } };
+      }
+    },
+  };
+};

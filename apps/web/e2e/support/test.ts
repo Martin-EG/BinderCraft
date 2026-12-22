@@ -1,0 +1,30 @@
+import type { Page } from '@playwright/test';
+import { test as base } from '@playwright/test';
+
+import { supabaseUrl } from './config';
+
+export const password = 'test-password';
+
+export const createAccount = async (): Promise<string> => {
+  const email = `${crypto.randomUUID()}@example.com`;
+  await fetch(`${supabaseUrl}/test/accounts`, {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+  return email;
+};
+
+export const signIn = async (page: Page, email: string): Promise<void> => {
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL((url) => url.pathname !== '/login');
+};
+
+export const test = base.extend({
+  page: async ({ page }, provide) => {
+    await page.goto('/login');
+    await signIn(page, await createAccount());
+    await provide(page);
+  },
+});

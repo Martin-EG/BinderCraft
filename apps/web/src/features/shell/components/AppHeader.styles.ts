@@ -17,3 +17,11 @@ export const Brand = styled(Link)`
   font-weight: ${({ theme }) => theme.typography.weight.bold};
   text-decoration: none;
 `;
+
+export const HeaderActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: ${({ theme }) => theme.spacing.xs};
+`;

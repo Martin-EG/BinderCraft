@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+
+import { test } from './support/test';
 
 const createBinder = async (page: Page) => {
   await page.goto('/');
@@ -89,4 +91,15 @@ test('drags a card into a pocket', async ({ isMobile, page }) => {
   await button(page, /^Mossfang/).dragTo(button(page, 'Pocket 3, empty'));
 
   await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
+});
+
+test('keeps an edit made right before leaving', async ({ page }) => {
+  await createBinder(page);
+  await placeCard(page, 'Mossfang', 1);
+  await placeCard(page, 'Tidewhisk', 2);
+  await page.getByRole('link', { name: 'My binders' }).click();
+  await page.getByRole('link', { name: 'Open Favorites' }).click();
+
+  await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();
+  await expect(button(page, 'Pocket 2, Tidewhisk')).toBeVisible();
 });
