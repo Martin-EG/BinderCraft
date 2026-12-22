@@ -10,7 +10,7 @@ export const useLeafActions = () => {
   const execute = useWorkspaceStore((state) => state.execute);
   const goToSpread = useWorkspaceStore((state) => state.goToSpread);
   const spreadIndex = useWorkspaceStore((state) => state.spreadIndex);
-  const { getArtwork } = useBinderArtwork(binder.id);
+  const { getArtworks } = useBinderArtwork(binder.id);
   const { leaves } = binder;
 
   const addLeaf = () => {
@@ -33,7 +33,9 @@ export const useLeafActions = () => {
   const hasContent = (index: number): boolean => {
     const leaf = leaves[index];
     if (!leaf) return false;
-    const hasArtwork = [leaf.front, leaf.back].some(({ id }) => getArtwork(id) !== null);
+    const hasArtwork = [leaf.front, leaf.back].some(
+      ({ id }) => getArtworks(id).length > 0,
+    );
     return hasArtwork || hasLeafContent(leaf);
   };
 

@@ -13,6 +13,7 @@ import { artworkKeys } from './artworkKeys';
 
 interface DesignSavingInput {
   readonly binderId: string;
+  readonly designId: string;
   readonly faceId: string;
   readonly image: ArtworkImage | null;
   readonly initial: SavedDesign | null;
@@ -21,6 +22,7 @@ interface DesignSavingInput {
 
 export const useDesignSaving = ({
   binderId,
+  designId,
   faceId,
   image,
   initial,
@@ -35,7 +37,8 @@ export const useDesignSaving = ({
 
   const saving = useMutation({
     mutationFn: async () => {
-      if (image) setSaved(await saveFaceDesign({ faceId, image, saved, settings }));
+      if (image)
+        setSaved(await saveFaceDesign({ designId, faceId, image, saved, settings }));
     },
     networkMode: 'always',
     onSuccess: refreshBinder,

@@ -18,7 +18,13 @@ export const copyBinderArtwork = async (source: Binder, copy: Binder): Promise<v
       const assetId = createId();
       try {
         await artworkStorage.copy(design.assetId, assetId);
-        await designRepository.save({ ...design, assetId, faceId, revision: 0 });
+        await designRepository.save({
+          ...design,
+          assetId,
+          faceId,
+          id: createId(),
+          revision: 0,
+        });
       } catch (error) {
         await discardAsset(assetId);
         throw error;

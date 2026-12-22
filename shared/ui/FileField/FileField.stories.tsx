@@ -7,9 +7,12 @@ const meta = {
   component: FileField,
   args: {
     accept: 'image/png',
+    browseLabel: 'Browse',
+    dropLabel: 'Drag an image here',
     hint: 'PNG, up to 30 MB',
     label: 'Image',
     onSelect: () => undefined,
+    separatorLabel: 'or',
   },
 } satisfies Meta<typeof FileField>;
 

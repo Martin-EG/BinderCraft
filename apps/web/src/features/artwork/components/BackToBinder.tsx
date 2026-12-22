@@ -1,9 +1,11 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
+import { Button } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/binder/components/common/NavigationLink';
 import { messages } from '@i18n/messages';
+
+import { LeaveDialog } from './LeaveDialog';
 
 interface BackToBinderProps {
   readonly hasUnsavedChanges: boolean;
@@ -23,14 +25,9 @@ export const BackToBinder = ({ hasUnsavedChanges, href }: BackToBinderProps) => 
   }
 
   const confirmation = isConfirming ? (
-    <ConfirmDialog
-      cancelLabel={messages.common.cancel}
-      confirmLabel={messages.artwork.leave}
-      confirmVariant="danger"
-      description={messages.artwork.leaveDescription}
+    <LeaveDialog
       onCancel={() => setIsConfirming(false)}
       onConfirm={() => router.push(href)}
-      title={messages.artwork.leaveTitle}
     />
   ) : null;
 

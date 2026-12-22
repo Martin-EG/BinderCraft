@@ -7,6 +7,7 @@ import { designRepository } from './designRepository';
 import { discardAsset } from './discardAsset';
 
 interface SaveDesignInput {
+  readonly designId: string;
   readonly faceId: string;
   readonly image: ArtworkImage;
   readonly saved: SavedDesign | null;
@@ -14,6 +15,7 @@ interface SaveDesignInput {
 }
 
 export const saveFaceDesign = async ({
+  designId,
   faceId,
   image,
   saved,
@@ -29,6 +31,7 @@ export const saveFaceDesign = async ({
       faceId,
       framing,
       gapMode,
+      id: designId,
       region,
       width: source.width,
       height: source.height,

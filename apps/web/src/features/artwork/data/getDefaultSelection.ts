@@ -5,10 +5,11 @@ import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 export const getDefaultSelection = (
   face: PageFace,
   geometry: PocketGridGeometry,
+  taken: readonly PocketPosition[] = [],
 ): PocketPosition[] => {
   const isEmpty = ({ column, row }: PocketPosition): boolean =>
-    !face.placements.some(
-      ({ position }) => position.row === row && position.column === column,
+    ![...taken, ...face.placements.map(({ position }) => position)].some(
+      (position) => position.row === row && position.column === column,
     );
   const empty = listPocketPositions(geometry).filter(isEmpty);
   const pairStart = empty.find(({ column, row }) =>

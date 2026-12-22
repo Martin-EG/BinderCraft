@@ -7,10 +7,10 @@ import { loadSavedDesign } from './loadSavedDesign';
 beforeEach(() => localStorage.clear());
 
 describe('loadSavedDesign', () => {
-  it('loads the settings and original image of one page', async () => {
+  it('loads the settings and original image of one design', async () => {
     await designRepository.save({ ...testDesign, revision: 0 });
 
-    expect(await loadSavedDesign('binder', testDesign.faceId)).toMatchObject({
+    expect(await loadSavedDesign('binder', testDesign.id)).toMatchObject({
       design: testDesign,
       original: { type: 'image/png' },
     });

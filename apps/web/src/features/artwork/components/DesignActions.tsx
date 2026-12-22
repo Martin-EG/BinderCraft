@@ -6,7 +6,7 @@ import { Notice } from '@features/binder/components/common/Page.styles';
 import { messages } from '@i18n/messages';
 
 import type { useDesignSaving } from '../hooks/useDesignSaving';
-import { Panel, PanelTitle } from './Panel.styles';
+import { Panel, PanelNote, PanelTitle } from './Panel.styles';
 
 interface DesignActionsProps {
   readonly binderHref: string;
@@ -68,6 +68,7 @@ export const DesignActions = ({ binderHref, saving }: DesignActionsProps) => {
   return (
     <Panel aria-label={messages.artwork.saveTitle}>
       <PanelTitle>{messages.artwork.saveTitle}</PanelTitle>
+      <PanelNote>{messages.artwork.savePrivacy}</PanelNote>
       <p role="status">{getStatus()}</p>
       {errorNotice}
       <Button

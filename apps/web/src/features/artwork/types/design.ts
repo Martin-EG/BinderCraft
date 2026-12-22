@@ -13,6 +13,7 @@ export interface FaceDesign extends DesignSettings {
   readonly assetId: string;
   readonly faceId: string;
   readonly height: number;
+  readonly id: string;
   readonly revision: number;
   readonly width: number;
 }
@@ -29,7 +30,7 @@ export interface FaceArtwork {
 
 export interface DesignRepository {
   readonly list: (binderId: string) => Promise<FaceDesign[]>;
-  readonly remove: (faceId: string) => Promise<void>;
+  readonly remove: (designId: string) => Promise<void>;
   readonly save: (design: FaceDesign) => Promise<FaceDesign>;
 }
 

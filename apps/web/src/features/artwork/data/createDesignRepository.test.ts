@@ -20,6 +20,7 @@ describe('createDesignRepository', () => {
 
     expect(await repository.list('binder')).toEqual([testDesign]);
     expect(readRequest().url.searchParams.get('binder_id')).toBe('eq.binder');
+    expect(readRequest().url.searchParams.get('order')).toBe('created_at.asc');
   });
 
   it('saves flat settings and returns the new revision', async () => {
@@ -32,10 +33,10 @@ describe('createDesignRepository', () => {
 
   it('removes one design', async () => {
     const { readRequest, repository } = setup(204);
-    await repository.remove('face');
+    await repository.remove('design');
 
     expect(readRequest().method).toBe('DELETE');
-    expect(readRequest().url.searchParams.get('page_face_id')).toBe('eq.face');
+    expect(readRequest().url.searchParams.get('id')).toBe('eq.design');
   });
 
   it('separates conflicts from other failures', async () => {

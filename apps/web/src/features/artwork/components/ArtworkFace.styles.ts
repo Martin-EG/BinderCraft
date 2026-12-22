@@ -36,3 +36,12 @@ export const ArtPocket = styled.button<{ readonly $rect: RelativeRect }>`
     outline-offset: 0;
   }
 `;
+
+export const MutedPocket = styled(ArtPocket)`
+  opacity: 0.55;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+`;

@@ -11,38 +11,62 @@ import { CardFace } from '@features/binder/components/common/CardFace';
 import { useCardName } from '@features/binder/hooks/useCardName';
 import { messages } from '@i18n/messages';
 
+import { findArtworkAt } from '../data/findArtworkAt';
 import type { ArtworkImage } from '../types/artwork';
+import type { FaceArtwork } from '../types/design';
 import { ArtPocket, FaceSurface } from './ArtworkFace.styles';
 import { InsertPreview } from './InsertPreview';
+import { TakenPocket } from './TakenPocket';
 
 interface ArtworkFaceProps {
+  readonly artworks: readonly FaceArtwork[];
+  readonly designId: string;
   readonly face: PageFace;
   readonly framing: ArtworkFraming;
   readonly geometry: PocketGridGeometry;
   readonly image: ArtworkImage | null;
   readonly leafNumber: number;
+  readonly onOpen: (designId: string) => void;
   readonly onToggle: (position: PocketPosition) => void;
   readonly plan: CropPlan | null;
   readonly region: readonly PocketPosition[];
 }
 
 export const ArtworkFace = ({
+  artworks,
+  designId,
   face,
   framing,
   geometry,
   image,
   leafNumber,
+  onOpen,
   onToggle,
   plan,
   region,
 }: ArtworkFaceProps) => {
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
+  const others = artworks.filter(({ design }) => design.id !== designId);
 
   const renderPocket = (position: PocketPosition) => {
     const isHere = (other: PocketPosition): boolean =>
       other.row === position.row && other.column === position.column;
     const number = getPocketNumber(geometry, position);
+    const other = findArtworkAt(others, position);
+    if (other) {
+      return (
+        <TakenPocket
+          artwork={other}
+          artworkNumber={artworks.indexOf(other) + 1}
+          face={face}
+          geometry={geometry}
+          key={number}
+          onOpen={() => onOpen(other.design.id)}
+          position={position}
+        />
+      );
+    }
     const placement = face.placements.find((candidate) => isHere(candidate.position));
     const cropWindow = plan?.windows.find((candidate) => isHere(candidate.position));
     const isIncluded = region.some(isHere);

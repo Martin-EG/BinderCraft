@@ -17,11 +17,12 @@ export const useArtworkDesign = (
   binder: Binder,
   face: PageFace,
   saved: DesignSettings | null = null,
+  taken: readonly PocketPosition[] = [],
 ) => {
   const template = getTemplate(binder.templateKey, binder.templateVersion);
   const geometry = getFaceGeometry(template.geometry, face.side);
   const [region, setRegion] = useState<readonly PocketPosition[]>(
-    () => saved?.region ?? getDefaultSelection(face, geometry),
+    () => saved?.region ?? getDefaultSelection(face, geometry, taken),
   );
   const [gapMode, setGapMode] = useState<GapMode>(saved?.gapMode ?? 'compensated');
   const [framingPercent, setFramingPercent] = useState(saved?.framing ?? initialFraming);

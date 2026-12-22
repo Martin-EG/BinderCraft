@@ -11,17 +11,16 @@ export const createMemoryDesignRepository = (storage: Storage): DesignRepository
   const read = (): FaceDesign[] => JSON.parse(storage.getItem(DESIGNS_KEY) ?? '[]');
   const write = (designs: FaceDesign[]) =>
     storage.setItem(DESIGNS_KEY, JSON.stringify(designs));
-  const getOthers = (faceId: string) =>
-    read().filter((design) => design.faceId !== faceId);
+  const getOthers = (id: string) => read().filter((design) => design.id !== id);
 
   return {
     list: async () => read(),
-    remove: async (faceId) => write(getOthers(faceId)),
+    remove: async (id) => write(getOthers(id)),
     save: async (design) => {
-      const current = read().find(({ faceId }) => faceId === design.faceId);
+      const current = read().find(({ id }) => id === design.id);
       if ((current?.revision ?? 0) !== design.revision) throw new RevisionConflictError();
       const saved = { ...design, revision: design.revision + 1 };
-      write([...getOthers(design.faceId), saved]);
+      write([...getOthers(design.id), saved]);
       return saved;
     },
   };

@@ -19,8 +19,20 @@ describe('saveFaceDesign', () => {
   it('uploads a new image once and reuses it for later edits', async () => {
     const upload = vi.spyOn(artworkStorage, 'upload');
     const image = createTestImage();
-    const saved = await saveFaceDesign({ faceId: 'face', image, saved: null, settings });
-    const edited = await saveFaceDesign({ faceId: 'face', image, saved, settings });
+    const saved = await saveFaceDesign({
+      designId: 'design',
+      faceId: 'face',
+      image,
+      saved: null,
+      settings,
+    });
+    const edited = await saveFaceDesign({
+      designId: 'design',
+      faceId: 'face',
+      image,
+      saved,
+      settings,
+    });
 
     expect(saved.design).toMatchObject({ width: 300, height: 200, revision: 1 });
     expect(edited.design).toMatchObject({ assetId: saved.design.assetId, revision: 2 });
@@ -29,12 +41,14 @@ describe('saveFaceDesign', () => {
 
   it('removes the previous image after replacing it', async () => {
     const saved = await saveFaceDesign({
+      designId: 'design',
       faceId: 'face',
       image: createTestImage(),
       saved: null,
       settings,
     });
     const { design } = await saveFaceDesign({
+      designId: 'design',
       faceId: 'face',
       image: createTestImage(),
       saved,
@@ -45,7 +59,7 @@ describe('saveFaceDesign', () => {
   });
 
   it('discards the new image after a conflict', async () => {
-    const input = { faceId: 'face', settings };
+    const input = { designId: 'design', faceId: 'face', settings };
     const saved = await saveFaceDesign({
       ...input,
       image: createTestImage(),
@@ -62,7 +76,13 @@ describe('saveFaceDesign', () => {
   it('retries an uncertain failure with the same image', async () => {
     const save = vi.spyOn(designRepository, 'save');
     save.mockRejectedValueOnce(new Error('Offline'));
-    const input = { faceId: 'face', image: createTestImage(), saved: null, settings };
+    const input = {
+      designId: 'design',
+      faceId: 'face',
+      image: createTestImage(),
+      saved: null,
+      settings,
+    };
 
     await expect(saveFaceDesign(input)).rejects.toThrow('Offline');
     await saveFaceDesign(input);
@@ -72,6 +92,7 @@ describe('saveFaceDesign', () => {
 
   it('succeeds when only cleanup fails', async () => {
     const saved = await saveFaceDesign({
+      designId: 'design',
       faceId: 'face',
       image: createTestImage(),
       saved: null,
@@ -80,7 +101,13 @@ describe('saveFaceDesign', () => {
     vi.spyOn(artworkStorage, 'remove').mockRejectedValue(new Error('Offline'));
 
     await expect(
-      saveFaceDesign({ faceId: 'face', image: createTestImage(), saved, settings }),
+      saveFaceDesign({
+        designId: 'design',
+        faceId: 'face',
+        image: createTestImage(),
+        saved,
+        settings,
+      }),
     ).resolves.toMatchObject({ design: { revision: 2 } });
   });
 });

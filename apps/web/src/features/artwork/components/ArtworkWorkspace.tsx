@@ -6,8 +6,10 @@ import { Page } from '@features/binder/components/common/Page.styles';
 import { useSavedBinder } from '@features/binder/hooks/useSavedBinder';
 import { messages } from '@i18n/messages';
 
-import { useSavedDesign } from '../hooks/useSavedDesign';
-import { ArtworkEditor } from './ArtworkEditor';
+import { useBinderArtwork } from '../hooks/useBinderArtwork';
+import { ArtworkLoading } from './ArtworkLoading';
+import { DesignLoadError } from './DesignLoadError';
+import { FaceEditor } from './FaceEditor';
 
 interface ArtworkWorkspaceProps {
   readonly binderId: string;
@@ -16,51 +18,37 @@ interface ArtworkWorkspaceProps {
 
 export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) => {
   const { data: binder, isError } = useSavedBinder(binderId);
-  const { data: saved, isError: hasDesignError } = useSavedDesign(binderId, faceId);
-  const isLoading =
-    (binder === undefined && !isError) || (saved === undefined && !hasDesignError);
-
-  if (isLoading) {
-    return (
-      <Page>
-        <p role="status">{messages.common.loading}</p>
-      </Page>
-    );
-  }
+  const artwork = useBinderArtwork(binderId);
+  const isLoading = (binder === undefined && !isError) || artwork.isLoading;
+  if (isLoading) return <ArtworkLoading />;
 
   const leafIndex =
     binder?.leaves.findIndex(({ back, front }) => [front.id, back.id].includes(faceId)) ??
     -1;
   const leaf = binder?.leaves[leafIndex];
-  if (binder && leaf && saved !== undefined) {
+  if (binder && leaf) {
+    if (artwork.hasError) return <DesignLoadError binderId={binder.id} />;
     const face = leaf.front.id === faceId ? leaf.front : leaf.back;
     return (
-      <ArtworkEditor
+      <FaceEditor
+        artworks={artwork.getArtworks(faceId)}
         binder={binder}
         face={face}
+        key={faceId}
         leafNumber={leafIndex + 1}
-        saved={saved}
       />
     );
   }
 
-  const getProblem = () => {
-    if (!binder) {
-      return {
+  const problem = binder
+    ? {
+        title: messages.artwork.faceMissing,
+        description: messages.artwork.faceMissingDescription,
+      }
+    : {
         title: messages.workspace.missingTitle,
         description: messages.workspace.missingDescription,
       };
-    }
-    return leaf
-      ? {
-          title: messages.artwork.designError,
-          description: messages.artwork.designErrorDescription,
-        }
-      : {
-          title: messages.artwork.faceMissing,
-          description: messages.artwork.faceMissingDescription,
-        };
-  };
 
   const href = binder ? `/binders/${binder.id}` : '/';
   const linkLabel = binder ? messages.artwork.back : messages.workspace.back;
@@ -68,7 +56,7 @@ export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) =>
     <Page>
       <EmptyState
         action={<NavigationLink href={href}>{linkLabel}</NavigationLink>}
-        {...getProblem()}
+        {...problem}
       />
     </Page>
   );

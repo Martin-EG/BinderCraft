@@ -10,6 +10,7 @@ import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createImageFile } from '../testing/createImageFile';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { testDesign } from '../testing/designFixture';
 import { ArtworkEditor } from './ArtworkEditor';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -17,6 +18,7 @@ vi.mock('../data/downloadFile', () => ({ downloadFile: vi.fn() }));
 
 beforeEach(() => {
   localStorage.clear();
+  vi.clearAllMocks();
   vi.stubGlobal('createImageBitmap', async () =>
     Object.assign(createSplitCanvas(300, 200, ['red', 'blue']), { close: vi.fn() }),
   );
@@ -24,11 +26,24 @@ beforeEach(() => {
   vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
 });
 
+const other = {
+  design: { ...testDesign, id: 'other' },
+  previewUrl: 'https://files/other',
+};
+const editorProps = {
+  binder: artworkBinder,
+  designId: 'design',
+  face: artworkFace,
+  hasSwitched: false,
+  leafNumber: 1,
+  onAdd: vi.fn(),
+  onOpen: vi.fn(),
+  saved: null,
+};
+
 describe('ArtworkEditor', () => {
   it('goes from an image to a downloaded print', async () => {
-    const { container } = renderFeature(
-      <ArtworkEditor binder={artworkBinder} face={artworkFace} leafNumber={1} />,
-    );
+    const { container } = renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
     expect(screen.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
 
     await userEvent.upload(screen.getByLabelText('Image'), createImageFile());
@@ -45,5 +60,31 @@ describe('ArtworkEditor', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Download PDF' }));
     await waitFor(() => expect(downloadFile).toHaveBeenCalledOnce());
+  });
+
+  it('starts beside other artwork and protects unsaved work', async () => {
+    renderFeature(<ArtworkEditor {...editorProps} artworks={[other]} />);
+    const taken = screen.getByRole('button', { name: 'Pocket 1, used by artwork 1' });
+    expect(screen.getByRole('button', { name: 'Pocket 4, included' })).toBeVisible();
+    await userEvent.click(taken);
+    expect(editorProps.onOpen).toHaveBeenCalledExactlyOnceWith('other');
+
+    await userEvent.upload(screen.getByLabelText('Image'), createImageFile());
+    await screen.findByText('Not saved yet');
+    await userEvent.click(screen.getByRole('button', { name: 'Artwork 1' }));
+    expect(editorProps.onOpen).toHaveBeenCalledOnce();
+    await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    expect(editorProps.onOpen).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['one free pocket', testDesign.region, false],
+    ['no free pocket', [...testDesign.region, { row: 1, column: 1 }], true],
+  ])('handles %s', (_, region, isDisabled) => {
+    const current = { ...other, design: { ...testDesign, region } };
+    renderFeature(<ArtworkEditor {...editorProps} artworks={[current]} />);
+    const add = screen.getByRole('button', { name: 'Add artwork' });
+
+    expect(add.hasAttribute('disabled')).toBe(isDisabled);
   });
 });

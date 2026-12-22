@@ -1,7 +1,10 @@
 export interface FileFieldProps {
-  readonly label: string;
-  readonly hint: string;
   readonly accept: string;
+  readonly browseLabel: string;
+  readonly dropLabel: string;
   readonly error?: string | undefined;
+  readonly hint: string;
+  readonly label: string;
   readonly onSelect: (file: File) => void;
+  readonly separatorLabel: string;
 }

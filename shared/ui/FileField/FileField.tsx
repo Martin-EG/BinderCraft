@@ -1,42 +1,80 @@
 import type { ChangeEvent } from 'react';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
+import { Icon } from '../Icon';
 import {
+  BrowseLabel,
+  DropPrompt,
+  DropZone,
   FileContainer,
   FileError,
   FileHint,
   FileInput,
   FileLabel,
+  FileName,
 } from './FileField.styles';
 import type { FileFieldProps } from './FileField.types';
 
-export const FileField = ({ accept, error, hint, label, onSelect }: FileFieldProps) => {
+export const FileField = ({
+  accept,
+  browseLabel,
+  dropLabel,
+  error,
+  hint,
+  label,
+  onSelect,
+  separatorLabel,
+}: FileFieldProps) => {
   const inputId = useId();
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const hintId = `${inputId}-hint`;
   const errorId = `${inputId}-error`;
+  const stopDragging = () => setIsDragging(false);
   const errorElement = error ? (
     <FileError id={errorId} role="alert">
       {error}
     </FileError>
   ) : null;
+  const prompt = fileName ? (
+    <FileName>{fileName}</FileName>
+  ) : (
+    <DropPrompt>
+      <span>{dropLabel}</span>
+      <span>{separatorLabel}</span>
+    </DropPrompt>
+  );
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) onSelect(file);
+    if (!file) return;
+    setFileName(file.name);
+    onSelect(file);
   };
 
   return (
     <FileContainer>
       <FileLabel htmlFor={inputId}>{label}</FileLabel>
-      <FileInput
-        accept={accept}
-        aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-        aria-invalid={error ? true : undefined}
-        id={inputId}
-        onChange={handleChange}
-        type="file"
-      />
-      <FileHint id={hintId}>{hint}</FileHint>
+      <DropZone $isDragging={isDragging}>
+        <Icon name="upload" size="large" />
+        {prompt}
+        <BrowseLabel $size="compact" $variant="secondary">
+          <Icon name="image" />
+          {browseLabel}
+        </BrowseLabel>
+        <FileHint id={hintId}>{hint}</FileHint>
+        <FileInput
+          accept={accept}
+          aria-describedby={error ? `${hintId} ${errorId}` : hintId}
+          aria-invalid={error ? true : undefined}
+          id={inputId}
+          onChange={handleChange}
+          onDragEnter={() => setIsDragging(true)}
+          onDragLeave={stopDragging}
+          onDrop={stopDragging}
+          type="file"
+        />
+      </DropZone>
       {errorElement}
     </FileContainer>
   );

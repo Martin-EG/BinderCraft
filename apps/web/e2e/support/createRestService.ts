@@ -34,10 +34,10 @@ const SELECT_CARDS = `
 
 const SELECT_DESIGNS = `
   select coalesce(json_agg(json_build_object(
-    'faceId', page_face_id, 'assetId', asset_id, 'width', pixel_width,
+    'id', id, 'faceId', page_face_id, 'assetId', asset_id, 'width', pixel_width,
     'height', pixel_height, 'region', region, 'gapMode', gap_mode, 'zoom', zoom,
     'horizontal', horizontal, 'vertical', vertical, 'revision', revision
-  )), '[]') as result from face_designs where binder_id = $1`;
+  ) order by created_at), '[]') as result from face_designs where binder_id = $1`;
 
 const toErrorResponse = (error: unknown): ApiResponse => {
   const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
@@ -70,12 +70,9 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');
           return { status: 200, body: await run(userId, SELECT_DESIGNS, [binderId]) };
         }
-        case 'DELETE /face_designs': {
-          const faceId = url.searchParams.get('page_face_id')?.replace('eq.', '');
-          const sql = 'delete from face_designs where page_face_id = $1';
-          await run(userId, sql, [faceId]);
+        case 'DELETE /face_designs':
+          await run(userId, 'delete from face_designs where id = $1', [id]);
           return { status: 204 };
-        }
         case 'POST /rpc/save_face_design': {
           const design = JSON.stringify(body.design);
           const sql = 'select save_face_design($1::jsonb) as result';

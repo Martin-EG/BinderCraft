@@ -10,6 +10,7 @@ import { useDesignSaving } from './useDesignSaving';
 
 const createInput = () => ({
   binderId: 'binder',
+  designId: testDesign.id,
   faceId: testDesign.faceId,
   image: createTestImage(),
   initial: null,

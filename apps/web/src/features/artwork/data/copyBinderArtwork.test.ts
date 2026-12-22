@@ -12,7 +12,12 @@ beforeEach(() => localStorage.clear());
 describe('copyBinderArtwork', () => {
   it('gives the matching page an independent design and image', async () => {
     await designRepository.save({ ...testDesign, faceId: 'leaf-1-back', revision: 0 });
-    await designRepository.save({ ...testDesign, faceId: 'removed', revision: 0 });
+    await designRepository.save({
+      ...testDesign,
+      faceId: 'removed',
+      id: 'other',
+      revision: 0,
+    });
     const source = buildBinder([{}, {}]);
     const copy = duplicateBinder(source, 'Copy', () => crypto.randomUUID());
     await copyBinderArtwork(source, copy);

@@ -9,8 +9,10 @@ A design could be exported but not reopened or seen inside its binder.
 
 ## Decisions
 
-- Each page face has at most one design: one image, its framing, the gap mode and
-  the selected pockets.
+- A page face can have several designs. Each has one image, its framing, the gap
+  mode and the selected pockets. The first version allowed one design per face.
+- A pocket belongs to at most one design. The editor locks pockets used by other
+  artwork, and `save_face_design` rejects overlaps while holding a binder lock.
 - The original image and a preview of at most 1600 px are stored in the private
   `artwork` bucket under `{user}/{asset}/`. Files are never overwritten; replacing
   an image creates a new asset. Previews are shown through one-hour signed links.
@@ -27,6 +29,8 @@ A design could be exported but not reopened or seen inside its binder.
 
 ## Known gaps
 
+- Each design is exported on its own. A page with several designs needs one
+  download for each.
 - Images can remain in storage after a failed cleanup or an account deletion. They
   stay private. A scheduled cleanup job is needed before launch.
 - There is no storage quota for each account.

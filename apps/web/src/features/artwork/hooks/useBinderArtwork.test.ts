@@ -16,9 +16,11 @@ describe('useBinderArtwork', () => {
     const { result } = renderFeatureHook(() => useBinderArtwork('binder'));
 
     await waitFor(() =>
-      expect(result.current.getArtwork(testDesign.faceId)?.design).toEqual(testDesign),
+      expect(result.current.getArtworks(testDesign.faceId)[0]?.design).toEqual(
+        testDesign,
+      ),
     );
-    expect(result.current.getArtwork('other')).toBeNull();
+    expect(result.current.getArtworks('other')).toEqual([]);
   });
 
   it('reports a failure', async () => {

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { unzipSync } from 'fflate';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
 
 import { test } from './support/test';
@@ -135,6 +135,72 @@ test('saves, reopens, duplicates and removes a design', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Open Artwork', exact: true }).click();
   await expect(pocket).toBeVisible();
+});
+
+test('places different images on one page', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await page.getByRole('button', { name: 'Add artwork' }).click();
+  await expect(
+    page.getByRole('button', { name: 'Pocket 1, used by artwork 1' }),
+  ).toBeVisible();
+  await page
+    .getByLabel('Image', { exact: true })
+    .last()
+    .setInputFiles({
+      name: 'second.png',
+      mimeType: 'image/png',
+      buffer: await createCheckerboard(page),
+    });
+  await expect(page.getByText('second.png')).toBeVisible();
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await expect(
+    page.getByRole('button', { exact: true, name: 'Artwork 2' }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole('button', { exact: true, name: 'Artwork 2' }),
+  ).toBeVisible();
+
+  await page.getByRole('link', { name: 'Back to binder' }).click();
+  const artworks = page.getByRole('button', { name: /^Pocket \d, artwork$/ });
+  await expect(artworks).toHaveCount(4);
+  const images = await artworks
+    .locator('img')
+    .evaluateAll((elements: HTMLImageElement[]) => elements.map(({ src }) => src));
+  expect(new Set(images).size).toBe(2);
+
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { exact: true, name: 'Artwork 2' }).click();
+  await page.getByRole('button', { name: 'Remove design' }).click();
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await expect(artworks).toHaveCount(2);
+});
+
+test('accepts an image dropped on the field', async ({ isMobile, page }, testInfo) => {
+  test.skip(isMobile, 'Touch devices choose files');
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Drop');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  const path = testInfo.outputPath('dropped.png');
+  await writeFile(path, await createCheckerboard(page));
+  const prompt = page.getByText('Drag an image here');
+  await prompt.scrollIntoViewIfNeeded();
+  const box = await prompt.boundingBox();
+  if (!box) throw new Error('Expected a visible field');
+  const session = await page.context().newCDPSession(page);
+  for (const type of ['dragEnter', 'dragOver', 'drop'] as const) {
+    await session.send('Input.dispatchDragEvent', {
+      type,
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+      data: { items: [], files: [path], dragOperationsMask: 1 },
+    });
+  }
+
+  await expect(page.getByText('dropped.png')).toBeVisible();
+  await expect(page.getByText('2 inserts')).toBeVisible();
 });
 
 test('asks before leaving an unsaved design', async ({ page }) => {

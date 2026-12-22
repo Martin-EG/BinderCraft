@@ -7,7 +7,11 @@ import { artworkKeys } from './artworkKeys';
 const REFRESH_INTERVAL = 50 * 60 * 1000;
 
 export const useBinderArtwork = (binderId: string) => {
-  const { data: artworks = [], isError } = useQuery({
+  const {
+    data: artworks = [],
+    isError,
+    isPending,
+  } = useQuery({
     queryKey: artworkKeys.binder(binderId),
     queryFn: () => loadBinderArtwork(binderId),
     refetchInterval: REFRESH_INTERVAL,
@@ -15,8 +19,9 @@ export const useBinderArtwork = (binderId: string) => {
   });
 
   return {
-    getArtwork: (faceId: string) =>
-      artworks.find(({ design }) => design.faceId === faceId) ?? null,
+    getArtworks: (faceId: string) =>
+      artworks.filter(({ design }) => design.faceId === faceId),
     hasError: isError,
+    isLoading: isPending,
   };
 };

@@ -7,9 +7,10 @@ import type { DesignRepository, FaceDesign } from '../types/design';
 
 const CONFLICT_CODE = 'PT409';
 const DESIGN_COLUMNS =
-  'faceId:page_face_id, assetId:asset_id, width:pixel_width, height:pixel_height, region, gapMode:gap_mode, zoom, horizontal, vertical, revision' as const;
+  'id, faceId:page_face_id, assetId:asset_id, width:pixel_width, height:pixel_height, region, gapMode:gap_mode, zoom, horizontal, vertical, revision' as const;
 
 const designRowSchema = z.object({
+  id: z.string(),
   faceId: z.string(),
   assetId: z.string(),
   width: z.number(),
@@ -34,15 +35,13 @@ export const createDesignRepository = (
     const { data, error } = await getClient()
       .from('face_designs')
       .select(DESIGN_COLUMNS)
-      .eq('binder_id', binderId);
+      .eq('binder_id', binderId)
+      .order('created_at');
     if (error) throw error;
     return data.map(toDesign);
   },
-  remove: async (faceId) => {
-    const { error } = await getClient()
-      .from('face_designs')
-      .delete()
-      .eq('page_face_id', faceId);
+  remove: async (designId) => {
+    const { error } = await getClient().from('face_designs').delete().eq('id', designId);
     if (error) throw error;
   },
   save: async (saved) => {

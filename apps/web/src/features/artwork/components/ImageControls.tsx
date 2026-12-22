@@ -38,10 +38,13 @@ export const ImageControls = ({
   <Panel>
     <FileField
       accept="image/jpeg,image/png,image/webp"
+      browseLabel={messages.artwork.imageBrowse}
+      dropLabel={messages.artwork.imageDrop}
       error={error ? messages.artwork.imageErrors[error] : undefined}
       hint={messages.artwork.imageHint}
       label={messages.artwork.image}
       onSelect={onSelectFile}
+      separatorLabel={messages.artwork.imageOr}
     />
     {framingFields.map(({ key, ...field }) => (
       <RangeField

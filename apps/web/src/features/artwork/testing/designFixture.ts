@@ -1,6 +1,7 @@
 import type { FaceDesign } from '../types/design';
 
 export const testDesign: FaceDesign = {
+  id: 'design',
   faceId: 'leaf-0-front',
   assetId: 'asset',
   width: 300,

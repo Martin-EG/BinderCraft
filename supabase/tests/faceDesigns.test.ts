@@ -43,6 +43,7 @@ const addAsset = async (userId: string): Promise<string> => {
 };
 
 const buildDesign = (faceId: string, assetId: string) => ({
+  id: createId(),
   faceId,
   assetId,
   width: 1500,
@@ -133,6 +134,62 @@ describe('save_face_design', () => {
     await upload(owner, `${owner}/${assetId}/original`);
 
     await expect(save(buildDesign(faceId, assetId))).rejects.toThrow('not uploaded');
+  });
+});
+
+describe('several designs on one page', () => {
+  const lowerRow = [
+    { row: 1, column: 0 },
+    { row: 1, column: 1 },
+  ];
+
+  it('stores separate pockets and removes one design alone', async () => {
+    const { faceId } = await addBinder(owner);
+    const first = buildDesign(faceId, await addAsset(owner));
+    const second = { ...buildDesign(faceId, await addAsset(owner)), region: lowerRow };
+    await save(first);
+    await save(second);
+    expect(await listDesigns()).toHaveLength(2);
+
+    await run(owner, 'delete from public.face_designs where id = $1', [first.id]);
+    expect(await listDesigns()).toMatchObject([{ id: second.id }]);
+  });
+
+  it('never prints two designs in one pocket', async () => {
+    const { faceId } = await addBinder(owner);
+    const first = buildDesign(faceId, await addAsset(owner));
+    const second = { ...buildDesign(faceId, await addAsset(owner)), region: lowerRow };
+    await save(first);
+    await save(second);
+    const region = [...lowerRow, { row: 0, column: 1 }];
+
+    await expect(save({ ...second, region, revision: 1 })).rejects.toMatchObject({
+      code: 'PT409',
+    });
+  });
+
+  it('allows the same pockets on another page', async () => {
+    const { binder, faceId } = await addBinder(owner);
+    const otherFace = binder.leaves[0]?.back.id ?? '';
+    await save(buildDesign(faceId, await addAsset(owner)));
+
+    expect(await save(buildDesign(otherFace, await addAsset(owner)))).toBe(1);
+  });
+
+  it('cannot move a design to another page', async () => {
+    const { binder, faceId } = await addBinder(owner);
+    const design = buildDesign(faceId, await addAsset(owner));
+    await save(design);
+    const moved = { ...design, faceId: binder.leaves[0]?.back.id, revision: 1 };
+
+    await expect(save(moved)).rejects.toMatchObject({ code: 'PT409' });
+  });
+
+  it('accepts a client that sends no design id', async () => {
+    const { faceId } = await addBinder(owner);
+    await save({ ...buildDesign(faceId, await addAsset(owner)), id: undefined });
+
+    expect(await listDesigns()).toMatchObject([{ id: faceId, page_face_id: faceId }]);
   });
 });
 
