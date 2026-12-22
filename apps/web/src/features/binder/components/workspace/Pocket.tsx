@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { RelativeRect } from '@bindercraft/geometry';
 import { messages } from '@i18n/messages';
 
-import { CardFace } from '../common/CardFace';
+import { PlacedCard } from '../common/PlacedCard';
 import { PocketButton, PocketNumber } from './Pocket.styles';
 
 interface PocketProps {
@@ -34,7 +34,7 @@ export const Pocket = ({
     : messages.workspace.pocketEmpty(number);
   const label = card ? messages.workspace.pocketFilled(number, card.name) : emptyLabel;
   const content = card ? (
-    <CardFace cardId={card.id} name={card.name} />
+    <PlacedCard cardId={card.id} />
   ) : (
     (artwork ?? <PocketNumber>{number}</PocketNumber>)
   );

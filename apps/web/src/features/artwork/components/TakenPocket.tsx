@@ -2,8 +2,7 @@ import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber } from '@bindercraft/domain';
 import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
-import { CardFace } from '@features/binder/components/common/CardFace';
-import { useCardName } from '@features/binder/hooks/useCardName';
+import { PlacedCard } from '@features/binder/components/common/PlacedCard';
 import { messages } from '@i18n/messages';
 
 import type { FaceArtwork } from '../types/design';
@@ -27,14 +26,13 @@ export const TakenPocket = ({
   onOpen,
   position,
 }: TakenPocketProps) => {
-  const getCardName = useCardName();
   const placement = face.placements.find(
     (candidate) =>
       candidate.position.row === position.row &&
       candidate.position.column === position.column,
   );
   const content = placement ? (
-    <CardFace cardId={placement.cardId} name={getCardName(placement.cardId)} />
+    <PlacedCard cardId={placement.cardId} />
   ) : (
     renderPlacedArtwork(artwork, face, geometry, position)
   );

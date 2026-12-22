@@ -1,9 +1,17 @@
 import type { Card } from '@bindercraft/domain';
+import { messages } from '@i18n/messages';
 
-import { ItemButton, ItemDetail, ItemName } from './CardPickerItem.styles';
+import { CardImage } from '../common/CardImage';
+import {
+  ItemButton,
+  ItemDetail,
+  ItemName,
+  ItemText,
+  Thumbnail,
+} from './CardPickerItem.styles';
 
 interface CardPickerItemProps {
-  readonly card: Card;
+  readonly card: Omit<Card, 'id'>;
   readonly isSelected: boolean;
   readonly onDragEnd: () => void;
   readonly onDragStart: () => void;
@@ -17,8 +25,17 @@ export const CardPickerItem = ({
   onDragStart,
   onToggle,
 }: CardPickerItemProps) => {
-  const detail = [card.setName, card.collectorNumber].filter(Boolean).join(' · ');
+  const isMissingImage = card.catalog?.imageUrl === null;
+  const imageNote = isMissingImage ? messages.catalog.noImage : '';
+  const detail = [card.setName, card.collectorNumber, imageNote]
+    .filter(Boolean)
+    .join(' · ');
   const detailElement = detail ? <ItemDetail>{detail}</ItemDetail> : null;
+  const thumbnail = card.catalog ? (
+    <Thumbnail>
+      <CardImage card={card} size="small" />
+    </Thumbnail>
+  ) : null;
 
   return (
     <ItemButton
@@ -32,8 +49,11 @@ export const CardPickerItem = ({
       }}
       type="button"
     >
-      <ItemName>{card.name}</ItemName>
-      {detailElement}
+      {thumbnail}
+      <ItemText>
+        <ItemName>{card.name}</ItemName>
+        {detailElement}
+      </ItemText>
     </ItemButton>
   );
 };

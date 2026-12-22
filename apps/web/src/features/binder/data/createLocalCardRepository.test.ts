@@ -24,6 +24,13 @@ describe('createLocalCardRepository', () => {
     ]);
   });
 
+  it('repeats a save without a second copy', async () => {
+    await cardRepository.save(card);
+    await cardRepository.save(card);
+
+    expect(await cardRepository.list()).toHaveLength(sampleCards.length + 1);
+  });
+
   it('rejects invalid cards and keeps damaged storage intact', async () => {
     await expect(cardRepository.save({ ...card, name: ' ' })).rejects.toThrow();
 

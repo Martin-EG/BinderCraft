@@ -2,10 +2,13 @@ import { useMemo } from 'react';
 
 import type { RectMm } from '@bindercraft/geometry';
 import { getCardTone } from '@features/binder/data/getCardTone';
+import { useCardLookup } from '@features/binder/hooks/useCardLookup';
 import { useCardName } from '@features/binder/hooks/useCardName';
+import { getCardImageUrls } from '@features/catalog/data/getCardImageUrls';
 
 import { cardSize } from '../data/cardSize';
 import { drawCard } from '../data/drawCard';
+import { useArtworkTexture } from '../hooks/useArtworkTexture';
 import { useCanvasTexture } from '../hooks/useCanvasTexture';
 import { useSceneColors } from '../hooks/useSceneColors';
 import { BentMesh } from './BentMesh';
@@ -22,11 +25,14 @@ const EDGE_MATERIALS = [0, 1, 2, 3, 5];
 export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   const colors = useSceneColors();
   const name = useCardName()(cardId);
+  const imageUrls = getCardImageUrls(useCardLookup()(cardId));
   const canvas = useMemo(
     () => drawCard(name, getCardTone(cardId), colors),
     [cardId, colors, name],
   );
-  const texture = useCanvasTexture(canvas);
+  const drawnTexture = useCanvasTexture(canvas);
+  const imageTexture = useArtworkTexture(imageUrls?.large ?? null);
+  const texture = imageTexture ?? drawnTexture;
   const rect = {
     ...cardSize,
     x: pocket.x + (pocket.width - cardSize.width) / 2,
@@ -43,7 +49,13 @@ export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   return (
     <BentMesh name="card" offset={OFFSET_MM} rect={rect} thickness={THICKNESS_MM}>
       {edgeElements}
-      <meshStandardMaterial attach="material-4" map={texture} roughness={0.6} />
+      <meshStandardMaterial
+        alphaTest={0.5}
+        attach="material-4"
+        key={texture.uuid}
+        map={texture}
+        roughness={0.6}
+      />
     </BentMesh>
   );
 };

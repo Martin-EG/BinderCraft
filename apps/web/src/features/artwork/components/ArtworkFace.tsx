@@ -7,7 +7,7 @@ import type {
   PocketPosition,
 } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
-import { CardFace } from '@features/binder/components/common/CardFace';
+import { PlacedCard } from '@features/binder/components/common/PlacedCard';
 import { useCardName } from '@features/binder/hooks/useCardName';
 import { messages } from '@i18n/messages';
 
@@ -82,9 +82,7 @@ export const ArtworkFace = ({
 
     const getContent = () => {
       if (placement) {
-        return (
-          <CardFace cardId={placement.cardId} name={getCardName(placement.cardId)} />
-        );
+        return <PlacedCard cardId={placement.cardId} />;
       }
       if (!plan || !cropWindow || !image) return number;
       return (

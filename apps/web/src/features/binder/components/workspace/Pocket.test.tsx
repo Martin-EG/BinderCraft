@@ -3,13 +3,12 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { renderWithDesign } from '@bindercraft/shared/testing';
-
+import { renderFeature } from '../../testing/renderFeature';
 import { Pocket } from './Pocket';
 
 const renderPocket = (overrides: Partial<ComponentProps<typeof Pocket>> = {}) => {
   const onActivate = vi.fn();
-  renderWithDesign(
+  renderFeature(
     <Pocket
       card={null}
       isSelected={false}

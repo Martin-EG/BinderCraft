@@ -29,7 +29,9 @@ const SELECT_BINDERS = `
 
 const SELECT_CARDS = `
   select coalesce(json_agg(json_build_object(
-    'id', id, 'name', name, 'setName', set_name, 'collectorNumber', collector_number
+    'id', id, 'name', name, 'setName', set_name, 'collectorNumber', collector_number,
+    'catalogProvider', catalog_provider, 'catalogCardId', catalog_card_id,
+    'catalogLanguage', catalog_language, 'catalogImageUrl', catalog_image_url
   ) order by created_at desc), '[]') as result from user_cards`;
 
 const SELECT_DESIGNS = `
@@ -83,9 +85,19 @@ export const createRestService = (database: TestDatabase): RestHandler => {
         case 'POST /user_cards':
           await run(
             userId,
-            `insert into user_cards (id, name, set_name, collector_number)
-             values ($1, $2, $3, $4)`,
-            [body.id, body.name, body.set_name, body.collector_number],
+            `insert into user_cards (id, name, set_name, collector_number,
+               catalog_provider, catalog_card_id, catalog_language, catalog_image_url)
+             values ($1, $2, $3, $4, $5, $6, $7, $8) on conflict (id) do nothing`,
+            [
+              body.id,
+              body.name,
+              body.set_name,
+              body.collector_number,
+              body.catalog_provider,
+              body.catalog_card_id,
+              body.catalog_language,
+              body.catalog_image_url,
+            ],
           );
           return { status: 201 };
         default:

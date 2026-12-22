@@ -12,4 +12,17 @@ describe('cardSchema', () => {
   it('requires a name', () => {
     expect(cardSchema.safeParse({ ...card, name: '  ' }).success).toBe(false);
   });
+
+  it('accepts catalog images only from the provider', () => {
+    const catalog = {
+      provider: 'tcgdex',
+      cardId: 'swsh3-136',
+      language: 'en',
+      imageUrl: 'https://assets.tcgdex.net/en/swsh/swsh3/136',
+    };
+    const other = { ...catalog, imageUrl: 'https://example.com/tracker' };
+
+    expect(cardSchema.parse({ ...card, catalog })).toMatchObject({ catalog });
+    expect(cardSchema.safeParse({ ...card, catalog: other }).success).toBe(false);
+  });
 });

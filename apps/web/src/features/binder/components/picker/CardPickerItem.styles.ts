@@ -1,7 +1,9 @@
 import styled from 'styled-components';
 
 export const ItemButton = styled.button`
-  display: grid;
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.sm};
+  align-items: center;
   width: 100%;
   min-height: ${({ theme }) => theme.sizes.control};
   padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.sm}`};
@@ -19,6 +21,20 @@ export const ItemButton = styled.button`
   &[aria-pressed='true'] {
     border-color: ${({ theme }) => theme.colors.interactive.primary};
   }
+`;
+
+export const Thumbnail = styled.span`
+  position: relative;
+  flex: none;
+  height: ${({ theme }) => theme.sizes.thumbnail};
+  aspect-ratio: 63 / 88;
+  border-radius: ${({ theme }) => theme.radius.xs};
+  background: ${({ theme }) => theme.colors.shadow.soft};
+`;
+
+export const ItemText = styled.span`
+  display: grid;
+  min-width: 0;
 `;
 
 export const ItemName = styled.span`

@@ -19,3 +19,8 @@ export const CardList = styled.ul`
   overflow-y: auto;
   list-style: none;
 `;
+
+export const SourceNote = styled.p`
+  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: ${({ theme }) => theme.typography.size.caption};
+`;

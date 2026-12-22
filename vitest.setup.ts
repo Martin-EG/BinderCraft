@@ -10,10 +10,17 @@ afterEach(cleanup);
 vi.mock('./apps/web/src/features/binder/data/binderRepository', async () => {
   const { createLocalBinderRepository } =
     await import('./apps/web/src/features/binder/data/createLocalBinderRepository');
+  const { cardRepository } =
+    await import('./apps/web/src/features/binder/data/cardRepository');
+  const { withPickedCards } =
+    await import('./apps/web/src/features/binder/data/withPickedCards');
   const { createCloudStorage } =
     await import('./apps/web/src/features/binder/testing/createCloudStorage');
   return {
-    binderRepository: createLocalBinderRepository(() => createCloudStorage(localStorage)),
+    binderRepository: withPickedCards(
+      createLocalBinderRepository(() => createCloudStorage(localStorage)),
+      cardRepository,
+    ),
   };
 });
 
@@ -51,4 +58,10 @@ vi.mock('./apps/web/src/features/artwork/data/artworkStorage', async () => {
   const { createMemoryArtworkStorage } =
     await import('./apps/web/src/features/artwork/testing/createMemoryArtwork');
   return { artworkStorage: createMemoryArtworkStorage(localStorage) };
+});
+
+vi.mock('./apps/web/src/features/catalog/data/catalogProvider', async () => {
+  const { createMemoryCatalog } =
+    await import('./apps/web/src/features/catalog/testing/createMemoryCatalog');
+  return { catalogProvider: createMemoryCatalog() };
 });

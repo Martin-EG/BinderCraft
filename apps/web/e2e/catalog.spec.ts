@@ -1,0 +1,53 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
+
+import { stopCatalog } from './support/mockCatalog';
+import { test } from './support/test';
+
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
+
+const openCatalog = async (page: Page) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Catalog');
+  await page.getByRole('radio', { name: /Compact 4/ }).check();
+  await button(page, 'Create binder').click();
+  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
+};
+
+const isImageLoaded = (page: Page, pocket: string) =>
+  button(page, pocket)
+    .locator('img')
+    .evaluate((image: HTMLImageElement) => image.naturalWidth > 0);
+
+test('places a catalog card that survives a catalog outage', async ({ page }) => {
+  await openCatalog(page);
+  await page.getByRole('searchbox').fill('sparkit 4/102');
+  await button(page, /Old set · 4\/102/).click();
+  await button(page, 'Pocket 1, empty').click();
+  await button(page, /Old set · 4\/102/).click();
+  await button(page, 'Pocket 2, empty').click();
+  await expect.poll(() => isImageLoaded(page, 'Pocket 2, Sparkit')).toBe(true);
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+
+  await stopCatalog(page);
+  await page.reload();
+  await expect(button(page, 'Pocket 1, Sparkit')).toContainText('Sparkit');
+  await expect(button(page, 'Pocket 2, Sparkit')).toBeVisible();
+  await expect(button(page, /^Sparkit.*4\/102/)).toHaveCount(1);
+});
+
+test('explains a catalog outage and recovers', async ({ page }) => {
+  await stopCatalog(page);
+  await openCatalog(page);
+  await expect(page.getByRole('alert').filter({ hasText: 'catalog' })).toBeVisible({
+    timeout: 20_000,
+  });
+
+  await page.unroute('https://*.tcgdex.net/**');
+  await button(page, 'Try again').click();
+  await page.getByRole('searchbox').fill('sparkit');
+  await expect(page.getByText('2 printings')).toBeVisible();
+});

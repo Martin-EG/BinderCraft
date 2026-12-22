@@ -17,7 +17,8 @@ export const createLocalCardRepository = (getStorage: () => Storage): CardReposi
     list: async () => [...readStored().toReversed(), ...sampleCards],
     save: async (card) => {
       const saved = cardSchema.parse(card);
-      getStorage().setItem(STORAGE_KEY, JSON.stringify([...readStored(), saved]));
+      const others = readStored().filter(({ id }) => id !== saved.id);
+      getStorage().setItem(STORAGE_KEY, JSON.stringify([...others, saved]));
       return saved;
     },
   };

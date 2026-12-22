@@ -1,14 +1,24 @@
+import type { Card } from '@bindercraft/domain';
+
 import { getCardTone } from '../../data/getCardTone';
-import { ArtworkPlaceholder, CardSurface } from './CardFace.styles';
+import { ArtworkPlaceholder, CardFrame, CardSurface } from './CardFace.styles';
+import { CardImage } from './CardImage';
 
 interface CardFaceProps {
-  readonly cardId: string;
-  readonly name: string;
+  readonly card: Pick<Card, 'catalog' | 'id' | 'name'>;
 }
 
-export const CardFace = ({ cardId, name }: CardFaceProps) => (
-  <CardSurface $tone={getCardTone(cardId)}>
-    <span>{name}</span>
-    <ArtworkPlaceholder aria-hidden />
-  </CardSurface>
-);
+export const CardFace = ({ card }: CardFaceProps) => {
+  const drawnCard = (
+    <CardSurface $tone={getCardTone(card.id)}>
+      <span>{card.name}</span>
+      <ArtworkPlaceholder aria-hidden />
+    </CardSurface>
+  );
+
+  return (
+    <CardFrame>
+      <CardImage card={card} fallback={drawnCard} size="large" />
+    </CardFrame>
+  );
+};

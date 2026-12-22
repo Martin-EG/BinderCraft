@@ -1,0 +1,53 @@
+# 0006: Pokémon card catalog
+
+- Status: accepted for private development, not for public launch
+- Date: 2026-12-22
+
+## Context
+
+Collectors need to find real printings and see them in their binder. The PRD asks
+for an evaluation of TCGdex before connecting it.
+
+## Decisions
+
+- TCGdex is the provider, behind `CatalogProvider` in
+  `apps/web/src/features/catalog`. Extract `packages/catalog` when a server or a
+  second application needs it.
+- The browser calls TCGdex directly. It needs no key and receives only the search
+  text, set and language, without a referrer.
+- Search uses the name, set and language in the request. The collector number and
+  the set total are compared in the browser because the API matches partial numbers.
+- Digital Pokémon TCG Pocket sets are excluded.
+- A picked card stays in memory until a binder that uses it is saved. The card is
+  stored first, so a binder never points to a missing card.
+- `user_cards` keeps the name, set, number and image address. Images are loaded from
+  TCGdex and are never copied. The database accepts only that image host.
+- When an image or the provider fails, the drawn card with its name is used.
+- Catalog images are not printed or sent to other services.
+
+## Evaluation
+
+Measured on 2026-12-22 from one computer:
+
+| Check                     | Result                            |
+| ------------------------- | --------------------------------- |
+| Search response           | 0.41 to 0.53 s in six queries     |
+| English cards and images  | 23,919 cards, 93% with an image   |
+| Spanish cards and images  | 17,110 cards, 87% with an image   |
+| Japanese cards and images | 13,361 cards, 30% with an image   |
+| Image size                | About 16 KB small and 68 KB large |
+
+These totals include digital cards.
+
+## Rights
+
+The TCGdex database uses the MIT license. Its terms say that card information and
+images are licensed by The Pokémon Company, so TCGdex does not grant image rights.
+Card images need a rights review before a public or commercial launch.
+
+## Known gaps
+
+- There is no service guarantee or published request limit.
+- Rarity, card type and foil variants are not shown.
+- Search does not find a card by number alone without a set.
+- Stored names do not change when the provider corrects them.
