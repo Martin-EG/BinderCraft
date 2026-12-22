@@ -12,6 +12,7 @@ it('names the page being designed', () => {
     <EditorHeading
       binderHref="/binders/1"
       hasUnsavedChanges={false}
+      history={{ canRedo: false, canUndo: false, redo: vi.fn(), undo: vi.fn() }}
       leafNumber={3}
       side="back"
     />,
@@ -19,5 +20,6 @@ it('names the page being designed', () => {
 
   expect(screen.getByRole('heading', { name: 'Art across pockets' })).toBeVisible();
   expect(screen.getByText(/Leaf 3 · back/)).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
   expect(screen.getByRole('link')).toHaveAttribute('href', '/binders/1');
 });

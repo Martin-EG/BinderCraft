@@ -11,7 +11,7 @@ export default defineConfig({
       provider: 'v8',
       include: [
         '{apps,packages}/*/src/**/*.{ts,tsx}',
-        'shared/{design,ui}/**/*.{ts,tsx}',
+        'shared/{design,history,ui}/**/*.{ts,tsx}',
       ],
       exclude: [
         '**/*.{test,stories,types,d}.*',

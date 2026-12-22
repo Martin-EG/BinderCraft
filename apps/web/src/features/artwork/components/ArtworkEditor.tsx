@@ -2,10 +2,9 @@ import type { Binder, PageFace } from '@bindercraft/domain';
 import { Page } from '@features/binder/components/common/Page.styles';
 
 import { getDefaultSelection } from '../data/getDefaultSelection';
-import { useArtworkDesign } from '../hooks/useArtworkDesign';
 import { useDesignSaving } from '../hooks/useDesignSaving';
 import { useLeaveGuard } from '../hooks/useLeaveGuard';
-import { useStudioLayers } from '../hooks/useStudioLayers';
+import { useStudio } from '../hooks/useStudio';
 import type { FaceArtwork, SavedDesign } from '../types/design';
 import { Controls, EditorLayout, PreviewStage } from './ArtworkEditor.styles';
 import { ArtworkFace } from './ArtworkFace';
@@ -14,6 +13,7 @@ import { DesignControls } from './DesignControls';
 import { DesignSwitcher } from './DesignSwitcher';
 import { EditorHeading } from './EditorHeading';
 import { ExportPanel } from './ExportPanel';
+import { LayerDragArea } from './LayerDragArea';
 import { LeaveDialog } from './LeaveDialog';
 
 interface ArtworkEditorProps {
@@ -41,14 +41,9 @@ export const ArtworkEditor = ({
 }: ArtworkEditorProps) => {
   const others = artworks.filter(({ design }) => design.id !== designId);
   const taken = others.flatMap(({ design }) => design.region);
-  const studio = useStudioLayers(saved?.layers);
-  const { layers } = studio.stack;
-  const { gapMode, geometry, plan, region, setGapMode, togglePocket } = useArtworkDesign(
-    binder,
-    face,
-    saved?.design,
-    taken,
-  );
+  const studio = useStudio({ binder, face, saved, taken });
+  const { gapMode, geometry, plan, region, stack } = studio;
+  const { layers } = stack;
   const binderHref = `/binders/${binder.id}`;
   const saving = useDesignSaving({
     binderId: binder.id,
@@ -86,32 +81,30 @@ export const ArtworkEditor = ({
       <EditorHeading
         binderHref={binderHref}
         hasUnsavedChanges={saving.isChanged}
+        history={studio.history}
         leafNumber={leafNumber}
         side={face.side}
       />
       <EditorLayout>
         <PreviewStage>
-          <ArtworkFace
-            artworks={artworks}
-            designId={designId}
-            face={face}
-            geometry={geometry}
-            layers={layers}
-            leafNumber={leafNumber}
-            onOpen={openDesign}
-            onToggle={togglePocket}
-            plan={plan}
-            region={region}
-          />
+          <LayerDragArea geometry={geometry} plan={plan} stack={stack}>
+            <ArtworkFace
+              artworks={artworks}
+              designId={designId}
+              face={face}
+              geometry={geometry}
+              layers={layers}
+              leafNumber={leafNumber}
+              onOpen={openDesign}
+              onToggle={studio.togglePocket}
+              plan={plan}
+              region={region}
+            />
+          </LayerDragArea>
         </PreviewStage>
         <Controls>
           {switcher}
-          <DesignControls
-            artboard={plan?.masterMm}
-            gapMode={gapMode}
-            onGapModeChange={setGapMode}
-            studio={studio}
-          />
+          <DesignControls studio={studio} />
           <DesignActions binderHref={binderHref} saving={saving} />
           <ExportPanel
             binder={binder}

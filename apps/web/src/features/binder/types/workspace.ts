@@ -1,4 +1,5 @@
 import type { Binder, BinderCommand, PocketAddress } from '@bindercraft/domain';
+import type { History } from '@bindercraft/shared/history';
 
 export type PlacementSource =
   | { readonly kind: 'card'; readonly cardId: string }
@@ -20,11 +21,7 @@ export type PocketActivation =
 
 export type SaveStatus = 'saved' | 'saving' | 'error' | 'conflict';
 
-export interface BinderHistory {
-  readonly past: readonly Binder[];
-  readonly present: Binder;
-  readonly future: readonly Binder[];
-}
+export type BinderHistory = History<Binder>;
 
 export interface WorkspaceSession {
   readonly history: BinderHistory;

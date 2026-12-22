@@ -65,6 +65,18 @@ describe('saveFaceDesign', () => {
     expect(listAssets()).toHaveLength(2);
   });
 
+  it('saves an image that was removed, saved and brought back', async () => {
+    const layers = [createEditedLayer(), createEditedLayer({ id: 'removed' })];
+    const first = await saveFaceDesign(createInput({ layers }));
+    const second = await saveFaceDesign(
+      createInput({ layers: layers.slice(0, 1), saved: first }),
+    );
+    const { design } = await saveFaceDesign(createInput({ layers, saved: second }));
+
+    expect(listAssets()).toEqual(listDesignAssets(design).toSorted());
+    expect(listAssets()).toHaveLength(3);
+  });
+
   it('keeps the image of a design saved before layers', async () => {
     await artworkStorage.copy('', testDesign.assetId);
     await designRepository.save({ ...testDesign, revision: 0 });

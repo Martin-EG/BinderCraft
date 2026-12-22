@@ -6,7 +6,6 @@ import type { DesignLayer, EditedLayer } from '../types/layer';
 import { artworkUploads } from './artworkUploads';
 import { createPreview } from './createPreview';
 import { designRepository } from './designRepository';
-import { discardAsset } from './discardAsset';
 import { listDesignAssets } from './listDesignAssets';
 import { listImageLayers } from './listImageLayers';
 import { loadTextFonts } from './loadTextFonts';
@@ -71,7 +70,7 @@ export const saveFaceDesign = async ({
     const design = await designRepository.save({ ...content, assetId });
     const currentAssets = listDesignAssets(design);
     const unused = previousAssets.filter((id) => !currentAssets.includes(id));
-    await Promise.all(unused.map(discardAsset));
+    await Promise.all(unused.map(artworkUploads.deleteAsset));
     return { design, layers };
   } catch (error) {
     // Other failures may hide a completed save that already uses these files.

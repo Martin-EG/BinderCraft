@@ -15,17 +15,18 @@ const listImages = (layers: readonly EditedLayer[]): ArtworkImage[] =>
 export const useLayerImages = (
   layers: readonly EditedLayer[],
   onOpen: (image: ArtworkImage) => void,
+  retainedLayers: readonly EditedLayer[] = layers,
 ) => {
   const [error, setError] = useState<ImageErrorCode | null>(null);
   const added = useRef<readonly ArtworkImage[]>([]);
   const isActive = useRef(false);
 
   useEffect(() => {
-    const used = listImages(layers);
+    const used = listImages(retainedLayers);
     const isUsed = (image: ArtworkImage) => used.includes(image);
     added.current.filter((image) => !isUsed(image)).forEach(releaseImage);
     added.current = added.current.filter(isUsed);
-  }, [layers]);
+  }, [retainedLayers]);
 
   useEffect(() => {
     isActive.current = true;

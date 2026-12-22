@@ -1,20 +1,18 @@
-import { useReducer } from 'react';
-
 import { createId } from '@features/binder/data/createId';
 import { messages } from '@i18n/messages';
 
 import { createFillLayer, createTextLayer } from '../data/createLayer';
 import { getLayerName } from '../data/getLayerName';
 import { MAX_LAYERS } from '../data/layerLimits';
-import { layerReducer } from '../data/layerReducer';
 import type { ArtworkImage } from '../types/artwork';
-import type { EditedLayer, LayerChanges } from '../types/layer';
+import type { LayerAction, LayerChanges, LayerStack } from '../types/layer';
+import { useEditGroup } from './useEditGroup';
 
-export const useLayers = (initial: readonly EditedLayer[] = []) => {
-  const [{ layers, selectedId }, dispatch] = useReducer(layerReducer, {
-    layers: initial,
-    selectedId: initial.at(-1)?.id ?? null,
-  });
+export const useLayers = (
+  { layers, selectedId }: LayerStack,
+  dispatch: (action: LayerAction, group?: string) => void,
+) => {
+  const getGroup = useEditGroup();
   const selectedIndex = layers.findIndex(({ id }) => id === selectedId);
   const selected = layers[selectedIndex] ?? null;
 
@@ -28,8 +26,8 @@ export const useLayers = (initial: readonly EditedLayer[] = []) => {
       }),
     canMoveDown: selectedIndex > 0,
     canMoveUp: selected !== null && selectedIndex < layers.length - 1,
-    change: (id: string, changes: LayerChanges) =>
-      dispatch({ type: 'change', changes, id }),
+    change: (id: string, changes: LayerChanges, group = getGroup(id, changes)) =>
+      dispatch({ type: 'change', changes, id }, group),
     duplicate: () =>
       dispatch({
         type: 'duplicate',

@@ -335,6 +335,64 @@ test('combines text and a background color', async ({ page }) => {
   expect(difference.different).toBeLessThan(difference.red * 0.12);
 });
 
+test('drags a layer on the page and undoes it', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('button', { name: 'Add text' }).click();
+  await page.getByRole('button', { exact: true, name: 'checkerboard.png' }).click();
+  const position = page.getByRole('slider', { name: 'Horizontal position' });
+  const pocket = page.getByRole('button', { name: 'Pocket 1, included' });
+  await pocket.scrollIntoViewIfNeeded();
+  const text = page.locator('button svg text').first();
+  const before = await text.boundingBox();
+  const area = await pocket.boundingBox();
+  if (!before || !area) throw new Error('Expected text on the page');
+  const start = { x: before.x + 6, y: before.y + before.height / 2 };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x - 20, start.y + 20, { steps: 4 });
+  await page.mouse.move(start.x - 30, start.y + 40, { steps: 4 });
+  await page.mouse.up();
+
+  const after = await text.boundingBox();
+  expect((after?.x ?? 0) - before.x).toBeCloseTo(-30, -0.5);
+  expect((after?.y ?? 0) - before.y).toBeCloseTo(40, -0.5);
+  await expect(pocket).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    page.getByRole('heading', { name: 'Settings for Your text' }),
+  ).toBeVisible();
+  await expect(position).not.toHaveValue('50');
+
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(position).toHaveValue('50');
+  await page.keyboard.press('ControlOrMeta+Shift+z');
+  await expect(position).not.toHaveValue('50');
+});
+
+test('drags a layer with a finger without scrolling', async ({ isMobile, page }) => {
+  test.skip(!isMobile, 'Needs a touch screen');
+  await openArtwork(page);
+  const pocket = page.getByRole('button', { name: 'Pocket 1, included' });
+  const area = await pocket.boundingBox();
+  if (!area) throw new Error('Expected a pocket');
+  const x = area.x + area.width / 2;
+  const y = area.y + area.height / 2;
+  const session = await page.context().newCDPSession(page);
+  const touch = (type: 'touchEnd' | 'touchMove' | 'touchStart', offset?: number) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: offset === undefined ? [] : [{ x, y: y - offset }],
+    });
+  await touch('touchStart', 0);
+  for (const offset of [10, 20, 40, 60]) await touch('touchMove', offset);
+  await touch('touchEnd');
+
+  await expect(page.getByRole('slider', { name: 'Vertical position' })).not.toHaveValue(
+    '50',
+  );
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(pocket).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('fits long file names on the screen', async ({ page }) => {
   await openArtwork(page);
   const name = `${'long-name-'.repeat(11)}.png`;

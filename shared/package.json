@@ -6,6 +6,7 @@
   "exports": {
     "./design": "./design/index.ts",
     "./design/colorModeScript": "./design/colorMode/colorModeScript.ts",
+    "./history": "./history/index.ts",
     "./ui": "./ui/index.ts",
     "./testing": "./testing/index.ts"
   },

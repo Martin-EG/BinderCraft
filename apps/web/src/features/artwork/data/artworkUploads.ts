@@ -7,10 +7,16 @@ import { discardAsset } from './discardAsset';
 
 // Retrying a save must send the same asset so the server can recognize it.
 const uploadedAssets = new WeakMap<File, string>();
+// Undo can bring back an image whose stored file was already deleted.
+const deletedAssets = new Set<string>();
 
 export const artworkUploads = {
   register: (file: File, assetId: string): void => {
     uploadedAssets.set(file, assetId);
+  },
+  deleteAsset: async (assetId: string): Promise<void> => {
+    deletedAssets.add(assetId);
+    await discardAsset(assetId);
   },
   discard: async (file: File): Promise<void> => {
     const assetId = uploadedAssets.get(file);
@@ -22,7 +28,7 @@ export const artworkUploads = {
     source,
   }: Pick<ArtworkImage, 'file' | 'source'>): Promise<string> => {
     const uploadedId = uploadedAssets.get(file);
-    if (uploadedId) return uploadedId;
+    if (uploadedId && !deletedAssets.has(uploadedId)) return uploadedId;
 
     const assetId = createId();
     const preview = await createPreview(source);

@@ -1,8 +1,8 @@
-import { Button } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { useHistoryControls } from '../../hooks/useHistoryControls';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
+import { HistoryButtons } from '../common/HistoryButtons';
 import { PageHeading } from '../common/Page.styles';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
 import { BackLink, BinderName, HeaderControls } from './WorkspaceHeader.styles';
@@ -13,7 +13,7 @@ interface WorkspaceHeaderProps {
 
 export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
   const { binder } = useWorkspaceBinder();
-  const { canRedo, canUndo, redo, undo } = useHistoryControls();
+  const historyControls = useHistoryControls();
 
   return (
     <PageHeading>
@@ -23,12 +23,7 @@ export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
       </div>
       <HeaderControls>
         <SaveStatusIndicator onReload={onReload} />
-        <Button disabled={!canUndo} onClick={undo} size="compact" variant="secondary">
-          {messages.workspace.undo}
-        </Button>
-        <Button disabled={!canRedo} onClick={redo} size="compact" variant="secondary">
-          {messages.workspace.redo}
-        </Button>
+        <HistoryButtons {...historyControls} />
       </HeaderControls>
     </PageHeading>
   );

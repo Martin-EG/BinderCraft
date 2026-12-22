@@ -1,27 +1,18 @@
-import type { SizeMm } from '@bindercraft/geometry';
-import type { GapMode } from '@bindercraft/print';
-
-import type { useStudioLayers } from '../hooks/useStudioLayers';
+import type { useStudio } from '../hooks/useStudio';
 import { GapField } from './GapField';
 import { LayerSettingsPanel } from './LayerSettingsPanel';
 import { LayersPanel } from './LayersPanel';
 
 interface DesignControlsProps {
-  readonly artboard: SizeMm | undefined;
-  readonly gapMode: GapMode;
-  readonly onGapModeChange: (gapMode: GapMode) => void;
-  readonly studio: ReturnType<typeof useStudioLayers>;
+  readonly studio: ReturnType<typeof useStudio>;
 }
 
 export const DesignControls = ({
-  artboard,
-  gapMode,
-  onGapModeChange,
-  studio: { addImage, imageError, stack },
+  studio: { addImage, gapMode, imageError, plan, setGapMode, stack },
 }: DesignControlsProps) => {
   const settings =
-    stack.selected && artboard ? (
-      <LayerSettingsPanel artboard={artboard} layer={stack.selected} stack={stack} />
+    stack.selected && plan ? (
+      <LayerSettingsPanel artboard={plan.masterMm} layer={stack.selected} stack={stack} />
     ) : null;
 
   return (
@@ -32,7 +23,7 @@ export const DesignControls = ({
         stack={stack}
       />
       {settings}
-      <GapField onChange={onGapModeChange} value={gapMode} />
+      <GapField onChange={setGapMode} value={gapMode} />
     </>
   );
 };

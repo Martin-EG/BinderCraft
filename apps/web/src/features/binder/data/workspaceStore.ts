@@ -2,10 +2,10 @@ import { create } from 'zustand';
 
 import type { Binder } from '@bindercraft/domain';
 import { applyBinderCommand, getTemplate } from '@bindercraft/domain';
+import { historyReducer } from '@bindercraft/shared/history';
 
 import type { BinderHistory, WorkspaceState } from '../types/workspace';
 import { createId } from './createId';
-import { historyReducer } from './historyReducer';
 import { resolvePocketActivation } from './resolvePocketActivation';
 
 const closedState = {
@@ -51,8 +51,8 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
       applyHistory(state, (history) => {
         const { present } = history;
         const template = getTemplate(present.templateKey, present.templateVersion);
-        const binder = applyBinderCommand(present, template, command);
-        return historyReducer(history, { type: 'commit', binder });
+        const value = applyBinderCommand(present, template, command);
+        return historyReducer(history, { type: 'commit', value });
       }),
     ),
   undo: () =>

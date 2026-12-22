@@ -1,13 +1,25 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { useReducer } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 
+import { layerReducer } from '../data/layerReducer';
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createTestImage } from '../testing/createTestImage';
+import type { EditedLayer } from '../types/layer';
 import { useLayers } from './useLayers';
+
+const setup = (layers: readonly EditedLayer[] = []) =>
+  renderHook(() => {
+    const [stack, dispatch] = useReducer(layerReducer, {
+      layers,
+      selectedId: layers.at(-1)?.id ?? null,
+    });
+    return useLayers(stack, dispatch);
+  });
 
 describe('useLayers', () => {
   it('adds, duplicates, orders and removes layers', () => {
-    const { result } = renderHook(() => useLayers());
+    const { result } = setup();
     expect(result.current).toMatchObject({ canMoveUp: false, selected: null });
 
     act(() => result.current.add(createTestImage()));
@@ -29,7 +41,7 @@ describe('useLayers', () => {
 
   it('starts with the top layer of a saved design', () => {
     const initial = [createEditedLayer(), createEditedLayer({ id: 'top' })];
-    const { result } = renderHook(() => useLayers(initial));
+    const { result } = setup(initial);
     expect(result.current.selected?.id).toBe('top');
 
     act(() => result.current.select('layer'));
@@ -38,7 +50,7 @@ describe('useLayers', () => {
   });
 
   it('adds a background color below text', () => {
-    const { result } = renderHook(() => useLayers());
+    const { result } = setup();
     act(() => result.current.addText());
     act(() => result.current.duplicate());
     act(() => result.current.addFill());
@@ -49,5 +61,18 @@ describe('useLayers', () => {
       { content: 'Your text', kind: 'text', name: '' },
     ]);
     expect(result.current.selected?.kind).toBe('fill');
+  });
+
+  it('groups slider changes and accepts a group from a gesture', () => {
+    const dispatch = vi.fn();
+    const stack = { layers: [createEditedLayer()], selectedId: 'layer' };
+    const { result } = renderHook(() => useLayers(stack, dispatch));
+    result.current.change('layer', { x: 1 });
+    result.current.change('layer', { x: 2 });
+    result.current.change('layer', { x: 3 }, 'drag');
+    const groups = dispatch.mock.calls.map(([, group]) => group);
+
+    expect(groups[0]).toBeTypeOf('string');
+    expect(groups).toEqual([groups[0], groups[0], 'drag']);
   });
 });

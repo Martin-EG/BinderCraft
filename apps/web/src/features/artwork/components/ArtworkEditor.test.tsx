@@ -78,6 +78,27 @@ describe('ArtworkEditor', () => {
     expect(design?.layers).toMatchObject([{ name: 'art.png' }, { name: 'art.png copy' }]);
   });
 
+  it('undoes changes and saves an image that was brought back', async () => {
+    renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
+    await userEvent.upload(screen.getByLabelText('Add an image'), createImageFile());
+    await screen.findByRole('button', { name: 'Hide art.png' });
+    await userEvent.click(screen.getByRole('button', { name: 'Add text' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save design' }));
+    await screen.findByText('Saved');
+    await userEvent.click(screen.getByRole('button', { name: 'art.png' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Delete layer' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save design' }));
+    await screen.findByText('Saved');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(screen.getByRole('button', { name: 'Hide art.png' })).toBeVisible();
+    expect(screen.getByText('Not saved yet')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Save design' }));
+    await screen.findByText('Saved');
+    const [design] = await designRepository.list(artworkBinder.id);
+    expect(design?.layers).toHaveLength(2);
+  });
+
   it('starts beside other artwork and protects unsaved work', async () => {
     renderFeature(<ArtworkEditor {...editorProps} artworks={[other]} />);
     const taken = screen.getByRole('button', { name: 'Pocket 1, used by artwork 1' });
