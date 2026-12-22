@@ -5,7 +5,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 
+import { cardRepository } from '../../data/cardRepository';
 import { useWorkspaceStore } from '../../data/workspaceStore';
+import { photoCard } from '../../testing/photoCard';
 import { renderFeature } from '../../testing/renderFeature';
 import { OwnCards } from './OwnCards';
 
@@ -42,6 +44,21 @@ describe('OwnCards', () => {
 
     expect(await screen.findByRole('button', { name: /^Nova/ })).toBeVisible();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('edits only personal cards', async () => {
+    await cardRepository.save(photoCard);
+    renderFeature(<OwnCards />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit: Snapshot' }));
+    expect(screen.queryByRole('button', { name: 'Edit: Mossfang' })).toBeNull();
+    const name = screen.getByRole('textbox', { name: 'Card name' });
+    await userEvent.clear(name);
+    await userEvent.type(name, 'Portrait');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(
+      await screen.findByRole('button', { name: 'Portrait Pokémon · 7' }),
+    ).toBeVisible();
   });
 
   it('reports damaged card storage', async () => {

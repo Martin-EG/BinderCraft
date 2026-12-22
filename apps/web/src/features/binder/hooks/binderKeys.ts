@@ -4,4 +4,6 @@ export const binderKeys = {
   saved: (id: string) => ['saved-binder', id] as const,
   localImport: ['local-import'] as const,
   cards: ['cards'] as const,
+  cardOriginal: (assetId: string) => ['card-original', assetId] as const,
+  cardPhotos: (assetIds: readonly string[]) => ['card-photos', ...assetIds] as const,
 };

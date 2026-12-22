@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 
 import type { RectMm } from '@bindercraft/geometry';
 import { getCardTone } from '@features/binder/data/getCardTone';
+import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
 import { useCardLookup } from '@features/binder/hooks/useCardLookup';
 import { useCardName } from '@features/binder/hooks/useCardName';
-import { getCardImageUrls } from '@features/catalog/data/getCardImageUrls';
 
 import { cardSize } from '../data/cardSize';
 import { drawCard } from '../data/drawCard';
@@ -25,7 +25,7 @@ const EDGE_MATERIALS = [0, 1, 2, 3, 5];
 export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   const colors = useSceneColors();
   const name = useCardName()(cardId);
-  const imageUrls = getCardImageUrls(useCardLookup()(cardId));
+  const imageUrls = useCardImageUrls(useCardLookup()(cardId));
   const canvas = useMemo(
     () => drawCard(name, getCardTone(cardId), colors),
     [cardId, colors, name],

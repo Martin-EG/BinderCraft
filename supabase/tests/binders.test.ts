@@ -266,7 +266,7 @@ describe('ownership', () => {
     'update public.binders set revision = 9',
     'delete from public.binder_leaves',
     'insert into public.user_cards (id, owner_id, name, set_name, collector_number) values (gen_random_uuid(), gen_random_uuid(), $$A$$, $$$$, $$$$)',
-    'update public.user_cards set name = $$Other$$',
+    'update public.user_cards set owner_id = gen_random_uuid()',
   ])('denies direct writes: %s', async (statement) => {
     const run = (transaction: Transaction) => transaction.query(statement);
 

@@ -2,9 +2,8 @@ import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { renderWithDesign } from '@bindercraft/shared/testing';
-
 import { pickedCard } from '../../testing/pickedCard';
+import { renderFeature } from '../../testing/renderFeature';
 import { CardPickerItem } from './CardPickerItem';
 
 const card = { id: 'a', name: 'Mossfang', setName: 'Forest', collectorNumber: '1/9' };
@@ -12,7 +11,7 @@ const card = { id: 'a', name: 'Mossfang', setName: 'Forest', collectorNumber: '1
 describe('CardPickerItem', () => {
   it('shows printing details and emits selection and drag actions', async () => {
     const handlers = { onDragEnd: vi.fn(), onDragStart: vi.fn(), onToggle: vi.fn() };
-    renderWithDesign(<CardPickerItem card={card} isSelected={false} {...handlers} />);
+    renderFeature(<CardPickerItem card={card} isSelected={false} {...handlers} />);
     const item = screen.getByRole('button', { name: /Mossfang/ });
     expect(item).toHaveTextContent('Forest · 1/9');
 
@@ -32,7 +31,7 @@ describe('CardPickerItem', () => {
       ...pickedCard,
       catalog: catalog && { ...catalog, imageUrl: null },
     };
-    const { container } = renderWithDesign(
+    const { container } = renderFeature(
       <>
         <CardPickerItem card={pickedCard} isSelected {...handlers} />
         <CardPickerItem card={missing} isSelected {...handlers} />

@@ -5,7 +5,7 @@ import { ArtworkPlaceholder, CardFrame, CardSurface } from './CardFace.styles';
 import { CardImage } from './CardImage';
 
 interface CardFaceProps {
-  readonly card: Pick<Card, 'catalog' | 'id' | 'name'>;
+  readonly card: Pick<Card, 'catalog' | 'id' | 'name' | 'photo'>;
 }
 
 export const CardFace = ({ card }: CardFaceProps) => {

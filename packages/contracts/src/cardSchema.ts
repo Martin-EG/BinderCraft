@@ -11,10 +11,22 @@ const catalogReferenceSchema = z.object({
   imageUrl: z.string().max(200).regex(CATALOG_IMAGE_URL).nullable(),
 });
 
+const percentSchema = z.number().int().min(0).max(100);
+const cardPhotoSchema = z.object({
+  assetId: z.string().min(1),
+  framing: z.object({
+    zoom: z.number().int().min(100).max(400),
+    horizontal: percentSchema,
+    vertical: percentSchema,
+  }),
+});
+
 export const cardSchema: z.ZodType<Card> = z.object({
   id: z.string().min(1),
   name: z.string().trim().min(1).max(80),
   setName: z.string().trim().max(80),
   collectorNumber: z.string().trim().max(20),
+  game: z.string().trim().max(40).optional(),
   catalog: catalogReferenceSchema.optional(),
+  photo: cardPhotoSchema.optional(),
 });

@@ -1,21 +1,23 @@
 import { useState } from 'react';
 
+import type { Card } from '@bindercraft/domain';
 import { Button, TextField } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { filterCards } from '../../data/filterCards';
+import { isSampleCard } from '../../data/isSampleCard';
 import { useCards } from '../../hooks/useCards';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { Notice } from '../common/Page.styles';
-import { AddCardDialog } from './AddCardDialog';
-import { CardList } from './CardPicker.styles';
+import { CardDialog } from './CardDialog';
+import { CardList, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
 
 export const OwnCards = () => {
   const { data: cards, isError } = useCards();
   const { clear, select, selectedCardId } = usePlacementSelection();
   const [query, setQuery] = useState('');
-  const [isAdding, setIsAdding] = useState(false);
+  const [openedCard, setOpenedCard] = useState<Card | 'new' | null>(null);
   const visibleCards = filterCards(cards ?? [], query);
   const hasNoResults = cards !== undefined && visibleCards.length === 0;
 
@@ -25,8 +27,11 @@ export const OwnCards = () => {
   const emptyNotice = hasNoResults ? (
     <p role="status">{messages.cards.noResults}</p>
   ) : null;
-  const addDialog = isAdding ? (
-    <AddCardDialog onClose={() => setIsAdding(false)} />
+  const cardDialog = openedCard ? (
+    <CardDialog
+      card={openedCard === 'new' ? null : openedCard}
+      onClose={() => setOpenedCard(null)}
+    />
   ) : null;
 
   return (
@@ -44,8 +49,18 @@ export const OwnCards = () => {
         {visibleCards.map((card) => {
           const isSelected = card.id === selectedCardId;
           const pick = () => select({ kind: 'card', cardId: card.id });
+          const editButton = isSampleCard(card.id) ? null : (
+            <Button
+              aria-label={messages.cards.edit(card.name)}
+              onClick={() => setOpenedCard(card)}
+              size="compact"
+              variant="quiet"
+            >
+              {messages.cards.editShort}
+            </Button>
+          );
           return (
-            <li key={card.id}>
+            <CardRow key={card.id}>
               <CardPickerItem
                 card={card}
                 isSelected={isSelected}
@@ -53,14 +68,15 @@ export const OwnCards = () => {
                 onDragStart={pick}
                 onToggle={isSelected ? clear : pick}
               />
-            </li>
+              {editButton}
+            </CardRow>
           );
         })}
       </CardList>
-      <Button onClick={() => setIsAdding(true)} variant="secondary">
+      <Button onClick={() => setOpenedCard('new')} variant="secondary">
         {messages.cards.add}
       </Button>
-      {addDialog}
+      {cardDialog}
     </>
   );
 };

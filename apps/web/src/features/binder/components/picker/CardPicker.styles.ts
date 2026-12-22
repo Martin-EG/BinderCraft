@@ -24,3 +24,9 @@ export const SourceNote = styled.p`
   color: ${({ theme }) => theme.colors.text.secondary};
   font-size: ${({ theme }) => theme.typography.size.caption};
 `;
+
+export const CardRow = styled.li`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.xxs};
+  align-items: center;
+`;

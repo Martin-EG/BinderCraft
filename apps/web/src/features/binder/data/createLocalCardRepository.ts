@@ -12,14 +12,22 @@ export const createLocalCardRepository = (getStorage: () => Storage): CardReposi
     if (!Array.isArray(records)) throw new Error('Stored cards are invalid');
     return records.map((record) => cardSchema.parse(record));
   };
+  const write = (cards: readonly Card[]) =>
+    getStorage().setItem(STORAGE_KEY, JSON.stringify(cards));
 
   return {
     list: async () => [...readStored().toReversed(), ...sampleCards],
     save: async (card) => {
       const saved = cardSchema.parse(card);
       const others = readStored().filter(({ id }) => id !== saved.id);
-      getStorage().setItem(STORAGE_KEY, JSON.stringify([...others, saved]));
+      write([...others, saved]);
       return saved;
+    },
+    remove: async (id) => write(readStored().filter((card) => card.id !== id)),
+    update: async (card) => {
+      const updated = cardSchema.parse(card);
+      write(readStored().map((stored) => (stored.id === updated.id ? updated : stored)));
+      return updated;
     },
   };
 };

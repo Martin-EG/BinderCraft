@@ -31,8 +31,26 @@ const SELECT_CARDS = `
   select coalesce(json_agg(json_build_object(
     'id', id, 'name', name, 'setName', set_name, 'collectorNumber', collector_number,
     'catalogProvider', catalog_provider, 'catalogCardId', catalog_card_id,
-    'catalogLanguage', catalog_language, 'catalogImageUrl', catalog_image_url
+    'catalogLanguage', catalog_language, 'catalogImageUrl', catalog_image_url,
+    'game', game, 'photoAssetId', photo_asset_id, 'photoZoom', photo_zoom,
+    'photoHorizontal', photo_horizontal, 'photoVertical', photo_vertical
   ) order by created_at desc), '[]') as result from user_cards`;
+
+const CARD_DETAILS = `name, set_name, collector_number, game, photo_asset_id, photo_zoom,
+  photo_horizontal, photo_vertical`;
+
+const INSERT_CARD = `
+  insert into user_cards (id, ${CARD_DETAILS}, catalog_provider, catalog_card_id,
+    catalog_language, catalog_image_url)
+  select id, ${CARD_DETAILS}, catalog_provider, catalog_card_id,
+    catalog_language, catalog_image_url
+  from jsonb_populate_record(null::user_cards, $1::jsonb)
+  on conflict (id) do nothing`;
+
+const UPDATE_CARD = `
+  update user_cards set (${CARD_DETAILS}) = (
+    select ${CARD_DETAILS} from jsonb_populate_record(null::user_cards, $2::jsonb)
+  ) where id = $1 returning id as result`;
 
 const SELECT_DESIGNS = `
   select coalesce(json_agg(json_build_object(
@@ -82,23 +100,16 @@ export const createRestService = (database: TestDatabase): RestHandler => {
         }
         case 'GET /user_cards':
           return { status: 200, body: await run(userId, SELECT_CARDS) };
+        case 'DELETE /user_cards':
+          await run(userId, 'delete from user_cards where id = $1', [id]);
+          return { status: 204 };
+        case 'PATCH /user_cards':
+          return {
+            status: 200,
+            body: { id: await run(userId, UPDATE_CARD, [id, JSON.stringify(body)]) },
+          };
         case 'POST /user_cards':
-          await run(
-            userId,
-            `insert into user_cards (id, name, set_name, collector_number,
-               catalog_provider, catalog_card_id, catalog_language, catalog_image_url)
-             values ($1, $2, $3, $4, $5, $6, $7, $8) on conflict (id) do nothing`,
-            [
-              body.id,
-              body.name,
-              body.set_name,
-              body.collector_number,
-              body.catalog_provider,
-              body.catalog_card_id,
-              body.catalog_language,
-              body.catalog_image_url,
-            ],
-          );
+          await run(userId, INSERT_CARD, [JSON.stringify(body)]);
           return { status: 201 };
         default:
           return { status: 404, body: { message: url.pathname } };

@@ -1,8 +1,10 @@
 import type { GapMode } from '@bindercraft/print';
-import { ChoiceGroup, FileField, RangeField } from '@bindercraft/shared/ui';
+import { ChoiceGroup } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import type { FramingPercent, ImageErrorCode } from '../types/artwork';
+import { FramingFields } from './FramingFields';
+import { ImageField } from './ImageField';
 import { Panel } from './Panel.styles';
 
 interface ImageControlsProps {
@@ -20,12 +22,6 @@ const gapChoices = (['compensated', 'continuous'] as const).map((value) => ({
   ...messages.artwork.gapModes[value],
 }));
 
-const framingFields = [
-  { key: 'zoom', label: messages.artwork.zoom, min: 100, max: 400 },
-  { key: 'horizontal', label: messages.artwork.horizontal, min: 0, max: 100 },
-  { key: 'vertical', label: messages.artwork.vertical, min: 0, max: 100 },
-] as const;
-
 export const ImageControls = ({
   error,
   framing,
@@ -36,26 +32,8 @@ export const ImageControls = ({
   onSelectFile,
 }: ImageControlsProps) => (
   <Panel>
-    <FileField
-      accept="image/jpeg,image/png,image/webp"
-      browseLabel={messages.artwork.imageBrowse}
-      dropLabel={messages.artwork.imageDrop}
-      error={error ? messages.artwork.imageErrors[error] : undefined}
-      hint={messages.artwork.imageHint}
-      label={messages.artwork.image}
-      onSelect={onSelectFile}
-      separatorLabel={messages.artwork.imageOr}
-    />
-    {framingFields.map(({ key, ...field }) => (
-      <RangeField
-        {...field}
-        disabled={!hasImage}
-        key={key}
-        onChange={(value) => onFramingChange({ ...framing, [key]: value })}
-        unit="%"
-        value={framing[key]}
-      />
-    ))}
+    <ImageField error={error} label={messages.artwork.image} onSelect={onSelectFile} />
+    <FramingFields disabled={!hasImage} framing={framing} onChange={onFramingChange} />
     <ChoiceGroup
       choices={gapChoices}
       legend={messages.artwork.gap}

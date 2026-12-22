@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createSupabaseStub } from '../testing/createSupabaseStub';
+import { CardInUseError } from './CardInUseError';
 import { createCloudCardRepository } from './createCloudCardRepository';
 import { sampleCards } from './sampleCards';
 
@@ -18,6 +19,11 @@ const cardRow = {
   catalogImageUrl: null,
   catalogLanguage: null,
   catalogProvider: null,
+  game: '',
+  photoAssetId: null,
+  photoHorizontal: null,
+  photoVertical: null,
+  photoZoom: null,
 };
 
 const setup = (status: number, body?: unknown) => {
@@ -29,7 +35,7 @@ describe('createCloudCardRepository', () => {
   it('lists newest personal cards before samples', async () => {
     const { readRequest, repository } = setup(200, [cardRow]);
 
-    expect(await repository.list()).toEqual([card, ...sampleCards]);
+    expect(await repository.list()).toEqual([{ ...card, game: '' }, ...sampleCards]);
     expect(readRequest().url.searchParams.get('order')).toBe('created_at.desc');
   });
 
@@ -42,6 +48,11 @@ describe('createCloudCardRepository', () => {
       name: 'Own card',
       set_name: 'Set',
       collector_number: '1',
+      game: '',
+      photo_asset_id: null,
+      photo_horizontal: null,
+      photo_vertical: null,
+      photo_zoom: null,
       catalog_provider: null,
       catalog_card_id: null,
       catalog_language: null,
@@ -58,7 +69,7 @@ describe('createCloudCardRepository', () => {
       catalogProvider: catalog.provider,
     };
     const { readRequest, repository } = setup(200, [row]);
-    expect((await repository.list())[0]).toEqual({ ...card, catalog });
+    expect((await repository.list())[0]).toEqual({ ...card, catalog, game: '' });
 
     await repository.save({ ...card, catalog });
     expect(readRequest().body).toMatchObject({
@@ -68,10 +79,36 @@ describe('createCloudCardRepository', () => {
     expect(readRequest().url.searchParams.get('on_conflict')).toBe('id');
   });
 
+  it('updates details without changing the catalog identity', async () => {
+    const { readRequest, repository } = setup(200, { id: 'card' });
+    const photo = {
+      assetId: 'asset',
+      framing: { zoom: 150, horizontal: 40, vertical: 60 },
+    };
+    await repository.update({ ...card, catalog, photo });
+    const { body, method, url } = readRequest();
+
+    expect(method).toBe('PATCH');
+    expect(url.searchParams.get('id')).toBe('eq.card');
+    expect(body).toMatchObject({ photo_asset_id: 'asset', photo_zoom: 150 });
+    expect(body).not.toHaveProperty('catalog_card_id');
+  });
+
+  it('removes a card and recognizes one that a binder uses', async () => {
+    const { readRequest, repository } = setup(204);
+    await repository.remove('card');
+    expect(readRequest()).toMatchObject({ method: 'DELETE' });
+
+    const used = setup(409, { code: '23503', message: 'Still referenced' });
+    await expect(used.repository.remove('card')).rejects.toBeInstanceOf(CardInUseError);
+  });
+
   it('surfaces failures', async () => {
     const { repository } = setup(401, { code: '42501', message: 'Denied' });
 
     await expect(repository.list()).rejects.toMatchObject({ code: '42501' });
     await expect(repository.save(card)).rejects.toMatchObject({ code: '42501' });
+    await expect(repository.update(card)).rejects.toMatchObject({ code: '42501' });
+    await expect(repository.remove('card')).rejects.toMatchObject({ code: '42501' });
   });
 });

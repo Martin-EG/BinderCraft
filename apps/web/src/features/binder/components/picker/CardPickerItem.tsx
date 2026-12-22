@@ -25,13 +25,14 @@ export const CardPickerItem = ({
   onDragStart,
   onToggle,
 }: CardPickerItemProps) => {
-  const isMissingImage = card.catalog?.imageUrl === null;
+  const isMissingImage = card.catalog?.imageUrl === null && !card.photo;
   const imageNote = isMissingImage ? messages.catalog.noImage : '';
-  const detail = [card.setName, card.collectorNumber, imageNote]
+  const hasImage = Boolean(card.catalog ?? card.photo);
+  const detail = [card.game, card.setName, card.collectorNumber, imageNote]
     .filter(Boolean)
     .join(' · ');
   const detailElement = detail ? <ItemDetail>{detail}</ItemDetail> : null;
-  const thumbnail = card.catalog ? (
+  const thumbnail = hasImage ? (
     <Thumbnail>
       <CardImage card={card} size="small" />
     </Thumbnail>

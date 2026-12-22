@@ -31,6 +31,16 @@ describe('createLocalCardRepository', () => {
     expect(await cardRepository.list()).toHaveLength(sampleCards.length + 1);
   });
 
+  it('changes and removes a card', async () => {
+    await cardRepository.save(card);
+    await cardRepository.save({ ...card, id: 'other' });
+    await cardRepository.update({ ...card, name: 'Changed' });
+    expect((await cardRepository.list())[1]).toMatchObject({ name: 'Changed' });
+
+    await cardRepository.remove('mine');
+    expect((await cardRepository.list())[1]).toEqual(sampleCards[0]);
+  });
+
   it('rejects invalid cards and keeps damaged storage intact', async () => {
     await expect(cardRepository.save({ ...card, name: ' ' })).rejects.toThrow();
 

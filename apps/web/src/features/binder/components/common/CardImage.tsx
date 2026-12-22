@@ -1,19 +1,19 @@
 import type { ReactNode } from 'react';
 
 import type { Card } from '@bindercraft/domain';
-import { getCardImageUrls } from '@features/catalog/data/getCardImageUrls';
 
+import { useCardImageUrls } from '../../hooks/useCardImageUrls';
 import { useImageStatus } from '../../hooks/useImageStatus';
 import { Image } from './CardImage.styles';
 
 interface CardImageProps {
-  readonly card: Pick<Card, 'catalog'> | null;
+  readonly card: Pick<Card, 'catalog' | 'photo'> | null;
   readonly fallback?: ReactNode;
   readonly size: 'large' | 'small';
 }
 
 export const CardImage = ({ card, fallback = null, size }: CardImageProps) => {
-  const url = getCardImageUrls(card)?.[size] ?? null;
+  const url = useCardImageUrls(card)?.[size] ?? null;
   const { onError, onLoad, status } = useImageStatus(url);
   const image =
     url && status !== 'failed' ? (

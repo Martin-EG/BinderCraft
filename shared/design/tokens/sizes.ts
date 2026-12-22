@@ -5,6 +5,7 @@ export const sizes = {
   iconLarge: '3rem',
   swatch: '2rem',
   thumbnail: '4rem',
+  cardPreview: '11rem',
   dialog: '28rem',
   form: '44rem',
   sidebar: '19rem',

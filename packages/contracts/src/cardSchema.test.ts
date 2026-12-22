@@ -25,4 +25,16 @@ describe('cardSchema', () => {
     expect(cardSchema.parse({ ...card, catalog })).toMatchObject({ catalog });
     expect(cardSchema.safeParse({ ...card, catalog: other }).success).toBe(false);
   });
+
+  it('accepts a photo only with a usable crop', () => {
+    const framing = { zoom: 150, horizontal: 40, vertical: 60 };
+    const parse = (zoom: number) =>
+      cardSchema.safeParse({
+        ...card,
+        photo: { assetId: 'asset', framing: { ...framing, zoom } },
+      });
+
+    expect(parse(150).data?.photo?.framing).toEqual(framing);
+    expect(parse(50).success).toBe(false);
+  });
 });

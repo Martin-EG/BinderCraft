@@ -1,13 +1,12 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { renderWithDesign } from '@bindercraft/shared/testing';
-
 import { pickedCard } from '../../testing/pickedCard';
+import { renderFeature } from '../../testing/renderFeature';
 import { CardImage } from './CardImage';
 
 const setup = (card: typeof pickedCard | null = pickedCard) => {
-  const { container } = renderWithDesign(
+  const { container } = renderFeature(
     <CardImage card={card} fallback="Fallback" size="small" />,
   );
   return container.querySelector('img');

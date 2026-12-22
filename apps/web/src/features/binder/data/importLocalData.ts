@@ -11,7 +11,7 @@ import { sampleCards } from './sampleCards';
 
 interface ImportTarget {
   readonly binders: BinderRepository;
-  readonly cards: CardRepository;
+  readonly cards: Pick<CardRepository, 'save'>;
 }
 
 export const listPendingBinders = async (storage: Storage): Promise<Binder[]> => {
