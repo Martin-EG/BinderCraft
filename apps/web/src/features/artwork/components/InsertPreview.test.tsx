@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { renderWithDesign } from '@bindercraft/shared/testing';
@@ -22,11 +23,16 @@ describe('InsertPreview', () => {
       />,
     );
 
-    expect(container.querySelector('img')).toHaveStyle({
+    const image = container.querySelector('img');
+    expect(image).toHaveStyle({
       left: '-100%',
       top: '0%',
       width: '200%',
       height: '100%',
     });
+
+    expect(container.querySelector('[data-skeleton]')).toBeVisible();
+    if (image) fireEvent.load(image);
+    expect(container.querySelector('[data-skeleton]')).toBeNull();
   });
 });

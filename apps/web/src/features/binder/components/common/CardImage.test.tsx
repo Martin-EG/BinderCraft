@@ -13,16 +13,19 @@ const setup = (card: typeof pickedCard | null = pickedCard) => {
 };
 
 describe('CardImage', () => {
-  it('replaces the fallback when the image loads', () => {
+  it('shows a placeholder until the image loads', () => {
     const image = setup();
+    const getPlaceholder = () => document.querySelector('[data-skeleton]');
     expect(image).toHaveAttribute('src', expect.stringContaining('/low.webp'));
-    expect(screen.getByText('Fallback')).toBeVisible();
+    expect(getPlaceholder()).toBeVisible();
+    expect(screen.queryByText('Fallback')).not.toBeInTheDocument();
     if (image) fireEvent.load(image);
 
+    expect(getPlaceholder()).toBeNull();
     expect(screen.queryByText('Fallback')).not.toBeInTheDocument();
   });
 
-  it('keeps the fallback when the image fails or does not exist', () => {
+  it('shows the fallback when the image fails or does not exist', () => {
     const image = setup();
     if (image) fireEvent.error(image);
     expect(image).not.toBeInTheDocument();

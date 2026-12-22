@@ -9,6 +9,7 @@ import { cardRepository } from '../../data/cardRepository';
 import { useWorkspaceStore } from '../../data/workspaceStore';
 import { photoCard } from '../../testing/photoCard';
 import { renderFeature } from '../../testing/renderFeature';
+import { saveSampleCards } from '../../testing/saveSampleCards';
 import { OwnCards } from './OwnCards';
 
 beforeEach(() => {
@@ -18,6 +19,7 @@ beforeEach(() => {
 
 describe('OwnCards', () => {
   it('filters and toggles a card', async () => {
+    await saveSampleCards();
     const { container } = renderFeature(<OwnCards />);
     await screen.findByRole('button', { name: /^Mossfang/ });
     expect(await getAxeViolations(container)).toEqual([]);
@@ -34,7 +36,9 @@ describe('OwnCards', () => {
   });
 
   it('adds a card that the search cannot find', async () => {
+    await saveSampleCards();
     renderFeature(<OwnCards />);
+    await screen.findByRole('button', { name: /^Mossfang/ });
     await userEvent.type(screen.getByRole('searchbox'), 'Nova');
     expect(await screen.findByText('No cards match. Add it below.')).toBeVisible();
 
@@ -46,11 +50,20 @@ describe('OwnCards', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('edits only personal cards', async () => {
+  it('offers no built-in cards', async () => {
+    renderFeature(<OwnCards />);
+    expect(screen.getByText('Loading…')).toBeVisible();
+
+    expect(await screen.findByText(/You have no cards yet/)).toBeVisible();
+    expect(screen.queryByRole('listitem')).toBeNull();
+  });
+
+  it('edits a card', async () => {
     await cardRepository.save(photoCard);
     renderFeature(<OwnCards />);
-    await userEvent.click(await screen.findByRole('button', { name: 'Edit: Snapshot' }));
-    expect(screen.queryByRole('button', { name: 'Edit: Mossfang' })).toBeNull();
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Edit card: Snapshot' }),
+    );
     const name = screen.getByRole('textbox', { name: 'Card name' });
     await userEvent.clear(name);
     await userEvent.type(name, 'Portrait');

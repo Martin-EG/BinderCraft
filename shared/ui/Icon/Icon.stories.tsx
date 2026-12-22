@@ -19,3 +19,5 @@ export const EyeOff: Story = { args: { name: 'eyeOff' } };
 export const Lock: Story = { args: { name: 'lock' } };
 export const Unlock: Story = { args: { name: 'unlock' } };
 export const Text: Story = { args: { name: 'text' } };
+export const Pencil: Story = { args: { name: 'pencil' } };
+export const ChevronDown: Story = { args: { name: 'chevronDown' } };

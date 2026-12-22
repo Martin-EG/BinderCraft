@@ -25,7 +25,8 @@ interface PageFaceViewProps {
 
 export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
   const { binder, template } = useWorkspaceBinder();
-  const artworks = useBinderArtwork(binder.id).getArtworks(face.id);
+  const { getArtworks, isLoading } = useBinderArtwork(binder.id);
+  const artworks = getArtworks(face.id);
   const geometry = getFaceGeometry(template.geometry, face.side);
   const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
   const getCardName = useCardName();
@@ -45,6 +46,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
       <Pocket
         artwork={artwork && renderPlacedArtwork(artwork, face, geometry, position)}
         card={card}
+        isLoading={isLoading}
         isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
         key={`${position.row}-${position.column}`}
         number={getPocketNumber(geometry, position)}
@@ -59,6 +61,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
   return (
     <FaceSurface
       $size={faceSize}
+      aria-busy={isLoading}
       aria-label={messages.workspace.face(leafNumber, face.side)}
       role="group"
     >

@@ -6,10 +6,12 @@ import { buildBinder } from '@bindercraft/domain/testing';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
 import { renderFeature } from '../../testing/renderFeature';
+import { saveSampleCards } from '../../testing/saveSampleCards';
 import { CardPicker } from './CardPicker';
 
 it('switches between own cards and the catalog', async () => {
   localStorage.clear();
+  await saveSampleCards();
   useWorkspaceStore.getState().open(buildBinder());
   renderFeature(<CardPicker />);
   expect(await screen.findByRole('button', { name: /^Mossfang/ })).toBeVisible();

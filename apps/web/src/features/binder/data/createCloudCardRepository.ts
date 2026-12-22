@@ -4,7 +4,6 @@ import { cardSchema } from '@bindercraft/contracts';
 
 import type { CardRepository } from '../types/repository';
 import { CardInUseError } from './CardInUseError';
-import { sampleCards } from './sampleCards';
 import { toCardDetailsRow } from './toCardDetailsRow';
 import { toCardPhoto } from './toCardPhoto';
 import { toCatalogReference } from './toCatalogReference';
@@ -23,14 +22,13 @@ export const createCloudCardRepository = (
       .select(CARD_COLUMNS)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    const cards = data.map((row) =>
+    return data.map((row) =>
       cardSchema.parse({
         ...row,
         catalog: toCatalogReference(row),
         photo: toCardPhoto(row),
       }),
     );
-    return [...cards, ...sampleCards];
   },
   remove: async (id) => {
     const { error } = await getClient().from('user_cards').delete().eq('id', id);

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { createSupabaseStub } from '../testing/createSupabaseStub';
 import { CardInUseError } from './CardInUseError';
 import { createCloudCardRepository } from './createCloudCardRepository';
-import { sampleCards } from './sampleCards';
 
 const card = { id: 'card', name: 'Own card', setName: 'Set', collectorNumber: '1' };
 
@@ -32,10 +31,10 @@ const setup = (status: number, body?: unknown) => {
 };
 
 describe('createCloudCardRepository', () => {
-  it('lists newest personal cards before samples', async () => {
+  it('lists newest personal cards first', async () => {
     const { readRequest, repository } = setup(200, [cardRow]);
 
-    expect(await repository.list()).toEqual([{ ...card, game: '' }, ...sampleCards]);
+    expect(await repository.list()).toEqual([{ ...card, game: '' }]);
     expect(readRequest().url.searchParams.get('order')).toBe('created_at.desc');
   });
 

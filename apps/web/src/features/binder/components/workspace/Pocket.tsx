@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import type { RelativeRect } from '@bindercraft/geometry';
+import { Skeleton } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { PlacedCard } from '../common/PlacedCard';
@@ -10,6 +11,7 @@ import { PocketButton, PocketNumber } from './Pocket.styles';
 interface PocketProps {
   readonly artwork?: ReactNode;
   readonly card: { readonly id: string; readonly name: string } | null;
+  readonly isLoading?: boolean;
   readonly isSelected: boolean;
   readonly number: number;
   readonly onActivate: () => void;
@@ -21,6 +23,7 @@ interface PocketProps {
 export const Pocket = ({
   artwork = null,
   card,
+  isLoading = false,
   isSelected,
   number,
   onActivate,
@@ -33,11 +36,8 @@ export const Pocket = ({
     ? messages.workspace.pocketArtwork(number)
     : messages.workspace.pocketEmpty(number);
   const label = card ? messages.workspace.pocketFilled(number, card.name) : emptyLabel;
-  const content = card ? (
-    <PlacedCard cardId={card.id} />
-  ) : (
-    (artwork ?? <PocketNumber>{number}</PocketNumber>)
-  );
+  const empty = isLoading ? <Skeleton /> : <PocketNumber>{number}</PocketNumber>;
+  const content = card ? <PlacedCard cardId={card.id} /> : (artwork ?? empty);
 
   return (
     <PocketButton

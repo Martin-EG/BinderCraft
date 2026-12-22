@@ -13,6 +13,7 @@ const sampleNames = [
   'Frostlark',
 ];
 
+// Older binders can still contain these cards, which are no longer offered.
 export const sampleCards: readonly Card[] = sampleNames.map((name, index) => ({
   id: `sample-${index + 1}`,
   name,

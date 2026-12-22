@@ -2,7 +2,6 @@ import { cardSchema } from '@bindercraft/contracts';
 import type { Card } from '@bindercraft/domain';
 
 import type { CardRepository } from '../types/repository';
-import { sampleCards } from './sampleCards';
 
 const STORAGE_KEY = 'bindercraft:cards';
 
@@ -16,7 +15,7 @@ export const createLocalCardRepository = (getStorage: () => Storage): CardReposi
     getStorage().setItem(STORAGE_KEY, JSON.stringify(cards));
 
   return {
-    list: async () => [...readStored().toReversed(), ...sampleCards],
+    list: async () => readStored().toReversed(),
     save: async (card) => {
       const saved = cardSchema.parse(card);
       const others = readStored().filter(({ id }) => id !== saved.id);

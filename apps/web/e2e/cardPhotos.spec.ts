@@ -62,13 +62,13 @@ test('adds, crops, places, edits and deletes a card photo', async ({ page }) => 
 
   await page.reload();
   await expect.poll(async () => isGreen(await readCorner(page))).toBe(true);
-  await button(page, 'Edit: Snapshot').click();
+  await button(page, 'Edit card: Snapshot').click();
   await expect(page.getByRole('slider', { name: 'Zoom' })).toHaveValue('180');
   await page.getByRole('slider', { name: 'Zoom' }).fill('100');
   await button(page, 'Save').click();
   await expect.poll(async () => isGreen(await readCorner(page))).toBe(false);
 
-  await button(page, 'Edit: Snapshot').click();
+  await button(page, 'Edit card: Snapshot').click();
   await button(page, 'Delete card').click();
   await button(page, 'Delete').click();
   await expect(page.getByRole('alert').filter({ hasText: 'in a binder' })).toBeVisible();
@@ -76,10 +76,10 @@ test('adds, crops, places, edits and deletes a card photo', async ({ page }) => 
 
   await button(page, 'Pocket 1, Snapshot').click();
   await button(page, 'Remove card').click();
-  await button(page, 'Edit: Snapshot').click();
+  await button(page, 'Edit card: Snapshot').click();
   await button(page, 'Delete card').click();
   await button(page, 'Delete').click();
-  await expect(button(page, 'Edit: Snapshot')).toHaveCount(0);
+  await expect(button(page, 'Edit card: Snapshot')).toHaveCount(0);
 
   await button(page, 'Undo').click();
   await expect(button(page, 'Pocket 1, Snapshot')).toBeVisible();

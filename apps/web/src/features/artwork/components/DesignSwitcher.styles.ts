@@ -31,9 +31,17 @@ export const DesignButton = styled.button`
   }
 `;
 
-export const DesignThumbnail = styled.img`
+export const ThumbnailFrame = styled.span`
+  position: relative;
   width: ${({ theme }) => theme.sizes.thumbnail};
   height: ${({ theme }) => theme.sizes.thumbnail};
+  overflow: hidden;
   border-radius: ${({ theme }) => theme.radius.sm};
+`;
+
+export const ThumbnailImage = styled.img`
+  position: relative;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 `;

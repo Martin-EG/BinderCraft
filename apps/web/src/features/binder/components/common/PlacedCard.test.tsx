@@ -6,13 +6,15 @@ import { PlacedCard } from './PlacedCard';
 
 it('shows the stored card or a missing card', async () => {
   localStorage.clear();
-  renderFeature(
+  const { container } = renderFeature(
     <>
       <PlacedCard cardId="sample-1" />
       <PlacedCard cardId="missing" />
     </>,
   );
 
-  expect(await screen.findByText('Mossfang')).toBeVisible();
-  expect(screen.getByText('Unknown card')).toBeVisible();
+  expect(screen.getByText('Mossfang')).toBeVisible();
+  expect(container.querySelector('[data-skeleton]')).toBeVisible();
+  expect(await screen.findByText('Unknown card')).toBeVisible();
+  expect(container.querySelector('[data-skeleton]')).toBeNull();
 });

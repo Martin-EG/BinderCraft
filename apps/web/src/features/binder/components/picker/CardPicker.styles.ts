@@ -26,7 +26,16 @@ export const SourceNote = styled.p`
 `;
 
 export const CardRow = styled.li`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xxs};
-  align-items: center;
+  position: relative;
+
+  > button:first-child {
+    padding-right: ${({ theme }) => theme.sizes.thumbnail};
+  }
+
+  > button:last-child {
+    position: absolute;
+    top: 50%;
+    right: ${({ theme }) => theme.spacing.xs};
+    transform: translateY(-50%);
+  }
 `;

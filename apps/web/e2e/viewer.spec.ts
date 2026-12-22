@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { addCard } from './support/addCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -11,6 +12,8 @@ const createBinder = async (page: Page) => {
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Spatial');
   await page.getByRole('radio', { name: /Compact 4/ }).check();
   await button(page, 'Create binder').click();
+  await addCard(page, 'Tidewhisk');
+  await addCard(page, 'Mossfang');
   await button(page, /^Mossfang/).click();
   await button(page, 'Pocket 1, empty').click();
 };

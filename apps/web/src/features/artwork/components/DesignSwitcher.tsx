@@ -4,7 +4,8 @@ import { Button } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import type { FaceArtwork } from '../types/design';
-import { DesignButton, DesignList, DesignThumbnail } from './DesignSwitcher.styles';
+import { DesignButton, DesignList } from './DesignSwitcher.styles';
+import { DesignThumbnail } from './DesignThumbnail';
 import { Panel, PanelNote, PanelTitle } from './Panel.styles';
 
 interface DesignSwitcherProps {
@@ -40,7 +41,7 @@ export const DesignSwitcher = ({
           onClick={isCurrent ? undefined : () => onOpen(design.id)}
           type="button"
         >
-          <DesignThumbnail alt="" src={previewUrl} />
+          <DesignThumbnail url={previewUrl} />
           {messages.artwork.designNumber(index + 1)}
         </DesignButton>
       </li>

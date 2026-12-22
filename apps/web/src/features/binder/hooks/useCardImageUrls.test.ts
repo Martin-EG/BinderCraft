@@ -13,15 +13,24 @@ describe('useCardImageUrls', () => {
   it('prefers the owner photo', async () => {
     const card = { ...pickedCard, photo: photoCard.photo };
     await cardRepository.save(card);
-    const { result } = renderFeatureHook(() => useCardImageUrls(card));
-    expect(result.current?.small).toContain('assets.tcgdex.net');
+    const loadingStates: boolean[] = [];
+    const { result } = renderFeatureHook(() => {
+      const images = useCardImageUrls(card);
+      loadingStates.push(images.isLoading);
+      return images;
+    });
+    expect(result.current.urls?.small).toContain('assets.tcgdex.net');
 
-    await waitFor(() => expect(result.current?.small).toBe('https://files/photo-asset'));
+    await waitFor(() =>
+      expect(result.current.urls?.small).toBe('https://files/photo-asset'),
+    );
+    expect(loadingStates).toContain(true);
+    expect(result.current.isLoading).toBe(false);
   });
 
   it('has no image for other cards', () => {
     const { result } = renderFeatureHook(() => useCardImageUrls(null));
 
-    expect(result.current).toBeNull();
+    expect(result.current).toEqual({ isLoading: false, urls: null });
   });
 });

@@ -8,5 +8,6 @@ export * from './FileField';
 export * from './Icon';
 export * from './RangeField';
 export * from './SelectField';
+export * from './Skeleton';
 export * from './TextAreaField';
 export * from './TextField';

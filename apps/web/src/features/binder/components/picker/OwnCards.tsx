@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
-import { Button, TextField } from '@bindercraft/shared/ui';
+import { Button, Icon, TextField } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { filterCards } from '../../data/filterCards';
-import { isSampleCard } from '../../data/isSampleCard';
 import { useCards } from '../../hooks/useCards';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { Notice } from '../common/Page.styles';
@@ -14,7 +13,7 @@ import { CardList, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
 
 export const OwnCards = () => {
-  const { data: cards, isError } = useCards();
+  const { data: cards, isError, isPending } = useCards();
   const { clear, select, selectedCardId } = usePlacementSelection();
   const [query, setQuery] = useState('');
   const [openedCard, setOpenedCard] = useState<Card | 'new' | null>(null);
@@ -24,9 +23,9 @@ export const OwnCards = () => {
   const errorNotice = isError ? (
     <Notice role="alert">{messages.cards.error}</Notice>
   ) : null;
-  const emptyNotice = hasNoResults ? (
-    <p role="status">{messages.cards.noResults}</p>
-  ) : null;
+  const emptyMessage = cards?.length ? messages.cards.noResults : messages.cards.none;
+  const emptyNotice = hasNoResults ? <p role="status">{emptyMessage}</p> : null;
+  const loadingNotice = isPending ? <p role="status">{messages.common.loading}</p> : null;
   const cardDialog = openedCard ? (
     <CardDialog
       card={openedCard === 'new' ? null : openedCard}
@@ -44,21 +43,12 @@ export const OwnCards = () => {
         value={query}
       />
       {errorNotice}
+      {loadingNotice}
       {emptyNotice}
       <CardList>
         {visibleCards.map((card) => {
           const isSelected = card.id === selectedCardId;
           const pick = () => select({ kind: 'card', cardId: card.id });
-          const editButton = isSampleCard(card.id) ? null : (
-            <Button
-              aria-label={messages.cards.edit(card.name)}
-              onClick={() => setOpenedCard(card)}
-              size="compact"
-              variant="quiet"
-            >
-              {messages.cards.editShort}
-            </Button>
-          );
           return (
             <CardRow key={card.id}>
               <CardPickerItem
@@ -68,7 +58,14 @@ export const OwnCards = () => {
                 onDragStart={pick}
                 onToggle={isSelected ? clear : pick}
               />
-              {editButton}
+              <Button
+                aria-label={messages.cards.edit(card.name)}
+                onClick={() => setOpenedCard(card)}
+                size="compact"
+                variant="quiet"
+              >
+                <Icon name="pencil" />
+              </Button>
             </CardRow>
           );
         })}

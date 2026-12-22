@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { Card } from '@bindercraft/domain';
+import { Skeleton } from '@bindercraft/shared/ui';
 
 import { useCardImageUrls } from '../../hooks/useCardImageUrls';
 import { useImageStatus } from '../../hooks/useImageStatus';
@@ -13,7 +14,8 @@ interface CardImageProps {
 }
 
 export const CardImage = ({ card, fallback = null, size }: CardImageProps) => {
-  const url = useCardImageUrls(card)?.[size] ?? null;
+  const { isLoading, urls } = useCardImageUrls(card);
+  const url = isLoading ? null : (urls?.[size] ?? null);
   const { onError, onLoad, status } = useImageStatus(url);
   const image =
     url && status !== 'failed' ? (
@@ -29,9 +31,12 @@ export const CardImage = ({ card, fallback = null, size }: CardImageProps) => {
       />
     ) : null;
 
+  const isWaiting = isLoading || (url !== null && status === 'loading');
+  const missing = status === 'loaded' ? null : fallback;
+
   return (
     <>
-      {status === 'loaded' ? null : fallback}
+      {isWaiting ? <Skeleton /> : missing}
       {image}
     </>
   );

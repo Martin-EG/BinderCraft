@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { addCard } from './support/addCard';
 import { test } from './support/test';
 
 const createBinder = async (page: Page) => {
@@ -11,6 +12,8 @@ const createBinder = async (page: Page) => {
   await page.getByRole('radio', { name: /Compact 4/ }).check();
   await page.getByRole('button', { name: 'Create binder' }).click();
   await expect(page.getByRole('heading', { name: 'Favorites' })).toBeVisible();
+  await addCard(page, 'Tidewhisk');
+  await addCard(page, 'Mossfang');
 };
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });

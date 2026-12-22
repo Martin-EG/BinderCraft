@@ -10,7 +10,8 @@ describe('useCardName', () => {
   it('resolves names and labels missing cards', async () => {
     const { result } = renderFeatureHook(() => useCardName());
 
-    await waitFor(() => expect(result.current('sample-1')).toBe('Mossfang'));
-    expect(result.current('missing')).toBe('Unknown card');
+    expect(result.current('sample-1')).toBe('Mossfang');
+    expect(result.current('missing')).toBe('Loading…');
+    await waitFor(() => expect(result.current('missing')).toBe('Unknown card'));
   });
 });

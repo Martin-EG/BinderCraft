@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { createLocalCardRepository } from './createLocalCardRepository';
-import { sampleCards } from './sampleCards';
 
 const card = { id: 'mine', name: ' Mine ', setName: '', collectorNumber: '' };
 
@@ -10,8 +9,8 @@ beforeEach(() => localStorage.clear());
 const cardRepository = createLocalCardRepository(() => localStorage);
 
 describe('createLocalCardRepository', () => {
-  it('starts with sample cards', async () => {
-    expect(await cardRepository.list()).toEqual(sampleCards);
+  it('starts empty', async () => {
+    expect(await cardRepository.list()).toEqual([]);
   });
 
   it('lists the newest added cards first', async () => {
@@ -28,7 +27,7 @@ describe('createLocalCardRepository', () => {
     await cardRepository.save(card);
     await cardRepository.save(card);
 
-    expect(await cardRepository.list()).toHaveLength(sampleCards.length + 1);
+    expect(await cardRepository.list()).toHaveLength(1);
   });
 
   it('changes and removes a card', async () => {
@@ -38,7 +37,7 @@ describe('createLocalCardRepository', () => {
     expect((await cardRepository.list())[1]).toMatchObject({ name: 'Changed' });
 
     await cardRepository.remove('mine');
-    expect((await cardRepository.list())[1]).toEqual(sampleCards[0]);
+    expect(await cardRepository.list()).toMatchObject([{ id: 'other' }]);
   });
 
   it('rejects invalid cards and keeps damaged storage intact', async () => {

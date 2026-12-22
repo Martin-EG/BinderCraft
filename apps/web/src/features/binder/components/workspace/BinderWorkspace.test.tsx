@@ -7,6 +7,7 @@ import { getAxeViolations } from '@bindercraft/shared/testing';
 
 import { binderRepository } from '../../data/binderRepository';
 import { renderFeature } from '../../testing/renderFeature';
+import { saveSampleCards } from '../../testing/saveSampleCards';
 import { BinderWorkspace } from './BinderWorkspace';
 
 const click = (name: string | RegExp) =>
@@ -14,6 +15,7 @@ const click = (name: string | RegExp) =>
 
 beforeEach(async () => {
   localStorage.clear();
+  await saveSampleCards();
   await binderRepository.save({ ...buildBinder(), revision: 0 });
 });
 

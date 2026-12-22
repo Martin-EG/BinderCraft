@@ -3,7 +3,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { CardInUseError } from '../data/CardInUseError';
 import { cardRepository } from '../data/cardRepository';
-import { sampleCards } from '../data/sampleCards';
 import { photoCard } from '../testing/photoCard';
 import { renderFeatureHook } from '../testing/renderFeature';
 import { useCards } from './useCards';
@@ -28,5 +27,5 @@ it('tells a used card from other failures and then deletes it', async () => {
   await waitFor(() => expect(result.current.hasError).toBe(true));
 
   act(() => result.current.deleteCard(photoCard));
-  await waitFor(() => expect(result.current.cards.data).toEqual(sampleCards));
+  await waitFor(() => expect(result.current.cards.data).toEqual([]));
 });

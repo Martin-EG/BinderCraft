@@ -59,10 +59,17 @@ describe('PageFaceView', () => {
   it('shows saved artwork beneath cards', async () => {
     await designRepository.save({ ...testDesign, revision: 0 });
     renderFace();
+    const page = screen.getByRole('group');
+    expect(page).toHaveAttribute('aria-busy', 'true');
+    expect(page.querySelectorAll('[data-skeleton]')).toHaveLength(3);
 
     expect(
       await screen.findByRole('button', { name: 'Pocket 1, artwork' }),
     ).toBeVisible();
+    expect(page).toHaveAttribute('aria-busy', 'false');
+    expect(screen.getByRole('button', { name: 'Pocket 3, empty' })).toHaveTextContent(
+      '3',
+    );
     expect(
       await screen.findByRole('button', { name: 'Pocket 2, Mossfang' }),
     ).toBeVisible();

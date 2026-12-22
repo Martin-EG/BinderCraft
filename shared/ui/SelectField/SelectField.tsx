@@ -1,6 +1,7 @@
 import { useId } from 'react';
 
-import { Field, Label, Select } from './SelectField.styles';
+import { Icon } from '../Icon';
+import { Field, Label, Select, SelectBox } from './SelectField.styles';
 import type { SelectFieldProps } from './SelectField.types';
 
 export const SelectField = <Value extends string>({
@@ -20,17 +21,20 @@ export const SelectField = <Value extends string>({
   return (
     <Field>
       <Label htmlFor={selectId}>{label}</Label>
-      <Select
-        disabled={disabled}
-        id={selectId}
-        onChange={(event) => {
-          const selected = options[event.target.selectedIndex];
-          if (selected) onChange(selected.value);
-        }}
-        value={value}
-      >
-        {optionElements}
-      </Select>
+      <SelectBox>
+        <Select
+          disabled={disabled}
+          id={selectId}
+          onChange={(event) => {
+            const selected = options[event.target.selectedIndex];
+            if (selected) onChange(selected.value);
+          }}
+          value={value}
+        >
+          {optionElements}
+        </Select>
+        <Icon name="chevronDown" />
+      </SelectBox>
     </Field>
   );
 };

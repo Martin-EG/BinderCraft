@@ -25,7 +25,7 @@ const EDGE_MATERIALS = [0, 1, 2, 3, 5];
 export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   const colors = useSceneColors();
   const name = useCardName()(cardId);
-  const imageUrls = useCardImageUrls(useCardLookup()(cardId));
+  const { urls: imageUrls } = useCardImageUrls(useCardLookup()(cardId));
   const canvas = useMemo(
     () => drawCard(name, getCardTone(cardId), colors),
     [cardId, colors, name],

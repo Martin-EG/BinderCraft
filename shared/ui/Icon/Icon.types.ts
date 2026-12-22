@@ -1,4 +1,13 @@
-export type IconName = 'eye' | 'eyeOff' | 'image' | 'lock' | 'text' | 'unlock' | 'upload';
+export type IconName =
+  | 'chevronDown'
+  | 'eye'
+  | 'eyeOff'
+  | 'image'
+  | 'lock'
+  | 'pencil'
+  | 'text'
+  | 'unlock'
+  | 'upload';
 export type IconSize = 'regular' | 'large';
 
 export interface IconProps {

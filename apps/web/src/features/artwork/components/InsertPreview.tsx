@@ -1,5 +1,7 @@
 import type { ArtworkFraming, CropWindow, SizeMm } from '@bindercraft/geometry';
 import { getCoverRect, toRelativeRect } from '@bindercraft/geometry';
+import { Skeleton } from '@bindercraft/shared/ui';
+import { useImageStatus } from '@features/binder/hooks/useImageStatus';
 
 import { InsertFrame } from './InsertFrame';
 import { InsertImage } from './InsertPreview.styles';
@@ -24,6 +26,7 @@ export const InsertPreview = ({
   image,
   masterMm,
 }: InsertPreviewProps) => {
+  const { onError, onLoad, status } = useImageStatus(image.url);
   const { originMm, trim } = cropWindow;
   const cover = getCoverRect(image.source, masterMm, framing);
   const imageRect = toRelativeRect(
@@ -33,7 +36,14 @@ export const InsertPreview = ({
 
   return (
     <InsertFrame aperture={aperture} trim={trim}>
-      <InsertImage $rect={imageRect} alt="" src={image.url} />
+      {status === 'loading' ? <Skeleton /> : null}
+      <InsertImage
+        $rect={imageRect}
+        alt=""
+        onError={onError}
+        onLoad={onLoad}
+        src={image.url}
+      />
     </InsertFrame>
   );
 };

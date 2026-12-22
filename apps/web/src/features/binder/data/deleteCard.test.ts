@@ -9,7 +9,6 @@ import { CardInUseError } from './CardInUseError';
 import { cardRepository } from './cardRepository';
 import { deleteCard } from './deleteCard';
 import { usePickedCardStore } from './pickedCardStore';
-import { sampleCards } from './sampleCards';
 import { useWorkspaceStore } from './workspaceStore';
 
 beforeEach(async () => {
@@ -26,7 +25,7 @@ describe('deleteCard', () => {
     useWorkspaceStore.getState().select({ kind: 'card', cardId: photoCard.id });
     await deleteCard(photoCard);
 
-    expect(await cardRepository.list()).toEqual(sampleCards);
+    expect(await cardRepository.list()).toEqual([]);
     expect(remove).toHaveBeenCalledExactlyOnceWith(['photo-asset']);
     expect(useWorkspaceStore.getState().selection).toBeNull();
     expect(usePickedCardStore.getState().cards).toMatchObject([
