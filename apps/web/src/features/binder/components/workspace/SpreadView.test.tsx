@@ -21,4 +21,12 @@ describe('SpreadView', () => {
     expect(screen.getByRole('group', { name: 'Leaf 1 · back' })).toBeVisible();
     expect(screen.getByRole('group', { name: 'Leaf 2 · front' })).toBeVisible();
   });
+
+  it('keeps the flat view when 3D is unavailable', async () => {
+    renderFeature(<SpreadView />);
+    await userEvent.click(screen.getByRole('radio', { name: '3D' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('3D view is not available');
+    expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
+  });
 });

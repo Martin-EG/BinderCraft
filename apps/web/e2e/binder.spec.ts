@@ -93,6 +93,21 @@ test('drags a card into a pocket', async ({ isMobile, page }) => {
   await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
 });
 
+test('drags a card after scrolling', async ({ isMobile, page }) => {
+  test.skip(isMobile, 'Touch devices use select-then-place');
+  await page.setViewportSize({ width: 1280, height: 560 });
+  await createBinder(page);
+  const pocket = button(page, 'Pocket 3, empty');
+  await pocket.scrollIntoViewIfNeeded();
+  await button(page, /^Mossfang/).hover();
+  await page.mouse.down();
+  await pocket.hover();
+  await pocket.hover();
+  await page.mouse.up();
+
+  await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
+});
+
 test('keeps an edit made right before leaving', async ({ page }) => {
   await createBinder(page);
   await placeCard(page, 'Mossfang', 1);

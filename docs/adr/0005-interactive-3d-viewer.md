@@ -1,0 +1,43 @@
+# 0005: Interactive 3D viewer
+
+- Status: accepted
+- Date: 2026-12-22
+
+## Context
+
+Collectors want to browse a binder as a physical object without a second copy of
+its layout.
+
+## Decisions
+
+- React Three Fiber draws the same workspace state as the flat view. The 3D view
+  never owns placements or navigation.
+- The scene uses millimeters. One root scale converts them to world units.
+- Page turns, stacks, hinges and pocket lookup are pure functions in
+  `packages/geometry`. One number, the spread position, drives every leaf.
+- A page bends along an arc of constant length. Cards and artwork use the same
+  mapping, so they bend slightly with the page and cannot slide or intersect it.
+- At most four leaves are drawn in detail. The rest are two solid stacks.
+- Frames are drawn only while something changes.
+- Dragging a page turns it, dragging the background orbits, and a tap uses the
+  existing select-then-place flow. A second finger cancels a turn and zooms.
+  Normal scrolling stays with the page; pinch and buttons zoom.
+- The viewer loads on request. Missing WebGL, a lost context or a scene error
+  returns to the flat view with a notice.
+- The flat view is the keyboard and screen reader alternative. Reduced motion
+  removes turning animations.
+- The viewer lives in `apps/web/src/features/viewer` because it reads workspace
+  and artwork hooks. Extract `packages/renderer` when a second application needs it.
+
+## Measured
+
+Production build, Chrome, Apple M5, 20 turns of a 10-leaf empty Standard 9 binder:
+median frame 16.7 ms, 95th percentile 17.4 ms, one 200 ms frame.
+
+## Known gaps
+
+- Performance and memory on phones are not measured.
+- Firefox and Safari are not tested.
+- Moving a placed card inside 3D uses select-then-place, not dragging.
+- There are no shadows, toploader models or card insertion animation.
+- Cover, ring and leaf thickness are visual estimates.

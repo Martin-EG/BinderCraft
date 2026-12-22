@@ -31,7 +31,8 @@ To run browser tests with an installed Chrome, set `PLAYWRIGHT_CHANNEL=chrome`.
 
 ## Structure
 
-- `apps/web`: Next.js application and account, binder and artwork features.
+- `apps/web`: Next.js application and account, binder, artwork and 3D viewer
+  features.
 - `packages/geometry`: millimeter, pixel, point and crop calculations.
 - `packages/domain`: binder rules, templates and commands.
 - `packages/print`: sheet layout, PDF, PNG metadata, ZIP and manifest.

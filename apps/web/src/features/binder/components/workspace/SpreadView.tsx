@@ -1,30 +1,26 @@
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { ViewSwitch } from '@features/viewer/components/ViewSwitch';
+import { useBinderView } from '@features/viewer/hooks/useBinderView';
 import { messages } from '@i18n/messages';
 
 import { useSpread } from '../../hooks/useSpread';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { Notice } from '../common/Page.styles';
 import { LeafToolbar } from './LeafToolbar';
-import { PageFaceView } from './PageFaceView';
 import { SpreadNavigator } from './SpreadNavigator';
-import { InsideCover, LeafToolbars, OpenBinder, Stage } from './SpreadView.styles';
+import { SpreadPages } from './SpreadPages';
+import { LeafToolbars, Stage } from './SpreadView.styles';
 
 export const SpreadView = () => {
   const { binder } = useWorkspaceBinder();
   const { left, right } = useSpread();
   const { hasError } = useBinderArtwork(binder.id);
+  const { changeView, hasFailed, reportFailure, view } = useBinderView();
   const pages = [
     { ...left, key: 'left' },
     { ...right, key: 'right' },
   ];
 
-  const pageElements = pages.map(({ face, key, leafIndex }) =>
-    face ? (
-      <PageFaceView face={face} key={key} leafNumber={leafIndex + 1} />
-    ) : (
-      <InsideCover key={key}>{messages.workspace.insideCover}</InsideCover>
-    ),
-  );
   const toolbarElements = pages.map(({ face, key, leafIndex }) =>
     face ? (
       <LeafToolbar
@@ -42,10 +38,16 @@ export const SpreadView = () => {
     <Notice role="alert">{messages.artwork.loadError}</Notice>
   ) : null;
 
+  const viewNotice = hasFailed ? (
+    <Notice role="alert">{messages.viewer.unavailable}</Notice>
+  ) : null;
+
   return (
     <Stage aria-label={binder.name}>
       {artworkError}
-      <OpenBinder $color={binder.coverColor}>{pageElements}</OpenBinder>
+      {viewNotice}
+      <SpreadPages onFailure={reportFailure} view={view} />
+      <ViewSwitch onChange={changeView} view={view} />
       <LeafToolbars>{toolbarElements}</LeafToolbars>
       <SpreadNavigator />
     </Stage>

@@ -1,0 +1,25 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { useContextLoss } from '../hooks/useContextLoss';
+import { useSceneControls } from '../hooks/useSceneControls';
+import { renderScene } from '../testing/renderScene';
+import { SceneCamera } from './SceneCamera';
+
+vi.mock('../hooks/useContextLoss', () => ({ useContextLoss: vi.fn() }));
+vi.mock('../hooks/useSceneControls', () => ({ useSceneControls: vi.fn() }));
+
+afterEach(() => vi.clearAllMocks());
+
+describe('SceneCamera', () => {
+  it('connects camera controls and failure reporting', async () => {
+    const controls = { current: null };
+    const onFailure = vi.fn();
+    const content = { width: 4, height: 2 };
+    await renderScene(
+      <SceneCamera content={content} controls={controls} onFailure={onFailure} />,
+    );
+
+    expect(useSceneControls).toHaveBeenCalledWith(controls, content);
+    expect(useContextLoss).toHaveBeenCalledWith(onFailure);
+  });
+});

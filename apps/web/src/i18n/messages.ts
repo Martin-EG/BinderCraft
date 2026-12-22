@@ -133,6 +133,21 @@ export const messages = {
       `${first} and ${second} will trade pockets.`,
     swap: 'Swap',
   },
+  viewer: {
+    view: 'View',
+    flat: 'Flat',
+    spatial: '3D',
+    canvas: (binder: string) =>
+      `3D view of ${binder}. Choose the flat view to arrange cards with a keyboard or screen reader.`,
+    hint: 'Drag a page to turn it. Drag the background to look around.',
+    open: 'Open binder',
+    close: 'Close binder',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    reset: 'Reset view',
+    unavailable:
+      'The 3D view is not available on this device right now. You can keep working in the flat view.',
+  },
   artwork: {
     open: 'Design art',
     title: 'Art across pockets',
