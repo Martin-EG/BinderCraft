@@ -1,0 +1,100 @@
+import { useState } from 'react';
+
+import type { Binder } from '@bindercraft/domain';
+import { getTemplate } from '@bindercraft/domain';
+import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
+import { messages } from '@i18n/messages';
+
+import { countPlacements } from '../../data/countPlacements';
+import { TemplatePreview } from '../common/TemplatePreview';
+import { Cover, Tile, TileActions, TileName, TileSummary } from './BinderTile.styles';
+import { RenameBinderDialog } from './RenameBinderDialog';
+
+interface BinderTileProps {
+  readonly binder: Binder;
+  readonly onDelete: () => void;
+  readonly onDuplicate: () => void;
+  readonly onRename: (name: string) => void;
+}
+
+export const BinderTile = ({
+  binder,
+  onDelete,
+  onDuplicate,
+  onRename,
+}: BinderTileProps) => {
+  const [openDialog, setOpenDialog] = useState<'rename' | 'delete' | null>(null);
+  const template = getTemplate(binder.templateKey, binder.templateVersion);
+  const closeDialog = () => setOpenDialog(null);
+
+  const actions = [
+    { label: messages.library.rename, run: () => setOpenDialog('rename') },
+    { label: messages.library.duplicate, run: onDuplicate },
+    { label: messages.common.delete, run: () => setOpenDialog('delete') },
+  ];
+
+  const renameDialog =
+    openDialog === 'rename' ? (
+      <RenameBinderDialog
+        currentName={binder.name}
+        onCancel={closeDialog}
+        onRename={(name) => {
+          closeDialog();
+          onRename(name);
+        }}
+      />
+    ) : null;
+
+  const deleteDialog =
+    openDialog === 'delete' ? (
+      <ConfirmDialog
+        cancelLabel={messages.common.cancel}
+        confirmLabel={messages.common.delete}
+        confirmVariant="danger"
+        description={messages.library.deleteDescription}
+        onCancel={closeDialog}
+        onConfirm={() => {
+          closeDialog();
+          onDelete();
+        }}
+        title={messages.library.deleteTitle(binder.name)}
+      />
+    ) : null;
+
+  return (
+    <Tile>
+      <Cover
+        $color={binder.coverColor}
+        aria-label={messages.library.open(binder.name)}
+        href={`/binders/${binder.id}`}
+      >
+        <TemplatePreview geometry={template.geometry} />
+      </Cover>
+      <div>
+        <TileName>{binder.name}</TileName>
+        <TileSummary>
+          {messages.library.summary(
+            template.name,
+            binder.leaves.length,
+            countPlacements(binder),
+          )}
+        </TileSummary>
+      </div>
+      <TileActions>
+        {actions.map(({ label, run }) => (
+          <Button
+            aria-label={`${label}: ${binder.name}`}
+            key={label}
+            onClick={run}
+            size="compact"
+            variant="quiet"
+          >
+            {label}
+          </Button>
+        ))}
+      </TileActions>
+      {renameDialog}
+      {deleteDialog}
+    </Tile>
+  );
+};

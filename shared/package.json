@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./design": "./design/index.ts",
+    "./design/colorModeScript": "./design/colorMode/colorModeScript.ts",
     "./ui": "./ui/index.ts",
     "./testing": "./testing/index.ts"
   },

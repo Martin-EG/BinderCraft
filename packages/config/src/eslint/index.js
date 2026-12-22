@@ -14,6 +14,7 @@ const bindercraft = {
 };
 
 const UNTESTED_BY_DESIGN = [
+  '**/i18n/**',
   '**/types/**',
   '**/testing/**',
   '**/tokens/**',

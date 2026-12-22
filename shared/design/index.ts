@@ -1,4 +1,3 @@
-export { colorModeScript } from './colorMode/colorModeScript';
 export { useColorMode } from './colorMode/useColorMode';
 export { DesignProvider } from './DesignProvider';
 export { theme } from './theme';

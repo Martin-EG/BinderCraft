@@ -1,0 +1,21 @@
+import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildBinder } from '@bindercraft/domain/testing';
+
+import { useWorkspaceStore } from '../data/workspaceStore';
+import { useSaveStatus } from './useSaveStatus';
+
+beforeEach(() => localStorage.clear());
+
+describe('useSaveStatus', () => {
+  it('retries a failed save', async () => {
+    useWorkspaceStore.getState().open({ ...buildBinder(), revision: 0 });
+    useWorkspaceStore.setState({ saveStatus: 'error' });
+    const { result } = renderHook(() => useSaveStatus());
+    expect(result.current.status).toBe('error');
+
+    await act(() => result.current.retry());
+    expect(result.current.status).toBe('saved');
+  });
+});

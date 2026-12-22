@@ -1,0 +1,43 @@
+import { act, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildBinder } from '@bindercraft/domain/testing';
+
+import { useWorkspaceStore } from '../../data/workspaceStore';
+import { renderFeature } from '../../testing/renderFeature';
+import { SelectionBar } from './SelectionBar';
+
+beforeEach(() => {
+  localStorage.clear();
+  useWorkspaceStore.getState().open(buildBinder([{ front: [[0, 0, 'sample-1']] }]));
+});
+
+describe('SelectionBar', () => {
+  it('announces a picked card and cancels it', async () => {
+    renderFeature(<SelectionBar />);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+    act(() => useWorkspaceStore.getState().select({ kind: 'card', cardId: 'sample-2' }));
+    expect(await screen.findByText('Tidewhisk selected. Choose a pocket.')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Remove card' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('removes a placed card', async () => {
+    renderFeature(<SelectionBar />);
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Remove card' }));
+
+    expect(
+      useWorkspaceStore.getState().session?.history.present.leaves[0]?.front.placements,
+    ).toEqual([]);
+  });
+});

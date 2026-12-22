@@ -1,0 +1,48 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { renderWithDesign } from '@bindercraft/shared/testing';
+
+import { Pocket } from './Pocket';
+
+const renderPocket = (overrides: Partial<ComponentProps<typeof Pocket>> = {}) => {
+  const onActivate = vi.fn();
+  renderWithDesign(
+    <Pocket
+      card={null}
+      isSelected={false}
+      number={3}
+      onActivate={onActivate}
+      onDragEnd={vi.fn()}
+      onDragStart={vi.fn()}
+      rect={{ left: 0, top: 0, width: 0.3, height: 0.3 }}
+      {...overrides}
+    />,
+  );
+  return { onActivate, pocket: screen.getByRole('button') };
+};
+
+describe('Pocket', () => {
+  it('activates from the keyboard', async () => {
+    const { onActivate, pocket } = renderPocket();
+    expect(pocket).toHaveAccessibleName('Pocket 3, empty');
+
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+
+    expect(onActivate).toHaveBeenCalledOnce();
+  });
+
+  it('exposes content, selection and drag support', () => {
+    const { pocket } = renderPocket({
+      card: { id: 'sample-1', name: 'Mossfang' },
+      isSelected: true,
+    });
+
+    expect(pocket).toHaveAccessibleName('Pocket 3, Mossfang');
+    expect(pocket).toHaveAttribute('aria-pressed', 'true');
+    expect(pocket).toHaveAttribute('draggable', 'true');
+  });
+});

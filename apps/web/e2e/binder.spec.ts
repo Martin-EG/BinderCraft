@@ -1,0 +1,92 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+
+const createBinder = async (page: Page) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Create binder' }).click();
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Favorites');
+  await page.getByRole('radio', { name: /Compact 4/ }).check();
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await expect(page.getByRole('heading', { name: 'Favorites' })).toBeVisible();
+};
+
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
+
+const placeCard = async (page: Page, card: string, pocket: number) => {
+  await button(page, new RegExp(`^${card}`)).click();
+  await button(page, `Pocket ${pocket}, empty`).click();
+  await expect(button(page, `Pocket ${pocket}, ${card}`)).toBeVisible();
+};
+
+const expectAccessible = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(({ id, nodes }) => ({ id, html: nodes[0]?.html }))).toEqual([]);
+};
+
+test('arranges a binder and restores it after reload', async ({ page }) => {
+  await createBinder(page);
+  await placeCard(page, 'Mossfang', 1);
+  await placeCard(page, 'Tidewhisk', 2);
+
+  await button(page, 'Pocket 1, Mossfang').click();
+  await button(page, 'Pocket 2, Tidewhisk').click();
+  await button(page, 'Swap').click();
+  await expect(button(page, 'Pocket 1, Tidewhisk')).toBeVisible();
+
+  await button(page, 'Pocket 1, Tidewhisk').click();
+  await button(page, 'Remove card').click();
+  await expect(button(page, 'Pocket 1, empty')).toBeVisible();
+
+  await page.reload();
+  await expect(button(page, 'Pocket 2, Mossfang')).toBeVisible();
+  await expect(button(page, 'Pocket 1, empty')).toBeVisible();
+});
+
+test('turns pages without mixing front and back faces', async ({ page }) => {
+  await createBinder(page);
+  await placeCard(page, 'Mossfang', 1);
+  await button(page, 'Next').click();
+
+  await expect(page.getByRole('group', { name: 'Leaf 1 · back' })).toBeVisible();
+  await expect(button(page, 'Pocket 1, Mossfang')).toHaveCount(0);
+
+  await button(page, 'Previous').click();
+  await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();
+});
+
+test('detects edits from another tab', async ({ context, page }) => {
+  await createBinder(page);
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await placeCard(otherTab, 'Mossfang', 1);
+
+  await placeCard(page, 'Tidewhisk', 2);
+  await expect(page.getByText('Changed in another tab')).toBeVisible();
+  await button(page, 'Load latest version').click();
+
+  await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();
+  await expect(button(page, 'Pocket 2, empty')).toBeVisible();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`has accessible core screens in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/binders/new');
+    await expectAccessible(page);
+    await createBinder(page);
+    await placeCard(page, 'Mossfang', 1);
+    await expectAccessible(page);
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Open Favorites' })).toBeVisible();
+    await expectAccessible(page);
+  });
+}
+
+test('drags a card into a pocket', async ({ isMobile, page }) => {
+  test.skip(isMobile, 'Touch devices use select-then-place');
+  await createBinder(page);
+  await button(page, /^Mossfang/).dragTo(button(page, 'Pocket 3, empty'));
+
+  await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
+});

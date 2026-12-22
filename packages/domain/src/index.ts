@@ -7,6 +7,7 @@ export { hasLeafContent } from './binder/hasLeafContent';
 export { normalizeBinderName } from './binder/normalizeBinderName';
 export { applyBinderCommand } from './commands/applyBinderCommand';
 export { DomainError } from './errors/DomainError';
+export { getFaceGeometry } from './pockets/getFaceGeometry';
 export { getPocketNumber } from './pockets/getPocketNumber';
 export { isSameAddress } from './pockets/isSameAddress';
 export { listPocketPositions } from './pockets/listPocketPositions';

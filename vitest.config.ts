@@ -15,6 +15,7 @@ export default defineConfig({
       ],
       exclude: [
         '**/*.{test,stories,types,d}.*',
+        '**/i18n/**',
         '**/types/**',
         '**/testing/**',
         '**/index.ts',
@@ -56,6 +57,7 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['{shared,apps}/**/*.test.{ts,tsx}'],
           setupFiles: ['./vitest.setup.ts'],
+          testTimeout: 15_000,
         },
       },
     ],

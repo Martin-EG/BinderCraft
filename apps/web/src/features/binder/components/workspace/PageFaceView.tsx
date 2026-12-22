@@ -1,0 +1,62 @@
+import type { PageFace } from '@bindercraft/domain';
+import {
+  getFaceGeometry,
+  getPocketNumber,
+  isSameAddress,
+  listPocketPositions,
+} from '@bindercraft/domain';
+import type { PocketPosition } from '@bindercraft/geometry';
+import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
+import { messages } from '@i18n/messages';
+
+import { useCardName } from '../../hooks/useCardName';
+import { usePlacementSelection } from '../../hooks/usePlacementSelection';
+import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
+import { FaceSurface } from './PageFaceView.styles';
+import { Pocket } from './Pocket';
+
+interface PageFaceViewProps {
+  readonly face: PageFace;
+  readonly leafNumber: number;
+}
+
+export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
+  const { template } = useWorkspaceBinder();
+  const geometry = getFaceGeometry(template.geometry, face.side);
+  const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
+  const getCardName = useCardName();
+  const faceSize = getFaceSize(geometry);
+
+  const renderPocket = (position: PocketPosition) => {
+    const address = { faceId: face.id, position };
+    const placement = face.placements.find((candidate) =>
+      isSameAddress(address, { faceId: face.id, position: candidate.position }),
+    );
+    const card = placement
+      ? { id: placement.cardId, name: getCardName(placement.cardId) }
+      : null;
+
+    return (
+      <Pocket
+        card={card}
+        isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
+        key={`${position.row}-${position.column}`}
+        number={getPocketNumber(geometry, position)}
+        onActivate={() => activatePocket(address)}
+        onDragEnd={clear}
+        onDragStart={() => select({ kind: 'pocket', address })}
+        rect={toRelativeRect(getPocketRect(geometry, position), faceSize)}
+      />
+    );
+  };
+
+  return (
+    <FaceSurface
+      $size={faceSize}
+      aria-label={messages.workspace.face(leafNumber, face.side)}
+      role="group"
+    >
+      {listPocketPositions(geometry).map(renderPocket)}
+    </FaceSurface>
+  );
+};

@@ -1,0 +1,21 @@
+import styled from 'styled-components';
+
+export const Picker = styled.aside`
+  display: grid;
+  gap: ${({ theme }) => theme.spacing.md};
+  min-width: 0;
+`;
+
+export const PickerTitle = styled.h2`
+  font-size: ${({ theme }) => theme.typography.size.subtitle};
+`;
+
+export const CardList = styled.ul`
+  display: grid;
+  gap: ${({ theme }) => theme.spacing.xxs};
+  max-height: ${({ theme }) => theme.sizes.cardList};
+  margin: 0;
+  padding: ${({ theme }) => theme.spacing.xxs};
+  overflow-y: auto;
+  list-style: none;
+`;

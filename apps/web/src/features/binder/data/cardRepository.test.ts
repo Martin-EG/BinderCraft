@@ -1,0 +1,32 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { cardRepository } from './cardRepository';
+import { sampleCards } from './sampleCards';
+
+const card = { id: 'mine', name: ' Mine ', setName: '', collectorNumber: '' };
+
+beforeEach(() => localStorage.clear());
+
+describe('cardRepository', () => {
+  it('starts with sample cards', async () => {
+    expect(await cardRepository.list()).toEqual(sampleCards);
+  });
+
+  it('lists the newest added cards first', async () => {
+    await cardRepository.save(card);
+    await cardRepository.save({ ...card, id: 'newest', name: 'Newest' });
+
+    expect((await cardRepository.list()).slice(0, 2).map(({ name }) => name)).toEqual([
+      'Newest',
+      'Mine',
+    ]);
+  });
+
+  it('rejects invalid cards and keeps damaged storage intact', async () => {
+    await expect(cardRepository.save({ ...card, name: ' ' })).rejects.toThrow();
+
+    localStorage.setItem('bindercraft:cards', '{}');
+    await expect(cardRepository.save(card)).rejects.toThrow('invalid');
+    expect(localStorage.getItem('bindercraft:cards')).toBe('{}');
+  });
+});

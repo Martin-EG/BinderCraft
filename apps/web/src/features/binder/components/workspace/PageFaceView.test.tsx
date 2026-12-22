@@ -1,0 +1,56 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildBinder } from '@bindercraft/domain/testing';
+
+import { useWorkspaceStore } from '../../data/workspaceStore';
+import { renderFeature } from '../../testing/renderFeature';
+import { PageFaceView } from './PageFaceView';
+
+const binder = buildBinder([{ front: [[0, 1, 'sample-1']] }]);
+const face = binder.leaves[0]?.front ?? null;
+
+const renderFace = () => {
+  if (!face) throw new Error('Expected a face');
+  return renderFeature(<PageFaceView face={face} leafNumber={1} />);
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  useWorkspaceStore.getState().open(binder);
+});
+
+describe('PageFaceView', () => {
+  it('numbers every pocket from left to right', async () => {
+    renderFace();
+    await screen.findByRole('button', { name: 'Pocket 2, Mossfang' });
+
+    expect(
+      screen.getAllByRole('button').map((pocket) => pocket.getAttribute('aria-label')),
+    ).toEqual([
+      'Pocket 1, empty',
+      'Pocket 2, Mossfang',
+      'Pocket 3, empty',
+      'Pocket 4, empty',
+    ]);
+  });
+
+  it('moves a card with drag and drop', async () => {
+    renderFace();
+    const source = await screen.findByRole('button', { name: 'Pocket 2, Mossfang' });
+    const dataTransfer = { setData: () => undefined };
+
+    fireEvent.dragStart(source, { dataTransfer });
+    fireEvent.drop(screen.getByRole('button', { name: 'Pocket 3, empty' }), {
+      dataTransfer,
+    });
+    fireEvent.dragEnd(source, { dataTransfer });
+
+    const { selection, session } = useWorkspaceStore.getState();
+    expect(session?.history.present.leaves[0]?.front.placements[0]?.position).toEqual({
+      row: 1,
+      column: 0,
+    });
+    expect(selection).toBeNull();
+  });
+});
