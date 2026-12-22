@@ -1,5 +1,6 @@
 export * from './Button';
 export * from './ChoiceGroup';
+export * from './ColorField';
 export * from './ConfirmDialog';
 export * from './Dialog';
 export * from './EmptyState';
@@ -7,4 +8,5 @@ export * from './FileField';
 export * from './Icon';
 export * from './RangeField';
 export * from './SelectField';
+export * from './TextAreaField';
 export * from './TextField';

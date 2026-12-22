@@ -24,7 +24,8 @@ export const copyDesignAssets = async (design: FaceDesign): Promise<FaceDesign> 
     ...design,
     assetId: getNewId(design.assetId),
     layers:
-      design.layers?.map((layer) => ({ ...layer, assetId: getNewId(layer.assetId) })) ??
-      null,
+      design.layers?.map((layer) =>
+        layer.kind === 'image' ? { ...layer, assetId: getNewId(layer.assetId) } : layer,
+      ) ?? null,
   };
 };

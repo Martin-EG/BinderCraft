@@ -25,6 +25,7 @@ const createLayer = (
   settings: Partial<LayerSettings> = {},
 ) => ({
   image: { source },
+  kind: 'image' as const,
   opacity: 100,
   rotation: 0,
   scale: 100,

@@ -1,7 +1,7 @@
 import type { CropPlan } from '@bindercraft/geometry';
 import type { GapMode } from '@bindercraft/print';
 
-import type { MeasuredLayer, RenderedLayer } from './layer';
+import type { MeasuredImage, RenderedLayer } from './layer';
 
 export type PrintScope = 'design' | 'page';
 
@@ -12,7 +12,7 @@ export interface OpenedLayers {
 
 export interface PrintDesign {
   readonly gapMode: GapMode;
-  readonly layers: readonly MeasuredLayer[];
+  readonly images: readonly MeasuredImage[];
   readonly openLayers: () => Promise<OpenedLayers>;
   readonly plan: CropPlan;
 }

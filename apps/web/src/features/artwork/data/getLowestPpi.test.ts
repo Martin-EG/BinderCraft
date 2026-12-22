@@ -10,11 +10,12 @@ describe('getLowestPpi', () => {
 
     const zoomed = {
       ...sharp,
-      layers: sharp.layers.flatMap((layer) => [layer, { ...layer, scale: 200 }]),
+      images: sharp.images.flatMap((image) => [image, { ...image, scale: 200 }]),
     };
 
     expect(getLowestPpi([sharp])).toBe(300);
     expect(getLowestPpi([zoomed])).toBe(150);
     expect(getLowestPpi([sharp, soft])).toBe(150);
+    expect(getLowestPpi([{ ...sharp, images: [] }])).toBe(Infinity);
   });
 });

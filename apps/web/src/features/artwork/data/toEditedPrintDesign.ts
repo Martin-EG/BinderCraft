@@ -3,6 +3,7 @@ import type { GapMode } from '@bindercraft/print';
 
 import type { EditedLayer } from '../types/layer';
 import type { PrintDesign } from '../types/print';
+import { listImageLayers } from './listImageLayers';
 
 interface EditedDesign {
   readonly gapMode: GapMode;
@@ -20,7 +21,7 @@ export const toEditedPrintDesign = ({
 
   return {
     gapMode,
-    layers: visible.map((layer) => ({
+    images: listImageLayers(visible).map((layer) => ({
       ...layer,
       height: layer.image.source.height,
       width: layer.image.source.width,

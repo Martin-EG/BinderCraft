@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
+import { createFillLayer } from '../testing/createFillLayer';
 import { createTestImage } from '../testing/createTestImage';
 import { testDesign } from '../testing/designFixture';
 import { isDesignChanged } from './isDesignChanged';
@@ -22,6 +23,7 @@ describe('isDesignChanged', () => {
   it.each([
     ['settings', [{ ...layer, rotation: 5 }, top]],
     ['images', [{ ...layer, image: createTestImage() }, top]],
+    ['kinds', [createFillLayer({ id: 'layer' }), top]],
     ['order', [top, layer]],
     ['additions', [...layers, createEditedLayer({ id: 'new' })]],
     ['removals', [layer]],

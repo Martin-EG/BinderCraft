@@ -2,10 +2,12 @@ import type { SizeMm } from '@bindercraft/geometry';
 import { Button } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
+import { getLayerName } from '../data/getLayerName';
 import type { useLayers } from '../hooks/useLayers';
 import type { EditedLayer } from '../types/layer';
 import { LayerFields } from './LayerFields';
 import { LayerActions, LayerHeading } from './LayerSettingsPanel.styles';
+import { LayerStyleFields } from './LayerStyleFields';
 import { Panel, PanelNote } from './Panel.styles';
 
 interface LayerSettingsPanelProps {
@@ -25,13 +27,14 @@ export const LayerSettingsPanel = ({
   stack,
 }: LayerSettingsPanelProps) => {
   const { id, isLocked } = layer;
-  const title = messages.layers.settings(messages.layers.name(layer.name));
+  const title = messages.layers.settings(getLayerName(layer));
+  const fillAction = {
+    isDisabled: isLocked,
+    label: messages.layers.fill,
+    run: () => stack.change(id, FILL_SETTINGS),
+  };
   const actions = [
-    {
-      isDisabled: isLocked,
-      label: messages.layers.fill,
-      run: () => stack.change(id, FILL_SETTINGS),
-    },
+    ...(layer.kind === 'image' ? [fillAction] : []),
     {
       isDisabled: !stack.canMoveUp,
       label: messages.layers.moveUp,
@@ -55,6 +58,7 @@ export const LayerSettingsPanel = ({
     <Panel aria-label={title}>
       <LayerHeading>{title}</LayerHeading>
       {lockedNote}
+      <LayerStyleFields layer={layer} onChange={(changes) => stack.change(id, changes)} />
       <LayerFields
         artboard={artboard}
         layer={layer}

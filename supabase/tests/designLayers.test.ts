@@ -43,6 +43,28 @@ const buildLayer = (changes: object = {}) => ({
   isLocked: false,
   ...changes,
 });
+const buildText = (changes: object = {}) =>
+  buildLayer({
+    kind: 'text',
+    assetId: undefined,
+    width: undefined,
+    height: undefined,
+    align: 'left',
+    color: '#ff00aa',
+    content: 'Hello\nthere',
+    font: 'figtree',
+    isBold: true,
+    ...changes,
+  });
+const buildFill = (changes: object = {}) =>
+  buildText({
+    kind: 'fill',
+    align: undefined,
+    content: undefined,
+    font: undefined,
+    isBold: undefined,
+    ...changes,
+  });
 const buildDesign = (layers: unknown) => ({
   id: createId(),
   faceId,
@@ -92,6 +114,15 @@ describe('design layers', () => {
     expect(await run('select layers from public.face_designs')).toEqual([{ layers }]);
   });
 
+  it('stores text and colors without an original image', async () => {
+    const layers = [buildFill(), buildText(), buildText({ content: '' })];
+
+    expect(await save(buildDesign(layers))).toBe(1);
+    expect(await run('select layers from public.face_designs')).toEqual([
+      { layers: JSON.parse(JSON.stringify(layers)) },
+    ]);
+  });
+
   it('turns a single image design into layers', async () => {
     const single = { ...buildDesign(null), assetId: imageId };
     await save(single);
@@ -118,6 +149,14 @@ describe('design layers', () => {
     ['an opacity out of range', () => [buildLayer({ opacity: -1 })]],
     ['a position out of range', () => [buildLayer({ x: 10_001 })]],
     ['an image that is too large', () => [buildLayer({ width: 60_000, height: 1001 })]],
+    ['an image without a file', () => [buildLayer({ assetId: undefined })]],
+    ['text without content', () => [buildText({ content: undefined })]],
+    ['long text', () => [buildText({ content: 'a'.repeat(201) })]],
+    ['an unknown font', () => [buildText({ font: 'other' })]],
+    ['an unknown alignment', () => [buildText({ align: 'justify' })]],
+    ['text without a color', () => [buildText({ color: undefined })]],
+    ['an unsafe color', () => [buildFill({ color: 'url(x)' })]],
+    ['a color with a line break', () => [buildFill({ color: '#ff00aa\n' })]],
     ['a long name', () => [buildLayer({ name: 'a'.repeat(121) })]],
   ])('rejects %s', async (_, buildLayers) => {
     await expect(save(buildDesign(buildLayers()))).rejects.toThrow('Invalid layers');

@@ -16,17 +16,22 @@ const setup = (
   stack: Partial<ComponentProps<typeof LayersPanel>['stack']> = {},
   error: ComponentProps<typeof LayersPanel>['error'] = null,
 ) => {
-  const handlers = { change: vi.fn(), onAdd: vi.fn(), select: vi.fn() };
-  const { change, onAdd, select } = handlers;
+  const handlers = {
+    addFill: vi.fn(),
+    addText: vi.fn(),
+    change: vi.fn(),
+    onAdd: vi.fn(),
+    select: vi.fn(),
+  };
+  const { onAdd, ...stackHandlers } = handlers;
   const view = renderWithDesign(
     <LayersPanel
       error={error}
       onAdd={onAdd}
       stack={{
-        change,
+        ...stackHandlers,
         isFull: false,
         layers: [bottom, top],
-        select,
         selected: top,
         ...stack,
       }}
@@ -48,8 +53,12 @@ describe('LayersPanel', () => {
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
-  it('adds images until the limit', async () => {
-    const { onAdd } = setup({ layers: [], selected: null }, 'total');
+  it('adds every kind of layer until the limit', async () => {
+    const { addFill, addText, onAdd } = setup({ layers: [], selected: null }, 'total');
+    await userEvent.click(screen.getByRole('button', { name: 'Add text' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Add background color' }));
+    expect(addText).toHaveBeenCalledOnce();
+    expect(addFill).toHaveBeenCalledOnce();
     expect(screen.queryByRole('list')).toBeNull();
     expect(screen.getByRole('alert')).toHaveTextContent('too large to use together');
     const file = createImageFile();
@@ -63,5 +72,6 @@ describe('LayersPanel', () => {
 
     expect(screen.getByText('A design can have up to 8 layers.')).toBeVisible();
     expect(screen.queryByLabelText('Add an image')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Add text' })).toBeNull();
   });
 });

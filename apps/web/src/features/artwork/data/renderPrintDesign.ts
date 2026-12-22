@@ -3,6 +3,7 @@ import { standardInsertProfile } from '@bindercraft/print';
 
 import type { PrintDesign } from '../types/print';
 import { encodePng } from './encodePng';
+import { loadTextFonts } from './loadTextFonts';
 import { renderMaster } from './renderMaster';
 
 interface RenderedDesign {
@@ -17,6 +18,7 @@ export const renderPrintDesign = async (
   const { ppi } = standardInsertProfile;
   const { layers, release } = await openLayers();
   try {
+    await loadTextFonts(layers);
     const canvas = renderMaster(layers, plan);
     const inserts = await Promise.all(
       plan.windows.map(({ pixels }) => encodePng(canvas, pixels, ppi)),

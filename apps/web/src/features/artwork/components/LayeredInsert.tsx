@@ -1,10 +1,9 @@
 import type { CropWindow, SizeMm } from '@bindercraft/geometry';
-import { toRelativeRect } from '@bindercraft/geometry';
 
-import { getLayerBounds } from '../data/getLayerBounds';
 import type { EditedLayer } from '../types/layer';
 import { InsertFrame } from './InsertFrame';
-import { LayerImage, Paper } from './InsertPreview.styles';
+import { Paper } from './InsertPreview.styles';
+import { PlacedLayer } from './PlacedLayer';
 
 interface LayeredInsertProps {
   readonly aperture: SizeMm;
@@ -19,27 +18,15 @@ export const LayeredInsert = ({
   layers,
   masterMm,
 }: LayeredInsertProps) => {
-  const renderLayer = (layer: EditedLayer) => {
-    const { id, image, opacity, rotation } = layer;
-    const bounds = getLayerBounds(image.source, masterMm, layer);
-    const rect = { ...bounds, x: bounds.x - originMm.x, y: bounds.y - originMm.y };
-    return (
-      <LayerImage
-        $opacity={opacity}
-        $rect={toRelativeRect(rect, trim)}
-        $rotation={rotation}
-        alt=""
-        key={id}
-        src={image.url}
-      />
-    );
-  };
+  const insert = { ...originMm, ...trim };
   const visible = layers.filter(({ isVisible }) => isVisible);
 
   return (
     <InsertFrame aperture={aperture} trim={trim}>
       <Paper />
-      {visible.map(renderLayer)}
+      {visible.map((layer) => (
+        <PlacedLayer artboard={masterMm} insert={insert} key={layer.id} layer={layer} />
+      ))}
     </InsertFrame>
   );
 };

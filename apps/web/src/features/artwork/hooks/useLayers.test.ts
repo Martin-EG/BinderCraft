@@ -36,4 +36,18 @@ describe('useLayers', () => {
     expect(result.current.selected?.id).toBe('layer');
     expect(result.current.isFull).toBe(false);
   });
+
+  it('adds a background color below text', () => {
+    const { result } = renderHook(() => useLayers());
+    act(() => result.current.addText());
+    act(() => result.current.duplicate());
+    act(() => result.current.addFill());
+
+    expect(result.current.layers).toMatchObject([
+      { kind: 'fill' },
+      { content: 'Your text', kind: 'text', name: '' },
+      { content: 'Your text', kind: 'text', name: '' },
+    ]);
+    expect(result.current.selected?.kind).toBe('fill');
+  });
 });

@@ -4,10 +4,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderWithDesign } from '@bindercraft/shared/testing';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
-import type { EditedLayer } from '../types/layer';
+import { createFillLayer } from '../testing/createFillLayer';
+import type { EditedImageLayer } from '../types/layer';
 import { LayerFields } from './LayerFields';
 
-const setup = (overrides: Partial<EditedLayer> = {}) => {
+const setup = (overrides: Partial<EditedImageLayer> = {}) => {
   const onChange = vi.fn();
   renderWithDesign(
     <LayerFields
@@ -47,5 +48,19 @@ describe('LayerFields', () => {
 
     expect(position).toHaveValue('42');
     expect(position).toBeDisabled();
+  });
+
+  it('offers only opacity for a background color', () => {
+    renderWithDesign(
+      <LayerFields
+        artboard={{ height: 200, width: 300 }}
+        layer={createFillLayer()}
+        onChange={vi.fn()}
+      />,
+    );
+
+    expect(screen.getAllByRole('slider')).toEqual([
+      screen.getByRole('slider', { name: 'Opacity' }),
+    ]);
   });
 });

@@ -74,7 +74,7 @@ describe('ExportPanel', () => {
   });
 
   it.each([
-    [{ layers: [] }, 'Add or show an image to export.'],
+    [{ layers: [] }, 'Add or show a layer to export.'],
     [{ plan: null }, 'Include at least one empty pocket.'],
   ])('explains why export is unavailable', (overrides, reason) => {
     setup(overrides);

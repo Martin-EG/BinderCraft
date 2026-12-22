@@ -32,7 +32,8 @@ studio. Text and background fills will use the same layer list.
 ## Known gaps
 
 - Layers are placed with sliders. They cannot be dragged on the page yet.
-- There is no undo, text, background fill, mask, blend mode or alignment help.
+- There is no undo, mask, blend mode or alignment help. Text and colors are described
+  in ADR 0010.
 - The print resolution note includes visible layers that are outside the artboard.
 - Very wide images placed near an edge before layers existed can be outside the
   range that can be saved. They must be moved before saving.

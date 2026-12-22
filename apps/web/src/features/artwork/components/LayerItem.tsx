@@ -1,8 +1,10 @@
 import { Button, Icon } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
+import { getLayerName } from '../data/getLayerName';
 import type { EditedLayer, LayerState } from '../types/layer';
-import { LayerButton, LayerName, LayerRow, LayerThumbnail } from './LayerItem.styles';
+import { LayerBadge } from './LayerBadge';
+import { LayerButton, LayerName, LayerRow } from './LayerItem.styles';
 
 interface LayerItemProps {
   readonly isSelected: boolean;
@@ -12,8 +14,8 @@ interface LayerItemProps {
 }
 
 export const LayerItem = ({ isSelected, layer, onChange, onSelect }: LayerItemProps) => {
-  const { image, isLocked, isVisible } = layer;
-  const name = messages.layers.name(layer.name);
+  const { isLocked, isVisible } = layer;
+  const name = getLayerName(layer);
   const visibilityAction = isVisible ? messages.layers.hide : messages.layers.show;
   const lockAction = isLocked ? messages.layers.unlock : messages.layers.lock;
 
@@ -25,7 +27,7 @@ export const LayerItem = ({ isSelected, layer, onChange, onSelect }: LayerItemPr
         title={name}
         type="button"
       >
-        <LayerThumbnail $isVisible={isVisible} alt="" src={image.url} />
+        <LayerBadge layer={layer} />
         <LayerName>{name}</LayerName>
       </LayerButton>
       <Button

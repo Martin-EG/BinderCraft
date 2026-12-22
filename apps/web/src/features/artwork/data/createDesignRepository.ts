@@ -4,27 +4,12 @@ import { z } from 'zod';
 import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
 
 import type { DesignRepository, FaceDesign } from '../types/design';
+import { layerSchema } from './layerSchema';
 
 const CONFLICT_CODE = 'PT409';
 // All columns are read so that designs still open before the layers migration.
 const DESIGN_COLUMNS =
   '*, faceId:page_face_id, assetId:asset_id, width:pixel_width, height:pixel_height, gapMode:gap_mode' as const;
-
-const layerSchema = z.object({
-  id: z.string(),
-  kind: z.literal('image'),
-  assetId: z.string(),
-  name: z.string(),
-  width: z.number(),
-  height: z.number(),
-  x: z.number(),
-  y: z.number(),
-  scale: z.number(),
-  rotation: z.number(),
-  opacity: z.number(),
-  isVisible: z.boolean(),
-  isLocked: z.boolean(),
-});
 
 const designRowSchema = z.object({
   id: z.string(),

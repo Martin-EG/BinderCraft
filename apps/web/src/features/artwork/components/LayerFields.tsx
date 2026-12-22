@@ -13,12 +13,15 @@ interface LayerFieldsProps {
 }
 
 export const LayerFields = ({ artboard, layer, onChange }: LayerFieldsProps) => {
-  const range = getPositionRange(layer.image.source, artboard, layer.scale);
-  const fields = [
+  const range = getPositionRange(layer, artboard);
+  const placementFields = [
     { key: 'scale', max: 400, min: 10, unit: '%' },
     { key: 'x', ...range.x, unit: '%' },
     { key: 'y', ...range.y, unit: '%' },
     { key: 'rotation', max: 180, min: -180, unit: '°' },
+  ] as const;
+  const fields = [
+    ...(layer.kind === 'fill' ? [] : placementFields),
     { key: 'opacity', max: 100, min: 0, unit: '%' },
   ] as const;
   const changeField = (key: keyof LayerSettings, value: number) =>

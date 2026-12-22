@@ -1,11 +1,24 @@
 import { expect, it } from 'vitest';
 
+import { createEditedLayer } from '../testing/createEditedLayer';
+import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { createTestImage } from '../testing/createTestImage';
 import { getPositionRange } from './getPositionRange';
+
+const createLayer = (
+  { height, width }: { readonly height: number; readonly width: number },
+  scale: number,
+) => {
+  const source = createSplitCanvas(width, height, ['red']) as unknown as ImageBitmap;
+  return createEditedLayer({ image: { ...createTestImage(), source }, scale });
+};
 
 it('lets a layer reach the outside of every edge', () => {
   const artboard = { height: 100, width: 200 };
 
-  expect(getPositionRange({ height: 100, width: 100 }, artboard, 100)).toEqual({
+  expect(
+    getPositionRange(createLayer({ height: 100, width: 100 }, 100), artboard),
+  ).toEqual({
     x: { max: 150, min: -50 },
     y: { max: 200, min: -100 },
   });
@@ -14,7 +27,9 @@ it('lets a layer reach the outside of every edge', () => {
 it('limits the reach of extreme images to positions that can be saved', () => {
   const artboard = { height: 100, width: 100 };
 
-  expect(getPositionRange({ height: 1, width: 1000 }, artboard, 400).x).toEqual({
+  expect(
+    getPositionRange(createLayer({ height: 1, width: 1000 }, 400), artboard).x,
+  ).toEqual({
     max: 10_000,
     min: -9900,
   });

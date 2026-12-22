@@ -6,6 +6,7 @@ import type { PrintDesign } from '../types/print';
 import { createArtworkPlan } from './createArtworkPlan';
 import { downloadOriginals } from './downloadOriginals';
 import { getDesignLayers } from './getDesignLayers';
+import { listImageLayers } from './listImageLayers';
 import { openLayers } from './openLayers';
 
 export const toSavedPrintDesign = (
@@ -22,7 +23,7 @@ export const toSavedPrintDesign = (
 
   return {
     gapMode,
-    layers,
+    images: listImageLayers(layers),
     openLayers: async () =>
       openLayers({ layers, originals: await downloadOriginals(layers) }),
     plan,

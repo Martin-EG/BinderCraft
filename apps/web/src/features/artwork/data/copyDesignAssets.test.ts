@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { createTextLayer } from '../testing/createTextLayer';
 import { testDesign, testLayer } from '../testing/designFixture';
 import { artworkStorage } from './artworkStorage';
 import { copyDesignAssets } from './copyDesignAssets';
+import { listImageLayers } from './listImageLayers';
 
 const layered = {
   ...testDesign,
-  layers: [testLayer, { ...testLayer, id: 'copy' }],
+  layers: [testLayer, { ...testLayer, id: 'copy' }, createTextLayer()],
 };
 
 beforeEach(() => localStorage.clear());
@@ -17,10 +19,11 @@ describe('copyDesignAssets', () => {
     const copy = vi.spyOn(artworkStorage, 'copy');
     const copyPreview = vi.spyOn(artworkStorage, 'copyPreview');
     const design = await copyDesignAssets(layered);
-    const [first, second] = design.layers ?? [];
+    const [first, second] = listImageLayers(design.layers ?? []);
 
     expect(copy).toHaveBeenCalledExactlyOnceWith('image', first?.assetId);
     expect(copyPreview).toHaveBeenCalledExactlyOnceWith('asset', design.assetId);
+    expect(design.layers?.[2]).toEqual(createTextLayer());
     expect(second?.assetId).toBe(first?.assetId);
     expect(first?.assetId).not.toBe('image');
   });

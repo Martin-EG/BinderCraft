@@ -1,7 +1,7 @@
 import type { SizeMm } from '@bindercraft/geometry';
 
-import type { LayerSettings } from '../types/layer';
-import { getLayerBounds } from './getLayerBounds';
+import type { EditedLayer } from '../types/layer';
+import { getPlacedBounds } from './getPlacedBounds';
 
 interface Range {
   readonly max: number;
@@ -18,10 +18,9 @@ const toRange = (layerSize: number, artboardSize: number): Range => {
 
 // At the limits a layer touches the artboard edge from outside.
 export const getPositionRange = (
-  source: { readonly height: number; readonly width: number },
+  layer: EditedLayer,
   artboard: SizeMm,
-  scale: LayerSettings['scale'],
 ): { readonly x: Range; readonly y: Range } => {
-  const { height, width } = getLayerBounds(source, artboard, { scale, x: 50, y: 50 });
+  const { height, width } = getPlacedBounds(layer, artboard);
   return { x: toRange(width, artboard.width), y: toRange(height, artboard.height) };
 };

@@ -8,6 +8,7 @@ const paths: Readonly<Record<IconName, string>> = {
   image:
     'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8.5h.01M3 16l5-5 4 4 3-3 6 6',
   lock: 'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4',
+  text: 'M5 7V4h14v3M12 4v16M9 20h6',
   unlock:
     'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 7.5-2',
   upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',

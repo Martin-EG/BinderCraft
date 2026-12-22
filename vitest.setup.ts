@@ -47,6 +47,8 @@ vi.stubGlobal('matchMedia', (query: string) => ({
   removeEventListener: vi.fn(),
 }));
 
+Object.defineProperty(document, 'fonts', { value: { load: async () => [] } });
+
 HTMLDialogElement.prototype.showModal ??= function showModal() {
   this.open = true;
 };

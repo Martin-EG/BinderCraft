@@ -24,6 +24,7 @@ export const openLayers = async ({
       images[assetId] = { file, source, url: URL.createObjectURL(file) };
     }
     const opened = layers.map((layer) => {
+      if (layer.kind !== 'image') return layer;
       const image = images[layer.assetId];
       if (!image) throw new Error('A layer image is missing');
       return toEditedLayer(layer, image);

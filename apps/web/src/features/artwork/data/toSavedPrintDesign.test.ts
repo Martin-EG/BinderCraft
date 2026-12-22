@@ -24,7 +24,7 @@ describe('toSavedPrintDesign', () => {
     const hidden = { ...testLayer, assetId: 'hidden', isVisible: false };
     const layers = [hidden, testLayer];
     const design = toSavedPrintDesign({ ...testDesign, layers }, artworkFace, geometry);
-    expect(design?.layers).toEqual([testLayer]);
+    expect(design?.images).toEqual([testLayer]);
     expect(download).not.toHaveBeenCalled();
 
     const opened = await design?.openLayers();
@@ -34,7 +34,7 @@ describe('toSavedPrintDesign', () => {
   });
 
   it('prints designs saved before layers', () => {
-    expect(toSavedPrintDesign(testDesign, artworkFace, geometry)?.layers).toMatchObject([
+    expect(toSavedPrintDesign(testDesign, artworkFace, geometry)?.images).toMatchObject([
       { assetId: 'asset', height: 200, scale: 150, width: 300 },
     ]);
   });

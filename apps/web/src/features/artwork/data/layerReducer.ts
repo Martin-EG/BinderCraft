@@ -1,15 +1,26 @@
 import type { ArtworkImage } from '../types/artwork';
-import type { EditedLayer, LayerAction, LayerStack } from '../types/layer';
+import type {
+  EditedImageLayer,
+  EditedLayer,
+  LayerAction,
+  LayerStack,
+} from '../types/layer';
 import { MAX_LAYER_NAME_LENGTH, MAX_LAYERS } from './layerLimits';
+import { listImageLayers } from './listImageLayers';
 
 const FIRST_SCALE = 100;
 const NEXT_SCALE = 50;
 
-const createLayer = (id: string, image: ArtworkImage, scale: number): EditedLayer => ({
+const createImageLayer = (
+  id: string,
+  image: ArtworkImage,
+  scale: number,
+): EditedImageLayer => ({
   id,
   image,
   isLocked: false,
   isVisible: true,
+  kind: 'image',
   name: image.file.name.slice(0, MAX_LAYER_NAME_LENGTH),
   opacity: 100,
   rotation: 0,
@@ -36,9 +47,16 @@ export const layerReducer = (stack: LayerStack, action: LayerAction): LayerStack
   }
   if (action.type === 'add') {
     if (layers.length >= MAX_LAYERS) return stack;
-    const scale = layers.length === 0 ? FIRST_SCALE : NEXT_SCALE;
-    const layer = createLayer(action.id, action.image, scale);
+    const scale = listImageLayers(layers).length === 0 ? FIRST_SCALE : NEXT_SCALE;
+    const layer = createImageLayer(action.id, action.image, scale);
     return { layers: [...layers, layer], selectedId: layer.id };
+  }
+  if (action.type === 'insert') {
+    if (layers.length >= MAX_LAYERS) return stack;
+    const { layer } = action;
+    // A color covers the whole area, so it starts behind everything else.
+    const inserted = layer.kind === 'fill' ? [layer, ...layers] : [...layers, layer];
+    return { layers: inserted, selectedId: layer.id };
   }
 
   const index = layers.findIndex(({ id }) => id === selectedId);

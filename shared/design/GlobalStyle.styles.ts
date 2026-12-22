@@ -53,7 +53,8 @@ export const GlobalStyle = createGlobalStyle`
 
   button,
   input,
-  select {
+  select,
+  textarea {
     font: inherit;
   }
 

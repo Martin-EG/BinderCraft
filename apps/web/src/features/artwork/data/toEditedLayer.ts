@@ -1,14 +1,15 @@
 import type { ArtworkImage } from '../types/artwork';
-import type { DesignLayer, EditedLayer } from '../types/layer';
+import type { DesignImageLayer, EditedImageLayer } from '../types/layer';
 
 export const toEditedLayer = (
-  { id, isLocked, isVisible, name, opacity, rotation, scale, x, y }: DesignLayer,
+  { id, isLocked, isVisible, name, opacity, rotation, scale, x, y }: DesignImageLayer,
   image: ArtworkImage,
-): EditedLayer => ({
+): EditedImageLayer => ({
   id,
   image,
   isLocked,
   isVisible,
+  kind: 'image',
   name,
   opacity,
   rotation,

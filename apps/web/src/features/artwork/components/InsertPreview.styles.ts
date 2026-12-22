@@ -25,27 +25,34 @@ export const InsertImage = styled.img.attrs<{ readonly $rect: RelativeRect }>(
   max-width: none;
 `;
 
-export const Paper = styled.span`
+interface PaperProps {
+  readonly $color?: string;
+  readonly $opacity?: number;
+}
+
+export const Paper = styled.span.attrs<PaperProps>(({ $color, $opacity = 100 }) => ({
+  style: { backgroundColor: $color, opacity: $opacity / 100 },
+}))`
   position: absolute;
   inset: 0;
   background: ${({ theme }) => theme.colors.artwork.paper};
 `;
 
-interface LayerImageProps {
+export interface LayerPositionProps {
   readonly $opacity: number;
   readonly $rect: RelativeRect;
   readonly $rotation: number;
 }
 
-export const LayerImage = styled.img.attrs<LayerImageProps>(
-  ({ $opacity, $rect, $rotation }) => ({
-    style: {
-      ...toPosition($rect),
-      opacity: $opacity / 100,
-      transform: `rotate(${$rotation}deg)`,
-    },
-  }),
-)`
+export const layerPosition = ({ $opacity, $rect, $rotation }: LayerPositionProps) => ({
+  style: {
+    ...toPosition($rect),
+    opacity: $opacity / 100,
+    transform: `rotate(${$rotation}deg)`,
+  },
+});
+
+export const LayerImage = styled.img.attrs<LayerPositionProps>(layerPosition)`
   position: absolute;
   max-width: none;
 `;

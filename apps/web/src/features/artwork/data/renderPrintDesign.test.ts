@@ -10,7 +10,15 @@ const setup = (width: number) => {
   const release = vi.fn();
   const source = createSplitCanvas(width, 10, ['red']);
   const layers = [
-    { image: { source }, opacity: 100, rotation: 0, scale: 100, x: 50, y: 50 },
+    {
+      image: { source },
+      kind: 'image' as const,
+      opacity: 100,
+      rotation: 0,
+      scale: 100,
+      x: 50,
+      y: 50,
+    },
   ];
   const design = createPrintDesign({ openLayers: async () => ({ layers, release }) });
   return { design, release };

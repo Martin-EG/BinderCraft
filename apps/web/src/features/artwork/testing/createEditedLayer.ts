@@ -1,9 +1,12 @@
-import type { EditedLayer } from '../types/layer';
+import type { EditedImageLayer } from '../types/layer';
 import { createTestImage } from './createTestImage';
 
-export const createEditedLayer = (overrides: Partial<EditedLayer> = {}): EditedLayer => ({
+export const createEditedLayer = (
+  overrides: Partial<EditedImageLayer> = {},
+): EditedImageLayer => ({
   id: 'layer',
   image: createTestImage(),
+  kind: 'image',
   isLocked: false,
   isVisible: true,
   name: 'art.png',

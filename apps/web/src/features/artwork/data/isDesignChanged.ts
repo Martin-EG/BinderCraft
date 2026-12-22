@@ -7,19 +7,15 @@ const serializeLayout = ({ gapMode, region }: DesignLayout): string =>
     region.map(({ column, row }) => `${row}-${column}`).toSorted(),
   ]);
 
-const isSameLayer = (first: EditedLayer, second: EditedLayer | undefined): boolean =>
-  first === second ||
-  (second !== undefined &&
-    first.id === second.id &&
-    first.image === second.image &&
-    first.isLocked === second.isLocked &&
-    first.isVisible === second.isVisible &&
-    first.name === second.name &&
-    first.opacity === second.opacity &&
-    first.rotation === second.rotation &&
-    first.scale === second.scale &&
-    first.x === second.x &&
-    first.y === second.y);
+const isSameLayer = (first: EditedLayer, second: EditedLayer | undefined): boolean => {
+  if (first === second) return true;
+  const values = new Map<string, unknown>(Object.entries(second ?? {}));
+  const entries = Object.entries(first);
+  return (
+    entries.length === values.size &&
+    entries.every(([key, value]) => values.get(key) === value)
+  );
+};
 
 export const isDesignChanged = (
   saved: SavedDesign | null,

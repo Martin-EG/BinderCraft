@@ -87,7 +87,7 @@ describe('DesignActions', () => {
   it('explains what a new design needs', () => {
     setup({ isSaved: false });
 
-    expect(screen.getByRole('status')).toHaveTextContent('Add an image');
+    expect(screen.getByRole('status')).toHaveTextContent('Add a layer');
     expect(screen.queryByRole('button', { name: 'Remove design' })).toBeNull();
   });
 });

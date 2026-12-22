@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
+import { createFillLayer } from '../testing/createFillLayer';
+import { createTextLayer } from '../testing/createTextLayer';
 import { testDesign } from '../testing/designFixture';
 import { artworkStorage } from './artworkStorage';
 import { artworkUploads } from './artworkUploads';
@@ -82,7 +84,7 @@ describe('saveFaceDesign', () => {
     const saved = await saveFaceDesign(createInput());
     const assets = listAssets();
     const stale = { ...saved, design: { ...saved.design, revision: 9 } };
-    const layers = [...saved.layers, createEditedLayer({ id: 'new' })];
+    const layers = [createFillLayer(), ...saved.layers, createEditedLayer({ id: 'new' })];
 
     await expect(
       saveFaceDesign(createInput({ layers, saved: stale })),
@@ -108,5 +110,15 @@ describe('saveFaceDesign', () => {
     await expect(saveFaceDesign(createInput({ saved }))).resolves.toMatchObject({
       design: { revision: 2 },
     });
+  });
+
+  it('saves text and color without uploading an original', async () => {
+    const upload = vi.spyOn(artworkStorage, 'upload');
+    const layers = [createFillLayer(), createTextLayer()];
+    const { design } = await saveFaceDesign(createInput({ layers }));
+
+    expect(design.layers).toEqual(layers);
+    expect(upload).not.toHaveBeenCalled();
+    expect(listAssets()).toEqual([design.assetId]);
   });
 });

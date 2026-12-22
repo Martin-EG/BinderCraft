@@ -15,34 +15,71 @@ export interface LayerState extends LayerSettings {
   readonly name: string;
 }
 
-export interface DesignLayer extends LayerState {
+export type TextFont = 'bricolage' | 'figtree';
+export type TextAlignment = 'center' | 'left' | 'right';
+
+export interface TextSettings {
+  readonly align: TextAlignment;
+  readonly color: string;
+  readonly content: string;
+  readonly font: TextFont;
+  readonly isBold: boolean;
+}
+
+export interface TextLayer extends LayerState, TextSettings {
+  readonly kind: 'text';
+}
+
+export interface FillLayer extends LayerState {
+  readonly color: string;
+  readonly kind: 'fill';
+}
+
+export interface DesignImageLayer extends LayerState {
   readonly assetId: string;
   readonly height: number;
   readonly kind: 'image';
   readonly width: number;
 }
 
-export interface EditedLayer extends LayerState {
+export interface EditedImageLayer extends LayerState {
   readonly image: ArtworkImage;
+  readonly kind: 'image';
 }
 
-export interface RenderedLayer extends LayerSettings {
+export interface RenderedImageLayer extends LayerSettings {
   readonly image: { readonly source: ImageBitmap | HTMLCanvasElement };
+  readonly kind: 'image';
 }
 
-export interface MeasuredLayer extends LayerSettings {
+export type DesignLayer = DesignImageLayer | FillLayer | TextLayer;
+export type EditedLayer = EditedImageLayer | FillLayer | TextLayer;
+export type RenderedLayer = FillLayer | RenderedImageLayer | TextLayer;
+
+export type LayerChanges = Partial<LayerState & TextSettings>;
+
+export interface MeasuredImage extends LayerSettings {
   readonly height: number;
+  readonly width: number;
+}
+
+export interface TextLine {
+  readonly baseline: number;
+  readonly text: string;
+}
+
+export interface TextLayout {
+  readonly anchor: number;
+  readonly height: number;
+  readonly lines: readonly TextLine[];
   readonly width: number;
 }
 
 export type LayerAction =
   | { readonly type: 'add'; readonly image: ArtworkImage; readonly id: string }
-  | {
-      readonly type: 'change';
-      readonly changes: Partial<LayerState>;
-      readonly id: string;
-    }
+  | { readonly type: 'change'; readonly changes: LayerChanges; readonly id: string }
   | { readonly type: 'duplicate'; readonly id: string; readonly name: string }
+  | { readonly type: 'insert'; readonly layer: FillLayer | TextLayer }
   | { readonly type: 'move'; readonly step: 1 | -1 }
   | { readonly type: 'remove' }
   | { readonly type: 'select'; readonly id: string };

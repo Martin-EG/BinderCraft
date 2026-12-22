@@ -15,6 +15,7 @@ describe('ResolutionNote', () => {
     ['one soft artwork', [soft], /^Prints at 150 PPI and may look soft/],
     ['a sharp page', [sharp, sharp], 'All artwork prints at 300 PPI or more.'],
     ['a page with soft artwork', [sharp, soft], /^Some artwork prints at 150 PPI/],
+    ['text and colors', [{ ...sharp, images: [] }], /^Text and colors print at full/],
   ])('describes %s', (_, designs, text) => {
     renderWithDesign(<ResolutionNote designs={designs} />);
 

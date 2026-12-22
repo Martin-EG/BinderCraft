@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
+import { createFillLayer } from '../testing/createFillLayer';
 import { createTestImage } from '../testing/createTestImage';
+import { createTextLayer } from '../testing/createTextLayer';
 import type { LayerStack } from '../types/layer';
 import { layerReducer } from './layerReducer';
 
@@ -21,6 +23,23 @@ describe('layerReducer', () => {
       { id: 'two', scale: 50 },
     ]);
     expect(two.selectedId).toBe('two');
+  });
+
+  it('starts colors at the bottom and text on top', () => {
+    const image = createTestImage();
+    const color = layerReducer(createStack('top'), {
+      type: 'insert',
+      layer: createFillLayer(),
+    });
+    const text = layerReducer(color, { type: 'insert', layer: createTextLayer() });
+
+    expect(listIds(text)).toEqual(['fill', 'bottom', 'middle', 'top', 'text']);
+    expect([color.selectedId, text.selectedId]).toEqual(['fill', 'text']);
+    const onColor = layerReducer(
+      { layers: [createFillLayer()], selectedId: null },
+      { type: 'add', id: 'image', image },
+    );
+    expect(onColor.layers[1]).toMatchObject({ id: 'image', scale: 100 });
   });
 
   it('changes one layer and keeps the selection', () => {
@@ -86,6 +105,7 @@ describe('layerReducer', () => {
     expect(layerReducer(full, { type: 'add', id: 'new', image: createTestImage() })).toBe(
       full,
     );
+    expect(layerReducer(full, { type: 'insert', layer: createTextLayer() })).toBe(full);
     expect(layerReducer(full, { type: 'duplicate', id: 'new', name: 'New' })).toBe(full);
   });
 });

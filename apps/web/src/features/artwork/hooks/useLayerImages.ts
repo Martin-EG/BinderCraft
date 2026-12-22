@@ -3,10 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import { countPixels } from '../data/countPixels';
 import { ImageLoadError } from '../data/ImageLoadError';
 import { MAX_TOTAL_PIXELS } from '../data/layerLimits';
+import { listImageLayers } from '../data/listImageLayers';
 import { loadArtworkImage } from '../data/loadArtworkImage';
 import { releaseImage } from '../data/releaseImage';
 import type { ArtworkImage, ImageErrorCode } from '../types/artwork';
 import type { EditedLayer } from '../types/layer';
+
+const listImages = (layers: readonly EditedLayer[]): ArtworkImage[] =>
+  listImageLayers(layers).map(({ image }) => image);
 
 export const useLayerImages = (
   layers: readonly EditedLayer[],
@@ -17,7 +21,8 @@ export const useLayerImages = (
   const isActive = useRef(false);
 
   useEffect(() => {
-    const isUsed = (image: ArtworkImage) => layers.some((layer) => layer.image === image);
+    const used = listImages(layers);
+    const isUsed = (image: ArtworkImage) => used.includes(image);
     added.current.filter((image) => !isUsed(image)).forEach(releaseImage);
     added.current = added.current.filter(isUsed);
   }, [layers]);
@@ -35,7 +40,7 @@ export const useLayerImages = (
     try {
       const source = await loadArtworkImage(file);
       const image = { file, source, url: URL.createObjectURL(file) };
-      const images = [...layers.map((layer) => layer.image), image];
+      const images = [...listImages(layers), image];
       const isTooLarge = countPixels(images) > MAX_TOTAL_PIXELS;
       if (!isActive.current || isTooLarge) {
         releaseImage(image);

@@ -282,6 +282,59 @@ test('combines, reopens and prints several layers', async ({ page }) => {
   await expect(page.getByText('Not saved yet')).toBeVisible();
 });
 
+test('combines text and a background color', async ({ page }) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Text');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('radio', { name: /Keep all artwork/ }).check();
+  await page.getByRole('button', { name: 'Add text' }).click();
+  await page.getByRole('textbox', { name: 'Text' }).fill('HHHH\nHH');
+  await page.getByRole('combobox', { name: 'Alignment' }).selectOption('left');
+  await page.getByLabel('Color', { exact: true }).fill('#ff0000');
+  await page.getByRole('slider', { name: 'Size' }).fill('200');
+  await page.getByRole('button', { name: 'Add background color' }).click();
+  await page.getByLabel('Color', { exact: true }).fill('#00ff00');
+  await expect(page.getByText('Text and colors print at full quality.')).toBeVisible();
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await expect(page.getByRole('button', { name: 'Remove design' })).toBeVisible();
+
+  await page.reload();
+  await page.getByRole('button', { exact: true, name: 'HHHH' }).click();
+  await expect(page.getByRole('textbox', { name: 'Text' })).toHaveValue('HHHH\nHH');
+  const { bytes } = await download(page, 'Download PNGs and PDF');
+  const printed = unzipSync(bytes)['inserts/leaf-01-front-row-1-column-1.png'];
+  const insert = page.getByRole('button', { name: 'Pocket 1, included' });
+  await insert.scrollIntoViewIfNeeded();
+  const preview = await insert.locator('> span').screenshot();
+  const difference = await page.evaluate(
+    async (images) => {
+      const [first, second] = await Promise.all(
+        images.map(async (image) => {
+          const bitmap = await createImageBitmap(new Blob([new Uint8Array(image)]));
+          const canvas = new OffscreenCanvas(100, 140);
+          const context = canvas.getContext('2d');
+          if (context) context.imageSmoothingQuality = 'high';
+          context?.drawImage(bitmap, 0, 0, 100, 140);
+          return context?.getImageData(0, 0, 100, 140).data ?? new Uint8ClampedArray();
+        }),
+      );
+      const isRed = (data: Uint8ClampedArray | undefined, index: number) =>
+        (data?.[index * 4] ?? 0) > (data?.[index * 4 + 1] ?? 0);
+      const pixels = Array.from({ length: 14_000 }, (_, index) => index);
+      return {
+        different: pixels.filter((index) => isRed(first, index) !== isRed(second, index))
+          .length,
+        red: pixels.filter((index) => isRed(first, index)).length,
+      };
+    },
+    [[...(printed ?? [])], [...preview]],
+  );
+
+  expect(difference.red).toBeGreaterThan(1000);
+  expect(difference.different).toBeLessThan(difference.red * 0.12);
+});
+
 test('fits long file names on the screen', async ({ page }) => {
   await openArtwork(page);
   const name = `${'long-name-'.repeat(11)}.png`;

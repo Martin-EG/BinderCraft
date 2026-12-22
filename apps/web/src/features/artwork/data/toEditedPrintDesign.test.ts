@@ -4,6 +4,7 @@ import { testTemplate } from '@bindercraft/domain/testing';
 
 import { artworkFace } from '../testing/artworkFixture';
 import { createEditedLayer } from '../testing/createEditedLayer';
+import { createTextLayer } from '../testing/createTextLayer';
 import { createArtworkPlan } from './createArtworkPlan';
 import { toEditedPrintDesign } from './toEditedPrintDesign';
 
@@ -22,13 +23,14 @@ describe('toEditedPrintDesign', () => {
   it('prints visible layers and keeps them open for the editor', async () => {
     const close = vi.fn();
     Object.assign(layer.image.source, { close });
-    const layers = [hidden, layer];
+    const text = createTextLayer();
+    const layers = [hidden, layer, text];
     const design = toEditedPrintDesign({ gapMode, layers, plan: createPlan(0) });
     const opened = await design?.openLayers();
     opened?.release();
 
-    expect(design?.layers).toMatchObject([{ height: 200, id: 'layer', width: 300 }]);
-    expect(opened?.layers).toEqual([layer]);
+    expect(design?.images).toMatchObject([{ height: 200, id: 'layer', width: 300 }]);
+    expect(opened?.layers).toEqual([layer, text]);
     expect(close).not.toHaveBeenCalled();
   });
 

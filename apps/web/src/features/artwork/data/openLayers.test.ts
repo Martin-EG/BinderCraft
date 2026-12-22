@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createImageFile } from '../testing/createImageFile';
+import { createTextLayer } from '../testing/createTextLayer';
 import { testLayer } from '../testing/designFixture';
+import { listImageLayers } from './listImageLayers';
 import { openLayers } from './openLayers';
 
 const close = vi.fn();
@@ -16,9 +18,15 @@ beforeEach(() => {
 
 describe('openLayers', () => {
   it('shares one decoded image between layers', async () => {
-    const opened = await openLayers({ layers, originals: { image: createImageFile() } });
+    const text = createTextLayer();
+    const opened = await openLayers({
+      layers: [...layers, text],
+      originals: { image: createImageFile() },
+    });
+    const [first, second] = listImageLayers(opened.layers);
 
-    expect(opened.layers[0]?.image).toBe(opened.layers[1]?.image);
+    expect(first?.image).toBe(second?.image);
+    expect(opened.layers[2]).toBe(text);
     expect(opened.layers[1]).toMatchObject({ id: 'copy', name: 'art.png', x: 10 });
     expect(opened.layers[1]).not.toHaveProperty('assetId');
     opened.release();

@@ -8,6 +8,8 @@ import { createPreview } from './createPreview';
 import { designRepository } from './designRepository';
 import { discardAsset } from './discardAsset';
 import { listDesignAssets } from './listDesignAssets';
+import { listImageLayers } from './listImageLayers';
+import { loadTextFonts } from './loadTextFonts';
 import { previewUploads } from './previewUploads';
 import { renderMaster } from './renderMaster';
 
@@ -22,13 +24,16 @@ export interface SaveDesignInput {
 
 const FULL_FRAMING = { horizontal: 50, vertical: 50, zoom: 100 };
 
-const uploadLayer = async ({ image, ...state }: EditedLayer): Promise<DesignLayer> => ({
-  ...state,
-  assetId: await artworkUploads.upload(image),
-  height: image.source.height,
-  kind: 'image',
-  width: image.source.width,
-});
+const uploadLayer = async (layer: EditedLayer): Promise<DesignLayer> => {
+  if (layer.kind !== 'image') return layer;
+  const { image, ...state } = layer;
+  return {
+    ...state,
+    assetId: await artworkUploads.upload(image),
+    height: image.source.height,
+    width: image.source.width,
+  };
+};
 
 export const saveFaceDesign = async ({
   designId,
@@ -39,6 +44,7 @@ export const saveFaceDesign = async ({
   saved,
 }: SaveDesignInput): Promise<SavedDesign> => {
   const uploaded: DesignLayer[] = [];
+  await loadTextFonts(layers);
   for (const layer of layers) uploaded.push(await uploadLayer(layer));
 
   const content = {
@@ -70,8 +76,9 @@ export const saveFaceDesign = async ({
   } catch (error) {
     // Other failures may hide a completed save that already uses these files.
     if (error instanceof RevisionConflictError) {
-      const rejected = layers.filter(
-        (_, index) => !previousAssets.includes(uploaded[index]?.assetId ?? ''),
+      const assets = listImageLayers(uploaded);
+      const rejected = listImageLayers(layers).filter(
+        (_, index) => !previousAssets.includes(assets[index]?.assetId ?? ''),
       );
       await Promise.all(rejected.map(({ image }) => artworkUploads.discard(image.file)));
       await previewUploads.discard();

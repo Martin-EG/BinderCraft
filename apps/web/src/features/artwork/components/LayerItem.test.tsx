@@ -5,10 +5,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderWithDesign } from '@bindercraft/shared/testing';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
-import type { EditedLayer } from '../types/layer';
+import type { EditedImageLayer } from '../types/layer';
 import { LayerItem } from './LayerItem';
 
-const setup = (overrides: Partial<EditedLayer> = {}) => {
+const setup = (overrides: Partial<EditedImageLayer> = {}) => {
   const handlers = { onChange: vi.fn(), onSelect: vi.fn() };
   renderWithDesign(
     <ul>

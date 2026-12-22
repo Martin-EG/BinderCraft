@@ -2,13 +2,13 @@ import type { SizeMm } from '@bindercraft/geometry';
 import { getCoverRect } from '@bindercraft/geometry';
 
 import type { FaceDesign } from '../types/design';
-import type { DesignLayer } from '../types/layer';
+import type { DesignImageLayer } from '../types/layer';
 import { toArtworkFraming } from './toArtworkFraming';
 
 export const toSingleLayer = (
   { assetId, framing, height, id, width }: FaceDesign,
   artboard: SizeMm,
-): DesignLayer => {
+): DesignImageLayer => {
   const rect = getCoverRect({ height, width }, artboard, toArtworkFraming(framing));
 
   return {

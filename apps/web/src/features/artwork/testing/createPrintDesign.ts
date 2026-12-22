@@ -28,9 +28,9 @@ export const createPrintDesign = ({
   const source = createSplitCanvas(150, 210, ['red', 'blue']);
   return {
     gapMode,
-    layers: [{ ...settings, ...size }],
+    images: [{ ...settings, ...size }],
     openLayers: async () => ({
-      layers: [{ ...settings, image: { source } }],
+      layers: [{ ...settings, image: { source }, kind: 'image' }],
       release: () => undefined,
     }),
     plan,

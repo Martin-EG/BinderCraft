@@ -15,6 +15,7 @@ export const ResolutionNote = ({ designs }: ResolutionNoteProps) => {
     messages.artwork;
   const isPage = designs.length > 1;
 
+  if (ppi === Infinity) return <PanelNote>{messages.artwork.sharpOnly}</PanelNote>;
   if (ppi < standardInsertProfile.ppi) {
     const describeLow = isPage ? lowPageResolution : lowResolution;
     return <AttentionNote>{describeLow(ppi)}</AttentionNote>;

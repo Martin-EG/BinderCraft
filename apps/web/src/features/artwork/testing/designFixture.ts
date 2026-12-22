@@ -1,5 +1,5 @@
 import type { FaceDesign } from '../types/design';
-import type { DesignLayer } from '../types/layer';
+import type { DesignImageLayer } from '../types/layer';
 
 export const testDesign: FaceDesign = {
   id: 'design',
@@ -17,7 +17,7 @@ export const testDesign: FaceDesign = {
   revision: 1,
 };
 
-export const testLayer: DesignLayer = {
+export const testLayer: DesignImageLayer = {
   id: 'layer',
   kind: 'image',
   assetId: 'image',

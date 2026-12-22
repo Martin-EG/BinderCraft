@@ -5,9 +5,9 @@ import { getLayerBounds } from './getLayerBounds';
 
 export const getLowestPpi = (designs: readonly PrintDesign[]): number =>
   Math.min(
-    ...designs.flatMap(({ layers, plan }) =>
-      layers.map((layer) =>
-        getEffectivePpi(layer.width, getLayerBounds(layer, plan.masterMm, layer).width),
+    ...designs.flatMap(({ images, plan }) =>
+      images.map((image) =>
+        getEffectivePpi(image.width, getLayerBounds(image, plan.masterMm, image).width),
       ),
     ),
   );

@@ -1,9 +1,11 @@
+import { Button } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import type { useLayers } from '../hooks/useLayers';
 import type { ImageErrorCode } from '../types/artwork';
 import { ImageField } from './ImageField';
 import { LayerItem } from './LayerItem';
+import { LayerActions } from './LayerSettingsPanel.styles';
 import { LayerList } from './LayersPanel.styles';
 import { Panel, PanelNote, PanelTitle } from './Panel.styles';
 
@@ -12,14 +14,14 @@ interface LayersPanelProps {
   readonly onAdd: (file: File) => void;
   readonly stack: Pick<
     ReturnType<typeof useLayers>,
-    'change' | 'isFull' | 'layers' | 'select' | 'selected'
+    'addFill' | 'addText' | 'change' | 'isFull' | 'layers' | 'select' | 'selected'
   >;
 }
 
 export const LayersPanel = ({
   error,
   onAdd,
-  stack: { change, isFull, layers, select, selected },
+  stack: { addFill, addText, change, isFull, layers, select, selected },
 }: LayersPanelProps) => {
   const list =
     layers.length > 0 ? (
@@ -38,22 +40,32 @@ export const LayersPanel = ({
         </LayerList>
       </>
     ) : null;
-  const imageField = isFull ? (
+  const addControls = isFull ? (
     <PanelNote>{messages.layers.limit}</PanelNote>
   ) : (
-    <ImageField
-      error={error}
-      isRepeatable
-      label={messages.artwork.image}
-      onSelect={onAdd}
-    />
+    <>
+      <LayerActions>
+        <Button onClick={addText} size="compact" variant="secondary">
+          {messages.layers.addText}
+        </Button>
+        <Button onClick={addFill} size="compact" variant="secondary">
+          {messages.layers.addFill}
+        </Button>
+      </LayerActions>
+      <ImageField
+        error={error}
+        isRepeatable
+        label={messages.artwork.image}
+        onSelect={onAdd}
+      />
+    </>
   );
 
   return (
     <Panel aria-label={messages.layers.title}>
       <PanelTitle>{messages.layers.title}</PanelTitle>
       {list}
-      {imageField}
+      {addControls}
     </Panel>
   );
 };

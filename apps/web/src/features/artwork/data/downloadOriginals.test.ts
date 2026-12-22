@@ -1,5 +1,6 @@
 import { expect, it, vi } from 'vitest';
 
+import { createFillLayer } from '../testing/createFillLayer';
 import { testLayer } from '../testing/designFixture';
 import { artworkStorage } from './artworkStorage';
 import { downloadOriginals } from './downloadOriginals';
@@ -10,6 +11,7 @@ it('downloads a repeated image once', async () => {
     testLayer,
     { ...testLayer, id: 'copy' },
     { ...testLayer, assetId: 'second' },
+    createFillLayer(),
   ]);
 
   expect(Object.keys(files)).toEqual(['image', 'second']);
