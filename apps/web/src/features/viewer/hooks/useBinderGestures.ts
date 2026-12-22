@@ -45,7 +45,9 @@ export const useBinderGestures = (
     const turnDistance = start.currentTarget.clientWidth * TURN_FRACTION;
     const { signal } = (gesture.current = new AbortController());
     let isDragging = false;
-    controls.current?.setRotation(false);
+    // A zoomed page stays put so that the same drag can move the view.
+    const canTurn = !controls.current?.isZoomed();
+    if (canTurn) controls.current?.setRotation(false);
 
     const resolveDrag = (event: globalThis.PointerEvent) =>
       resolvePageDrag({
@@ -62,13 +64,14 @@ export const useBinderGestures = (
         event.clientY - start.clientY,
       );
       isDragging ||= travel > TAP_DISTANCE_PX;
-      if (isDragging) dragPage(motion.current, resolveDrag(event).position);
+      if (isDragging && canTurn) dragPage(motion.current, resolveDrag(event).position);
     };
     const onUp = (event: globalThis.PointerEvent) => {
       if (!event.isPrimary) return;
       endGesture();
-      if (isDragging) goToSpread(resolveDrag(event).target);
-      else if (hit.position) {
+      if (isDragging) {
+        if (canTurn) goToSpread(resolveDrag(event).target);
+      } else if (hit.position) {
         activatePocket({ faceId: hit.faceId, position: hit.position });
       }
     };

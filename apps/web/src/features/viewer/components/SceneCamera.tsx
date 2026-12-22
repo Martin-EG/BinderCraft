@@ -10,10 +10,16 @@ interface SceneCameraProps {
   readonly content: SizeMm;
   readonly controls: RefObject<SceneControls | null>;
   readonly onFailure: () => void;
+  readonly onZoomChange: (isZoomed: boolean) => void;
 }
 
-export const SceneCamera = ({ content, controls, onFailure }: SceneCameraProps) => {
-  useSceneControls(controls, content);
+export const SceneCamera = ({
+  content,
+  controls,
+  onFailure,
+  onZoomChange,
+}: SceneCameraProps) => {
+  useSceneControls(controls, content, onZoomChange);
   useContextLoss(onFailure);
 
   return (

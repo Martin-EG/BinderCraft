@@ -1,4 +1,4 @@
-import { PerspectiveCamera } from 'three';
+import { MOUSE, PerspectiveCamera, TOUCH } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createOrbit } from './createOrbit';
@@ -36,6 +36,18 @@ describe('createOrbit', () => {
     controls.update();
 
     expect(controls.target.toArray()).toEqual([2, -1, 0]);
+  });
+
+  it('moves the view with a normal drag only while zoomed in', () => {
+    const { camera, controls } = setup();
+    expect(controls.mouseButtons.LEFT).toBe(MOUSE.ROTATE);
+    camera.position.multiplyScalar(0.8);
+    controls.update();
+    expect(controls.mouseButtons.LEFT).toBe(MOUSE.PAN);
+    expect(controls.touches.ONE).toBe(TOUCH.PAN);
+
+    controls.reset();
+    expect(controls.mouseButtons.LEFT).toBe(MOUSE.ROTATE);
   });
 
   it('leaves normal scrolling to the page', () => {

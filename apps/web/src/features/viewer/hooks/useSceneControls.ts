@@ -2,11 +2,12 @@ import { useThree } from '@react-three/fiber';
 import type { RefObject } from 'react';
 import { useEffect } from 'react';
 import type { PerspectiveCamera } from 'three';
-import { Vector2 } from 'three';
+import { MOUSE, Vector2 } from 'three';
 
 import type { SizeMm } from '@bindercraft/geometry';
 
 import { createOrbit } from '../data/createOrbit';
+import { panCamera } from '../data/panCamera';
 import { pickPage } from '../data/pickPage';
 import { zoomCamera } from '../data/zoomCamera';
 import type { SceneControls } from '../types/viewer';
@@ -14,6 +15,7 @@ import type { SceneControls } from '../types/viewer';
 export const useSceneControls = (
   controlsRef: RefObject<SceneControls | null>,
   { height, width }: SizeMm,
+  onZoomChange: (isZoomed: boolean) => void,
 ): void => {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const element = useThree(({ gl }) => gl.domElement);
@@ -23,10 +25,16 @@ export const useSceneControls = (
 
   useEffect(() => {
     const orbit = createOrbit(camera, element, aspect, { height, width });
-    const requestFrame = () => invalidate();
-    orbit.addEventListener('change', requestFrame);
-    requestFrame();
+    const isZoomed = () => orbit.mouseButtons.LEFT === MOUSE.PAN;
+    const handleChange = () => {
+      onZoomChange(isZoomed());
+      invalidate();
+    };
+    orbit.addEventListener('change', handleChange);
+    handleChange();
     controlsRef.current = {
+      isZoomed,
+      pan: (step) => panCamera(orbit, step),
       pickPage: (clientX, clientY) => {
         const bounds = element.getBoundingClientRect();
         const point = new Vector2(
@@ -45,5 +53,15 @@ export const useSceneControls = (
       controlsRef.current = null;
       orbit.dispose();
     };
-  }, [aspect, camera, controlsRef, element, height, invalidate, scene, width]);
+  }, [
+    aspect,
+    camera,
+    controlsRef,
+    element,
+    height,
+    invalidate,
+    onZoomChange,
+    scene,
+    width,
+  ]);
 };

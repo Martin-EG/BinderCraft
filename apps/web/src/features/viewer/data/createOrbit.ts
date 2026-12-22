@@ -1,5 +1,5 @@
 import type { PerspectiveCamera } from 'three';
-import { MathUtils, Vector3 } from 'three';
+import { MathUtils, MOUSE, TOUCH, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 import type { SizeMm } from '@bindercraft/geometry';
@@ -7,6 +7,8 @@ import type { SizeMm } from '@bindercraft/geometry';
 import { getViewDistance } from './getViewDistance';
 
 const VIEW_DIRECTION = new Vector3(0, -0.42, 0.9).normalize();
+
+const ZOOMED_FRACTION = 0.95;
 
 const keepScrolling = (event: WheelEvent): void => {
   if (!event.ctrlKey) event.stopImmediatePropagation();
@@ -43,6 +45,9 @@ export const createOrbit = (
     );
     camera.position.add(allowed.clone().sub(target));
     target.copy(allowed);
+    const isZoomed = controls.getDistance() < distance * ZOOMED_FRACTION;
+    controls.mouseButtons.LEFT = isZoomed ? MOUSE.PAN : MOUSE.ROTATE;
+    controls.touches.ONE = isZoomed ? TOUCH.PAN : TOUCH.ROTATE;
   });
   controls.update();
   controls.saveState();

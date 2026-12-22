@@ -14,12 +14,18 @@ describe('SceneCamera', () => {
   it('connects camera controls and failure reporting', async () => {
     const controls = { current: null };
     const onFailure = vi.fn();
+    const onZoomChange = vi.fn();
     const content = { width: 4, height: 2 };
     await renderScene(
-      <SceneCamera content={content} controls={controls} onFailure={onFailure} />,
+      <SceneCamera
+        content={content}
+        controls={controls}
+        onFailure={onFailure}
+        onZoomChange={onZoomChange}
+      />,
     );
 
-    expect(useSceneControls).toHaveBeenCalledWith(controls, content);
+    expect(useSceneControls).toHaveBeenCalledWith(controls, content, onZoomChange);
     expect(useContextLoss).toHaveBeenCalledWith(onFailure);
   });
 });

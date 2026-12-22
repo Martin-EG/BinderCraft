@@ -140,6 +140,11 @@ export const messages = {
     canvas: (binder: string) =>
       `3D view of ${binder}. Choose the flat view to arrange cards with a keyboard or screen reader.`,
     hint: 'Drag a page to turn it. Drag the background to look around.',
+    zoomedHint: 'Drag to move the view. Use Previous and Next to turn pages.',
+    moveLeft: 'Move left',
+    moveRight: 'Move right',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
     open: 'Open binder',
     close: 'Close binder',
     zoomIn: 'Zoom in',

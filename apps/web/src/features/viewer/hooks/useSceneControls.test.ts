@@ -18,13 +18,22 @@ beforeEach(() => {
 describe('useSceneControls', () => {
   it('exposes camera actions while the scene exists', () => {
     const controls: { current: SceneControls | null } = { current: null };
+    const onZoomChange = vi.fn();
     const content = { width: 4, height: 2 };
-    const { unmount } = renderHook(() => useSceneControls(controls, content));
+    const { unmount } = renderHook(() =>
+      useSceneControls(controls, content, onZoomChange),
+    );
     const start = camera.position.length();
 
     controls.current?.zoom(2);
     expect(camera.position.length()).toBeCloseTo(start / 2, 6);
+    expect(controls.current?.isZoomed()).toBe(true);
+    expect(onZoomChange).toHaveBeenLastCalledWith(true);
+    const { x } = camera.position;
+    controls.current?.pan({ x: -1, y: 0 });
+    expect(camera.position.x).toBeLessThan(x);
     controls.current?.resetView();
+    expect(onZoomChange).toHaveBeenLastCalledWith(false);
     expect(camera.position.length()).toBeCloseTo(start, 6);
     controls.current?.setRotation(false);
     expect(controls.current?.pickPage(200, 200)).toBeNull();

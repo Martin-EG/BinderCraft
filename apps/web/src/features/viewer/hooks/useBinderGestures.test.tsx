@@ -11,9 +11,17 @@ import { useBinderGestures } from './useBinderGestures';
 vi.mock('@react-three/fiber', () => ({ invalidate: vi.fn() }));
 
 const pickPage = vi.fn<() => PageHit | null>();
+const isZoomed = vi.fn(() => false);
 const setRotation = vi.fn();
 const controls = {
-  current: { pickPage, resetView: vi.fn(), setRotation, zoom: vi.fn() },
+  current: {
+    isZoomed,
+    pan: vi.fn(),
+    pickPage,
+    resetView: vi.fn(),
+    setRotation,
+    zoom: vi.fn(),
+  },
 };
 const motion = {
   current: { closure: 0, dragPosition: null, position: 0 } as BinderMotion,
@@ -74,6 +82,21 @@ describe('useBinderGestures', () => {
 
     expect(motion.current.dragPosition).toBeNull();
     expect(getState()).toMatchObject({ selection: null, spreadIndex: 1 });
+  });
+
+  it('leaves drags to the camera while zoomed in but keeps taps', () => {
+    isZoomed.mockReturnValueOnce(true).mockReturnValueOnce(true);
+    renderFeature(<Surface />);
+    fireEvent.pointerDown(getSurface(), at(300));
+    expect(setRotation).not.toHaveBeenCalled();
+    fireEvent.pointerMove(window, at(100));
+    expect(motion.current.dragPosition).toBeNull();
+    fireEvent.pointerUp(window, at(100));
+    expect(getState()).toMatchObject({ selection: null, spreadIndex: 0 });
+
+    fireEvent.pointerDown(getSurface(), at(300));
+    fireEvent.pointerUp(window, at(300));
+    expect(getState().selection).toMatchObject({ kind: 'pocket' });
   });
 
   it.each([

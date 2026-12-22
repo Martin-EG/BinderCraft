@@ -19,6 +19,8 @@ const openScene = async (page: Page) => {
   await page.getByRole('radio', { name: '3D' }).check();
   const scene = page.getByRole('img', { name: /3D view of Spatial/ });
   await expect(scene.locator('canvas')).toBeVisible();
+  // An unstarted canvas keeps its default width and has no camera to control.
+  await expect(scene.locator('canvas')).not.toHaveJSProperty('clientWidth', 300);
   await scene.scrollIntoViewIfNeeded();
   return scene;
 };
@@ -69,6 +71,28 @@ test('drops a card on a 3D pocket', async ({ isMobile, page }) => {
   await page.getByRole('radio', { name: 'Flat' }).check();
 
   await expect(button(page, 'Pocket 3, Tidewhisk')).toBeVisible();
+});
+
+test('moves the zoomed view by dragging a page', async ({ page }) => {
+  await createBinder(page);
+  const scene = await openScene(page);
+  await button(page, 'Zoom in').click();
+  await button(page, 'Zoom in').click();
+  await expect(page.getByText('Drag to move the view.')).toBeVisible();
+  await scene.scrollIntoViewIfNeeded();
+  const start = await getPoint(page, 0.7, 0.5);
+  const end = await getPoint(page, 0.95, 0.5);
+  const before = await scene.screenshot();
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(end.x, end.y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.getByText('Spread 1 of')).toBeVisible();
+  expect((await scene.screenshot()).equals(before)).toBe(false);
+
+  await button(page, 'Move left').click();
+  await button(page, 'Reset view').click();
+  await expect(button(page, 'Move left')).toHaveCount(0);
 });
 
 test('closes, opens and stays accessible', async ({ page }) => {

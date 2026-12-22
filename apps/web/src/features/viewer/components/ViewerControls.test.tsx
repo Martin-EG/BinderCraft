@@ -10,8 +10,14 @@ const click = (name: string) => userEvent.click(screen.getByRole('button', { nam
 
 describe('ViewerControls', () => {
   it('offers every camera action as a button', async () => {
-    const handlers = { onReset: vi.fn(), onToggle: vi.fn(), onZoom: vi.fn() };
-    renderWithDesign(<ViewerControls isOpen {...handlers} />);
+    const handlers = {
+      onPan: vi.fn(),
+      onReset: vi.fn(),
+      onToggle: vi.fn(),
+      onZoom: vi.fn(),
+    };
+    renderWithDesign(<ViewerControls isOpen isZoomed={false} {...handlers} />);
+    expect(screen.queryByRole('button', { name: 'Move left' })).toBeNull();
     await click('Zoom in');
     await click('Zoom out');
     await click('Reset view');
@@ -23,9 +29,32 @@ describe('ViewerControls', () => {
   });
 
   it('can reopen the binder', () => {
-    const handlers = { onReset: vi.fn(), onToggle: vi.fn(), onZoom: vi.fn() };
-    renderWithDesign(<ViewerControls isOpen={false} {...handlers} />);
+    const handlers = {
+      onPan: vi.fn(),
+      onReset: vi.fn(),
+      onToggle: vi.fn(),
+      onZoom: vi.fn(),
+    };
+    renderWithDesign(<ViewerControls isOpen={false} isZoomed={false} {...handlers} />);
 
     expect(screen.getByRole('button', { name: 'Open binder' })).toBeVisible();
+  });
+
+  it('moves the view with buttons while zoomed in', async () => {
+    const onPan = vi.fn();
+    renderWithDesign(
+      <ViewerControls
+        isOpen
+        isZoomed
+        onPan={onPan}
+        onReset={vi.fn()}
+        onToggle={vi.fn()}
+        onZoom={vi.fn()}
+      />,
+    );
+    await click('Move left');
+    await click('Move down');
+
+    expect(onPan.mock.calls).toEqual([[{ x: -1, y: 0 }], [{ x: 0, y: -1 }]]);
   });
 });

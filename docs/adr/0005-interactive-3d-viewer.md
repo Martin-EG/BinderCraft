@@ -21,6 +21,7 @@ its layout.
 - Frames are drawn only while something changes.
 - Dragging a page turns it, dragging the background orbits, and a tap uses the
   existing select-then-place flow. A second finger cancels a turn and zooms.
+  While zoomed in, a drag moves the view instead and pages turn with buttons.
   Normal scrolling stays with the page; pinch and buttons zoom.
 - The viewer loads on request. Missing WebGL, a lost context or a scene error
   returns to the flat view with a notice.

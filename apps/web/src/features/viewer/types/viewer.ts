@@ -27,7 +27,14 @@ export interface PageHit {
   readonly side: FaceSide;
 }
 
+export interface ViewStep {
+  readonly x: number;
+  readonly y: number;
+}
+
 export interface SceneControls {
+  readonly isZoomed: () => boolean;
+  readonly pan: (step: ViewStep) => void;
   readonly pickPage: (clientX: number, clientY: number) => PageHit | null;
   readonly resetView: () => void;
   readonly setRotation: (isEnabled: boolean) => void;

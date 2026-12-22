@@ -27,6 +27,7 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
   const { index } = useSpread();
   const { selectedAddress } = usePlacementSelection();
   const [isOpen, setIsOpen] = useState(true);
+  const [isZoomed, setIsZoomed] = useState(false);
   const [lastIndex, setLastIndex] = useState(index);
   const controls = useRef<SceneControls>(null);
   const motion = useRef<BinderMotion>({
@@ -60,13 +61,20 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
           frameloop="demand"
           role="img"
         >
-          <SceneCamera content={content} controls={controls} onFailure={onFailure} />
+          <SceneCamera
+            content={content}
+            controls={controls}
+            onFailure={onFailure}
+            onZoomChange={setIsZoomed}
+          />
           <BinderScene highlights={highlights} isOpen={isOpen} motion={motion} />
         </Canvas>
       </Surface>
-      <Hint>{messages.viewer.hint}</Hint>
+      <Hint>{isZoomed ? messages.viewer.zoomedHint : messages.viewer.hint}</Hint>
       <ViewerControls
         isOpen={isOpen}
+        isZoomed={isZoomed}
+        onPan={(step) => controls.current?.pan(step)}
         onReset={() => controls.current?.resetView()}
         onToggle={() => setIsOpen(!isOpen)}
         onZoom={(factor) => controls.current?.zoom(factor)}
