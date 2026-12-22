@@ -24,6 +24,12 @@ vi.mock('./apps/web/src/features/binder/data/binderRepository', async () => {
   };
 });
 
+vi.mock('./apps/web/src/features/binder/data/binderArchive', async () => {
+  const { createLocalArchive } =
+    await import('./apps/web/src/features/binder/testing/createLocalArchive');
+  return { binderArchive: createLocalArchive(localStorage) };
+});
+
 vi.mock('./apps/web/src/features/binder/data/cardRepository', async () => {
   const { createLocalCardRepository } =
     await import('./apps/web/src/features/binder/data/createLocalCardRepository');

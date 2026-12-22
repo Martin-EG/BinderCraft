@@ -7,10 +7,19 @@ import { getAxeViolations, renderWithDesign } from '@bindercraft/shared/testing'
 
 import { BinderTile } from './BinderTile';
 
-const setup = () => {
-  const handlers = { onDelete: vi.fn(), onDuplicate: vi.fn(), onRename: vi.fn() };
+const setup = (isArchived = false) => {
+  const handlers = {
+    onArchive: vi.fn(),
+    onDelete: vi.fn(),
+    onDuplicate: vi.fn(),
+    onRename: vi.fn(),
+  };
   const view = renderWithDesign(
-    <BinderTile binder={buildBinder([{ front: [[0, 0, 'a']] }])} {...handlers} />,
+    <BinderTile
+      binder={buildBinder([{ front: [[0, 0, 'a']] }])}
+      isArchived={isArchived}
+      {...handlers}
+    />,
   );
   return { ...view, ...handlers };
 };
@@ -44,5 +53,15 @@ describe('BinderTile', () => {
 
     expect(onDelete).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'Archive: Test binder'],
+    [true, 'Restore: Test binder'],
+  ])('changes the archive state directly: %s', async (isArchived, name) => {
+    const { onArchive } = setup(isArchived);
+    await userEvent.click(screen.getByRole('button', { name }));
+
+    expect(onArchive).toHaveBeenCalledOnce();
   });
 });

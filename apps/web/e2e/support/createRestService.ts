@@ -27,6 +27,10 @@ const SELECT_BINDERS = `
   ) order by name), '[]') as result
   from binders where $1::uuid is null or id = $1`;
 
+const SELECT_ARCHIVED = `
+  select coalesce(json_agg(json_build_object('id', id)), '[]') as result
+  from binders where archived_at is not null`;
+
 const SELECT_CARDS = `
   select coalesce(json_agg(json_build_object(
     'id', id, 'name', name, 'setName', set_name, 'collectorNumber', collector_number,
@@ -77,7 +81,16 @@ export const createRestService = (database: TestDatabase): RestHandler => {
     try {
       switch (`${method} ${url.pathname.replace('/rest/v1', '')}`) {
         case 'GET /binders':
+          if (url.searchParams.has('archived_at')) {
+            return { status: 200, body: await run(userId, SELECT_ARCHIVED) };
+          }
           return { status: 200, body: await run(userId, SELECT_BINDERS, [id]) };
+        case 'PATCH /binders':
+          await run(userId, 'update binders set archived_at = $2 where id = $1', [
+            id,
+            body.archived_at,
+          ]);
+          return { status: 204 };
         case 'DELETE /binders':
           await run(userId, 'delete from binders where id = $1', [id]);
           return { status: 204 };

@@ -12,6 +12,8 @@ import { RenameBinderDialog } from './RenameBinderDialog';
 
 interface BinderTileProps {
   readonly binder: Binder;
+  readonly isArchived: boolean;
+  readonly onArchive: () => void;
   readonly onDelete: () => void;
   readonly onDuplicate: () => void;
   readonly onRename: (name: string) => void;
@@ -19,6 +21,8 @@ interface BinderTileProps {
 
 export const BinderTile = ({
   binder,
+  isArchived,
+  onArchive,
   onDelete,
   onDuplicate,
   onRename,
@@ -30,6 +34,10 @@ export const BinderTile = ({
   const actions = [
     { label: messages.library.rename, run: () => setOpenDialog('rename') },
     { label: messages.library.duplicate, run: onDuplicate },
+    {
+      label: isArchived ? messages.library.restore : messages.library.archive,
+      run: onArchive,
+    },
     { label: messages.common.delete, run: () => setOpenDialog('delete') },
   ];
 

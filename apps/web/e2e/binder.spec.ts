@@ -57,6 +57,24 @@ test('turns pages without mixing front and back faces', async ({ page }) => {
   await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();
 });
 
+test('archives a binder and restores it with its cards', async ({ page }) => {
+  await createBinder(page);
+  await placeCard(page, 'Mossfang', 1);
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'My binders' }).click();
+  await button(page, 'Archive: Favorites').click();
+  await expect(page.getByText('All your binders are archived.')).toBeVisible();
+
+  await page.reload();
+  await page.getByText('Archived binders (1)').click();
+  await expect(page.getByText(/1 card$/)).toBeVisible();
+  await expectAccessible(page);
+  await button(page, 'Restore: Favorites').click();
+  await expect(button(page, 'Archive: Favorites')).toBeVisible();
+  await page.getByRole('link', { name: 'Open Favorites' }).click();
+  await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();
+});
+
 test('detects edits from another tab', async ({ context, page }) => {
   await createBinder(page);
   const otherTab = await context.newPage();

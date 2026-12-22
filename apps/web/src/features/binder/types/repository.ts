@@ -7,6 +7,11 @@ export interface BinderRepository {
   readonly remove: (id: string) => Promise<void>;
 }
 
+export interface BinderArchive {
+  readonly listIds: () => Promise<string[]>;
+  readonly setArchived: (id: string, isArchived: boolean) => Promise<void>;
+}
+
 export interface CardRepository {
   readonly list: () => Promise<Card[]>;
   readonly remove: (id: string) => Promise<void>;

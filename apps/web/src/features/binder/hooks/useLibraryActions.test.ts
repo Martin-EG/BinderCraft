@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 
+import { binderArchive } from '../data/binderArchive';
 import { binderRepository } from '../data/binderRepository';
 import { renderFeatureHook } from '../testing/renderFeature';
 import { useLibraryActions } from './useLibraryActions';
@@ -24,6 +25,21 @@ describe('useLibraryActions', () => {
 
     act(() => result.current.remove(binder.id));
     await waitFor(async () => expect(await listNames()).toEqual(['Zeta']));
+  });
+
+  it('archives and restores a binder', async () => {
+    const binder = buildBinder();
+    const { result } = renderFeatureHook(() => useLibraryActions());
+    expect(result.current.lastArchived).toBeNull();
+
+    act(() => result.current.setArchived({ binder, isArchived: true }));
+    await waitFor(() =>
+      expect(result.current.lastArchived).toEqual({ binder, isArchived: true }),
+    );
+    expect(await binderArchive.listIds()).toEqual([binder.id]);
+
+    act(() => result.current.setArchived({ binder, isArchived: false }));
+    await waitFor(async () => expect(await binderArchive.listIds()).toEqual([]));
   });
 
   it('reports a failed action', async () => {

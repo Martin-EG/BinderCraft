@@ -69,6 +69,17 @@ export const messages = {
     renameTitle: 'Rename binder',
     duplicate: 'Duplicate',
     copyName: (name: string) => `${name.slice(0, 55)} copy`,
+    archive: 'Archive',
+    restore: 'Restore',
+    archiveChanged: (name: string, isArchived: boolean) =>
+      isArchived
+        ? `${name} archived. Find it under Archived binders.`
+        : `${name} restored.`,
+    archivedTitle: (count: number) => `Archived binders (${count})`,
+    archivedDescription: 'Archived binders keep their cards and artwork.',
+    allArchived: 'All your binders are archived.',
+    archiveError:
+      'Archived binders could not be identified, so every binder is shown. Refresh the page to try again.',
     deleteTitle: (name: string) => `Delete ${name}?`,
     deleteDescription:
       'The binder, its card layout and its artwork will be permanently deleted.',

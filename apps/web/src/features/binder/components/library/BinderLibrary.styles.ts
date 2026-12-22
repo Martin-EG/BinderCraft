@@ -11,3 +11,9 @@ export const BinderGrid = styled.ul`
   padding: 0;
   list-style: none;
 `;
+
+export const ArchiveStatus = styled.p`
+  &:empty {
+    position: absolute;
+  }
+`;

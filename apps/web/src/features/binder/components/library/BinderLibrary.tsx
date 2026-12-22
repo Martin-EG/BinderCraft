@@ -4,39 +4,48 @@ import type { Binder } from '@bindercraft/domain';
 import { EmptyState } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
-import { useBinders } from '../../hooks/useBinders';
 import { useLibraryActions } from '../../hooks/useLibraryActions';
+import { useLibraryBinders } from '../../hooks/useLibraryBinders';
 import { NavigationLink } from '../common/NavigationLink';
 import { Notice, Page, PageHeading, PageTitle } from '../common/Page.styles';
-import { BinderGrid } from './BinderLibrary.styles';
+import { ArchivedBinders } from './ArchivedBinders';
+import { ArchiveStatus, BinderGrid } from './BinderLibrary.styles';
 import { BinderTile } from './BinderTile';
 import { LocalImportNotice } from './LocalImportNotice';
 
 export const BinderLibrary = () => {
-  const { data: binders, isError } = useBinders();
-  const { duplicate, hasError, remove, rename } = useLibraryActions();
+  const { active, archived, hasArchiveError, isError, isLoading } = useLibraryBinders();
+  const { duplicate, hasError, lastArchived, remove, rename, setArchived } =
+    useLibraryActions();
   const createLink = (
     <NavigationLink href="/binders/new">{messages.library.create}</NavigationLink>
   );
-  const hasBinders = binders !== undefined && binders.length > 0;
+  const hasActive = active.length > 0;
+  const hasArchived = archived.length > 0;
 
-  const renderTile = (binder: Binder) => (
-    <li key={binder.id}>
-      <BinderTile
-        binder={binder}
-        onDelete={() => remove(binder.id)}
-        onDuplicate={() =>
-          duplicate({ binder, name: messages.library.copyName(binder.name) })
-        }
-        onRename={(name) => rename({ binder, name })}
-      />
-    </li>
-  );
+  const renderTile = (binder: Binder) => {
+    const isArchived = archived.includes(binder);
+    return (
+      <li key={binder.id}>
+        <BinderTile
+          binder={binder}
+          isArchived={isArchived}
+          onArchive={() => setArchived({ binder, isArchived: !isArchived })}
+          onDelete={() => remove(binder.id)}
+          onDuplicate={() =>
+            duplicate({ binder, name: messages.library.copyName(binder.name) })
+          }
+          onRename={(name) => rename({ binder, name })}
+        />
+      </li>
+    );
+  };
 
   const renderContent = () => {
     if (isError) return <Notice role="alert">{messages.library.error}</Notice>;
-    if (!binders) return <p role="status">{messages.common.loading}</p>;
-    if (hasBinders) return <BinderGrid>{binders.map(renderTile)}</BinderGrid>;
+    if (isLoading) return <p role="status">{messages.common.loading}</p>;
+    if (hasActive) return <BinderGrid>{active.map(renderTile)}</BinderGrid>;
+    if (hasArchived) return <p>{messages.library.allArchived}</p>;
     return (
       <EmptyState
         action={createLink}
@@ -46,10 +55,17 @@ export const BinderLibrary = () => {
     );
   };
 
-  const headingAction = hasBinders ? createLink : null;
+  const headingAction = hasActive || hasArchived ? createLink : null;
   const actionError = hasError ? (
     <Notice role="alert">{messages.library.actionError}</Notice>
   ) : null;
+  const archiveError =
+    hasArchiveError && !isError ? (
+      <Notice role="alert">{messages.library.archiveError}</Notice>
+    ) : null;
+  const archiveStatus = lastArchived
+    ? messages.library.archiveChanged(lastArchived.binder.name, lastArchived.isArchived)
+    : '';
 
   return (
     <Page>
@@ -59,7 +75,10 @@ export const BinderLibrary = () => {
       </PageHeading>
       <LocalImportNotice />
       {actionError}
+      {archiveError}
+      <ArchiveStatus aria-live="polite">{archiveStatus}</ArchiveStatus>
       {renderContent()}
+      <ArchivedBinders binders={archived} renderTile={renderTile} />
     </Page>
   );
 };

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 
+import { binderArchive } from '../../data/binderArchive';
 import { binderRepository } from '../../data/binderRepository';
 import { renderFeature } from '../../testing/renderFeature';
 import { BinderLibrary } from './BinderLibrary';
@@ -35,6 +36,29 @@ describe('BinderLibrary', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     await waitFor(async () => expect(await binderRepository.list()).toHaveLength(1));
+  });
+
+  it('archives a binder and restores it', async () => {
+    await binderRepository.save({ ...buildBinder(), revision: 0 });
+    renderFeature(<BinderLibrary />);
+    await userEvent.click(await screen.findByRole('button', { name: /Archive/ }));
+    expect(await screen.findByText('All your binders are archived.')).toBeVisible();
+    expect(screen.getByText(/Test binder archived/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Create binder' })).toBeVisible();
+
+    await userEvent.click(screen.getByText('Archived binders (1)'));
+    await userEvent.click(screen.getByRole('button', { name: /Restore/ }));
+    expect(await screen.findByRole('button', { name: /Archive/ })).toBeVisible();
+    expect(screen.queryByText('Archived binders (1)')).toBeNull();
+  });
+
+  it('shows every binder when the archive cannot be read', async () => {
+    await binderRepository.save({ ...buildBinder(), revision: 0 });
+    vi.spyOn(binderArchive, 'listIds').mockRejectedValue(new Error('Offline'));
+    renderFeature(<BinderLibrary />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('every binder is shown');
+    expect(screen.getByRole('link', { name: 'Open Test binder' })).toBeVisible();
   });
 
   it('shows storage failures', async () => {
