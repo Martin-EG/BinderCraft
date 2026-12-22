@@ -1,0 +1,105 @@
+import { palette } from './palette';
+
+const binderColors = {
+  page: palette.ink800,
+  pocket: palette.ink700,
+  pocketBorder: palette.mist400,
+  pocketNumber: palette.mist200,
+  sheen: palette.sheen,
+  selection: palette.marigold300,
+  cardText: palette.ink900,
+};
+
+const coverColors = {
+  cobalt: palette.cobalt600,
+  crimson: palette.crimson600,
+  forest: palette.forest500,
+  graphite: palette.graphite500,
+  violet: palette.violet500,
+};
+
+const cardColors = {
+  aqua: palette.aqua200,
+  coral: palette.coral200,
+  lilac: palette.lilac200,
+  lime: palette.lime200,
+  sky: palette.sky200,
+};
+
+export const lightColors = {
+  surface: {
+    canvas: palette.mist50,
+    default: palette.white,
+    muted: palette.mist100,
+    scrim: palette.scrim,
+  },
+  text: {
+    primary: palette.ink900,
+    secondary: palette.mist600,
+    onPrimary: palette.white,
+    onDanger: palette.white,
+  },
+  border: {
+    default: palette.mist200,
+    control: palette.mist400,
+    focus: palette.cobalt600,
+  },
+  interactive: {
+    primary: palette.cobalt600,
+    primaryHover: palette.cobalt700,
+    danger: palette.crimson600,
+    dangerHover: palette.crimson700,
+    quietHover: palette.mist100,
+  },
+  status: {
+    error: palette.crimson600,
+    errorSurface: palette.crimson100,
+    attention: palette.marigold800,
+  },
+  shadow: { soft: palette.shade, strong: palette.shadeStrong },
+  binder: binderColors,
+  cover: coverColors,
+  card: cardColors,
+};
+
+export type SemanticColors = {
+  readonly [Group in keyof typeof lightColors]: {
+    readonly [Name in keyof (typeof lightColors)[Group]]: string;
+  };
+};
+
+export const darkColors: SemanticColors = {
+  surface: {
+    canvas: palette.ink950,
+    default: palette.ink900,
+    muted: palette.ink850,
+    scrim: palette.scrim,
+  },
+  text: {
+    primary: palette.mist50,
+    secondary: palette.mist200,
+    onPrimary: palette.ink950,
+    onDanger: palette.ink950,
+  },
+  border: {
+    default: palette.ink700,
+    control: palette.mist400,
+    focus: palette.cobalt300,
+  },
+  interactive: {
+    primary: palette.cobalt300,
+    primaryHover: palette.cobalt200,
+    danger: palette.crimson300,
+    dangerHover: palette.crimson100,
+    quietHover: palette.ink800,
+  },
+  status: {
+    error: palette.crimson300,
+    errorSurface: palette.crimson950,
+    attention: palette.marigold300,
+  },
+  shadow: { soft: palette.shadeStrong, strong: palette.shadeStrong },
+  binder: binderColors,
+  cover: coverColors,
+  card: cardColors,
+};
