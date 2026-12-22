@@ -3,35 +3,47 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testTemplate } from '@bindercraft/domain/testing';
 
 import { artworkFace } from '../testing/artworkFixture';
-import { testDesign } from '../testing/designFixture';
+import { testDesign, testLayer } from '../testing/designFixture';
 import { artworkStorage } from './artworkStorage';
 import { toSavedPrintDesign } from './toSavedPrintDesign';
 
 const { geometry } = testTemplate;
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe('toSavedPrintDesign', () => {
-  it('downloads the original only when printing and then frees it', async () => {
+  it('downloads visible originals only when printing and then frees them', async () => {
     const close = vi.fn();
     vi.stubGlobal('createImageBitmap', async () => ({ close, height: 1, width: 1 }));
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:art');
+    vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     const download = vi.spyOn(artworkStorage, 'downloadOriginal');
-    const design = toSavedPrintDesign(testDesign, artworkFace, geometry);
-    expect(design).toMatchObject({
-      framing: { zoom: 1.5, focusX: 0.25, focusY: 0.75 },
-      size: { height: 200, width: 300 },
-    });
+    const hidden = { ...testLayer, assetId: 'hidden', isVisible: false };
+    const layers = [hidden, testLayer];
+    const design = toSavedPrintDesign({ ...testDesign, layers }, artworkFace, geometry);
+    expect(design?.layers).toEqual([testLayer]);
     expect(download).not.toHaveBeenCalled();
 
-    const opened = await design?.openSource();
-    expect(download).toHaveBeenCalledExactlyOnceWith(testDesign.assetId);
+    const opened = await design?.openLayers();
+    expect(download).toHaveBeenCalledExactlyOnceWith(testLayer.assetId);
     opened?.release();
     expect(close).toHaveBeenCalledOnce();
   });
 
-  it('skips artwork that is fully covered by cards', () => {
+  it('prints designs saved before layers', () => {
+    expect(toSavedPrintDesign(testDesign, artworkFace, geometry)?.layers).toMatchObject([
+      { assetId: 'asset', height: 200, scale: 150, width: 300 },
+    ]);
+  });
+
+  it('skips artwork that is covered by cards or completely hidden', () => {
     const covered = { ...testDesign, region: [{ row: 1, column: 0 }] };
+    const hidden = { ...testDesign, layers: [{ ...testLayer, isVisible: false }] };
 
     expect(toSavedPrintDesign(covered, artworkFace, geometry)).toBeNull();
+    expect(toSavedPrintDesign(hidden, artworkFace, geometry)).toBeNull();
   });
 });

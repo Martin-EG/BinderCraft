@@ -9,12 +9,18 @@ import { discardAsset } from './discardAsset';
 const uploadedAssets = new WeakMap<File, string>();
 
 export const artworkUploads = {
+  register: (file: File, assetId: string): void => {
+    uploadedAssets.set(file, assetId);
+  },
   discard: async (file: File): Promise<void> => {
     const assetId = uploadedAssets.get(file);
     uploadedAssets.delete(file);
     if (assetId) await discardAsset(assetId);
   },
-  upload: async ({ file, source }: ArtworkImage): Promise<string> => {
+  upload: async ({
+    file,
+    source,
+  }: Pick<ArtworkImage, 'file' | 'source'>): Promise<string> => {
     const uploadedId = uploadedAssets.get(file);
     if (uploadedId) return uploadedId;
 

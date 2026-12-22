@@ -1,0 +1,141 @@
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
+import { binderTemplates, createBinder } from '@bindercraft/domain';
+
+import type { TestDatabase } from '../testing/createTestDatabase';
+import { createTestDatabase } from '../testing/createTestDatabase';
+
+const createId = () => crypto.randomUUID();
+const [template] = binderTemplates;
+if (!template) throw new Error('Expected a template');
+
+let database: TestDatabase;
+let faceId: string;
+let imageId: string;
+let owner: string;
+let previewId: string;
+
+const run = async <Row>(sql: string, values: unknown[] = [], userId = owner) =>
+  database.runAs(
+    userId,
+    async (transaction) => (await transaction.query<Row>(sql, values)).rows,
+  );
+const upload = (assetId: string, file: string, userId = owner) =>
+  run(
+    `insert into storage.objects (bucket_id, name) values ('artwork', $1)`,
+    [`${userId}/${assetId}/${file}`],
+    userId,
+  );
+
+const buildLayer = (changes: object = {}) => ({
+  id: createId(),
+  kind: 'image',
+  assetId: imageId,
+  name: 'art.png',
+  width: 1500,
+  height: 1050,
+  x: 50.25,
+  y: 50,
+  scale: 100,
+  rotation: -45,
+  opacity: 80,
+  isVisible: true,
+  isLocked: false,
+  ...changes,
+});
+const buildDesign = (layers: unknown) => ({
+  id: createId(),
+  faceId,
+  assetId: previewId,
+  width: 750,
+  height: 1050,
+  region: [{ row: 0, column: 0 }],
+  gapMode: 'compensated',
+  zoom: 100,
+  horizontal: 50,
+  vertical: 50,
+  revision: 0,
+  layers,
+});
+const save = async (design: object) => {
+  const [row] = await run<{ revision: number }>(
+    'select public.save_face_design($1::jsonb) as revision',
+    [JSON.stringify(design)],
+  );
+  return row?.revision;
+};
+
+beforeAll(async () => {
+  database = await createTestDatabase();
+});
+beforeEach(async () => {
+  owner = await database.addUser();
+  const binder = createBinder(
+    { coverColor: 'cobalt', leafCount: 1, name: 'Art', template },
+    createId,
+  );
+  await run('select public.save_binder($1::jsonb)', [JSON.stringify(binder)]);
+  faceId = binder.leaves[0]?.front.id ?? '';
+  imageId = createId();
+  previewId = createId();
+  await upload(imageId, 'original');
+  await upload(imageId, 'preview');
+  await upload(previewId, 'preview');
+});
+
+describe('design layers', () => {
+  it('stores layers in order and safely repeats a save', async () => {
+    const layers = [buildLayer(), buildLayer({ name: 'top.png' })];
+    const design = buildDesign(layers);
+
+    expect([await save(design), await save(design)]).toEqual([1, 1]);
+    expect(await run('select layers from public.face_designs')).toEqual([{ layers }]);
+  });
+
+  it('turns a single image design into layers', async () => {
+    const single = { ...buildDesign(null), assetId: imageId };
+    await save(single);
+    expect(await run('select layers from public.face_designs')).toEqual([
+      { layers: null },
+    ]);
+
+    const layers = [buildLayer()];
+    expect(await save({ ...buildDesign(layers), id: single.id, revision: 1 })).toBe(2);
+    expect(await run('select layers, asset_id from public.face_designs')).toEqual([
+      { layers, asset_id: previewId },
+    ]);
+  });
+
+  it.each([
+    ['no layers', () => []],
+    ['a value that is not a list', () => ({})],
+    ['too many layers', () => Array.from({ length: 9 }, () => buildLayer())],
+    ['a repeated identity', () => Array(2).fill(buildLayer())],
+    ['an unknown kind', () => [buildLayer({ kind: 'video' })]],
+    ['a missing setting', () => [buildLayer({ opacity: undefined })]],
+    ['a scale out of range', () => [buildLayer({ scale: 401 })]],
+    ['a rotation out of range', () => [buildLayer({ rotation: 181 })]],
+    ['an opacity out of range', () => [buildLayer({ opacity: -1 })]],
+    ['a position out of range', () => [buildLayer({ x: 10_001 })]],
+    ['an image that is too large', () => [buildLayer({ width: 60_000, height: 1001 })]],
+    ['a long name', () => [buildLayer({ name: 'a'.repeat(121) })]],
+  ])('rejects %s', async (_, buildLayers) => {
+    await expect(save(buildDesign(buildLayers()))).rejects.toThrow('Invalid layers');
+  });
+
+  it('requires every image and the preview in the same account', async () => {
+    const stranger = await database.addUser();
+    const otherId = createId();
+    await upload(otherId, 'original', stranger);
+    const layers = [buildLayer(), buildLayer({ assetId: otherId })];
+
+    await expect(save(buildDesign(layers))).rejects.toThrow('not uploaded');
+    await expect(
+      save({ ...buildDesign([buildLayer()]), assetId: createId() }),
+    ).rejects.toThrow('not uploaded');
+  });
+
+  it('does not accept a preview as a single image design', async () => {
+    await expect(save(buildDesign(null))).rejects.toThrow('not uploaded');
+  });
+});

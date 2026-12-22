@@ -1,4 +1,5 @@
 import type { FaceDesign } from '../types/design';
+import type { DesignLayer } from '../types/layer';
 
 export const testDesign: FaceDesign = {
   id: 'design',
@@ -12,5 +13,22 @@ export const testDesign: FaceDesign = {
   ],
   gapMode: 'compensated',
   framing: { zoom: 150, horizontal: 25, vertical: 75 },
+  layers: null,
   revision: 1,
+};
+
+export const testLayer: DesignLayer = {
+  id: 'layer',
+  kind: 'image',
+  assetId: 'image',
+  name: 'art.png',
+  width: 300,
+  height: 200,
+  x: 50,
+  y: 50,
+  scale: 100,
+  rotation: 0,
+  opacity: 100,
+  isVisible: true,
+  isLocked: false,
 };

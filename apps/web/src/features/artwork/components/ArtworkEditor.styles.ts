@@ -17,6 +17,7 @@ export const PreviewStage = styled.div`
 
 export const Controls = styled.div`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: ${({ theme }) => theme.spacing.xl};
 `;
 

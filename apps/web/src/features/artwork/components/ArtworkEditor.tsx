@@ -3,17 +3,17 @@ import { Page } from '@features/binder/components/common/Page.styles';
 
 import { getDefaultSelection } from '../data/getDefaultSelection';
 import { useArtworkDesign } from '../hooks/useArtworkDesign';
-import { useArtworkImage } from '../hooks/useArtworkImage';
 import { useDesignSaving } from '../hooks/useDesignSaving';
 import { useLeaveGuard } from '../hooks/useLeaveGuard';
+import { useStudioLayers } from '../hooks/useStudioLayers';
 import type { FaceArtwork, SavedDesign } from '../types/design';
 import { Controls, EditorLayout, PreviewStage } from './ArtworkEditor.styles';
 import { ArtworkFace } from './ArtworkFace';
 import { DesignActions } from './DesignActions';
+import { DesignControls } from './DesignControls';
 import { DesignSwitcher } from './DesignSwitcher';
 import { EditorHeading } from './EditorHeading';
 import { ExportPanel } from './ExportPanel';
-import { ImageControls } from './ImageControls';
 import { LeaveDialog } from './LeaveDialog';
 
 interface ArtworkEditorProps {
@@ -41,26 +41,23 @@ export const ArtworkEditor = ({
 }: ArtworkEditorProps) => {
   const others = artworks.filter(({ design }) => design.id !== designId);
   const taken = others.flatMap(({ design }) => design.region);
-  const { error, image, load } = useArtworkImage(saved?.original);
-  const {
-    framing,
-    framingPercent,
-    gapMode,
-    geometry,
-    plan,
-    region,
-    setFramingPercent,
-    setGapMode,
-    togglePocket,
-  } = useArtworkDesign(binder, face, saved?.design, taken);
+  const studio = useStudioLayers(saved?.layers);
+  const { layers } = studio.stack;
+  const { gapMode, geometry, plan, region, setGapMode, togglePocket } = useArtworkDesign(
+    binder,
+    face,
+    saved?.design,
+    taken,
+  );
   const binderHref = `/binders/${binder.id}`;
   const saving = useDesignSaving({
     binderId: binder.id,
     designId,
     faceId: face.id,
-    image,
     initial: saved,
-    settings: { framing: framingPercent, gapMode, region },
+    layers,
+    layout: { gapMode, region },
+    plan,
   });
 
   const leave = useLeaveGuard(saving.isChanged);
@@ -98,9 +95,8 @@ export const ArtworkEditor = ({
             artworks={artworks}
             designId={designId}
             face={face}
-            framing={framing}
             geometry={geometry}
-            image={image}
+            layers={layers}
             leafNumber={leafNumber}
             onOpen={openDesign}
             onToggle={togglePocket}
@@ -110,23 +106,19 @@ export const ArtworkEditor = ({
         </PreviewStage>
         <Controls>
           {switcher}
-          <ImageControls
-            error={error}
-            framing={framingPercent}
+          <DesignControls
+            artboard={plan?.masterMm}
             gapMode={gapMode}
-            hasImage={image !== null}
-            onFramingChange={setFramingPercent}
             onGapModeChange={setGapMode}
-            onSelectFile={load}
+            studio={studio}
           />
           <DesignActions binderHref={binderHref} saving={saving} />
           <ExportPanel
             binder={binder}
             face={face}
-            framing={framing}
             gapMode={gapMode}
             geometry={geometry}
-            image={image}
+            layers={layers}
             leafNumber={leafNumber}
             others={others}
             plan={plan}

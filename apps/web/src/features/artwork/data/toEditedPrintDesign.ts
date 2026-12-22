@@ -1,30 +1,32 @@
-import type { ArtworkFraming, CropPlan } from '@bindercraft/geometry';
+import type { CropPlan } from '@bindercraft/geometry';
 import type { GapMode } from '@bindercraft/print';
 
-import type { ArtworkImage } from '../types/artwork';
+import type { EditedLayer } from '../types/layer';
 import type { PrintDesign } from '../types/print';
 
 interface EditedDesign {
-  readonly framing: ArtworkFraming;
   readonly gapMode: GapMode;
-  readonly image: ArtworkImage | null;
+  readonly layers: readonly EditedLayer[];
   readonly plan: CropPlan | null;
 }
 
 export const toEditedPrintDesign = ({
-  framing,
   gapMode,
-  image,
+  layers,
   plan,
 }: EditedDesign): PrintDesign | null => {
-  if (!image || !plan || plan.windows.length === 0) return null;
-  const { source } = image;
+  const visible = layers.filter(({ isVisible }) => isVisible);
+  if (visible.length === 0 || !plan || plan.windows.length === 0) return null;
+
   return {
-    framing,
     gapMode,
-    // The editor still shows this image, so printing must not close it.
-    openSource: async () => ({ release: () => undefined, source }),
+    layers: visible.map((layer) => ({
+      ...layer,
+      height: layer.image.source.height,
+      width: layer.image.source.width,
+    })),
+    // The editor still shows these images, so printing must not close them.
+    openLayers: async () => ({ layers: visible, release: () => undefined }),
     plan,
-    size: source,
   };
 };

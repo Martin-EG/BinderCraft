@@ -1,19 +1,36 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { testDesign } from '../testing/designFixture';
+import { testTemplate } from '@bindercraft/domain/testing';
+
+import { artworkFace } from '../testing/artworkFixture';
+import { createTestImage } from '../testing/createTestImage';
+import { testDesign, testLayer } from '../testing/designFixture';
+import { artworkUploads } from './artworkUploads';
 import { designRepository } from './designRepository';
 import { loadSavedDesign } from './loadSavedDesign';
+
+const address = {
+  binderId: 'binder',
+  designId: testDesign.id,
+  face: artworkFace,
+  geometry: testTemplate.geometry,
+};
 
 beforeEach(() => localStorage.clear());
 
 describe('loadSavedDesign', () => {
-  it('loads the settings and original image of one design', async () => {
-    await designRepository.save({ ...testDesign, revision: 0 });
+  it('loads layers and their stored images', async () => {
+    const layers = [testLayer];
+    await designRepository.save({ ...testDesign, layers, revision: 0 });
+    const loaded = await loadSavedDesign(address);
+    const file = loaded?.originals[testLayer.assetId];
+    if (!file) throw new Error('Expected an image');
 
-    expect(await loadSavedDesign('binder', testDesign.id)).toMatchObject({
-      design: testDesign,
-      original: { type: 'image/png' },
-    });
-    expect(await loadSavedDesign('binder', 'other')).toBeNull();
+    expect(loaded).toMatchObject({ design: { revision: 1 }, layers });
+    expect(await artworkUploads.upload({ ...createTestImage(), file })).toBe('image');
+  });
+
+  it('reports a missing design', async () => {
+    expect(await loadSavedDesign(address)).toBeNull();
   });
 });

@@ -28,6 +28,12 @@ export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkSt
         if (error) throw error;
       });
     },
+    copyPreview: async (assetId, newAssetId) => {
+      const source = await getPaths(assetId);
+      const target = await getPaths(newAssetId);
+      const { error } = await getBucket().copy(source.preview, target.preview);
+      if (error) throw error;
+    },
     downloadOriginal: async (assetId) => {
       const { original } = await getPaths(assetId);
       const { data, error } = await getBucket().download(original);
@@ -66,6 +72,11 @@ export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkSt
       results.forEach(({ error }) => {
         if (error) throw error;
       });
+    },
+    uploadPreview: async (assetId, file) => {
+      const { preview } = await getPaths(assetId);
+      const { error } = await getBucket().upload(preview, file);
+      if (error) throw error;
     },
   };
 };

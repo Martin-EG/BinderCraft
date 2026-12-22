@@ -1,31 +1,42 @@
 import { describe, expect, it } from 'vitest';
 
-import { createImageFile } from '../testing/createImageFile';
+import { createEditedLayer } from '../testing/createEditedLayer';
+import { createTestImage } from '../testing/createTestImage';
 import { testDesign } from '../testing/designFixture';
 import { isDesignChanged } from './isDesignChanged';
 
-const original = createImageFile();
-const saved = { design: testDesign, original };
-const image = { file: original, source: {} as ImageBitmap, url: 'blob:art' };
+const layer = createEditedLayer();
+const top = createEditedLayer({ id: 'top' });
+const layers = [layer, top];
+const saved = { design: testDesign, layers };
 
 describe('isDesignChanged', () => {
   it('ignores the order in which pockets were chosen', () => {
     const region = testDesign.region.toReversed();
 
-    expect(isDesignChanged(saved, image, { ...testDesign, region })).toBe(false);
+    expect(isDesignChanged(saved, [{ ...layer }, top], { ...testDesign, region })).toBe(
+      false,
+    );
   });
 
-  it('detects changed settings and images', () => {
-    const framing = { ...testDesign.framing, zoom: 200 };
-
-    expect(isDesignChanged(saved, image, { ...testDesign, framing })).toBe(true);
-    expect(
-      isDesignChanged(saved, { ...image, file: createImageFile() }, testDesign),
-    ).toBe(true);
+  it.each([
+    ['settings', [{ ...layer, rotation: 5 }, top]],
+    ['images', [{ ...layer, image: createTestImage() }, top]],
+    ['order', [top, layer]],
+    ['additions', [...layers, createEditedLayer({ id: 'new' })]],
+    ['removals', [layer]],
+  ])('detects changed layer %s', (_, changed) => {
+    expect(isDesignChanged(saved, changed, testDesign)).toBe(true);
   });
 
-  it('has nothing to save without an image', () => {
-    expect(isDesignChanged(null, null, testDesign)).toBe(false);
-    expect(isDesignChanged(null, image, testDesign)).toBe(true);
+  it('detects a changed layout', () => {
+    expect(isDesignChanged(saved, layers, { ...testDesign, gapMode: 'continuous' })).toBe(
+      true,
+    );
+  });
+
+  it('has nothing to save without a layer', () => {
+    expect(isDesignChanged(null, [], testDesign)).toBe(false);
+    expect(isDesignChanged(null, layers, testDesign)).toBe(true);
   });
 });

@@ -63,4 +63,13 @@ describe('FileField', () => {
     expect(input).toBeInvalid();
     expect(input).toHaveAccessibleDescription('PNG only File is damaged');
   });
+
+  it('keeps asking for files when several can be added', async () => {
+    const { input, onSelect } = setup({ isRepeatable: true });
+    await userEvent.upload(input, file);
+    await userEvent.upload(input, file);
+
+    expect(onSelect).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Drag an image here')).toBeVisible();
+  });
 });

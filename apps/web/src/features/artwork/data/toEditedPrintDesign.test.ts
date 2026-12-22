@@ -3,42 +3,42 @@ import { describe, expect, it, vi } from 'vitest';
 import { testTemplate } from '@bindercraft/domain/testing';
 
 import { artworkFace } from '../testing/artworkFixture';
-import { createTestImage } from '../testing/createTestImage';
+import { createEditedLayer } from '../testing/createEditedLayer';
 import { createArtworkPlan } from './createArtworkPlan';
 import { toEditedPrintDesign } from './toEditedPrintDesign';
 
+const gapMode = 'compensated';
 const createPlan = (row: number) =>
   createArtworkPlan({
     face: artworkFace,
-    gapMode: 'compensated',
+    gapMode,
     geometry: testTemplate.geometry,
     region: [{ row, column: 0 }],
   });
-const settings = {
-  framing: { zoom: 1, focusX: 0.5, focusY: 0.5 },
-  gapMode: 'compensated',
-} as const;
+const layer = createEditedLayer();
+const hidden = createEditedLayer({ id: 'hidden', isVisible: false });
 
 describe('toEditedPrintDesign', () => {
-  it('keeps the image open for the editor', async () => {
-    const image = createTestImage();
+  it('prints visible layers and keeps them open for the editor', async () => {
     const close = vi.fn();
-    Object.assign(image.source, { close });
-    const design = toEditedPrintDesign({ ...settings, image, plan: createPlan(0) });
-    const opened = await design?.openSource();
+    Object.assign(layer.image.source, { close });
+    const layers = [hidden, layer];
+    const design = toEditedPrintDesign({ gapMode, layers, plan: createPlan(0) });
+    const opened = await design?.openLayers();
     opened?.release();
 
-    expect(opened?.source).toBe(image.source);
+    expect(design?.layers).toMatchObject([{ height: 200, id: 'layer', width: 300 }]);
+    expect(opened?.layers).toEqual([layer]);
     expect(close).not.toHaveBeenCalled();
   });
 
-  it('has nothing to print without an image or a free pocket', () => {
-    const image = createTestImage();
+  it('has nothing to print without a visible layer or a free pocket', () => {
+    const layers = [layer];
 
     expect(
-      toEditedPrintDesign({ ...settings, image: null, plan: createPlan(0) }),
+      toEditedPrintDesign({ gapMode, layers: [hidden], plan: createPlan(0) }),
     ).toBeNull();
-    expect(toEditedPrintDesign({ ...settings, image, plan: null })).toBeNull();
-    expect(toEditedPrintDesign({ ...settings, image, plan: createPlan(1) })).toBeNull();
+    expect(toEditedPrintDesign({ gapMode, layers, plan: null })).toBeNull();
+    expect(toEditedPrintDesign({ gapMode, layers, plan: createPlan(1) })).toBeNull();
   });
 });

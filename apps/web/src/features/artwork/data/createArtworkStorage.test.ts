@@ -59,6 +59,15 @@ describe('createArtworkStorage', () => {
     expect(await storage.downloadOriginal('asset')).toMatchObject({ type: 'image/png' });
   });
 
+  it('handles previews without an original', async () => {
+    const { bucket, storage } = setup();
+    await storage.copyPreview('asset', 'copy');
+    await storage.uploadPreview('asset', files.preview);
+
+    expect(bucket.copy.mock.calls).toEqual([['user/asset/preview', 'user/copy/preview']]);
+    expect(bucket.upload.mock.calls).toEqual([['user/asset/preview', files.preview]]);
+  });
+
   it('signs previews and omits missing files', async () => {
     const { bucket, storage } = setup();
 
@@ -80,7 +89,9 @@ describe('createArtworkStorage', () => {
     const { storage } = setup(new Error('Denied'));
     const actions = [
       () => storage.upload('asset', files),
+      () => storage.uploadPreview('asset', files.preview),
       () => storage.copy('asset', 'copy'),
+      () => storage.copyPreview('asset', 'copy'),
       () => storage.remove(['asset']),
       () => storage.downloadOriginal('asset'),
       () => storage.getPreviewUrls(['asset']),

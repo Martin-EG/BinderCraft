@@ -8,10 +8,12 @@ describe('artworkStorage', () => {
   it('connects storage without requiring settings at import time', () => {
     expect(Object.keys(artworkStorage).toSorted()).toEqual([
       'copy',
+      'copyPreview',
       'downloadOriginal',
       'getPreviewUrls',
       'remove',
       'upload',
+      'uploadPreview',
     ]);
   });
 });

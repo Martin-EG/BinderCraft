@@ -3,28 +3,28 @@ import type { PocketGridGeometry } from '@bindercraft/geometry';
 
 import type { FaceDesign } from '../types/design';
 import type { PrintDesign } from '../types/print';
-import { artworkStorage } from './artworkStorage';
 import { createArtworkPlan } from './createArtworkPlan';
-import { loadArtworkImage } from './loadArtworkImage';
-import { toArtworkFraming } from './toArtworkFraming';
+import { downloadOriginals } from './downloadOriginals';
+import { getDesignLayers } from './getDesignLayers';
+import { openLayers } from './openLayers';
 
 export const toSavedPrintDesign = (
-  { assetId, framing, gapMode, height, region, width }: FaceDesign,
+  design: FaceDesign,
   face: PageFace,
   geometry: PocketGridGeometry,
 ): PrintDesign | null => {
+  const { gapMode, region } = design;
   const plan = createArtworkPlan({ face, gapMode, geometry, region });
-  if (!plan || plan.windows.length === 0) return null;
+  const layers = getDesignLayers(design, face, geometry).filter(
+    ({ isVisible }) => isVisible,
+  );
+  if (!plan || plan.windows.length === 0 || layers.length === 0) return null;
 
   return {
-    framing: toArtworkFraming(framing),
     gapMode,
-    openSource: async () => {
-      const original = await artworkStorage.downloadOriginal(assetId);
-      const source = await loadArtworkImage(original);
-      return { release: () => source.close(), source };
-    },
+    layers,
+    openLayers: async () =>
+      openLayers({ layers, originals: await downloadOriginals(layers) }),
     plan,
-    size: { height, width },
   };
 };

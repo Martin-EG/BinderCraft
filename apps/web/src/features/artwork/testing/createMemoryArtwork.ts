@@ -33,10 +33,12 @@ export const createMemoryArtworkStorage = (storage: Storage): ArtworkStorage => 
 
   return {
     copy: (_, newAssetId) => add(newAssetId),
+    copyPreview: (_, newAssetId) => add(newAssetId),
     downloadOriginal: async () => createImageFile(),
     getPreviewUrls: async (ids) =>
       Object.fromEntries(ids.map((id) => [id, `https://files/${id}`])),
     remove: async (ids) => write(read().filter((id) => !ids.includes(id))),
     upload: (id) => add(id),
+    uploadPreview: (id) => add(id),
   };
 };

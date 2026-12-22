@@ -6,8 +6,25 @@ import { RevisionConflictError } from '@features/binder/data/RevisionConflictErr
 import type { DesignRepository, FaceDesign } from '../types/design';
 
 const CONFLICT_CODE = 'PT409';
+// All columns are read so that designs still open before the layers migration.
 const DESIGN_COLUMNS =
-  'id, faceId:page_face_id, assetId:asset_id, width:pixel_width, height:pixel_height, region, gapMode:gap_mode, zoom, horizontal, vertical, revision' as const;
+  '*, faceId:page_face_id, assetId:asset_id, width:pixel_width, height:pixel_height, gapMode:gap_mode' as const;
+
+const layerSchema = z.object({
+  id: z.string(),
+  kind: z.literal('image'),
+  assetId: z.string(),
+  name: z.string(),
+  width: z.number(),
+  height: z.number(),
+  x: z.number(),
+  y: z.number(),
+  scale: z.number(),
+  rotation: z.number(),
+  opacity: z.number(),
+  isVisible: z.boolean(),
+  isLocked: z.boolean(),
+});
 
 const designRowSchema = z.object({
   id: z.string(),
@@ -20,6 +37,10 @@ const designRowSchema = z.object({
   zoom: z.number(),
   horizontal: z.number(),
   vertical: z.number(),
+  layers: z
+    .array(layerSchema)
+    .nullish()
+    .transform((layers) => layers ?? null),
   revision: z.number(),
 });
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { Binder, PageFace } from '@bindercraft/domain';
-import type { ArtworkFraming, CropPlan, PocketGridGeometry } from '@bindercraft/geometry';
+import type { CropPlan, PocketGridGeometry } from '@bindercraft/geometry';
 import type { GapMode, PaperKey } from '@bindercraft/print';
 import { Button, ChoiceGroup } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
@@ -10,8 +10,8 @@ import { messages } from '@i18n/messages';
 import { toEditedPrintDesign } from '../data/toEditedPrintDesign';
 import { toSavedPrintDesign } from '../data/toSavedPrintDesign';
 import { useArtworkExport } from '../hooks/useArtworkExport';
-import type { ArtworkImage } from '../types/artwork';
 import type { FaceArtwork } from '../types/design';
+import type { EditedLayer } from '../types/layer';
 import type { PrintScope } from '../types/print';
 import { Panel, PanelNote, PanelTitle } from './Panel.styles';
 import { ResolutionNote } from './ResolutionNote';
@@ -19,10 +19,9 @@ import { ResolutionNote } from './ResolutionNote';
 interface ExportPanelProps {
   readonly binder: Binder;
   readonly face: PageFace;
-  readonly framing: ArtworkFraming;
   readonly gapMode: GapMode;
   readonly geometry: PocketGridGeometry;
-  readonly image: ArtworkImage | null;
+  readonly layers: readonly EditedLayer[];
   readonly leafNumber: number;
   readonly others: readonly FaceArtwork[];
   readonly plan: CropPlan | null;
@@ -46,10 +45,9 @@ const downloads = [
 export const ExportPanel = ({
   binder,
   face,
-  framing,
   gapMode,
   geometry,
-  image,
+  layers,
   leafNumber,
   others,
   plan,
@@ -57,7 +55,7 @@ export const ExportPanel = ({
   const [paper, setPaper] = useState<PaperKey>('letter');
   const [scope, setScope] = useState<PrintScope>('page');
   const { isError, isPending, mutate, variables } = useArtworkExport();
-  const edited = toEditedPrintDesign({ framing, gapMode, image, plan });
+  const edited = toEditedPrintDesign({ gapMode, layers, plan });
   const saved = others.flatMap(
     ({ design }) => toSavedPrintDesign(design, face, geometry) ?? [],
   );

@@ -30,19 +30,30 @@ const createCheckerboard = async (
   return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
 };
 
+const createSolidImage = async (page: Page, color: string): Promise<Buffer> => {
+  const dataUrl = await page.evaluate((fill) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1500;
+    canvas.height = 1050;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas is unavailable');
+    context.fillStyle = fill;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/png');
+  }, color);
+  return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
+};
+
 const openArtwork = async (page: Page) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Artwork');
   await page.getByRole('button', { name: 'Create binder' }).click();
   await page.getByRole('link', { name: 'Design art' }).click();
-  await page
-    .getByLabel('Image', { exact: true })
-    .last()
-    .setInputFiles({
-      name: 'checkerboard.png',
-      mimeType: 'image/png',
-      buffer: await createCheckerboard(page),
-    });
+  await page.getByLabel('Add an image').setInputFiles({
+    name: 'checkerboard.png',
+    mimeType: 'image/png',
+    buffer: await createCheckerboard(page),
+  });
   await expect(page.getByText('2 inserts')).toBeVisible();
 };
 
@@ -132,7 +143,7 @@ test('saves, reopens, duplicates and removes a design', async ({ page }) => {
   await expect(pocket).toBeVisible();
   await page.getByRole('link', { name: 'Design art' }).click();
   await page.getByRole('button', { name: 'Remove design' }).click();
-  await page.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('button', { exact: true, name: 'Delete' }).click();
   await expect(page.getByRole('button', { name: 'Pocket 1, empty' })).toBeVisible();
 
   await page.goto('/');
@@ -147,15 +158,14 @@ test('places different images on one page', async ({ page }) => {
   await expect(
     page.getByRole('button', { name: 'Pocket 1, used by artwork 1' }),
   ).toBeVisible();
-  await page
-    .getByLabel('Image', { exact: true })
-    .last()
-    .setInputFiles({
-      name: 'second.png',
-      mimeType: 'image/png',
-      buffer: await createCheckerboard(page, 'rgb(240, 90, 110)'),
-    });
-  await expect(page.getByText('second.png')).toBeVisible();
+  await page.getByLabel('Add an image').setInputFiles({
+    name: 'second.png',
+    mimeType: 'image/png',
+    buffer: await createCheckerboard(page, 'rgb(240, 90, 110)'),
+  });
+  await expect(
+    page.getByRole('button', { exact: true, name: 'second.png' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Save design' }).click();
   await expect(
     page.getByRole('button', { exact: true, name: 'Artwork 2' }),
@@ -195,7 +205,7 @@ test('places different images on one page', async ({ page }) => {
   await page.getByRole('link', { name: 'Design art' }).click();
   await page.getByRole('button', { exact: true, name: 'Artwork 2' }).click();
   await page.getByRole('button', { name: 'Remove design' }).click();
-  await page.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('button', { exact: true, name: 'Delete' }).click();
   await expect(artworks).toHaveCount(2);
 });
 
@@ -221,8 +231,71 @@ test('accepts an image dropped on the field', async ({ isMobile, page }, testInf
     });
   }
 
-  await expect(page.getByText('dropped.png')).toBeVisible();
+  await expect(
+    page.getByRole('button', { exact: true, name: 'dropped.png' }),
+  ).toBeVisible();
   await expect(page.getByText('2 inserts')).toBeVisible();
+});
+
+test('combines, reopens and prints several layers', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('radio', { name: /Keep all artwork/ }).check();
+  await page.getByLabel('Add an image').setInputFiles({
+    name: 'top.png',
+    mimeType: 'image/png',
+    buffer: await createSolidImage(page, 'rgb(255, 0, 0)'),
+  });
+  await expect(page.getByRole('heading', { name: 'Settings for top.png' })).toBeVisible();
+  await page.getByRole('slider', { name: 'Horizontal position' }).fill('25');
+  await page.getByRole('slider', { name: 'Rotation' }).fill('90');
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await expect(page.getByRole('button', { name: 'Remove design' })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole('slider', { name: 'Rotation' })).toHaveValue('90');
+  await expect(page.getByRole('slider', { name: 'Horizontal position' })).toHaveValue(
+    '25',
+  );
+  const { bytes } = await download(page, 'Download PNGs and PDF');
+  const insert = unzipSync(bytes)['inserts/leaf-01-front-row-1-column-1.png'];
+  const colors = await page.evaluate(
+    async (image) => {
+      const bitmap = await createImageBitmap(new Blob([new Uint8Array(image)]));
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d');
+      context?.drawImage(bitmap, 0, 0);
+      return [
+        [375, 525],
+        [375, 160],
+        [40, 525],
+      ].map(([x = 0, y = 0]) => [...(context?.getImageData(x, y, 1, 1).data ?? [])]);
+    },
+    [...(insert ?? [])],
+  );
+  const red = [255, 0, 0, 255];
+  expect(colors.slice(0, 2)).toEqual([red, red]);
+  expect(colors[2]).not.toEqual(red);
+
+  await page.getByRole('button', { name: 'Hide top.png' }).click();
+  await page.getByRole('button', { name: 'Lock top.png' }).click();
+  await expect(page.getByRole('button', { name: 'Delete layer' })).toBeDisabled();
+  await expect(page.getByText('Not saved yet')).toBeVisible();
+});
+
+test('fits long file names on the screen', async ({ page }) => {
+  await openArtwork(page);
+  const name = `${'long-name-'.repeat(11)}.png`;
+  await page.getByLabel('Add an image').setInputFiles({
+    name,
+    mimeType: 'image/png',
+    buffer: await createSolidImage(page, 'rgb(255, 0, 0)'),
+  });
+  await expect(page.getByRole('button', { exact: true, name })).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+
+  expect(overflow).toBe(0);
 });
 
 test('asks before leaving an unsaved design', async ({ page }) => {

@@ -11,13 +11,13 @@ interface RenderedDesign {
 }
 
 export const renderPrintDesign = async (
-  { framing, openSource, plan }: PrintDesign,
+  { openLayers, plan }: PrintDesign,
   hasMaster: boolean,
 ): Promise<RenderedDesign> => {
   const { ppi } = standardInsertProfile;
-  const { release, source } = await openSource();
+  const { layers, release } = await openLayers();
   try {
-    const canvas = renderMaster(source, plan, framing);
+    const canvas = renderMaster(layers, plan);
     const inserts = await Promise.all(
       plan.windows.map(({ pixels }) => encodePng(canvas, pixels, ppi)),
     );

@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 
+import type { SavedDesignAddress } from '../data/loadSavedDesign';
 import { loadSavedDesign } from '../data/loadSavedDesign';
 import { artworkKeys } from './artworkKeys';
 
-export const useSavedDesign = (binderId: string, designId: string) =>
+export const useSavedDesign = (address: SavedDesignAddress) =>
   useQuery({
-    queryKey: artworkKeys.saved(designId),
-    queryFn: () => loadSavedDesign(binderId, designId),
+    queryKey: artworkKeys.saved(address.designId),
+    queryFn: () => loadSavedDesign(address),
     gcTime: 0,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,

@@ -12,7 +12,6 @@ describe('useArtworkDesign', () => {
     const { result } = setup();
 
     expect(result.current.plan?.windows).toHaveLength(2);
-    expect(result.current.framing).toEqual({ zoom: 1, focusX: 0.5, focusY: 0.5 });
   });
 
   it('restores saved settings', () => {
@@ -21,7 +20,7 @@ describe('useArtworkDesign', () => {
     );
 
     expect(result.current.region).toEqual(testDesign.region);
-    expect(result.current.framing).toEqual({ zoom: 1.5, focusX: 0.25, focusY: 0.75 });
+    expect(result.current.gapMode).toBe(testDesign.gapMode);
   });
 
   it('toggles pockets and handles an empty region', () => {

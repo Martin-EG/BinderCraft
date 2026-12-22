@@ -1,10 +1,13 @@
-import { getCoverRect, getEffectivePpi } from '@bindercraft/geometry';
+import { getEffectivePpi } from '@bindercraft/geometry';
 
 import type { PrintDesign } from '../types/print';
+import { getLayerBounds } from './getLayerBounds';
 
 export const getLowestPpi = (designs: readonly PrintDesign[]): number =>
   Math.min(
-    ...designs.map(({ framing, plan, size }) =>
-      getEffectivePpi(size.width, getCoverRect(size, plan.masterMm, framing).width),
+    ...designs.flatMap(({ layers, plan }) =>
+      layers.map((layer) =>
+        getEffectivePpi(layer.width, getLayerBounds(layer, plan.masterMm, layer).width),
+      ),
     ),
   );

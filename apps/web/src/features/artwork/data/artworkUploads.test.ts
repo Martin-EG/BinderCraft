@@ -21,6 +21,14 @@ describe('artworkUploads', () => {
     expect(await artworkUploads.upload(image)).not.toBe(assetId);
   });
 
+  it('reuses an image that is already stored', async () => {
+    const image = createTestImage();
+    artworkUploads.register(image.file, 'stored');
+
+    expect(await artworkUploads.upload(image)).toBe('stored');
+    expect(listAssets()).toEqual([]);
+  });
+
   it('cleans up a partial upload', async () => {
     vi.spyOn(artworkStorage, 'upload').mockRejectedValue(new Error('Offline'));
     const remove = vi.spyOn(artworkStorage, 'remove');

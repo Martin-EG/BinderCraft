@@ -2,8 +2,14 @@ import { Svg } from './Icon.styles';
 import type { IconName, IconProps } from './Icon.types';
 
 const paths: Readonly<Record<IconName, string>> = {
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  eyeOff:
+    'M3 3l18 18M10 5.2A9 9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.700M6.5 6.600A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5-1.400M10 10a3 3 0 0 0 4 4',
   image:
     'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8.5h.01M3 16l5-5 4 4 3-3 6 6',
+  lock: 'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4',
+  unlock:
+    'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 7.5-2',
   upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',
 };
 

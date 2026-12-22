@@ -9,7 +9,10 @@ import { renderPrintDesign } from './renderPrintDesign';
 const setup = (width: number) => {
   const release = vi.fn();
   const source = createSplitCanvas(width, 10, ['red']);
-  const design = createPrintDesign({ openSource: async () => ({ release, source }) });
+  const layers = [
+    { image: { source }, opacity: 100, rotation: 0, scale: 100, x: 50, y: 50 },
+  ];
+  const design = createPrintDesign({ openLayers: async () => ({ layers, release }) });
   return { design, release };
 };
 
@@ -24,7 +27,7 @@ describe('renderPrintDesign', () => {
     expect((await renderPrintDesign(design, false)).master).toBeNull();
   });
 
-  it('frees the image after a failure', async () => {
+  it('frees the images after a failure', async () => {
     const { design, release } = setup(0);
 
     await expect(renderPrintDesign(design, false)).rejects.toThrow();

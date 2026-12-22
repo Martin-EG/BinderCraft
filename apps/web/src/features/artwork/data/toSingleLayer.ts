@@ -1,0 +1,29 @@
+import type { SizeMm } from '@bindercraft/geometry';
+import { getCoverRect } from '@bindercraft/geometry';
+
+import type { FaceDesign } from '../types/design';
+import type { DesignLayer } from '../types/layer';
+import { toArtworkFraming } from './toArtworkFraming';
+
+export const toSingleLayer = (
+  { assetId, framing, height, id, width }: FaceDesign,
+  artboard: SizeMm,
+): DesignLayer => {
+  const rect = getCoverRect({ height, width }, artboard, toArtworkFraming(framing));
+
+  return {
+    assetId,
+    height,
+    id,
+    isLocked: false,
+    isVisible: true,
+    kind: 'image',
+    name: '',
+    opacity: 100,
+    rotation: 0,
+    scale: framing.zoom,
+    width,
+    x: ((rect.x + rect.width / 2) / artboard.width) * 100,
+    y: ((rect.y + rect.height / 2) / artboard.height) * 100,
+  };
+};

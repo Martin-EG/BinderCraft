@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
 import { createSupabaseStub } from '@features/binder/testing/createSupabaseStub';
 
-import { testDesign } from '../testing/designFixture';
+import { testDesign, testLayer } from '../testing/designFixture';
 import { createDesignRepository } from './createDesignRepository';
 
 const { framing, ...columns } = testDesign;
@@ -21,6 +21,16 @@ describe('createDesignRepository', () => {
     expect(await repository.list('binder')).toEqual([testDesign]);
     expect(readRequest().url.searchParams.get('binder_id')).toBe('eq.binder');
     expect(readRequest().url.searchParams.get('order')).toBe('created_at.asc');
+  });
+
+  it('reads layers and designs stored before layers existed', async () => {
+    const layers = [testLayer];
+    const current = setup(200, [{ ...row, layers }]);
+    expect(await current.repository.list('binder')).toEqual([{ ...testDesign, layers }]);
+
+    const olderRow = { ...row, layers: undefined };
+    const older = setup(200, [olderRow]);
+    expect(await older.repository.list('binder')).toEqual([testDesign]);
   });
 
   it('saves flat settings and returns the new revision', async () => {

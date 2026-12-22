@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createCropPlan } from '@bindercraft/geometry';
 
 import { createSplitCanvas } from '../testing/createSplitCanvas';
+import type { LayerSettings } from '../types/layer';
 import { renderMaster } from './renderMaster';
 
 const plan = createCropPlan({
@@ -15,33 +16,73 @@ const plan = createCropPlan({
   pitch: { x: 63.5, y: 88.9 },
   ppi: 300,
 });
-const readPixel = (canvas: HTMLCanvasElement, x: number) => [
-  ...(canvas.getContext('2d')?.getImageData(x, 500, 1, 1).data ?? []),
+const readPixel = (canvas: HTMLCanvasElement, x: number, y = 500) => [
+  ...(canvas.getContext('2d')?.getImageData(x, y, 1, 1).data ?? []),
 ];
+
+const createLayer = (
+  source: HTMLCanvasElement,
+  settings: Partial<LayerSettings> = {},
+) => ({
+  image: { source },
+  opacity: 100,
+  rotation: 0,
+  scale: 100,
+  x: 50,
+  y: 50,
+  ...settings,
+});
+const red = [255, 0, 0, 255];
+const blue = [0, 0, 255, 255];
+const white = [255, 255, 255, 255];
+const base = createLayer(
+  createSplitCanvas(1500, 1050, ['rgb(255, 0, 0)', 'rgb(0, 0, 255)']),
+);
 
 describe('renderMaster', () => {
   it('renders one composition at print resolution', () => {
-    const source = createSplitCanvas(1500, 1050, ['rgb(255, 0, 0)', 'rgb(0, 0, 255)']);
-    const master = renderMaster(source, plan, { zoom: 1, focusX: 0.5, focusY: 0.5 });
+    const master = renderMaster([base], plan);
 
     expect([master.width, master.height]).toEqual([1500, 1050]);
-    expect(readPixel(master, 740)).toEqual([255, 0, 0, 255]);
-    expect(readPixel(master, 760)).toEqual([0, 0, 255, 255]);
+    expect(readPixel(master, 740)).toEqual(red);
+    expect(readPixel(master, 760)).toEqual(blue);
   });
 
-  it('applies zoom and focus', () => {
-    const source = createSplitCanvas(1500, 1050, ['rgb(255, 0, 0)', 'rgb(0, 0, 255)']);
-    const master = renderMaster(source, plan, { zoom: 2, focusX: 0, focusY: 0 });
+  it('applies size and position', () => {
+    const master = renderMaster([{ ...base, scale: 50, x: 25 }], plan);
 
-    expect(readPixel(master, 1490)).toEqual([255, 0, 0, 255]);
+    expect(readPixel(master, 10)).toEqual(red);
+    expect(readPixel(master, 740)).toEqual(blue);
+    expect(readPixel(master, 760)).toEqual(white);
+    expect(readPixel(master, 10, 100)).toEqual(white);
   });
 
-  it('prints transparent areas on white', () => {
-    const source = document.createElement('canvas');
-    source.width = 1500;
-    source.height = 1050;
-    const master = renderMaster(source, plan, { zoom: 1, focusX: 0.5, focusY: 0.5 });
+  it('rotates around the center of the layer', () => {
+    const master = renderMaster([{ ...base, rotation: 180 }], plan);
 
-    expect(readPixel(master, 10)).toEqual([255, 255, 255, 255]);
+    expect(readPixel(master, 740)).toEqual(blue);
+    expect(readPixel(master, 760)).toEqual(red);
+  });
+
+  it('draws later layers on top with their opacity', () => {
+    const top = createLayer(createSplitCanvas(1500, 1050, ['rgb(0, 255, 0)']), {
+      opacity: 50,
+      scale: 50,
+      x: 25,
+    });
+    const master = renderMaster([base, top], plan);
+    const [first = 0, second = 0, third] = readPixel(master, 100);
+
+    expect(Math.abs(first - 128)).toBeLessThanOrEqual(1);
+    expect(Math.abs(second - 128)).toBeLessThanOrEqual(1);
+    expect(third).toBe(0);
+    expect(readPixel(master, 1400)).toEqual(blue);
+  });
+
+  it('prints empty and transparent areas on white', () => {
+    const transparent = document.createElement('canvas');
+
+    expect(readPixel(renderMaster([], plan), 10)).toEqual(white);
+    expect(readPixel(renderMaster([createLayer(transparent)], plan), 10)).toEqual(white);
   });
 });

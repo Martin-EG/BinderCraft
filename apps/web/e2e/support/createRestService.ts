@@ -60,7 +60,7 @@ const SELECT_DESIGNS = `
   select coalesce(json_agg(json_build_object(
     'id', id, 'faceId', page_face_id, 'assetId', asset_id, 'width', pixel_width,
     'height', pixel_height, 'region', region, 'gapMode', gap_mode, 'zoom', zoom,
-    'horizontal', horizontal, 'vertical', vertical, 'revision', revision
+    'horizontal', horizontal, 'vertical', vertical, 'layers', layers, 'revision', revision
   ) order by created_at), '[]') as result from face_designs where binder_id = $1`;
 
 const toErrorResponse = (error: unknown): ApiResponse => {

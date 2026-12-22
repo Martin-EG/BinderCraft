@@ -1,0 +1,37 @@
+import type { SizeMm } from '@bindercraft/geometry';
+import { RangeField } from '@bindercraft/shared/ui';
+import { messages } from '@i18n/messages';
+
+import { getPositionRange } from '../data/getPositionRange';
+import { resizeLayer } from '../data/resizeLayer';
+import type { EditedLayer, LayerSettings } from '../types/layer';
+
+interface LayerFieldsProps {
+  readonly artboard: SizeMm;
+  readonly layer: EditedLayer;
+  readonly onChange: (changes: Partial<LayerSettings>) => void;
+}
+
+export const LayerFields = ({ artboard, layer, onChange }: LayerFieldsProps) => {
+  const range = getPositionRange(layer.image.source, artboard, layer.scale);
+  const fields = [
+    { key: 'scale', max: 400, min: 10, unit: '%' },
+    { key: 'x', ...range.x, unit: '%' },
+    { key: 'y', ...range.y, unit: '%' },
+    { key: 'rotation', max: 180, min: -180, unit: '°' },
+    { key: 'opacity', max: 100, min: 0, unit: '%' },
+  ] as const;
+  const changeField = (key: keyof LayerSettings, value: number) =>
+    onChange(key === 'scale' ? resizeLayer(layer, artboard, value) : { [key]: value });
+
+  return fields.map(({ key, ...field }) => (
+    <RangeField
+      {...field}
+      disabled={layer.isLocked}
+      key={key}
+      label={messages.layers[key]}
+      onChange={(value) => changeField(key, value)}
+      value={Math.round(layer[key])}
+    />
+  ));
+};

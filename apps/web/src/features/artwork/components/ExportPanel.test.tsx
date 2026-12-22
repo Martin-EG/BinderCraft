@@ -9,8 +9,9 @@ import { renderFeature } from '@features/binder/testing/renderFeature';
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createImageFile } from '../testing/createImageFile';
+import { createEditedLayer } from '../testing/createEditedLayer';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { createTestImage } from '../testing/createTestImage';
 import { testDesign } from '../testing/designFixture';
 import { ExportPanel } from './ExportPanel';
 
@@ -27,10 +28,9 @@ const setup = (overrides: Partial<ComponentProps<typeof ExportPanel>> = {}) => {
     <ExportPanel
       binder={artworkBinder}
       face={artworkFace}
-      framing={{ zoom: 1, focusX: 0.5, focusY: 0.5 }}
       gapMode="compensated"
       geometry={testTemplate.geometry}
-      image={{ source, file: createImageFile(), url: 'blob:art' }}
+      layers={[createEditedLayer({ image: { ...createTestImage(), source } })]}
       leafNumber={1}
       others={[]}
       plan={createArtworkPlan({
@@ -74,7 +74,7 @@ describe('ExportPanel', () => {
   });
 
   it.each([
-    [{ image: null }, 'Choose an image to export.'],
+    [{ layers: [] }, 'Add or show an image to export.'],
     [{ plan: null }, 'Include at least one empty pocket.'],
   ])('explains why export is unavailable', (overrides, reason) => {
     setup(overrides);
@@ -88,6 +88,8 @@ describe('ExportPanel', () => {
     vi.stubGlobal('createImageBitmap', async () =>
       Object.assign(createSplitCanvas(300, 200, ['blue']), { close }),
     );
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:art');
+    vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     setup({ others: [other] });
     expect(screen.getByRole('radio', { name: 'Whole page' })).toBeChecked();
     expect(screen.getByRole('status')).toHaveTextContent('2 inserts');
@@ -106,7 +108,7 @@ describe('ExportPanel', () => {
   });
 
   it('prints saved artwork while new artwork has no image', () => {
-    setup({ image: null, others: [other] });
+    setup({ layers: [], others: [other] });
 
     expect(screen.getByRole('status')).toHaveTextContent('1 insert');
     expect(screen.getByRole('button', { name: 'Download PDF' })).toBeEnabled();

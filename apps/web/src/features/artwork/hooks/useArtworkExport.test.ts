@@ -34,10 +34,10 @@ describe('useArtworkExport', () => {
 
   it('downloads nothing when an image is unavailable', async () => {
     const { result } = renderFeatureHook(() => useArtworkExport());
-    const openSource = () => Promise.reject(new Error('Offline'));
+    const openLayers = () => Promise.reject(new Error('Offline'));
 
     await expect(
-      result.current.mutateAsync(createInput(createPrintDesign({ openSource }))),
+      result.current.mutateAsync(createInput(createPrintDesign({ openLayers }))),
     ).rejects.toThrow('Offline');
     expect(downloadFile).not.toHaveBeenCalled();
   });

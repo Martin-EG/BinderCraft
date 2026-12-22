@@ -1,6 +1,6 @@
 import type { FileBytes } from '@bindercraft/print';
 
-export type ImageErrorCode = 'type' | 'size' | 'damaged';
+export type ImageErrorCode = 'type' | 'size' | 'damaged' | 'total';
 
 export interface ArtworkImage {
   readonly file: File;

@@ -7,7 +7,7 @@ import { renderFeature } from '@features/binder/testing/renderFeature';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { artworkFace } from '../testing/artworkFixture';
-import { createImageFile } from '../testing/createImageFile';
+import { createEditedLayer } from '../testing/createEditedLayer';
 import { testDesign } from '../testing/designFixture';
 import { ArtworkFace } from './ArtworkFace';
 
@@ -27,19 +27,13 @@ describe('ArtworkFace', () => {
   it('protects cards and previews artwork only in printed pockets', async () => {
     const onOpen = vi.fn();
     const onToggle = vi.fn();
-    const image = {
-      source: { width: 100, height: 100 } as ImageBitmap,
-      file: createImageFile(),
-      url: 'blob:art',
-    };
     const { container } = renderFeature(
       <ArtworkFace
         artworks={[other]}
         designId="new"
         face={artworkFace}
-        framing={{ zoom: 1, focusX: 0.5, focusY: 0.5 }}
         geometry={geometry}
-        image={image}
+        layers={[createEditedLayer()]}
         leafNumber={1}
         onOpen={onOpen}
         onToggle={onToggle}

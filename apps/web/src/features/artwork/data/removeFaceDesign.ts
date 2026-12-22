@@ -1,8 +1,9 @@
 import type { FaceDesign } from '../types/design';
 import { artworkStorage } from './artworkStorage';
 import { designRepository } from './designRepository';
+import { listDesignAssets } from './listDesignAssets';
 
-export const removeFaceDesign = async ({ assetId, id }: FaceDesign): Promise<void> => {
-  await designRepository.remove(id);
-  await artworkStorage.remove([assetId]);
+export const removeFaceDesign = async (design: FaceDesign): Promise<void> => {
+  await designRepository.remove(design.id);
+  await artworkStorage.remove(listDesignAssets(design));
 };

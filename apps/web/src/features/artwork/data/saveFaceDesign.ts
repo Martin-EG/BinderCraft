@@ -1,48 +1,80 @@
+import type { CropPlan } from '@bindercraft/geometry';
 import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
 
-import type { ArtworkImage } from '../types/artwork';
-import type { DesignSettings, SavedDesign } from '../types/design';
+import type { DesignLayout, SavedDesign } from '../types/design';
+import type { DesignLayer, EditedLayer } from '../types/layer';
 import { artworkUploads } from './artworkUploads';
+import { createPreview } from './createPreview';
 import { designRepository } from './designRepository';
 import { discardAsset } from './discardAsset';
+import { listDesignAssets } from './listDesignAssets';
+import { previewUploads } from './previewUploads';
+import { renderMaster } from './renderMaster';
 
-interface SaveDesignInput {
+export interface SaveDesignInput {
   readonly designId: string;
   readonly faceId: string;
-  readonly image: ArtworkImage;
+  readonly layers: readonly EditedLayer[];
+  readonly layout: DesignLayout;
+  readonly plan: Pick<CropPlan, 'masterMm' | 'masterPixels'>;
   readonly saved: SavedDesign | null;
-  readonly settings: DesignSettings;
 }
+
+const FULL_FRAMING = { horizontal: 50, vertical: 50, zoom: 100 };
+
+const uploadLayer = async ({ image, ...state }: EditedLayer): Promise<DesignLayer> => ({
+  ...state,
+  assetId: await artworkUploads.upload(image),
+  height: image.source.height,
+  kind: 'image',
+  width: image.source.width,
+});
 
 export const saveFaceDesign = async ({
   designId,
   faceId,
-  image,
+  layers,
+  layout: { gapMode, region },
+  plan,
   saved,
-  settings: { framing, gapMode, region },
 }: SaveDesignInput): Promise<SavedDesign> => {
-  const { file, source } = image;
-  const isSameImage = saved?.original === file;
-  const assetId = isSameImage ? saved.design.assetId : await artworkUploads.upload(image);
+  const uploaded: DesignLayer[] = [];
+  for (const layer of layers) uploaded.push(await uploadLayer(layer));
+
+  const content = {
+    ...plan.masterPixels,
+    faceId,
+    framing: FULL_FRAMING,
+    gapMode,
+    id: designId,
+    layers: uploaded,
+    region,
+    revision: saved?.design.revision ?? 0,
+  };
+  const assetId = await previewUploads.upload(JSON.stringify(content), () =>
+    createPreview(
+      renderMaster(
+        layers.filter(({ isVisible }) => isVisible),
+        plan,
+      ),
+    ),
+  );
+  const previousAssets = saved ? listDesignAssets(saved.design) : [];
 
   try {
-    const design = await designRepository.save({
-      assetId,
-      faceId,
-      framing,
-      gapMode,
-      id: designId,
-      region,
-      width: source.width,
-      height: source.height,
-      revision: saved?.design.revision ?? 0,
-    });
-    if (saved && !isSameImage) await discardAsset(saved.design.assetId);
-    return { design, original: file };
+    const design = await designRepository.save({ ...content, assetId });
+    const currentAssets = listDesignAssets(design);
+    const unused = previousAssets.filter((id) => !currentAssets.includes(id));
+    await Promise.all(unused.map(discardAsset));
+    return { design, layers };
   } catch (error) {
-    // Other failures may hide a completed save that already uses this image.
-    if (error instanceof RevisionConflictError && !isSameImage) {
-      await artworkUploads.discard(file);
+    // Other failures may hide a completed save that already uses these files.
+    if (error instanceof RevisionConflictError) {
+      const rejected = layers.filter(
+        (_, index) => !previousAssets.includes(uploaded[index]?.assetId ?? ''),
+      );
+      await Promise.all(rejected.map(({ image }) => artworkUploads.discard(image.file)));
+      await previewUploads.discard();
     }
     throw error;
   }

@@ -1,17 +1,18 @@
-import type { ArtworkFraming, CropPlan } from '@bindercraft/geometry';
+import type { CropPlan } from '@bindercraft/geometry';
 import type { GapMode } from '@bindercraft/print';
+
+import type { MeasuredLayer, RenderedLayer } from './layer';
 
 export type PrintScope = 'design' | 'page';
 
-export interface OpenedSource {
+export interface OpenedLayers {
+  readonly layers: readonly RenderedLayer[];
   readonly release: () => void;
-  readonly source: ImageBitmap | HTMLCanvasElement;
 }
 
 export interface PrintDesign {
-  readonly framing: ArtworkFraming;
   readonly gapMode: GapMode;
-  readonly openSource: () => Promise<OpenedSource>;
+  readonly layers: readonly MeasuredLayer[];
+  readonly openLayers: () => Promise<OpenedLayers>;
   readonly plan: CropPlan;
-  readonly size: { readonly height: number; readonly width: number };
 }

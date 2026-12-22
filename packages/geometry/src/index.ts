@@ -1,5 +1,6 @@
 export { createCropPlan } from './crop/createCropPlan';
 export { getCoverRect } from './crop/getCoverRect';
+export { getLayerRect } from './crop/getLayerRect';
 export { findPocketAt } from './pockets/findPocketAt';
 export { getFaceSize } from './pockets/getFaceSize';
 export { getPocketRect } from './pockets/getPocketRect';

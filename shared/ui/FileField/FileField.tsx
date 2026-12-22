@@ -1,4 +1,4 @@
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, MouseEvent } from 'react';
 import { useId, useState } from 'react';
 
 import { Icon } from '../Icon';
@@ -21,6 +21,7 @@ export const FileField = ({
   dropLabel,
   error,
   hint,
+  isRepeatable = false,
   label,
   onSelect,
   separatorLabel,
@@ -45,10 +46,14 @@ export const FileField = ({
     </DropPrompt>
   );
 
+  const allowSameFile = (event: MouseEvent<HTMLInputElement>) => {
+    event.currentTarget.value = '';
+  };
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    setFileName(file.name);
+    if (!isRepeatable) setFileName(file.name);
     onSelect(file);
   };
 
@@ -69,6 +74,7 @@ export const FileField = ({
           aria-invalid={error ? true : undefined}
           id={inputId}
           onChange={handleChange}
+          onClick={allowSameFile}
           onDragEnter={() => setIsDragging(true)}
           onDragLeave={stopDragging}
           onDrop={stopDragging}

@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderFeatureHook } from '@features/binder/testing/renderFeature';
 
 import { designRepository } from '../data/designRepository';
-import { createTestImage } from '../testing/createTestImage';
+import { createEditedLayer } from '../testing/createEditedLayer';
+import { createPrintDesign } from '../testing/createPrintDesign';
 import { testDesign } from '../testing/designFixture';
 import { useDesignSaving } from './useDesignSaving';
 
@@ -12,9 +13,10 @@ const createInput = () => ({
   binderId: 'binder',
   designId: testDesign.id,
   faceId: testDesign.faceId,
-  image: createTestImage(),
   initial: null,
-  settings: testDesign,
+  layers: [createEditedLayer()],
+  layout: testDesign,
+  plan: createPrintDesign().plan,
 });
 
 const setup = (overrides = {}) => {
@@ -51,10 +53,8 @@ describe('useDesignSaving', () => {
     expect(offline.result.current).toMatchObject({ canSave: true, hasConflict: false });
   });
 
-  it('requires an image and a pocket', () => {
-    expect(setup({ image: null }).result.current.canSave).toBe(false);
-    expect(
-      setup({ settings: { ...testDesign, region: [] } }).result.current.canSave,
-    ).toBe(false);
+  it('requires a layer and a pocket', () => {
+    expect(setup({ layers: [] }).result.current.canSave).toBe(false);
+    expect(setup({ plan: null }).result.current.canSave).toBe(false);
   });
 });

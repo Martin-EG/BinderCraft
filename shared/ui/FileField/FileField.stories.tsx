@@ -21,3 +21,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Invalid: Story = { args: { error: 'This file is damaged.' } };
+export const Repeatable: Story = { args: { isRepeatable: true } };

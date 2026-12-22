@@ -1,7 +1,8 @@
 import type { ArtworkFraming, CropWindow, SizeMm } from '@bindercraft/geometry';
 import { getCoverRect, toRelativeRect } from '@bindercraft/geometry';
 
-import { InsertImage, InsertWindow } from './InsertPreview.styles';
+import { InsertFrame } from './InsertFrame';
+import { InsertImage } from './InsertPreview.styles';
 
 interface PreviewImage {
   readonly source: Pick<ImageBitmap, 'height' | 'width'>;
@@ -25,22 +26,14 @@ export const InsertPreview = ({
 }: InsertPreviewProps) => {
   const { originMm, trim } = cropWindow;
   const cover = getCoverRect(image.source, masterMm, framing);
-  const windowRect = toRelativeRect(
-    {
-      x: (aperture.width - trim.width) / 2,
-      y: (aperture.height - trim.height) / 2,
-      ...trim,
-    },
-    aperture,
-  );
   const imageRect = toRelativeRect(
     { ...cover, x: cover.x - originMm.x, y: cover.y - originMm.y },
     trim,
   );
 
   return (
-    <InsertWindow $rect={windowRect}>
+    <InsertFrame aperture={aperture} trim={trim}>
       <InsertImage $rect={imageRect} alt="" src={image.url} />
-    </InsertWindow>
+    </InsertFrame>
   );
 };

@@ -7,11 +7,13 @@ import { artworkFace } from './artworkFixture';
 import { createSplitCanvas } from './createSplitCanvas';
 
 interface PrintDesignOptions extends Partial<PrintDesign> {
+  readonly size?: { readonly height: number; readonly width: number };
   readonly region?: readonly PocketPosition[];
 }
 
 export const createPrintDesign = ({
   region = [{ row: 0, column: 0 }],
+  size = { width: 150, height: 210 },
   ...overrides
 }: PrintDesignOptions = {}): PrintDesign => {
   const gapMode = overrides.gapMode ?? 'continuous';
@@ -22,15 +24,16 @@ export const createPrintDesign = ({
     region,
   });
   if (!plan) throw new Error('Expected a plan');
+  const settings = { opacity: 100, rotation: 0, scale: 100, x: 50, y: 50 };
+  const source = createSplitCanvas(150, 210, ['red', 'blue']);
   return {
-    framing: { zoom: 1, focusX: 0.5, focusY: 0.5 },
     gapMode,
-    openSource: async () => ({
+    layers: [{ ...settings, ...size }],
+    openLayers: async () => ({
+      layers: [{ ...settings, image: { source } }],
       release: () => undefined,
-      source: createSplitCanvas(150, 210, ['red', 'blue']),
     }),
     plan,
-    size: { width: 150, height: 210 },
     ...overrides,
   };
 };

@@ -46,7 +46,7 @@ describe('ArtworkEditor', () => {
     const { container } = renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
     expect(screen.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
 
-    await userEvent.upload(screen.getByLabelText('Image'), createImageFile());
+    await userEvent.upload(screen.getByLabelText('Add an image'), createImageFile());
     expect(await screen.findByText(/may look soft/)).toBeVisible();
     expect(await getAxeViolations(container)).toEqual([]);
 
@@ -62,6 +62,22 @@ describe('ArtworkEditor', () => {
     await waitFor(() => expect(downloadFile).toHaveBeenCalledOnce());
   });
 
+  it('combines several images in one design', async () => {
+    const { container } = renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
+    const field = screen.getByLabelText('Add an image');
+    await userEvent.upload(field, createImageFile());
+    await screen.findByRole('button', { name: 'Hide art.png' });
+    expect(container.querySelectorAll('button[aria-pressed] span img')).toHaveLength(2);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
+    expect(container.querySelectorAll('button[aria-pressed] span img')).toHaveLength(4);
+    await userEvent.click(screen.getByRole('button', { name: 'Save design' }));
+    await screen.findByRole('button', { name: 'Remove design' });
+
+    const [design] = await designRepository.list(artworkBinder.id);
+    expect(design?.layers).toMatchObject([{ name: 'art.png' }, { name: 'art.png copy' }]);
+  });
+
   it('starts beside other artwork and protects unsaved work', async () => {
     renderFeature(<ArtworkEditor {...editorProps} artworks={[other]} />);
     const taken = screen.getByRole('button', { name: 'Pocket 1, used by artwork 1' });
@@ -69,7 +85,7 @@ describe('ArtworkEditor', () => {
     await userEvent.click(taken);
     expect(editorProps.onOpen).toHaveBeenCalledExactlyOnceWith('other');
 
-    await userEvent.upload(screen.getByLabelText('Image'), createImageFile());
+    await userEvent.upload(screen.getByLabelText('Add an image'), createImageFile());
     await screen.findByText('Not saved yet');
     await userEvent.click(screen.getByRole('button', { name: 'Artwork 1' }));
     expect(editorProps.onOpen).toHaveBeenCalledOnce();

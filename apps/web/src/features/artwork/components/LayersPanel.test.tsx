@@ -1,0 +1,67 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { getAxeViolations, renderWithDesign } from '@bindercraft/shared/testing';
+
+import { createEditedLayer } from '../testing/createEditedLayer';
+import { createImageFile } from '../testing/createImageFile';
+import { LayersPanel } from './LayersPanel';
+
+const bottom = createEditedLayer({ id: 'bottom', name: 'bottom.png' });
+const top = createEditedLayer({ id: 'top', name: 'top.png' });
+
+const setup = (
+  stack: Partial<ComponentProps<typeof LayersPanel>['stack']> = {},
+  error: ComponentProps<typeof LayersPanel>['error'] = null,
+) => {
+  const handlers = { change: vi.fn(), onAdd: vi.fn(), select: vi.fn() };
+  const { change, onAdd, select } = handlers;
+  const view = renderWithDesign(
+    <LayersPanel
+      error={error}
+      onAdd={onAdd}
+      stack={{
+        change,
+        isFull: false,
+        layers: [bottom, top],
+        select,
+        selected: top,
+        ...stack,
+      }}
+    />,
+  );
+  return { ...handlers, ...view };
+};
+
+describe('LayersPanel', () => {
+  it('lists the top layer first and changes the right layer', async () => {
+    const { change, container, select } = setup();
+    const names = screen.getAllByRole('listitem').map(({ textContent }) => textContent);
+    expect(names).toEqual(['top.png', 'bottom.png']);
+
+    await userEvent.click(screen.getByRole('button', { name: 'bottom.png' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Hide bottom.png' }));
+    expect(select).toHaveBeenCalledExactlyOnceWith('bottom');
+    expect(change).toHaveBeenCalledExactlyOnceWith('bottom', { isVisible: false });
+    expect(await getAxeViolations(container)).toEqual([]);
+  });
+
+  it('adds images until the limit', async () => {
+    const { onAdd } = setup({ layers: [], selected: null }, 'total');
+    expect(screen.queryByRole('list')).toBeNull();
+    expect(screen.getByRole('alert')).toHaveTextContent('too large to use together');
+    const file = createImageFile();
+    await userEvent.upload(screen.getByLabelText('Add an image'), file);
+
+    expect(onAdd).toHaveBeenCalledExactlyOnceWith(file);
+  });
+
+  it('explains the limit', () => {
+    setup({ isFull: true });
+
+    expect(screen.getByText('A design can have up to 8 layers.')).toBeVisible();
+    expect(screen.queryByLabelText('Add an image')).toBeNull();
+  });
+});

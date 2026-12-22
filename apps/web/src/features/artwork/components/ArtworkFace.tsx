@@ -1,30 +1,24 @@
 import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber, listPocketPositions } from '@bindercraft/domain';
-import type {
-  ArtworkFraming,
-  CropPlan,
-  PocketGridGeometry,
-  PocketPosition,
-} from '@bindercraft/geometry';
+import type { CropPlan, PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
 import { PlacedCard } from '@features/binder/components/common/PlacedCard';
 import { useCardName } from '@features/binder/hooks/useCardName';
 import { messages } from '@i18n/messages';
 
 import { findArtworkAt } from '../data/findArtworkAt';
-import type { ArtworkImage } from '../types/artwork';
 import type { FaceArtwork } from '../types/design';
+import type { EditedLayer } from '../types/layer';
 import { ArtPocket, FaceSurface } from './ArtworkFace.styles';
-import { InsertPreview } from './InsertPreview';
+import { LayeredInsert } from './LayeredInsert';
 import { TakenPocket } from './TakenPocket';
 
 interface ArtworkFaceProps {
   readonly artworks: readonly FaceArtwork[];
   readonly designId: string;
   readonly face: PageFace;
-  readonly framing: ArtworkFraming;
   readonly geometry: PocketGridGeometry;
-  readonly image: ArtworkImage | null;
+  readonly layers: readonly EditedLayer[];
   readonly leafNumber: number;
   readonly onOpen: (designId: string) => void;
   readonly onToggle: (position: PocketPosition) => void;
@@ -36,9 +30,8 @@ export const ArtworkFace = ({
   artworks,
   designId,
   face,
-  framing,
   geometry,
-  image,
+  layers,
   leafNumber,
   onOpen,
   onToggle,
@@ -47,6 +40,7 @@ export const ArtworkFace = ({
 }: ArtworkFaceProps) => {
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
+  const hasArtwork = layers.some(({ isVisible }) => isVisible);
   const others = artworks.filter(({ design }) => design.id !== designId);
 
   const renderPocket = (position: PocketPosition) => {
@@ -84,13 +78,12 @@ export const ArtworkFace = ({
       if (placement) {
         return <PlacedCard cardId={placement.cardId} />;
       }
-      if (!plan || !cropWindow || !image) return number;
+      if (!plan || !cropWindow || !hasArtwork) return number;
       return (
-        <InsertPreview
+        <LayeredInsert
           aperture={geometry.aperture}
           cropWindow={cropWindow}
-          framing={framing}
-          image={image}
+          layers={layers}
           masterMm={plan.masterMm}
         />
       );

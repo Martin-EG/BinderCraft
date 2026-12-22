@@ -20,6 +20,8 @@ const coverColors = {
   violet: palette.violet500,
 };
 
+const artworkColors = { paper: palette.white };
+
 const cardColors = {
   aqua: palette.aqua200,
   coral: palette.coral200,
@@ -59,6 +61,7 @@ export const lightColors = {
     attention: palette.marigold800,
   },
   shadow: { soft: palette.shade, strong: palette.shadeStrong },
+  artwork: artworkColors,
   binder: binderColors,
   cover: coverColors,
   card: cardColors,
@@ -101,6 +104,7 @@ export const darkColors: SemanticColors = {
     attention: palette.marigold300,
   },
   shadow: { soft: palette.shadeStrong, strong: palette.shadeStrong },
+  artwork: artworkColors,
   binder: binderColors,
   cover: coverColors,
   card: cardColors,
