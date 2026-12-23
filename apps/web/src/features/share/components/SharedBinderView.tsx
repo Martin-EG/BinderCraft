@@ -6,6 +6,7 @@ import { messages } from '@i18n/messages';
 import { useSharedSession } from '../hooks/useSharedSession';
 import type { SharedBinder } from '../types/share';
 import { ReadOnlyNote } from './SharedBinderView.styles';
+import { SharedCardDetails } from './SharedCardDetails';
 import { SharedSourceProvider } from './SharedSourceProvider';
 
 interface SharedBinderViewProps {
@@ -14,7 +15,12 @@ interface SharedBinderViewProps {
 
 export const SharedBinderView = ({ shared }: SharedBinderViewProps) => {
   const isOpen = useSharedSession(shared.binder);
-  const spread = isOpen ? <SpreadView /> : null;
+  const content = isOpen ? (
+    <>
+      <SpreadView />
+      <SharedCardDetails />
+    </>
+  ) : null;
 
   return (
     <SharedSourceProvider shared={shared}>
@@ -23,7 +29,7 @@ export const SharedBinderView = ({ shared }: SharedBinderViewProps) => {
           <BinderName>{shared.binder.name}</BinderName>
           <ReadOnlyNote>{messages.share.readOnly}</ReadOnlyNote>
         </PageHeading>
-        {spread}
+        {content}
       </Page>
     </SharedSourceProvider>
   );

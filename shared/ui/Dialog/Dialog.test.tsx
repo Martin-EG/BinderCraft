@@ -16,6 +16,24 @@ describe('Dialog', () => {
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
+  it('closes while it is still on the page so that focus can return', () => {
+    let wasConnected = false;
+    const close = vi
+      .spyOn(HTMLDialogElement.prototype, 'close')
+      .mockImplementation(function close(this: HTMLDialogElement) {
+        wasConnected = this.isConnected;
+      });
+    const { unmount } = renderWithDesign(
+      <Dialog onClose={vi.fn()} title="Rename">
+        Content
+      </Dialog>,
+    );
+    unmount();
+    close.mockRestore();
+
+    expect(wasConnected).toBe(true);
+  });
+
   it('delegates Escape to the owner', () => {
     const onClose = vi.fn();
     renderWithDesign(

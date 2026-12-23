@@ -73,7 +73,7 @@ test('shares a binder, then turns the link off and replaces it', async ({
   visitor.on('request', (request) => requested.push(request.url()));
   await visitor.reload();
   await expect(visitor.getByRole('heading', { name: 'Trade night' })).toBeVisible();
-  await expect(visitor.getByRole('img', { name: 'Pocket 1, Mossfang' })).toBeVisible();
+  await expect(button(visitor, 'Pocket 1, Mossfang')).toBeVisible();
   const artwork = visitor.getByRole('img', { name: /artwork$/ }).first();
   await expect(artwork).toBeVisible();
   await expect
@@ -90,10 +90,26 @@ test('shares a binder, then turns the link off and replaces it', async ({
     [],
   );
 
+  await button(visitor, 'Pocket 1, Mossfang').press('Enter');
+  const details = visitor.getByRole('dialog', { name: 'Mossfang' });
+  await expect(details.getByText('Leaf 1 · front, pocket 1')).toBeVisible();
+  expect((await new AxeBuilder({ page: visitor }).analyze()).violations).toEqual([]);
+  await visitor.keyboard.press('Escape');
+  await expect(details).toBeHidden();
+  await expect(button(visitor, 'Pocket 1, Mossfang')).toBeFocused();
+
   await visitor.getByRole('radio', { name: '3D' }).check();
   await expect(
     visitor.getByRole('img', { name: /3D view of Trade night/ }),
   ).toBeVisible();
+  await expect(async () => {
+    const box = await visitor.getByRole('img', { name: /3D view/ }).boundingBox();
+    if (!box) throw new Error('Expected a scene');
+    await visitor.mouse.click(box.x + box.width * 0.62, box.y + box.height * 0.38);
+    await expect(details).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await button(visitor, 'Close').click();
+  await expect(details).toBeHidden();
 
   await button(page, 'Turn off link').click();
   await expect(page.getByText(/Nobody can open it/)).toBeVisible();

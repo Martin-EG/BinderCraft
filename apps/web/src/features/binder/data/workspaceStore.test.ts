@@ -80,6 +80,17 @@ describe('workspaceStore', () => {
     expect(getState().isReadOnly).toBe(false);
   });
 
+  it('selects only filled pockets of a read-only binder', () => {
+    const binder = getPresent();
+    getState().open(binder, { isReadOnly: true });
+    getState().activatePocket(pocketA);
+    expect(getState().selection).toEqual({ kind: 'pocket', address: pocketA });
+
+    getState().activatePocket(pocketB);
+    expect(getState().selection).toBeNull();
+    expect(getPresent()).toBe(binder);
+  });
+
   it('ignores edits without a session', () => {
     getState().close();
     getState().activatePocket(pocketA);

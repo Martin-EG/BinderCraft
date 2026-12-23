@@ -4,7 +4,7 @@ import type { RelativeRect } from '@bindercraft/geometry';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
 import type { PocketFit } from '../../types/pocketFit';
-import { PocketFrame } from './Pocket.styles';
+import { PocketButton, PocketFrame } from './Pocket.styles';
 import { PocketContent } from './PocketContent';
 
 interface ReadOnlyPocketProps {
@@ -13,6 +13,7 @@ interface ReadOnlyPocketProps {
   readonly fit: PocketFit;
   readonly isLoading: boolean;
   readonly number: number;
+  readonly onOpen: () => void;
   readonly rect: RelativeRect;
 }
 
@@ -22,6 +23,7 @@ export const ReadOnlyPocket = ({
   fit,
   isLoading,
   number,
+  onOpen,
   rect,
 }: ReadOnlyPocketProps) => {
   const label = getPocketLabel({
@@ -30,15 +32,33 @@ export const ReadOnlyPocket = ({
     number,
   });
 
+  const content = (
+    <PocketContent
+      artwork={artwork}
+      cardId={card?.id ?? null}
+      fit={fit}
+      isLoading={isLoading}
+      number={number}
+    />
+  );
+
+  if (card) {
+    return (
+      <PocketButton
+        $isDropTarget={false}
+        $rect={rect}
+        aria-haspopup="dialog"
+        aria-label={label}
+        onClick={onOpen}
+        type="button"
+      >
+        {content}
+      </PocketButton>
+    );
+  }
   return (
     <PocketFrame $rect={rect} aria-label={label} role="img">
-      <PocketContent
-        artwork={artwork}
-        cardId={card?.id ?? null}
-        fit={fit}
-        isLoading={isLoading}
-        number={number}
-      />
+      {content}
     </PocketFrame>
   );
 };

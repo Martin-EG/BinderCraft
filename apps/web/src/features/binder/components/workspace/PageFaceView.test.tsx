@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
@@ -35,6 +36,17 @@ describe('PageFaceView', () => {
       'Pocket 3, empty',
       'Pocket 4, empty',
     ]);
+  });
+
+  it('selects a card of a read-only binder without editing', async () => {
+    useWorkspaceStore.getState().open(binder, { isReadOnly: true });
+    renderFace();
+    await userEvent.click(await screen.findByRole('button', { name: /Mossfang/ }));
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(useWorkspaceStore.getState().selection).toMatchObject({
+      address: { position: { row: 0, column: 1 } },
+    });
   });
 
   it('moves a card with drag and drop', async () => {

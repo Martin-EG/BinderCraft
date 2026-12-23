@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import type { Binder } from '@bindercraft/domain';
-import { applyBinderCommand, getTemplate } from '@bindercraft/domain';
+import { applyBinderCommand, getPlacement, getTemplate } from '@bindercraft/domain';
 import { historyReducer } from '@bindercraft/shared/history';
 
 import type { BinderHistory, WorkspaceState } from '../types/workspace';
@@ -68,7 +68,12 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   select: (selection) => set({ selection }),
   activatePocket: (address) => {
     const { execute, isReadOnly, selection, session } = get();
-    if (!session || isReadOnly) return;
+    if (!session) return;
+    if (isReadOnly) {
+      const isFilled = getPlacement(session.history.present, address) !== null;
+      set({ selection: isFilled ? { kind: 'pocket', address } : null });
+      return;
+    }
     const activation = resolvePocketActivation(
       session.history.present,
       selection,

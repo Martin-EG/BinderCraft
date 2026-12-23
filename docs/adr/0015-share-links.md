@@ -25,6 +25,9 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
 - The visitor page reuses the binder and 3D views. `BinderSourceContext` replaces the
   account as the source of cards and artwork, in a separate query cache. A read-only
   workspace ignores every edit, and nothing on the page can save.
+- Visitors open the details of a card by choosing its pocket in either view. The
+  selection stays in the read-only workspace and nothing more is loaded, because
+  the shared cards already include these details.
 - The dialog lists what becomes visible, including artwork parts outside the pockets,
   because a preview contains the whole picture.
 

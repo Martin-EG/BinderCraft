@@ -53,7 +53,11 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
       rect: toRelativeRect(getPocketRect(geometry, position), faceSize),
     };
     const key = `${position.row}-${position.column}`;
-    if (isReadOnly) return <ReadOnlyPocket {...content} key={key} />;
+    if (isReadOnly) {
+      return (
+        <ReadOnlyPocket {...content} key={key} onOpen={() => activatePocket(address)} />
+      );
+    }
 
     return (
       <Pocket
