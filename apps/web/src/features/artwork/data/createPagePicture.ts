@@ -3,6 +3,7 @@ import { standardInsertProfile } from '@bindercraft/print';
 import type { PagePicture } from '../types/artPrompt';
 import type { DownloadFile } from '../types/artwork';
 import { encodePng } from './encodePng';
+import { getPaintedArea } from './getPaintedArea';
 import { loadRemoteImage } from './loadRemoteImage';
 
 export const createPagePicture = async ({
@@ -20,6 +21,15 @@ export const createPagePicture = async ({
   context.fillStyle = 'white';
   context.fillRect(0, 0, width, height);
   context.imageSmoothingQuality = 'high';
+  const painted = getPaintedArea(card);
+  context.beginPath();
+  context.rect(
+    painted.left,
+    painted.top,
+    painted.right - painted.left,
+    painted.bottom - painted.top,
+  );
+  context.clip();
   context.drawImage(
     image,
     card.left,

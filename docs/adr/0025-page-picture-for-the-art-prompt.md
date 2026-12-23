@@ -1,6 +1,6 @@
 # 0025: Page picture for the art prompt
 
-- Status: accepted
+- Status: accepted, changed by 0026
 - Date: 2026-12-22
 - Extends: 0024
 

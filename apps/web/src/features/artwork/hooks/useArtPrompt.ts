@@ -6,6 +6,7 @@ import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
 import { useCardLookup } from '@features/binder/hooks/useCardLookup';
 
 import { createArtPrompt } from '../data/createArtPrompt';
+import { createPagePicturePrompt } from '../data/createPagePicturePrompt';
 import { getPagePicture } from '../data/getPagePicture';
 import { getPromptLayout } from '../data/getPromptLayout';
 import type { ArtPromptSettings } from '../types/artPrompt';
@@ -32,12 +33,19 @@ export const useArtPrompt = (
   const layout = getPromptLayout({ face, gapMode, geometry, plan });
   const picture = getPagePicture(layout, settings.cardPocket, urls?.large ?? null);
 
+  const getText = () => {
+    if (!layout) return '';
+    return picture
+      ? createPagePicturePrompt(layout, settings, picture.card)
+      : createArtPrompt(layout, settings);
+  };
+
   return {
     change: (changes: Partial<ArtPromptSettings>) =>
       setSettings((current) => ({ ...current, ...changes })),
     insertCount: layout?.inserts.length ?? 0,
     picture,
     settings,
-    text: layout ? createArtPrompt(layout, settings, picture !== null) : '',
+    text: getText(),
   };
 };

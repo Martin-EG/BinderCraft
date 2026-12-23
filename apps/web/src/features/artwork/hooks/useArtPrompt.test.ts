@@ -57,7 +57,7 @@ it('offers a page picture for a card with an image', () => {
     card: { pocket: 3 },
     url: expect.stringContaining('/high.webp') as string,
   });
-  expect(result.current.text).toContain('blank binder page');
+  expect(result.current.text).toContain('Outpaint the attached picture');
 
   act(() => result.current.change({ cardPocket: null }));
   expect(result.current.picture).toBeNull();

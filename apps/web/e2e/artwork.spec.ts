@@ -283,7 +283,7 @@ test('creates a page picture with the card in place', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
   await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
   await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
-    /blank binder page with one card/,
+    /Outpaint the attached picture/,
   );
   const results = await new AxeBuilder({ page }).include('dialog').analyze();
   expect(results.violations).toEqual([]);
@@ -305,12 +305,14 @@ test('creates a page picture with the card in place', async ({ page }) => {
     ];
     return {
       card: read(1200, 1600),
+      frame: read(832, 1600),
       page: read(400, 500),
       size: [bitmap.width, bitmap.height],
     };
   }, bytes);
   expect(picture).toEqual({
     card: [204, 51, 51, 255],
+    frame: [255, 255, 255, 255],
     page: [255, 255, 255, 255],
     size: [2404, 3294],
   });

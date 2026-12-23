@@ -46,7 +46,7 @@ it('needs pockets before it offers a prompt', async () => {
     />,
   );
   expect(screen.getByRole('button', { name: 'Download page picture' })).toBeVisible();
-  expect(screen.getByText(/attach the page picture/)).toBeVisible();
+  expect(screen.getByText(/attach only the page picture/)).toBeVisible();
   await userEvent.click(screen.getByRole('button', { name: 'Close' }));
   expect(onClose).toHaveBeenCalledOnce();
 });

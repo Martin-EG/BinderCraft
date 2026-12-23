@@ -40,7 +40,7 @@ describe('ArtPromptResult', () => {
     );
     expect(screen.getByText(/picture of the whole card/)).toBeVisible();
     rerender(<ArtPromptResult attachment="page" text="Paint" />);
-    expect(screen.getByText(/attach the page picture/)).toBeVisible();
+    expect(screen.getByText(/attach only the page picture/)).toBeVisible();
     rerender(<ArtPromptResult attachment={null} text="Paint" />);
     expect(screen.queryByText(/picture of the whole card/)).toBeNull();
 

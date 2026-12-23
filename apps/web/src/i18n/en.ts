@@ -360,13 +360,13 @@ export const en = {
     download: 'Download as text',
     picture: 'Download page picture',
     pictureNote:
-      'The page picture shows this card in its exact place on a blank page, so the art can grow from its edges.',
+      'The page picture shows the art of this card, without its frame, in its exact place on a blank page. The new art grows from its edges.',
     picturePending: 'Creating the page picture…',
     pictureReady: 'Page picture downloaded.',
     pictureFailed:
       'The page picture could not be created. Check your connection and try again.',
     steps: {
-      page: 'Paste the prompt in your image tool and attach the page picture. Then use Add an image to bring the result here and check its print quality.',
+      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then use Add an image to bring the result here and check its print quality.',
       photo:
         'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
       none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',

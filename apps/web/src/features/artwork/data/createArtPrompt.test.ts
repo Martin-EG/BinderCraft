@@ -21,7 +21,7 @@ const settings: ArtPromptSettings = {
 
 describe('createArtPrompt', () => {
   it('describes the image, the card and what to leave out', () => {
-    const prompt = createArtPrompt(layout, settings, false);
+    const prompt = createArtPrompt(layout, settings);
 
     expect(prompt).toContain('1500 × 2100 pixels, aspect ratio 0.71:1');
     expect(prompt).toContain('from x 0 to 750 and y 1050 to 2100 pixels');
@@ -34,11 +34,11 @@ describe('createArtPrompt', () => {
   });
 
   it('includes layout data that can be read back', () => {
-    const prompt = createArtPrompt(layout, settings, false);
+    const prompt = createArtPrompt(layout, settings);
     const data: unknown = JSON.parse(prompt.slice(prompt.indexOf('{')));
 
     expect(data).toEqual({
-      version: 'extended-art-3',
+      version: 'extended-art-4',
       unit: 'pixel',
       image: { width: 1500, height: 2100 },
       referencePocket: 3,
@@ -48,37 +48,24 @@ describe('createArtPrompt', () => {
   });
 
   it('changes with the direction and scene', () => {
-    const prompt = createArtPrompt(
-      layout,
-      {
-        ...settings,
-        direction: 'creative',
-        scene: '  A misty lake ',
-      },
-      false,
-    );
+    const prompt = createArtPrompt(layout, {
+      ...settings,
+      direction: 'creative',
+      scene: '  A misty lake ',
+    });
 
     expect(prompt).toContain('Creative:');
     expect(prompt).toContain('Wishes for the scene\nA misty lake\n');
   });
 
   it('keeps scenery free of characters', () => {
-    const prompt = createArtPrompt(layout, { ...settings, extent: 'scenery' }, false);
+    const prompt = createArtPrompt(layout, { ...settings, extent: 'scenery' });
 
     expect(prompt).toContain('No character, silhouette or body part is visible.');
   });
 
-  it('asks to paint around the card in a page picture', () => {
-    const prompt = createArtPrompt(layout, settings, true);
-
-    expect(prompt).toContain('blank binder page with one card in its exact place');
-    expect(prompt).toContain('- Other cards, card frames');
-    expect(prompt).toContain('no white area is left');
-    expect(createArtPrompt(layout, settings, false)).not.toContain('white area');
-  });
-
   it('works without a reference card', () => {
-    const prompt = createArtPrompt({ ...layout, cards: [] }, settings, false);
+    const prompt = createArtPrompt({ ...layout, cards: [] }, settings);
 
     expect(prompt).not.toContain('attached');
     expect(prompt).not.toContain('Study');
