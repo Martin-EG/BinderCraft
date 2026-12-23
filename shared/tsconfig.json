@@ -5,5 +5,15 @@
     "jsx": "react-jsx",
     "types": ["node", "@testing-library/jest-dom/vitest", "vite/client"]
   },
-  "include": ["clipboard", "design", "history", "ui", "testing", ".storybook"]
+  "include": [
+    "clipboard",
+    "design",
+    "history",
+    "identity",
+    "images",
+    "saving",
+    "ui",
+    "testing",
+    ".storybook"
+  ]
 }

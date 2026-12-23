@@ -1,5 +1,4 @@
-import { Button } from '@bindercraft/shared/ui';
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Button, Notice } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useInvitations } from '../hooks/useInvitations';

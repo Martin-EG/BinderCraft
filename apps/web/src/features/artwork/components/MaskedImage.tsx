@@ -1,10 +1,10 @@
 import type { RectMm, SizeMm } from '@bindercraft/geometry';
 import { toRelativeRect } from '@bindercraft/geometry';
+import { InsertImage } from '@features/common/components/InsertFrame.styles';
 
 import { getMaskedBounds } from '../data/getMaskedBounds';
 import { getMaskPoints } from '../data/getMaskPoints';
 import type { EditedImageLayer } from '../types/layer';
-import { InsertImage } from './InsertPreview.styles';
 import { Mask } from './MaskedImage.styles';
 
 interface MaskedImageProps {

@@ -1,7 +1,7 @@
 import type { CropWindow, SizeMm } from '@bindercraft/geometry';
+import { InsertFrame } from '@features/common/components/InsertFrame';
 
 import type { EditedLayer } from '../types/layer';
-import { InsertFrame } from './InsertFrame';
 import { Paper } from './InsertPreview.styles';
 import { PlacedLayer } from './PlacedLayer';
 

@@ -1,10 +1,9 @@
 import type { ArtworkFraming, CropWindow, SizeMm } from '@bindercraft/geometry';
 import { getCoverRect, toRelativeRect } from '@bindercraft/geometry';
+import { useImageStatus } from '@bindercraft/shared/images';
 import { Skeleton } from '@bindercraft/shared/ui';
-import { useImageStatus } from '@features/binder/hooks/useImageStatus';
-
-import { InsertFrame } from './InsertFrame';
-import { InsertImage } from './InsertPreview.styles';
+import { InsertFrame } from '@features/common/components/InsertFrame';
+import { InsertImage } from '@features/common/components/InsertFrame.styles';
 
 interface PreviewImage {
   readonly source: Pick<ImageBitmap, 'height' | 'width'>;

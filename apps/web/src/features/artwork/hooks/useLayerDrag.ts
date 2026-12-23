@@ -2,7 +2,7 @@ import type { MouseEvent, PointerEvent } from 'react';
 import { useRef, useState } from 'react';
 
 import type { CropPlan, PocketGridGeometry, PointMm } from '@bindercraft/geometry';
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 
 import { findLayerAt } from '../data/findLayerAt';
 import { getArtboardPoint } from '../data/getArtboardPoint';

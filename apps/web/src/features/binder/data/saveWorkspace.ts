@@ -1,6 +1,7 @@
+import { RevisionConflictError } from '@bindercraft/shared/saving';
+
 import type { BinderRepository } from '../types/repository';
 import { trackSave } from './pendingSave';
-import { RevisionConflictError } from './RevisionConflictError';
 import { useWorkspaceStore } from './workspaceStore';
 
 export const saveWorkspace = async (repository: BinderRepository): Promise<void> => {

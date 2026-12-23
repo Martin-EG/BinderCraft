@@ -3,8 +3,7 @@ import { useState } from 'react';
 import type { Binder, PageFace } from '@bindercraft/domain';
 import type { CropPlan, PocketGridGeometry } from '@bindercraft/geometry';
 import type { GapMode, PaperKey } from '@bindercraft/print';
-import { Button, ChoiceGroup } from '@bindercraft/shared/ui';
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Button, ChoiceGroup, Notice } from '@bindercraft/shared/ui';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 

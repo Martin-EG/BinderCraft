@@ -1,4 +1,4 @@
-import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import type { ArtworkStorage, DesignRepository, FaceDesign } from '../types/design';
 import { createImageFile } from './createImageFile';

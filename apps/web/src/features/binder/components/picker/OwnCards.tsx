@@ -1,13 +1,12 @@
 import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
-import { Button, Icon, TextField } from '@bindercraft/shared/ui';
+import { Button, Icon, Notice, TextField } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { filterCards } from '../../data/filterCards';
 import { useCards } from '../../hooks/useCards';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
-import { Notice } from '../common/Page.styles';
 import { CardDialog } from './CardDialog';
 import { CardList, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';

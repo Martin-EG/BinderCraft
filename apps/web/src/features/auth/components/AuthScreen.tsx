@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { NavigationLink } from '@features/binder/components/common/NavigationLink';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 
 import { AuthDescription, AuthLayout, AuthLinks, AuthTitle } from './AuthScreen.styles';
 

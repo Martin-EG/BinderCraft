@@ -1,14 +1,13 @@
 'use client';
 
 import type { Binder } from '@bindercraft/domain';
-import { EmptyState } from '@bindercraft/shared/ui';
+import { EmptyState, Notice, Page, PageHeading, PageTitle } from '@bindercraft/shared/ui';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { InvitationsLink } from '@features/invitations/components/InvitationsLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLibraryActions } from '../../hooks/useLibraryActions';
 import { useLibraryBinders } from '../../hooks/useLibraryBinders';
-import { NavigationLink } from '../common/NavigationLink';
-import { Notice, Page, PageHeading, PageTitle } from '../common/Page.styles';
 import { ArchivedBinders } from './ArchivedBinders';
 import { ArchiveStatus, BinderGrid, HeadingActions } from './BinderLibrary.styles';
 import { BinderTile } from './BinderTile';

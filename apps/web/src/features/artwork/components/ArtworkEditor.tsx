@@ -1,5 +1,5 @@
 import type { Binder, PageFace } from '@bindercraft/domain';
-import { Page } from '@features/binder/components/common/Page.styles';
+import { Page } from '@bindercraft/shared/ui';
 
 import { getDefaultSelection } from '../data/getDefaultSelection';
 import { useDesignSaving } from '../hooks/useDesignSaving';

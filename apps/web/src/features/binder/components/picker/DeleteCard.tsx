@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
-import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
+import { Button, ConfirmDialog, Notice } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useDeleteCard } from '../../hooks/useDeleteCard';
-import { Notice } from '../common/Page.styles';
 
 interface DeleteCardProps {
   readonly card: Card;

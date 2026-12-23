@@ -1,8 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
+import { RevisionConflictError } from '@bindercraft/shared/saving';
+
 import type { BinderRepository } from '../types/repository';
-import { RevisionConflictError } from './RevisionConflictError';
 import { toBinder } from './toBinder';
 
 const CONFLICT_CODE = 'PT409';

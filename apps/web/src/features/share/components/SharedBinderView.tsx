@@ -1,4 +1,4 @@
-import { Page, PageHeading } from '@features/binder/components/common/Page.styles';
+import { Page, PageHeading } from '@bindercraft/shared/ui';
 import { SpreadView } from '@features/binder/components/workspace/SpreadView';
 import { BinderName } from '@features/binder/components/workspace/WorkspaceHeader.styles';
 import { useMessages } from '@i18n/useMessages';

@@ -1,10 +1,15 @@
 import { useState } from 'react';
 
-import { Button, Dialog, TextField } from '@bindercraft/shared/ui';
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogForm,
+  TextField,
+} from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { isBinderNameValid } from '../../data/isBinderNameValid';
-import { DialogActions, DialogForm } from '../common/DialogForm.styles';
 
 interface RenameBinderDialogProps {
   readonly currentName: string;

@@ -1,9 +1,9 @@
 import type { Binder } from '@bindercraft/domain';
 import { duplicateBinder } from '@bindercraft/domain';
+import { createId } from '@bindercraft/shared/identity';
 import { copyBinderArtwork } from '@features/artwork/data/copyBinderArtwork';
 
 import { binderRepository } from './binderRepository';
-import { createId } from './createId';
 import { removeBinderWithArtwork } from './removeBinderWithArtwork';
 
 export const duplicateBinderWithArtwork = async (

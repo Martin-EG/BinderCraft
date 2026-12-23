@@ -6,13 +6,19 @@ import { useState } from 'react';
 
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
 import { binderTemplates } from '@bindercraft/domain';
-import { Button, ChoiceGroup, TextField } from '@bindercraft/shared/ui';
+import {
+  Button,
+  ChoiceGroup,
+  Notice,
+  Page,
+  PageTitle,
+  TextField,
+} from '@bindercraft/shared/ui';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
 import { isBinderNameValid } from '../../data/isBinderNameValid';
 import { useCreateBinder } from '../../hooks/useCreateBinder';
-import { Notice, Page, PageTitle } from '../common/Page.styles';
 import { TemplatePreview } from '../common/TemplatePreview';
 import { ColorSwatch, CreateForm } from './CreateBinderForm.styles';
 

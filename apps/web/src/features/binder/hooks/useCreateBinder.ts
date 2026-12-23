@@ -2,9 +2,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
 import { binderTemplates, createBinder, DomainError } from '@bindercraft/domain';
+import { createId } from '@bindercraft/shared/identity';
 
 import { binderRepository } from '../data/binderRepository';
-import { createId } from '../data/createId';
 import { binderKeys } from './binderKeys';
 
 const INITIAL_LEAF_COUNT = 10;

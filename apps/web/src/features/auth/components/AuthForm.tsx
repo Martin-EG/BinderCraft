@@ -1,8 +1,7 @@
 import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 
-import { Button, TextField } from '@bindercraft/shared/ui';
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Button, Notice, TextField } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { validateCredentials } from '../data/validateCredentials';

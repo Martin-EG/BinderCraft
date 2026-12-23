@@ -1,11 +1,10 @@
 import { Fragment } from 'react';
 
-import { Button, Dialog } from '@bindercraft/shared/ui';
+import { Button, Dialog, DialogActions } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useCardLookup } from '../../hooks/useCardLookup';
 import { useCardName } from '../../hooks/useCardName';
-import { DialogActions } from '../common/DialogForm.styles';
 import { PlacedCard } from '../common/PlacedCard';
 import { Details, Facts, Picture } from './CardDetailsDialog.styles';
 

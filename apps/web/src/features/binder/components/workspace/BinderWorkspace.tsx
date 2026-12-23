@@ -1,11 +1,10 @@
 'use client';
 
-import { EmptyState } from '@bindercraft/shared/ui';
+import { EmptyState, Page } from '@bindercraft/shared/ui';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useWorkspaceSession } from '../../hooks/useWorkspaceSession';
-import { NavigationLink } from '../common/NavigationLink';
-import { Page } from '../common/Page.styles';
 import { CardPicker } from '../picker/CardPicker';
 import { WorkspaceLayout } from './BinderWorkspace.styles';
 import { PlacementConflictDialog } from './PlacementConflictDialog';

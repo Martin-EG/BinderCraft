@@ -1,3 +1,4 @@
+import { Notice } from '@bindercraft/shared/ui';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { ViewSwitch } from '@features/viewer/components/ViewSwitch';
 import { useBinderView } from '@features/viewer/hooks/useBinderView';
@@ -5,7 +6,6 @@ import { useMessages } from '@i18n/useMessages';
 
 import { useSpread } from '../../hooks/useSpread';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
-import { Notice } from '../common/Page.styles';
 import { LeafToolbar } from './LeafToolbar';
 import { SpreadNavigator } from './SpreadNavigator';
 import { SpreadPages } from './SpreadPages';

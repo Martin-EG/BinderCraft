@@ -93,6 +93,10 @@ Reusable cross-feature code belongs in `shared/`. Feature-specific code stays
 with its feature and must not be placed in `shared/` merely to shorten an
 import path.
 
+`shared/` must not depend on Next.js, the application's translations or the domain
+packages. Reusable code that needs one of them belongs in
+`apps/web/src/features/common/`, which must not import another feature.
+
 ## 6. Shared UI
 
 Reusable UI components must be separate from feature-specific components.

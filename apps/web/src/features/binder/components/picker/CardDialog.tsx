@@ -2,16 +2,20 @@ import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
-import { Button, Dialog } from '@bindercraft/shared/ui';
+import { createId } from '@bindercraft/shared/identity';
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogForm,
+  Notice,
+} from '@bindercraft/shared/ui';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import { createId } from '../../data/createId';
 import { useCardPhoto } from '../../hooks/useCardPhoto';
 import { useSaveCard } from '../../hooks/useSaveCard';
 import type { CardDetails } from '../../types/cardForm';
-import { DialogActions, DialogForm } from '../common/DialogForm.styles';
-import { Notice } from '../common/Page.styles';
 import { CardDetailFields } from './CardDetailFields';
 import { CardPhotoFields } from './CardPhotoFields';
 import { DeleteCard } from './DeleteCard';

@@ -1,6 +1,6 @@
 'use client';
 
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Notice } from '@bindercraft/shared/ui';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 

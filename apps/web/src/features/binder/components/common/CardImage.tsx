@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
 import type { Card } from '@bindercraft/domain';
+import { useImageStatus } from '@bindercraft/shared/images';
 import { Skeleton } from '@bindercraft/shared/ui';
 
 import { useCardImageUrls } from '../../hooks/useCardImageUrls';
-import { useImageStatus } from '../../hooks/useImageStatus';
 import { Image } from './CardImage.styles';
 
 interface CardImageProps {

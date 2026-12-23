@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { SizeMm } from '@bindercraft/geometry';
 import { centerRect, toRelativeRect } from '@bindercraft/geometry';
 
-import { InsertWindow } from './InsertPreview.styles';
+import { InsertWindow } from './InsertFrame.styles';
 
 interface InsertFrameProps {
   readonly aperture: SizeMm;

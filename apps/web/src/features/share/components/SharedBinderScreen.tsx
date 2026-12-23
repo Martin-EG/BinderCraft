@@ -1,7 +1,6 @@
 'use client';
 
-import { EmptyState } from '@bindercraft/shared/ui';
-import { Page } from '@features/binder/components/common/Page.styles';
+import { EmptyState, Page } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useSharedBinder } from '../hooks/useSharedBinder';

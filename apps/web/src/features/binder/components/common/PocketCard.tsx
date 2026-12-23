@@ -1,5 +1,5 @@
 import type { SizeMm } from '@bindercraft/geometry';
-import { InsertFrame } from '@features/artwork/components/InsertFrame';
+import { InsertFrame } from '@features/common/components/InsertFrame';
 
 import { cardSlot } from '../../data/cardSlot';
 import { PlacedCard } from './PlacedCard';

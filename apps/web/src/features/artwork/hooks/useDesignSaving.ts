@@ -2,8 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { CropPlan } from '@bindercraft/geometry';
-import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
-import { useLeaveWarning } from '@features/binder/hooks/useLeaveWarning';
+import { RevisionConflictError, useLeaveWarning } from '@bindercraft/shared/saving';
 
 import { isDesignChanged } from '../data/isDesignChanged';
 import { removeFaceDesign } from '../data/removeFaceDesign';
