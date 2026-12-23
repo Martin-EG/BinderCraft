@@ -22,6 +22,14 @@ describe('SpreadNavigator', () => {
     expect(screen.getByText('Spread 1 of 2')).toBeVisible();
   });
 
+  it('only turns pages when read-only', () => {
+    useWorkspaceStore.getState().open(buildBinder(), { isReadOnly: true });
+    renderFeature(<SpreadNavigator />);
+
+    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Add leaf' })).toBeNull();
+  });
+
   it('adds leaves up to capacity', async () => {
     const leaves = Array.from({ length: testTemplate.maxLeaves - 1 }, () => ({}));
     useWorkspaceStore.getState().open(buildBinder(leaves));

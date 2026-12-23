@@ -3,13 +3,23 @@ import { messages } from '@i18n/messages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
 import { useSpread } from '../../hooks/useSpread';
+import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { Navigator, SpreadPosition } from './SpreadNavigator.styles';
 
 export const SpreadNavigator = () => {
   const { goToSpread, index, total } = useSpread();
   const { addLeaf, canAdd } = useLeafActions();
+  const { isReadOnly } = useWorkspaceBinder();
   const position = messages.workspace.spread(index + 1, total);
   const capacityNotice = canAdd ? null : <span>{messages.workspace.leafFull}</span>;
+  const leafControls = isReadOnly ? null : (
+    <>
+      <Button disabled={!canAdd} onClick={addLeaf} variant="quiet">
+        {messages.workspace.addLeaf}
+      </Button>
+      {capacityNotice}
+    </>
+  );
 
   return (
     <Navigator aria-label={position}>
@@ -28,10 +38,7 @@ export const SpreadNavigator = () => {
       >
         {messages.workspace.next}
       </Button>
-      <Button disabled={!canAdd} onClick={addLeaf} variant="quiet">
-        {messages.workspace.addLeaf}
-      </Button>
-      {capacityNotice}
+      {leafControls}
     </Navigator>
   );
 };

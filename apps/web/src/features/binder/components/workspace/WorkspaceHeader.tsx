@@ -1,3 +1,4 @@
+import { ShareButton } from '@features/share/components/ShareButton';
 import { messages } from '@i18n/messages';
 
 import { useHistoryControls } from '../../hooks/useHistoryControls';
@@ -24,6 +25,7 @@ export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
       <HeaderControls>
         <SaveStatusIndicator onReload={onReload} />
         <HistoryButtons {...historyControls} />
+        <ShareButton binderId={binder.id} />
       </HeaderControls>
     </PageHeading>
   );

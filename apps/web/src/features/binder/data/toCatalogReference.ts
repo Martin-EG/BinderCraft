@@ -1,4 +1,4 @@
-interface CatalogColumns {
+export interface CatalogColumns {
   readonly catalogCardId: string | null;
   readonly catalogImageUrl: string | null;
   readonly catalogLanguage: string | null;

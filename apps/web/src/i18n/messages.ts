@@ -144,12 +144,47 @@ export const messages = {
       `${first} and ${second} will trade pockets.`,
     swap: 'Swap',
   },
+  share: {
+    action: 'Share',
+    title: 'Share binder',
+    description:
+      'Anyone with the link can look at this binder without an account. They cannot change it.',
+    visible: 'Visitors can see:',
+    visibleLayout: 'The binder name, cover and every page',
+    visibleCards: (count: number) =>
+      `${count} ${count === 1 ? 'card' : 'cards'} with name, set details and picture`,
+    visiblePhotos: (count: number) =>
+      count === 1 ? '1 photo that you added' : `${count} photos that you added`,
+    visibleArtworks: (count: number) =>
+      `${count} ${count === 1 ? 'artwork' : 'artworks'}, including parts cropped out of the pockets`,
+    hidden: 'They cannot see your email, original files or other binders.',
+    create: 'Create link',
+    link: 'Link',
+    copy: 'Copy link',
+    copied: 'Link copied.',
+    copyFailed: 'The link was not copied. Select it and copy it yourself.',
+    shownOnce: 'Copy it now. For safety, this link is not shown again after you close.',
+    on: 'The link is on.',
+    off: 'The link is off. Nobody can open it.',
+    turnOff: 'Turn off link',
+    turnOn: 'Turn on link',
+    replace: 'Replace link',
+    replaceNote:
+      'Replacing creates a new link and the old one stops working for good. Pages already open can keep showing pictures for up to 10 minutes.',
+    close: 'Close',
+    error: 'That change was not saved. Try again.',
+    loadError: 'Sharing could not be loaded. Check your connection and try again.',
+    readOnly: 'Shared with you. View only.',
+    unavailableTitle: 'This link does not work',
+    unavailableDescription:
+      'It may be incomplete, or the owner may have turned it off. Ask them for a new link.',
+  },
   viewer: {
     view: 'View',
     flat: 'Flat',
     spatial: '3D',
     canvas: (binder: string) =>
-      `3D view of ${binder}. Choose the flat view to arrange cards with a keyboard or screen reader.`,
+      `3D view of ${binder}. Choose the flat view to use a keyboard or screen reader.`,
     hint: 'Drag a page to turn it. Drag the background to look around.',
     zoomedHint: 'Drag to move the view. Use Previous and Next to turn pages.',
     moveLeft: 'Move left',
@@ -162,7 +197,7 @@ export const messages = {
     zoomOut: 'Zoom out',
     reset: 'Reset view',
     unavailable:
-      'The 3D view is not available on this device right now. You can keep working in the flat view.',
+      'The 3D view is not available on this device right now. You can continue in the flat view.',
   },
   layers: {
     title: 'Layers',

@@ -30,6 +30,9 @@ const startSupabase = async () => {
     }
     const bytes = await readBytes(incoming);
     const target = {
+      headers: Object.fromEntries(
+        Object.entries(incoming.headers).map(([name, value]) => [name, String(value)]),
+      ),
       method: incoming.method ?? 'GET',
       token: incoming.headers.authorization?.replace('Bearer ', '') ?? null,
       url: new URL(incoming.url ?? '/', supabaseUrl),

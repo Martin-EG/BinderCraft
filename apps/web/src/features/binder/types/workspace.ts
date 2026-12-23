@@ -30,13 +30,18 @@ export interface WorkspaceSession {
   readonly failedBinder: Binder | null;
 }
 
+export interface OpenOptions {
+  readonly isReadOnly?: boolean;
+}
+
 export interface WorkspaceState {
   readonly session: WorkspaceSession | null;
   readonly saveStatus: SaveStatus;
   readonly selection: PlacementSource | null;
   readonly conflict: PlacementConflict | null;
   readonly spreadIndex: number;
-  readonly open: (binder: Binder) => void;
+  readonly isReadOnly: boolean;
+  readonly open: (binder: Binder, options?: OpenOptions) => void;
   readonly close: () => void;
   readonly execute: (command: BinderCommand) => void;
   readonly undo: () => void;

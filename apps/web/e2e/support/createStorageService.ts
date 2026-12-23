@@ -16,13 +16,31 @@ const toJson = (body: unknown, status = 200): StorageResponse => ({
 
 export const createStorageService = (database: TestDatabase): StorageHandler => {
   const files = new Map<string, Blob>();
-  const query = async (userId: string | null, sql: string, values: unknown[]) =>
-    database.runAs(userId, async (transaction) => {
-      const { rows } = await transaction.query<{ name: string }>(sql, values);
-      return rows.map(({ name }) => name);
-    });
-  const listReadable = (userId: string | null, names: string[]) =>
-    query(userId, 'select name from storage.objects where name = any($1)', [names]);
+  const query = async (
+    userId: string | null,
+    sql: string,
+    values: unknown[],
+    headers: StorageRequest['headers'] = {},
+  ) =>
+    database.runAs(
+      userId,
+      async (transaction) => {
+        const { rows } = await transaction.query<{ name: string }>(sql, values);
+        return rows.map(({ name }) => name);
+      },
+      headers,
+    );
+  const listReadable = (
+    userId: string | null,
+    names: string[],
+    headers?: StorageRequest['headers'],
+  ) =>
+    query(
+      userId,
+      'select name from storage.objects where name = any($1)',
+      [names],
+      headers,
+    );
 
   const add = async (userId: string | null, name: string, file: Blob) => {
     await query(
@@ -59,7 +77,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
 
     if (request.method === 'GET') {
       if (path.startsWith('sign/')) return send(files.get(name));
-      const [readable] = await listReadable(userId, [name]);
+      const [readable] = await listReadable(userId, [name], request.headers);
       return send(readable === undefined ? undefined : files.get(readable));
     }
     if (request.method === 'DELETE') {
@@ -79,7 +97,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     }
     if (path === 'sign/artwork') {
       const { paths } = readBody();
-      const readable = await listReadable(userId, paths);
+      const readable = await listReadable(userId, paths, request.headers);
       return toJson(
         paths.map((requested: string) => ({
           path: requested,

@@ -1,5 +1,6 @@
 export interface ApiRequest {
   readonly body: Record<string, unknown>;
+  readonly headers: Readonly<Record<string, string>>;
   readonly method: string;
   readonly token: string | null;
   readonly url: URL;

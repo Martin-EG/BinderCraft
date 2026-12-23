@@ -22,6 +22,15 @@ describe('SpreadView', () => {
     expect(screen.getByRole('group', { name: 'Leaf 2 · front' })).toBeVisible();
   });
 
+  it('hides page tools when read-only', () => {
+    useWorkspaceStore.getState().open(buildBinder(), { isReadOnly: true });
+    renderFeature(<SpreadView />);
+
+    expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('button', { name: /leaf/i })).toBeNull();
+  });
+
   it('keeps the flat view when 3D is unavailable', async () => {
     renderFeature(<SpreadView />);
     await userEvent.click(screen.getByRole('radio', { name: '3D' }));

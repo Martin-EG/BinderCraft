@@ -4,9 +4,8 @@ import { cardSchema } from '@bindercraft/contracts';
 
 import type { CardRepository } from '../types/repository';
 import { CardInUseError } from './CardInUseError';
+import { toCard } from './toCard';
 import { toCardDetailsRow } from './toCardDetailsRow';
-import { toCardPhoto } from './toCardPhoto';
-import { toCatalogReference } from './toCatalogReference';
 
 const CARD_COLUMNS =
   'id, name, setName:set_name, collectorNumber:collector_number, catalogProvider:catalog_provider, catalogCardId:catalog_card_id, catalogLanguage:catalog_language, catalogImageUrl:catalog_image_url, game, photoAssetId:photo_asset_id, photoZoom:photo_zoom, photoHorizontal:photo_horizontal, photoVertical:photo_vertical' as const;
@@ -22,13 +21,7 @@ export const createCloudCardRepository = (
       .select(CARD_COLUMNS)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    return data.map((row) =>
-      cardSchema.parse({
-        ...row,
-        catalog: toCatalogReference(row),
-        photo: toCardPhoto(row),
-      }),
-    );
+    return data.map(toCard);
   },
   remove: async (id) => {
     const { error } = await getClient().from('user_cards').delete().eq('id', id);

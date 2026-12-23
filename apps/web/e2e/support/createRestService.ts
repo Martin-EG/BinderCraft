@@ -63,6 +63,14 @@ const SELECT_DESIGNS = `
     'horizontal', horizontal, 'vertical', vertical, 'layers', layers, 'revision', revision
   ) order by created_at), '[]') as result from face_designs where binder_id = $1`;
 
+const SELECT_SHARES = `
+  select coalesce(json_agg(json_build_object('isActive', is_active)), '[]') as result
+  from binder_shares where binder_id = $1`;
+
+const UPDATE_SHARE = `
+  update binder_shares set is_active = $2 where binder_id = $1
+  returning binder_id as result`;
+
 const toErrorResponse = (error: unknown): ApiResponse => {
   const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
   const statuses: Readonly<Record<string, number>> = { '42501': 403, PT409: 409 };
@@ -98,6 +106,24 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const document = JSON.stringify(body.document);
           const sql = 'select save_binder($1::jsonb) as result';
           return { status: 200, body: await run(userId, sql, [document]) };
+        }
+        case 'GET /binder_shares': {
+          const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');
+          return { status: 200, body: await run(userId, SELECT_SHARES, [binderId]) };
+        }
+        case 'PATCH /binder_shares': {
+          const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');
+          const values = [binderId, body.is_active];
+          const changed = await run(userId, UPDATE_SHARE, values);
+          return { status: changed ? 200 : 406, body: { binder_id: changed } };
+        }
+        case 'POST /rpc/share_binder': {
+          const sql = 'select share_binder($1) as result';
+          return { status: 200, body: await run(userId, sql, [body.target_binder_id]) };
+        }
+        case 'POST /rpc/get_shared_binder': {
+          const sql = 'select get_shared_binder($1) as result';
+          return { status: 200, body: await run(userId, sql, [body.token]) };
         }
         case 'GET /face_designs': {
           const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');

@@ -1,0 +1,22 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+
+import { createVisitorClient } from '@features/share/data/createVisitorClient';
+import { readSharedBinder } from '@features/share/data/readSharedBinder';
+import { shareTokenSchema } from '@features/share/data/shareTokenSchema';
+
+const requestSchema = z.object({ token: shareTokenSchema });
+
+const reply = (body: unknown, status = 200): NextResponse =>
+  NextResponse.json(body, { headers: { 'Cache-Control': 'no-store' }, status });
+
+export const POST = async (request: Request): Promise<NextResponse> => {
+  const { data } = requestSchema.safeParse(await request.json().catch(() => null));
+  if (!data) return reply(null, 404);
+  try {
+    const shared = await readSharedBinder(createVisitorClient(data.token), data.token);
+    return reply(shared, shared ? 200 : 404);
+  } catch {
+    return reply(null, 502);
+  }
+};

@@ -64,6 +64,22 @@ describe('workspaceStore', () => {
     expect(getState().spreadIndex).toBe(0);
   });
 
+  it('turns pages but never edits a read-only binder', () => {
+    const { goToSpread, open } = getState();
+    const binder = getPresent();
+    open(binder, { isReadOnly: true });
+    getState().select({ kind: 'card', cardId: 'b' });
+    getState().activatePocket(pocketA);
+    getState().execute({ type: 'removeLeaf', leafId: 'leaf-0', discardContent: true });
+    goToSpread(1);
+
+    expect(getPresent()).toBe(binder);
+    expect(getState()).toMatchObject({ conflict: null, spreadIndex: 1 });
+
+    open(binder);
+    expect(getState().isReadOnly).toBe(false);
+  });
+
   it('ignores edits without a session', () => {
     getState().close();
     getState().activatePocket(pocketA);

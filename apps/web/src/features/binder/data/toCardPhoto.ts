@@ -1,4 +1,4 @@
-interface PhotoColumns {
+export interface PhotoColumns {
   readonly photoAssetId: string | null;
   readonly photoHorizontal: number | null;
   readonly photoVertical: number | null;

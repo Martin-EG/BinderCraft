@@ -14,6 +14,7 @@ const closedState = {
   selection: null,
   conflict: null,
   spreadIndex: 0,
+  isReadOnly: false,
 } as const;
 
 const clampSpread = (index: number, binder: Binder): number =>
@@ -23,7 +24,7 @@ const applyHistory = (
   state: WorkspaceState,
   update: (history: BinderHistory) => BinderHistory,
 ): Partial<WorkspaceState> => {
-  if (!state.session) return {};
+  if (!state.session || state.isReadOnly) return {};
   const history = update(state.session.history);
   return {
     session: { ...state.session, history },
@@ -35,9 +36,10 @@ const applyHistory = (
 
 export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   ...closedState,
-  open: (binder) =>
+  open: (binder, { isReadOnly = false } = {}) =>
     set({
       ...closedState,
+      isReadOnly,
       session: {
         history: { past: [], present: binder, future: [] },
         revision: binder.revision,
@@ -65,8 +67,8 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
     ),
   select: (selection) => set({ selection }),
   activatePocket: (address) => {
-    const { execute, selection, session } = get();
-    if (!session) return;
+    const { execute, isReadOnly, selection, session } = get();
+    if (!session || isReadOnly) return;
     const activation = resolvePocketActivation(
       session.history.present,
       selection,

@@ -16,6 +16,7 @@ describe('useWorkspaceBinder', () => {
     const { result } = renderHook(() => useWorkspaceBinder());
 
     expect(result.current.binder.id).toBe('binder');
+    expect(result.current.isReadOnly).toBe(false);
     expect(result.current.template.key).toBe('compact-4');
   });
 

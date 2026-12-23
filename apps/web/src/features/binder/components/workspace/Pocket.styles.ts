@@ -1,13 +1,14 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import type { RelativeRect } from '@bindercraft/geometry';
 
 const toPercent = (fraction: number): string => `${fraction * 100}%`;
 
-export const PocketButton = styled.button<{
-  readonly $isDropTarget: boolean;
+interface PocketFrameProps {
   readonly $rect: RelativeRect;
-}>`
+}
+
+const pocketFrame = css<PocketFrameProps>`
   position: absolute;
   top: ${({ $rect }) => toPercent($rect.top)};
   left: ${({ $rect }) => toPercent($rect.left)};
@@ -20,7 +21,6 @@ export const PocketButton = styled.button<{
   border-radius: ${({ theme }) => theme.radius.xs};
   background: ${({ theme }) => theme.colors.binder.pocket};
   color: ${({ theme }) => theme.colors.binder.pocketNumber};
-  cursor: pointer;
 
   &::after {
     position: absolute;
@@ -34,6 +34,19 @@ export const PocketButton = styled.button<{
     content: '';
     pointer-events: none;
   }
+`;
+
+export const PocketFrame = styled.div<PocketFrameProps>`
+  ${pocketFrame}
+  display: grid;
+  place-items: center;
+`;
+
+export const PocketButton = styled.button<
+  PocketFrameProps & { readonly $isDropTarget: boolean }
+>`
+  ${pocketFrame}
+  cursor: pointer;
 
   &:hover,
   &:focus-visible,

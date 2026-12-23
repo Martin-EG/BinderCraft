@@ -17,6 +17,7 @@ import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { FaceSurface } from './PageFaceView.styles';
 import { Pocket } from './Pocket';
+import { ReadOnlyPocket } from './ReadOnlyPocket';
 
 interface PageFaceViewProps {
   readonly face: PageFace;
@@ -24,7 +25,7 @@ interface PageFaceViewProps {
 }
 
 export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
-  const { binder, template } = useWorkspaceBinder();
+  const { binder, isReadOnly, template } = useWorkspaceBinder();
   const { getArtworks, isLoading } = useBinderArtwork(binder.id);
   const artworks = getArtworks(face.id);
   const geometry = getFaceGeometry(template.geometry, face.side);
@@ -42,18 +43,24 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
       ? { id: placement.cardId, name: getCardName(placement.cardId) }
       : null;
 
+    const content = {
+      artwork: artwork && renderPlacedArtwork(artwork, face, geometry, position),
+      card,
+      isLoading,
+      number: getPocketNumber(geometry, position),
+      rect: toRelativeRect(getPocketRect(geometry, position), faceSize),
+    };
+    const key = `${position.row}-${position.column}`;
+    if (isReadOnly) return <ReadOnlyPocket {...content} key={key} />;
+
     return (
       <Pocket
-        artwork={artwork && renderPlacedArtwork(artwork, face, geometry, position)}
-        card={card}
-        isLoading={isLoading}
+        {...content}
         isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
-        key={`${position.row}-${position.column}`}
-        number={getPocketNumber(geometry, position)}
+        key={key}
         onActivate={() => activatePocket(address)}
         onDragEnd={clear}
         onDragStart={() => select({ kind: 'pocket', address })}
-        rect={toRelativeRect(getPocketRect(geometry, position), faceSize)}
       />
     );
   };

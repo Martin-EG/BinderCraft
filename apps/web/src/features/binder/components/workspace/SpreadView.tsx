@@ -12,7 +12,7 @@ import { SpreadPages } from './SpreadPages';
 import { LeafToolbars, Stage } from './SpreadView.styles';
 
 export const SpreadView = () => {
-  const { binder } = useWorkspaceBinder();
+  const { binder, isReadOnly } = useWorkspaceBinder();
   const { left, right } = useSpread();
   const { hasError } = useBinderArtwork(binder.id);
   const { changeView, hasFailed, reportFailure, view } = useBinderView();
@@ -34,6 +34,8 @@ export const SpreadView = () => {
     ),
   );
 
+  const toolbars = isReadOnly ? null : <LeafToolbars>{toolbarElements}</LeafToolbars>;
+
   const artworkError = hasError ? (
     <Notice role="alert">{messages.artwork.loadError}</Notice>
   ) : null;
@@ -48,7 +50,7 @@ export const SpreadView = () => {
       {viewNotice}
       <SpreadPages onFailure={reportFailure} view={view} />
       <ViewSwitch onChange={changeView} view={view} />
-      <LeafToolbars>{toolbarElements}</LeafToolbars>
+      {toolbars}
       <SpreadNavigator />
     </Stage>
   );
