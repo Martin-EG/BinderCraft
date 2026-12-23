@@ -7,12 +7,14 @@ import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
 import { getFilledPositions } from '../data/getFilledPositions';
 import { useLeafFace } from '../hooks/useLeafFace';
 import { useSceneColors } from '../hooks/useSceneColors';
+import { useSettled } from '../hooks/useSettled';
 import type { FaceTextures } from '../types/viewer';
 import { ArtworkMeshes } from './ArtworkMeshes';
 import { BentMesh } from './BentMesh';
 import { CardMesh } from './CardMesh';
 import { ProtectorMeshes } from './ProtectorMeshes';
 import { SleeveMesh } from './SleeveMesh';
+import { SlideIn } from './SlideIn';
 
 interface LeafFaceViewProps {
   readonly face: PageFace;
@@ -24,12 +26,15 @@ export const LeafFaceView = ({ face, highlights, textures }: LeafFaceViewProps) 
   const { binder, template } = useWorkspaceBinder();
   const { depths, faceSize } = useLeafFace();
   const colors = useSceneColors();
+  const isSettled = useSettled();
   const geometry = getFaceGeometry(template.geometry, face.side);
   const artworks = useBinderArtwork(binder.id).getArtworks(face.id);
   const pageRect = { x: 0, y: 0, ...faceSize };
 
   const cardElements = face.placements.map(({ cardId, id, position }) => (
-    <CardMesh cardId={cardId} key={id} pocket={getPocketRect(geometry, position)} />
+    <SlideIn isSettled={isSettled} key={id} pocket={getPocketRect(geometry, position)}>
+      <CardMesh cardId={cardId} pocket={getPocketRect(geometry, position)} />
+    </SlideIn>
   ));
   const artworkElements = artworks.map((artwork) => (
     <ArtworkMeshes
@@ -47,7 +52,16 @@ export const LeafFaceView = ({ face, highlights, textures }: LeafFaceViewProps) 
   );
   const protectors = protector ? (
     <ProtectorMeshes
-      pockets={filledPositions.map((position) => getPocketRect(geometry, position))}
+      isSettled={isSettled}
+      pockets={filledPositions.map((position) => ({
+        hasCard: face.placements.some((placement) =>
+          isSameAddress(
+            { faceId: face.id, position },
+            { faceId: face.id, position: placement.position },
+          ),
+        ),
+        rect: getPocketRect(geometry, position),
+      }))}
       size={protector}
     />
   ) : null;

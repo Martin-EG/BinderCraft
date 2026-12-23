@@ -32,4 +32,4 @@ in rigid protectors. A toploader does not fit the pockets of the first layouts.
   unverified, like the other layouts. Measure a real binder and print a test
   page before relying on gaps between pockets.
 - Thumbnails show cards filling the pocket.
-- Premium layouts and card insertion animation are still missing.
+- Premium layouts are still missing.

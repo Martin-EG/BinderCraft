@@ -41,5 +41,5 @@ median frame 16.7 ms, 95th percentile 17.4 ms, one 200 ms frame.
 
 - Performance and memory on phones are not measured.
 - Firefox and Safari are not tested.
-- There are no shadows or card insertion animation.
+- There are no shadows.
 - Cover, ring and leaf thickness are visual estimates.

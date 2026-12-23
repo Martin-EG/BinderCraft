@@ -29,4 +29,3 @@ its details or drag it. Dragging a page already turns it.
 - A drag cannot turn pages. To reach another spread, select the card, use the
   navigation buttons, then choose the pocket.
 - Visitors of a shared binder cannot open card details.
-- Card insertion animation is still missing.

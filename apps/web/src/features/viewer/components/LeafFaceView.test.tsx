@@ -47,6 +47,38 @@ describe('LeafFaceView', () => {
     await waitFor(() => expect(findMeshes('artwork')).toHaveLength(1));
   });
 
+  it('slides in only cards that are placed later', async () => {
+    const [moved, placed] = [
+      buildBinder([{ front: [[1, 1, 'sample-1']] }]),
+      buildBinder([
+        {
+          front: [
+            [1, 1, 'sample-1'],
+            [0, 0, 'sample-2'],
+          ],
+        },
+      ]),
+    ].map(({ leaves }) => leaves[0]?.front);
+    if (!face || !moved || !placed) throw new Error('Expected faces');
+    const textures = { page: new Texture(), sleeve: new Texture() };
+    const stage = (current: typeof face) => (
+      <LeafStage>
+        <LeafFaceView face={current} highlights={[]} textures={textures} />
+      </LeafStage>
+    );
+    const { advance, findMeshes, rerender } = await renderScene(stage(face));
+    const getHeights = () =>
+      findMeshes('card').map((card) => card.parent?.position.y ?? Number.NaN);
+    expect(getHeights()).toEqual([0]);
+
+    await rerender(stage(moved));
+    expect(getHeights()[0]).toBeGreaterThan(0);
+    await advance(60);
+    await rerender(stage(placed));
+    expect(getHeights()).toEqual([0, expect.any(Number)]);
+    expect(getHeights()[1]).toBeGreaterThan(0);
+  });
+
   it('puts filled pockets of a toploader binder in protectors', async () => {
     if (!face) throw new Error('Expected a face');
     useWorkspaceStore.getState().open({ ...binder, templateKey: 'toploader-4' });

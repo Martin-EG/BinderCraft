@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { useMemo } from 'react';
 
 import type { ProtectorSize, RectMm } from '@bindercraft/geometry';
@@ -8,16 +9,18 @@ import { useCanvasTexture } from '../hooks/useCanvasTexture';
 import { useLeafFace } from '../hooks/useLeafFace';
 import { useSceneColors } from '../hooks/useSceneColors';
 import { BentMesh } from './BentMesh';
+import { SlideIn } from './SlideIn';
 
 interface ProtectorMeshesProps {
-  readonly pockets: readonly RectMm[];
+  readonly isSettled: RefObject<boolean>;
+  readonly pockets: readonly { readonly hasCard: boolean; readonly rect: RectMm }[];
   readonly size: ProtectorSize;
 }
 
 const EDGE_MATERIALS = [0, 1, 2, 3];
 const BACK_MATERIAL = 5;
 
-export const ProtectorMeshes = ({ pockets, size }: ProtectorMeshesProps) => {
+export const ProtectorMeshes = ({ isSettled, pockets, size }: ProtectorMeshesProps) => {
   const { depths } = useLeafFace();
   const colors = useSceneColors();
   const texture = useCanvasTexture(
@@ -34,23 +37,29 @@ export const ProtectorMeshes = ({ pockets, size }: ProtectorMeshesProps) => {
     />
   ));
 
-  return pockets.map((pocket) => (
-    <BentMesh
-      key={`${pocket.x}-${pocket.y}`}
-      name="protector"
-      offset={depths.protector}
-      rect={centerRect(size, pocket)}
-      thickness={size.thickness}
+  return pockets.map(({ hasCard, rect }) => (
+    <SlideIn
+      canSlide={hasCard}
+      isSettled={isSettled}
+      key={`${rect.x}-${rect.y}`}
+      pocket={rect}
     >
-      {edgeElements}
-      <meshStandardMaterial
-        attach="material-4"
-        depthWrite={false}
-        map={texture}
-        roughness={0.25}
-        transparent
-      />
-      <meshBasicMaterial attach={`material-${BACK_MATERIAL}`} visible={false} />
-    </BentMesh>
+      <BentMesh
+        name="protector"
+        offset={depths.protector}
+        rect={centerRect(size, rect)}
+        thickness={size.thickness}
+      >
+        {edgeElements}
+        <meshStandardMaterial
+          attach="material-4"
+          depthWrite={false}
+          map={texture}
+          roughness={0.25}
+          transparent
+        />
+        <meshBasicMaterial attach={`material-${BACK_MATERIAL}`} visible={false} />
+      </BentMesh>
+    </SlideIn>
   ));
 };
