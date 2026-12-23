@@ -97,6 +97,10 @@ import path.
 packages. Reusable code that needs one of them belongs in
 `apps/web/src/features/common/`, which must not import another feature.
 
+Dependencies between features go one way: `binder`, `artwork`, `cards`, `images`,
+`common`. A feature never imports one that comes before it. The `feature-dependencies`
+rule lists what each feature may import, also in tests. Add new features to that list.
+
 ## 6. Shared UI
 
 Reusable UI components must be separate from feature-specific components.
@@ -148,6 +152,7 @@ At minimum, ESLint must enforce:
 - The layer direction: `types/` imports no other layer, `data/` imports no hooks or
   components, and `hooks/` imports no components.
 - No direct store, repository or client access from components.
+- The direction of dependencies between features.
 
 Rules that cannot be reliably automated, such as single responsibility,
 remain mandatory and must be checked during code review.

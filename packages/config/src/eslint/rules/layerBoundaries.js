@@ -1,5 +1,7 @@
 import { posix } from 'node:path';
 
+import { createImportVisitor, toPosixPath } from './createImportVisitor.js';
+
 const FEATURE_LAYER = /\/features\/[^/]+\/(types|data|hooks|components)\/(.+)$/;
 const APP_COMPONENT = /\/src\/app\/.+\.tsx$/;
 const STATE_PACKAGE = /^(?:zustand|@supabase)(?:\/|$)/;
@@ -14,16 +16,9 @@ const FORBIDDEN_LAYERS = {
   components: [],
 };
 
-const toPosixPath = (path) => path.replaceAll('\\', '/');
-
 const getLayer = (filename) =>
   FEATURE_LAYER.exec(filename)?.[1] ??
   (APP_COMPONENT.test(filename) ? 'components' : null);
-
-const resolveImport = (filename, source) => {
-  if (source.startsWith('.')) return posix.join(posix.dirname(filename), source);
-  return source.replace(/^@features\//, '/features/');
-};
 
 const isTypeOnly = ({ exportKind, importKind, specifiers = [] }) =>
   importKind === 'type' ||
@@ -55,10 +50,8 @@ export const layerBoundaries = {
     const layer = getLayer(filename);
     if (!layer) return {};
 
-    const checkImport = (node) => {
-      const source = node.source?.value;
-      if (typeof source !== 'string') return;
-      const target = FEATURE_LAYER.exec(resolveImport(filename, source));
+    return createImportVisitor(filename, ({ node, path, source }) => {
+      const target = FEATURE_LAYER.exec(path);
       const to = target?.[1];
       if (FORBIDDEN_LAYERS[layer].includes(to)) {
         context.report({ node, messageId: 'direction', data: { from: layer, to } });
@@ -66,13 +59,6 @@ export const layerBoundaries = {
       if (layer === 'components' && !isTypeOnly(node) && accessesState(source, target)) {
         context.report({ node, messageId: 'stateAccess', data: { source } });
       }
-    };
-
-    return {
-      ExportAllDeclaration: checkImport,
-      ExportNamedDeclaration: checkImport,
-      ImportDeclaration: checkImport,
-      ImportExpression: checkImport,
-    };
+    });
   },
 };

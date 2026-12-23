@@ -22,11 +22,14 @@ features used but one of them owned, such as identifiers, page styles and links.
 - `BinderSource` is split into `CardSource` and `ArtworkSource`. Both read the
   account by default, so a shared binder must provide both. A test checks that a
   visitor never reads their own account.
+- The studio screen lives in `binder`, because it loads a binder and then opens the
+  editor of `artwork`.
+- The ESLint rule `feature-dependencies` lists what each feature may import. It also
+  covers `auth`, `catalog`, `invitations` and `shell`, which already went one way.
 
 ## Known gaps
 
-- The first three steps are done. `artwork` still loads the binder of the studio
-  screen, and ESLint does not check the direction between features.
 - `artworkStorage` keeps its name in `images`, although it also stores card photos.
   The name matches the storage bucket.
-- `binder` also has mutual dependencies with `viewer` and `share`.
+- `binder` also has mutual dependencies with `viewer` and `share`, so the rule does
+  not limit these three features.

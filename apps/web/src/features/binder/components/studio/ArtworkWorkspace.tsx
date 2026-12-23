@@ -1,14 +1,14 @@
 'use client';
 
 import { EmptyState, Page } from '@bindercraft/shared/ui';
-import { useSavedBinder } from '@features/binder/hooks/useSavedBinder';
+import { ArtworkLoading } from '@features/artwork/components/ArtworkLoading';
+import { DesignLoadError } from '@features/artwork/components/DesignLoadError';
+import { FaceEditor } from '@features/artwork/components/FaceEditor';
+import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
-import { useBinderArtwork } from '../hooks/useBinderArtwork';
-import { ArtworkLoading } from './ArtworkLoading';
-import { DesignLoadError } from './DesignLoadError';
-import { FaceEditor } from './FaceEditor';
+import { useSavedBinder } from '../../hooks/useSavedBinder';
 
 interface ArtworkWorkspaceProps {
   readonly binderId: string;
