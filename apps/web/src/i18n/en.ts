@@ -367,7 +367,7 @@ export const en = {
       'The page picture could not be created. Check your connection and try again.',
     finished: 'Add the finished picture',
     finishedNote:
-      'BinderCraft puts it in the exact place of the page picture. The part under a card is not printed.',
+      'BinderCraft finds the card in it and lines up the art. Check the edges afterwards, and move the layer if needed. The part under a card is not printed.',
     steps: {
       page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality.',
       photo:

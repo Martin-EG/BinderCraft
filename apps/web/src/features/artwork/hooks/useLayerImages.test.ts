@@ -1,11 +1,14 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { alignResult } from '../data/alignResult';
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createImageFile } from '../testing/createImageFile';
 import type { ArtworkImage } from '../types/artwork';
 import type { EditedLayer, LayerSettings } from '../types/layer';
 import { useLayerImages } from './useLayerImages';
+
+vi.mock('../data/alignResult');
 
 const close = vi.fn();
 const noLayers: readonly EditedLayer[] = [];
@@ -56,11 +59,13 @@ describe('useLayerImages', () => {
       url: 'https://files/card',
       width: 160,
     };
-    size = { height: 70, width: 160 };
+    const placement = { scale: 100, x: 80, y: 50 };
+    vi.mocked(alignResult).mockResolvedValue(placement);
     await act(async () =>
       expect(await result.current.load(createImageFile(), picture)).toBe(true),
     );
-    expect(onOpen.mock.lastCall?.[1]).toEqual({ scale: 100, x: 80, y: 50 });
+    expect(onOpen.mock.lastCall?.[1]).toEqual(placement);
+    expect(alignResult).toHaveBeenCalledWith(picture, getOpened().source);
 
     await act(async () =>
       expect(await result.current.load(new File(['text'], 'notes.txt'))).toBe(false),

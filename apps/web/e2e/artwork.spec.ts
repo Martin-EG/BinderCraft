@@ -349,6 +349,54 @@ test('places the result of a page picture beside its card', async ({ page }) => 
   );
 });
 
+test('lines up a finished picture that drifted', async ({ page }) => {
+  const shapes = Array.from({ length: 40 }, (_, index) => {
+    const color = `hsl(${(index * 67) % 360} 80% ${20 + ((index * 29) % 60)}%)`;
+    const place = `x="${(index * 137) % 520}" y="${(index * 211) % 740}"`;
+    return `<rect ${place} width="110" height="90" fill="${color}"/>`;
+  });
+  await page.route('https://assets.tcgdex.net/**', (route) =>
+    route.fulfill({
+      body: `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="825">${shapes.join('')}</svg>`,
+      contentType: 'image/svg+xml',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Drift');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
+  await page.getByRole('searchbox').fill('sparkit 4/102');
+  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
+  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { name: 'Create a prompt' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
+  await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download page picture' }).click();
+  const file = await pending;
+  const original = [...(await readFile(await file.path()))];
+  const drifted = await page.evaluate(async (data) => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)]));
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext('2d')?.drawImage(bitmap, -20, -50);
+    return canvas.toDataURL('image/png');
+  }, original);
+
+  await dialog.getByLabel(/Add the finished picture/).setInputFiles({
+    buffer: Buffer.from(drifted.split(',')[1] ?? '', 'base64'),
+    mimeType: 'image/png',
+    name: 'result.png',
+  });
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('slider', { name: 'Size' })).toHaveValue('103');
+  await expect(page.getByRole('slider', { name: 'Vertical position' })).toHaveValue('52');
+});
+
 test('accepts an image dropped on the field', async ({ isMobile, page }, testInfo) => {
   test.skip(isMobile, 'Touch devices choose files');
   await page.goto('/binders/new');

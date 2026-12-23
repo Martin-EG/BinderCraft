@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { alignResult } from '../data/alignResult';
 import { countPixels } from '../data/countPixels';
-import { getResultPlacement } from '../data/getResultPlacement';
 import { ImageLoadError } from '../data/ImageLoadError';
 import { MAX_TOTAL_PIXELS } from '../data/layerLimits';
 import { listImageLayers } from '../data/listImageLayers';
@@ -45,13 +45,15 @@ export const useLayerImages = (
       const image = { file, source, url: URL.createObjectURL(file) };
       const images = [...listImages(layers), image];
       const isTooLarge = countPixels(images) > MAX_TOTAL_PIXELS;
+      const placement =
+        picture && !isTooLarge ? await alignResult(picture, source) : undefined;
       if (!isActive.current || isTooLarge) {
         releaseImage(image);
         if (isTooLarge) setError('total');
         return false;
       }
       added.current = [...added.current, image];
-      onOpen(image, picture ? getResultPlacement(picture, source) : undefined);
+      onOpen(image, placement);
       setError(null);
       return true;
     } catch (loadError) {

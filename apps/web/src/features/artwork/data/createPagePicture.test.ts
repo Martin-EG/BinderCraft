@@ -8,9 +8,8 @@ import { loadRemoteImage } from './loadRemoteImage';
 vi.mock('./loadRemoteImage');
 
 it('puts the card without its frame in its exact place on a blank page', async () => {
-  vi.mocked(loadRemoteImage).mockResolvedValue(
-    createSplitCanvas(50, 70, ['red', 'blue']),
-  );
+  const image = createSplitCanvas(50, 70, ['red', 'blue']) as unknown as HTMLImageElement;
+  vi.mocked(loadRemoteImage).mockResolvedValue(image);
   const file = await createPagePicture({
     card: { pocket: 1, left: 100, top: 140, right: 200, bottom: 280 },
     height: 420,
