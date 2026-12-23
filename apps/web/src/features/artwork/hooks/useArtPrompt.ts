@@ -1,8 +1,12 @@
 import { useState } from 'react';
 
 import type { PageFace } from '@bindercraft/domain';
+import { getPocketNumber } from '@bindercraft/domain';
+import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
+import { useCardLookup } from '@features/binder/hooks/useCardLookup';
 
 import { createArtPrompt } from '../data/createArtPrompt';
+import { getPagePicture } from '../data/getPagePicture';
 import { getPromptLayout } from '../data/getPromptLayout';
 import type { ArtPromptSettings } from '../types/artPrompt';
 import type { useStudio } from './useStudio';
@@ -20,13 +24,20 @@ export const useArtPrompt = (
     extent: 'artwork',
     scene: '',
   });
+  const findCard = useCardLookup();
+  const placement = face.placements.find(
+    ({ position }) => getPocketNumber(geometry, position) === settings.cardPocket,
+  );
+  const { urls } = useCardImageUrls(placement ? findCard(placement.cardId) : null);
   const layout = getPromptLayout({ face, gapMode, geometry, plan });
+  const picture = getPagePicture(layout, settings.cardPocket, urls?.large ?? null);
 
   return {
     change: (changes: Partial<ArtPromptSettings>) =>
       setSettings((current) => ({ ...current, ...changes })),
     insertCount: layout?.inserts.length ?? 0,
+    picture,
     settings,
-    text: layout ? createArtPrompt(layout, settings) : '',
+    text: layout ? createArtPrompt(layout, settings, picture !== null) : '',
   };
 };

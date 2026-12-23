@@ -358,10 +358,19 @@ export const en = {
     copied: 'Prompt copied.',
     copyFailed: 'The prompt was not copied. Select the text and copy it.',
     download: 'Download as text',
-    cardSteps:
-      'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
-    steps:
-      'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',
+    picture: 'Download page picture',
+    pictureNote:
+      'The page picture shows this card in its exact place on a blank page, so the art can grow from its edges.',
+    picturePending: 'Creating the page picture…',
+    pictureReady: 'Page picture downloaded.',
+    pictureFailed:
+      'The page picture could not be created. Check your connection and try again.',
+    steps: {
+      page: 'Paste the prompt in your image tool and attach the page picture. Then use Add an image to bring the result here and check its print quality.',
+      photo:
+        'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
+      none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',
+    },
     privacy:
       'BinderCraft does not send anything. The tool you choose receives what you paste and attach.',
   },

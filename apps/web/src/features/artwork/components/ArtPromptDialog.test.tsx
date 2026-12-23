@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import { renderWithDesign } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/binder/testing/renderFeature';
 
 import { ArtPromptDialog } from './ArtPromptDialog';
 
@@ -12,11 +12,12 @@ it('needs pockets before it offers a prompt', async () => {
   const prompt = {
     change: vi.fn(),
     insertCount: 0,
+    picture: null,
     settings: { cardPocket: null, direction: 'faithful', extent: 'artwork', scene: '' },
     text: '',
   } as const;
   const props = { cards: [], onClose, onSelectAll };
-  const { rerender } = renderWithDesign(<ArtPromptDialog {...props} prompt={prompt} />);
+  const { rerender } = renderFeature(<ArtPromptDialog {...props} prompt={prompt} />);
   expect(screen.getByRole('status')).toHaveTextContent(
     'Choose at least one empty pocket',
   );
@@ -29,6 +30,23 @@ it('needs pockets before it offers a prompt', async () => {
   );
   expect(screen.getByText('The art will cover 2 pockets.')).toBeVisible();
   expect(screen.getByRole('textbox', { name: 'Prompt' })).toHaveValue('Paint');
+  expect(screen.queryByRole('button', { name: 'Download page picture' })).toBeNull();
+
+  const picture = {
+    card: { pocket: 5, left: 0, top: 0, right: 5, bottom: 7 },
+    height: 7,
+    url: 'https://files/card',
+    width: 5,
+  };
+  const settings = { ...prompt.settings, cardPocket: 5 };
+  rerender(
+    <ArtPromptDialog
+      {...props}
+      prompt={{ ...prompt, picture, settings, text: 'Paint' }}
+    />,
+  );
+  expect(screen.getByRole('button', { name: 'Download page picture' })).toBeVisible();
+  expect(screen.getByText(/attach the page picture/)).toBeVisible();
   await userEvent.click(screen.getByRole('button', { name: 'Close' }));
   expect(onClose).toHaveBeenCalledOnce();
 });

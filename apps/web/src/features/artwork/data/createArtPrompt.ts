@@ -4,11 +4,12 @@ import { createPromptSection } from './createPromptSection';
 import { describePromptArea } from './describePromptArea';
 import { drawPromptMap } from './drawPromptMap';
 
-const PROMPT_VERSION = 'extended-art-2';
+const PROMPT_VERSION = 'extended-art-3';
 
 export const createArtPrompt = (
   layout: PromptLayout,
   settings: ArtPromptSettings,
+  hasPagePicture: boolean,
 ): string => {
   const { cardPocket, extent, scene } = settings;
   const { cards, height, inserts, width } = layout;
@@ -16,8 +17,11 @@ export const createArtPrompt = (
   const others = cards.filter((area) => area !== card);
   const wishes = scene.trim();
 
+  const attachment = hasPagePicture
+    ? 'The attached picture is a blank binder page with one card in its exact place. Extend the picture outward from the card until the whole page is painted.'
+    : 'Create one picture that continues the artwork of the attached card into the binder pockets around it.';
   const intro = card
-    ? 'You are an illustrator of extended art for trading cards. Create one picture that continues the artwork of the attached card into the binder pockets around it. All choices are made below, so do not ask questions. Create the picture now.'
+    ? `You are an illustrator of extended art for trading cards. ${attachment} All choices are made below, so do not ask questions. Create the picture now.`
     : 'You are an illustrator of trading card binders. Create one continuous background illustration for a binder page. All choices are made below, so do not ask questions. Create the picture now.';
   const covered = others.length
     ? [
@@ -34,7 +38,7 @@ export const createArtPrompt = (
     'Keep important details away from the outer edges and from the lines between pockets.',
   ]);
   const exclusions = createPromptSection('Leave out', [
-    'Cards, card frames, text, letters, numbers, symbols, logos and signatures.',
+    `${hasPagePicture ? 'Other cards' : 'Cards'}, card frames, text, letters, numbers, symbols, logos and signatures.`,
     'A copy of the card illustration. Everything you paint is new.',
     ...(card ? [] : ['Characters, creatures and their silhouettes.']),
   ]);
@@ -46,7 +50,10 @@ export const createArtPrompt = (
             ? 'No second character, face or repeated body part is visible.'
             : 'No character, silhouette or body part is visible.',
           'Style, palette and light match the card.',
-          'There is no text, frame, grid or logo.',
+          ...(hasPagePicture
+            ? ['The card has the same place and size, and no white area is left.']
+            : []),
+          'There is no text, frame, grid or logo around the card.',
         ]),
       ]
     : [];
@@ -66,7 +73,7 @@ export const createArtPrompt = (
 
   return [
     intro,
-    ...(card ? createCardSections(card, layout, settings) : []),
+    ...(card ? createCardSections(card, layout, settings, hasPagePicture) : []),
     ...covered,
     ...requested,
     image,

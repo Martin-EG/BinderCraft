@@ -8,7 +8,7 @@ import { LayerActions } from './LayerSettingsPanel.styles';
 import { PanelNote } from './Panel.styles';
 
 interface ArtPromptResultProps {
-  readonly hasCard: boolean;
+  readonly attachment: 'page' | 'photo' | null;
   readonly text: string;
 }
 
@@ -19,10 +19,10 @@ const getCopyMessages = (messages: Messages) => ({
   failed: messages.artPrompt.copyFailed,
 });
 
-export const ArtPromptResult = ({ hasCard, text }: ArtPromptResultProps) => {
+export const ArtPromptResult = ({ attachment, text }: ArtPromptResultProps) => {
   const messages = useMessages();
   const { copy, status } = useCopyText(text);
-  const steps = hasCard ? messages.artPrompt.cardSteps : messages.artPrompt.steps;
+  const steps = messages.artPrompt.steps[attachment ?? 'none'];
   const download = () =>
     downloadFile({
       bytes: new TextEncoder().encode(text),

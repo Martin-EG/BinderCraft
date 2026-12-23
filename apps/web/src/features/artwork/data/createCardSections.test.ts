@@ -10,8 +10,13 @@ const layout: PromptLayout = {
   cards: [card],
   inserts: [{ pocket: 1, left: 0, top: 0, right: 100, bottom: 140 }],
 };
-const create = (extent: 'artwork' | 'scenery') =>
-  createCardSections(card, layout, { direction: 'enhanced', extent }).join('\n');
+const create = (extent: 'artwork' | 'scenery', hasPagePicture = false) =>
+  createCardSections(
+    card,
+    layout,
+    { direction: 'enhanced', extent },
+    hasPagePicture,
+  ).join('\n');
 
 describe('createCardSections', () => {
   it('extends the artwork without repeating the character', () => {
@@ -29,6 +34,11 @@ describe('createCardSections', () => {
     expect(text).toContain('Extend only the place around the character');
     expect(text).toContain('silhouettes, faces, eyes or body parts');
     expect(text).not.toContain('finish only that part');
+  });
+
+  it('keeps a card that the attached picture already shows', () => {
+    expect(create('artwork', true)).toContain('Keep the card exactly as it is');
+    expect(create('artwork')).toContain('the real card will cover that place');
   });
 
   it('says which pockets meet the card', () => {

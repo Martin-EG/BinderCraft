@@ -4,6 +4,7 @@ import { useMessages } from '@i18n/useMessages';
 import type { useArtPrompt } from '../hooks/useArtPrompt';
 import { ArtPromptFields } from './ArtPromptFields';
 import { ArtPromptResult } from './ArtPromptResult';
+import { PagePictureField } from './PagePictureField';
 import { Panel, PanelNote } from './Panel.styles';
 
 interface ArtPromptDialogProps {
@@ -17,12 +18,13 @@ export const ArtPromptDialog = ({
   cards,
   onClose,
   onSelectAll,
-  prompt: { change, insertCount, settings, text },
+  prompt: { change, insertCount, picture, settings, text },
 }: ArtPromptDialogProps) => {
   const messages = useMessages();
-  const result = text ? (
-    <ArtPromptResult hasCard={settings.cardPocket !== null} text={text} />
-  ) : null;
+  const cardAttachment = picture ? 'page' : 'photo';
+  const attachment = settings.cardPocket === null ? null : cardAttachment;
+  const pictureField = picture ? <PagePictureField picture={picture} /> : null;
+  const result = text ? <ArtPromptResult attachment={attachment} text={text} /> : null;
 
   return (
     <Dialog onClose={onClose} title={messages.artPrompt.dialogTitle}>
@@ -32,6 +34,7 @@ export const ArtPromptDialog = ({
           {messages.artPrompt.selectAll}
         </Button>
         <ArtPromptFields cards={cards} onChange={change} settings={settings} />
+        {pictureField}
         {result}
         <Button onClick={onClose} variant="secondary">
           {messages.common.close}

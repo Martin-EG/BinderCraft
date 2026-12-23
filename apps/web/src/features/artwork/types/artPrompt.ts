@@ -22,3 +22,10 @@ export interface PromptLayout {
   readonly inserts: readonly PromptArea[];
   readonly width: number;
 }
+
+export interface PagePicture {
+  readonly card: PromptArea;
+  readonly height: number;
+  readonly url: string;
+  readonly width: number;
+}

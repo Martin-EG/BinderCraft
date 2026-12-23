@@ -269,6 +269,54 @@ test('creates a prompt that surrounds a card', async ({ page }) => {
   await expect(page.getByText('Add or show a layer to export.')).toBeVisible();
 });
 
+test('creates a page picture with the card in place', async ({ page }) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Page picture');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
+  await page.getByRole('searchbox').fill('sparkit 4/102');
+  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
+  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { name: 'Create a prompt' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
+  await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
+  await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
+    /blank binder page with one card/,
+  );
+  const results = await new AxeBuilder({ page }).include('dialog').analyze();
+  expect(results.violations).toEqual([]);
+
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download page picture' }).click();
+  const file = await pending;
+  expect(file.suggestedFilename()).toBe('bindercraft-page-picture.png');
+  const bytes = [...(await readFile(await file.path()))];
+  const picture = await page.evaluate(async (data) => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)]));
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext('2d');
+    context?.drawImage(bitmap, 0, 0);
+    const read = (x: number, y: number) => [
+      ...(context?.getImageData(x, y, 1, 1).data ?? []),
+    ];
+    return {
+      card: read(1200, 1600),
+      page: read(400, 500),
+      size: [bitmap.width, bitmap.height],
+    };
+  }, bytes);
+  expect(picture).toEqual({
+    card: [204, 51, 51, 255],
+    page: [255, 255, 255, 255],
+    size: [2404, 3294],
+  });
+  await expect(dialog.getByText('Page picture downloaded.')).toBeVisible();
+});
+
 test('accepts an image dropped on the field', async ({ isMobile, page }, testInfo) => {
   test.skip(isMobile, 'Touch devices choose files');
   await page.goto('/binders/new');

@@ -19,8 +19,8 @@ each pocket.
 - **Turn the pages.** Open the binder in 3D, drag pages and move cards between pockets.
 - **Design art across pockets.** Combine images, text, colors and shapes in layers. The
   gaps between pockets are taken into account, so lines still meet.
-- **Extend a card.** Create a prompt that continues a card's scene in the AI image tool you
-  already use.
+- **Extend a card.** Create a prompt, and a page picture with the card in place, for the AI
+  image tool you already use. The art continues from the edges of the card.
 - **Print.** Download a PDF for A4 or US Letter, or separate PNG files.
 - **Share.** Send a private, view-only link that you can turn off at any time.
 

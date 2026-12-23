@@ -370,10 +370,19 @@ export const es: Messages = {
     copied: 'Instrucciones copiadas.',
     copyFailed: 'Las instrucciones no se copiaron. Selecciona el texto y cópialo.',
     download: 'Descargar como texto',
-    cardSteps:
-      'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
-    steps:
-      'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+    picture: 'Descargar imagen de la página',
+    pictureNote:
+      'La imagen de la página muestra esta carta en su lugar exacto sobre una página en blanco, para que el arte crezca desde sus bordes.',
+    picturePending: 'Creando la imagen de la página…',
+    pictureReady: 'Imagen de la página descargada.',
+    pictureFailed:
+      'No se pudo crear la imagen de la página. Revisa tu conexión e inténtalo de nuevo.',
+    steps: {
+      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta la imagen de la página. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+      photo:
+        'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+      none: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+    },
     privacy:
       'BinderCraft no envía nada. La herramienta que elijas recibe lo que pegues y adjuntes.',
   },

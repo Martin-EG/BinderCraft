@@ -14,7 +14,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('ArtPromptResult', () => {
   it('copies and downloads the same text', async () => {
     const user = userEvent.setup();
-    renderWithDesign(<ArtPromptResult hasCard text="Paint a × lake" />);
+    renderWithDesign(<ArtPromptResult attachment="photo" text="Paint a × lake" />);
     await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
     expect(await navigator.clipboard.readText()).toBe('Paint a × lake');
     expect(screen.getByRole('status')).toHaveTextContent('Prompt copied');
@@ -28,16 +28,20 @@ describe('ArtPromptResult', () => {
   it('explains how to copy by hand', async () => {
     const user = userEvent.setup();
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('Denied'));
-    renderWithDesign(<ArtPromptResult hasCard text="Paint" />);
+    renderWithDesign(<ArtPromptResult attachment="photo" text="Paint" />);
     await user.click(screen.getByRole('button', { name: 'Copy prompt' }));
 
     expect(screen.getByRole('status')).toHaveTextContent('Select the text');
   });
 
-  it('asks for a card photo only when a card is used', async () => {
-    const { rerender } = renderWithDesign(<ArtPromptResult hasCard text="Paint" />);
+  it('asks for the attachment that fits the card', async () => {
+    const { rerender } = renderWithDesign(
+      <ArtPromptResult attachment="photo" text="Paint" />,
+    );
     expect(screen.getByText(/picture of the whole card/)).toBeVisible();
-    rerender(<ArtPromptResult hasCard={false} text="Paint" />);
+    rerender(<ArtPromptResult attachment="page" text="Paint" />);
+    expect(screen.getByText(/attach the page picture/)).toBeVisible();
+    rerender(<ArtPromptResult attachment={null} text="Paint" />);
     expect(screen.queryByText(/picture of the whole card/)).toBeNull();
 
     const field = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Prompt' });

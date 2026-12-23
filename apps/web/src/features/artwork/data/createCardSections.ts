@@ -24,10 +24,17 @@ const extents = {
   ],
 };
 
+const places = {
+  page: 'The attached picture already shows the card in this place. Keep the card exactly as it is, at the same place and size, and paint all of the white area around it.',
+  photo:
+    'If the card sits inside the image, the real card will cover that place. Fill that place with a simple continuation of the surroundings, without the card or its character.',
+};
+
 export const createCardSections = (
   card: PromptArea,
   layout: PromptLayout,
   { direction, extent }: Pick<ArtPromptSettings, 'direction' | 'extent'>,
+  hasPagePicture: boolean,
 ): readonly string[] => [
   createPromptSection('Step 1. Study the attached card', [
     'Look at its art style and technique, line work, texture and shading.',
@@ -45,6 +52,6 @@ export const createCardSections = (
     ...describeCardEdges(card, layout.inserts),
     'At each edge, shapes, colors, light and motion must line up with what the card shows there.',
     'Let movement and light radiate from the card, so that it stays the focus of the page.',
-    'If the card sits inside the image, the real card will cover that place. Fill that place with a simple continuation of the surroundings, without the card or its character.',
+    hasPagePicture ? places.page : places.photo,
   ]),
 ];
