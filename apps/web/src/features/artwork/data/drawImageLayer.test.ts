@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+
 import type { RenderedImageLayer } from '../types/layer';
 import type { MaskSettings } from '../types/mask';
 import { drawImageLayer } from './drawImageLayer';

@@ -1,10 +1,10 @@
 import type { SizeMm } from '@bindercraft/geometry';
 import { getCoverRect } from '@bindercraft/geometry';
+import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 
 import type { FaceDesign } from '../types/design';
 import type { DesignImageLayer } from '../types/layer';
 import { NO_MASK } from './maskOptions';
-import { toArtworkFraming } from './toArtworkFraming';
 
 export const toSingleLayer = (
   { assetId, framing, height, id, width }: FaceDesign,

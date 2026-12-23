@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { binderRepository } from './binderRepository';
 import { duplicateBinderWithArtwork } from './duplicateBinderWithArtwork';

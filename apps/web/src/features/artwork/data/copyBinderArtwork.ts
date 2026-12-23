@@ -1,9 +1,9 @@
 import type { Binder } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
+import { discardAsset } from '@features/images/data/discardAsset';
 
 import { copyDesignAssets } from './copyDesignAssets';
 import { designRepository } from './designRepository';
-import { discardAsset } from './discardAsset';
 import { listDesignAssets } from './listDesignAssets';
 
 const listFaceIds = ({ leaves }: Binder): string[] =>

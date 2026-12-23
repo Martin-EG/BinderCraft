@@ -1,4 +1,4 @@
-import type { ArtworkImage } from '../types/artwork';
+import type { ArtworkImage } from '@features/images/types/image';
 
 export const countPixels = (images: readonly ArtworkImage[]): number =>
   [...new Set(images)].reduce(

@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { artworkStorage } from '@features/images/data/artworkStorage';
+
 import { testDesign } from '../testing/designFixture';
-import { artworkStorage } from './artworkStorage';
 import { designRepository } from './designRepository';
 import { removeFaceDesign } from './removeFaceDesign';
 

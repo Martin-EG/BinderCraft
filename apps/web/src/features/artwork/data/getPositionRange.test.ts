@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest';
 
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { createEditedLayer } from '../testing/createEditedLayer';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
-import { createTestImage } from '../testing/createTestImage';
 import { getPositionRange } from './getPositionRange';
 
 const createLayer = (

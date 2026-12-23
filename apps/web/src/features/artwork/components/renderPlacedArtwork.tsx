@@ -1,8 +1,8 @@
 import type { PageFace } from '@bindercraft/domain';
 import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
+import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
-import { toArtworkFraming } from '../data/toArtworkFraming';
 import type { FaceArtwork } from '../types/design';
 import { InsertPreview } from './InsertPreview';
 

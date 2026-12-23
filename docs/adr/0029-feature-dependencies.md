@@ -22,6 +22,8 @@ features used but one of them owned, such as identifiers, page styles and links.
 
 ## Known gaps
 
-- Only the first step is done. The `cards` and `images` features do not exist yet
-  and ESLint does not check the direction between features.
+- The first two steps are done. The `cards` feature does not exist yet and ESLint
+  does not check the direction between features.
+- `artworkStorage` keeps its name in `images`, although it also stores card photos.
+  The name matches the storage bucket.
 - `binder` also has mutual dependencies with `viewer` and `share`.

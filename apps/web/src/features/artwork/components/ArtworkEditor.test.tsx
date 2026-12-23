@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/binder/testing/renderFeature';
+import { createImageFile } from '@features/images/testing/createImageFile';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
 import { designRepository } from '../data/designRepository';
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createImageFile } from '../testing/createImageFile';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { testDesign } from '../testing/designFixture';
 import { ArtworkEditor } from './ArtworkEditor';
 

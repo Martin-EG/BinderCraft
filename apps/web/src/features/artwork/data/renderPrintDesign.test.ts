@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { readPngSize } from '@bindercraft/print';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
 import { createPrintDesign } from '../testing/createPrintDesign';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { NO_MASK } from './maskOptions';
 import { renderPrintDesign } from './renderPrintDesign';
 

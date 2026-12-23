@@ -1,5 +1,5 @@
 import type { Card } from '@bindercraft/domain';
-import type { ArtworkImage, FramingPercent } from '@features/artwork/types/artwork';
+import type { ArtworkImage, FramingPercent } from '@features/images/types/image';
 
 export type CardDetails = Pick<Card, 'collectorNumber' | 'name' | 'setName'> & {
   readonly game: string;

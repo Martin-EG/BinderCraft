@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createImageFile } from '../testing/createImageFile';
+import { createImageFile } from '@features/images/testing/createImageFile';
+
 import { createTextLayer } from '../testing/createTextLayer';
 import { testLayer } from '../testing/designFixture';
 import { listImageLayers } from './listImageLayers';

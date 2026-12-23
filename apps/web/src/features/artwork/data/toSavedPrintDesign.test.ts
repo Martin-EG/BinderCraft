@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { artworkFace } from '../testing/artworkFixture';
 import { testDesign, testLayer } from '../testing/designFixture';
-import { artworkStorage } from './artworkStorage';
 import { toSavedPrintDesign } from './toSavedPrintDesign';
 
 const { geometry } = testTemplate;

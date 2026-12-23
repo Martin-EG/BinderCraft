@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { ImageLoadError } from '@features/images/data/ImageLoadError';
+import { loadArtworkImage } from '@features/images/data/loadArtworkImage';
+import { releaseImage } from '@features/images/data/releaseImage';
+import type { ArtworkImage, ImageErrorCode } from '@features/images/types/image';
+
 import { alignResult } from '../data/alignResult';
 import { countPixels } from '../data/countPixels';
-import { ImageLoadError } from '../data/ImageLoadError';
 import { MAX_TOTAL_PIXELS } from '../data/layerLimits';
 import { listImageLayers } from '../data/listImageLayers';
-import { loadArtworkImage } from '../data/loadArtworkImage';
-import { releaseImage } from '../data/releaseImage';
 import type { PagePicture } from '../types/artPrompt';
-import type { ArtworkImage, ImageErrorCode } from '../types/artwork';
 import type { EditedLayer, LayerSettings } from '../types/layer';
 
 const listImages = (layers: readonly EditedLayer[]): ArtworkImage[] =>

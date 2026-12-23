@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { CardPhoto } from '@bindercraft/domain';
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
-import { useArtworkImage } from '@features/artwork/hooks/useArtworkImage';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { useArtworkImage } from '@features/images/hooks/useArtworkImage';
 
 import type { PhotoChange } from '../types/cardForm';
 import { binderKeys } from './binderKeys';

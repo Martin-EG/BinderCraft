@@ -1,5 +1,6 @@
+import { artworkStorage } from '@features/images/data/artworkStorage';
+
 import type { DesignLayer } from '../types/layer';
-import { artworkStorage } from './artworkStorage';
 import { listImageLayers } from './listImageLayers';
 
 export const downloadOriginals = async (

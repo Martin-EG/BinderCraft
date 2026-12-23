@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { createCropPlan } from '@bindercraft/geometry';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import type { LayerSettings } from '../types/layer';
 import { NO_MASK } from './maskOptions';
 import { renderMaster } from './renderMaster';

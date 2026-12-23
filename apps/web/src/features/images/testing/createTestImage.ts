@@ -1,4 +1,4 @@
-import type { ArtworkImage } from '../types/artwork';
+import type { ArtworkImage } from '../types/image';
 import { createImageFile } from './createImageFile';
 import { createSplitCanvas } from './createSplitCanvas';
 

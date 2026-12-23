@@ -2,8 +2,8 @@ import { loadImage } from '@napi-rs/canvas';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { readPngSize } from '@bindercraft/print';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { encodePng } from './encodePng';
 
 const master = createSplitCanvas(20, 10, ['rgb(255, 0, 0)', 'rgb(0, 0, 255)']);

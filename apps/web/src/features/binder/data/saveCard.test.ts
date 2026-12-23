@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
-import { createTestImage } from '@features/artwork/testing/createTestImage';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createTestImage } from '@features/images/testing/createTestImage';
 
 import { photoCard } from '../testing/photoCard';
 import { cardRepository } from './cardRepository';

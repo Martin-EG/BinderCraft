@@ -1,7 +1,7 @@
 import type { PocketPosition } from '@bindercraft/geometry';
 import type { GapMode } from '@bindercraft/print';
+import type { FramingPercent } from '@features/images/types/image';
 
-import type { FramingPercent } from './artwork';
 import type { DesignLayer, EditedLayer } from './layer';
 
 export interface DesignLayout {
@@ -40,21 +40,4 @@ export interface DesignRepository {
   readonly list: (binderId: string) => Promise<FaceDesign[]>;
   readonly remove: (designId: string) => Promise<void>;
   readonly save: (design: FaceDesign) => Promise<FaceDesign>;
-}
-
-export interface ArtworkFiles {
-  readonly original: Blob;
-  readonly preview: Blob;
-}
-
-export interface ArtworkStorage {
-  readonly copy: (assetId: string, newAssetId: string) => Promise<void>;
-  readonly copyPreview: (assetId: string, newAssetId: string) => Promise<void>;
-  readonly downloadOriginal: (assetId: string) => Promise<File>;
-  readonly getPreviewUrls: (
-    assetIds: readonly string[],
-  ) => Promise<Readonly<Record<string, string>>>;
-  readonly remove: (assetIds: readonly string[]) => Promise<void>;
-  readonly upload: (assetId: string, files: ArtworkFiles) => Promise<void>;
-  readonly uploadPreview: (assetId: string, preview: Blob) => Promise<void>;
 }

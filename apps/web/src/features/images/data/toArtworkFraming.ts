@@ -1,6 +1,6 @@
 import type { ArtworkFraming } from '@bindercraft/geometry';
 
-import type { FramingPercent } from '../types/artwork';
+import type { FramingPercent } from '../types/image';
 
 export const toArtworkFraming = ({
   horizontal,

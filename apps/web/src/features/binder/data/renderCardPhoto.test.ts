@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { createSplitCanvas } from '@features/artwork/testing/createSplitCanvas';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
 import { renderCardPhoto } from './renderCardPhoto';
 

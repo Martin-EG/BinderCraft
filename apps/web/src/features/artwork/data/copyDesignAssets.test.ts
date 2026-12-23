@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { artworkStorage } from '@features/images/data/artworkStorage';
+
 import { createTextLayer } from '../testing/createTextLayer';
 import { testDesign, testLayer } from '../testing/designFixture';
-import { artworkStorage } from './artworkStorage';
 import { copyDesignAssets } from './copyDesignAssets';
 import { listImageLayers } from './listImageLayers';
 

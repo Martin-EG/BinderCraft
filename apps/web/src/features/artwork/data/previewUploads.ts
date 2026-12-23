@@ -1,7 +1,6 @@
 import { createId } from '@bindercraft/shared/identity';
-
-import { artworkStorage } from './artworkStorage';
-import { discardAsset } from './discardAsset';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { discardAsset } from '@features/images/data/discardAsset';
 
 interface UploadedPreview {
   readonly assetId: string;

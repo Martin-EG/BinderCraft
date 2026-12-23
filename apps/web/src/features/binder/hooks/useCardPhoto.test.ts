@@ -1,8 +1,8 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
-import { createImageFile } from '@features/artwork/testing/createImageFile';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createImageFile } from '@features/images/testing/createImageFile';
 
 import { photoCard } from '../testing/photoCard';
 import { renderFeatureHook } from '../testing/renderFeature';

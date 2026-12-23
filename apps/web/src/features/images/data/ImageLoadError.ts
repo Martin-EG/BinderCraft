@@ -1,4 +1,4 @@
-import type { ImageErrorCode } from '../types/artwork';
+import type { ImageErrorCode } from '../types/image';
 
 export class ImageLoadError extends Error {
   override readonly name = 'ImageLoadError';

@@ -1,9 +1,9 @@
 import { Button } from '@bindercraft/shared/ui';
+import { ImageField } from '@features/images/components/ImageField';
+import type { ImageErrorCode } from '@features/images/types/image';
 import { useMessages } from '@i18n/useMessages';
 
 import type { useLayers } from '../hooks/useLayers';
-import type { ImageErrorCode } from '../types/artwork';
-import { ImageField } from './ImageField';
 import { LayerItem } from './LayerItem';
 import { LayerActions } from './LayerSettingsPanel.styles';
 import { LayerList } from './LayersPanel.styles';

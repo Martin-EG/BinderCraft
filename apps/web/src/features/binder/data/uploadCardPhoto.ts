@@ -1,9 +1,9 @@
 import type { CardPhoto } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
-import { createPreview } from '@features/artwork/data/createPreview';
-import { discardAsset } from '@features/artwork/data/discardAsset';
-import type { ArtworkImage, FramingPercent } from '@features/artwork/types/artwork';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createPreview } from '@features/images/data/createPreview';
+import { discardAsset } from '@features/images/data/discardAsset';
+import type { ArtworkImage, FramingPercent } from '@features/images/types/image';
 
 import { renderCardPhoto } from './renderCardPhoto';
 

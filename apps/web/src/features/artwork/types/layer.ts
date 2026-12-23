@@ -1,4 +1,5 @@
-import type { ArtworkImage } from './artwork';
+import type { ArtworkImage } from '@features/images/types/image';
+
 import type { MaskSettings } from './mask';
 
 export interface LayerSettings {

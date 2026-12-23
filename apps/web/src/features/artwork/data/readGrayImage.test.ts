@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 
-import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+
 import { readGrayImage } from './readGrayImage';
 
 it('reads the brightness of one area at another size', () => {

@@ -1,4 +1,4 @@
-import type { ArtworkStorage } from '@features/artwork/types/design';
+import type { ArtworkStorage } from '@features/images/types/storage';
 
 interface SignedUrl {
   readonly signedAt: number;

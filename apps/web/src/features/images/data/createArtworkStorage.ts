@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { ArtworkStorage } from '../types/design';
+import type { ArtworkStorage } from '../types/storage';
 
 const BUCKET = 'artwork';
 const PREVIEW_URL_SECONDS = 3600;

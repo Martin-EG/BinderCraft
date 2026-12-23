@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createTestImage } from '../testing/createTestImage';
-import { artworkStorage } from './artworkStorage';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { artworkUploads } from './artworkUploads';
 
 const listAssets = () => JSON.parse(localStorage.getItem('cloud:assets') ?? '[]');

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 
-import { createTestImage } from '../testing/createTestImage';
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { countPixels } from './countPixels';
 
 it('counts a shared image once', () => {

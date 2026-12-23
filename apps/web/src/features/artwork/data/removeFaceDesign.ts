@@ -1,5 +1,6 @@
+import { artworkStorage } from '@features/images/data/artworkStorage';
+
 import type { FaceDesign } from '../types/design';
-import { artworkStorage } from './artworkStorage';
 import { designRepository } from './designRepository';
 import { listDesignAssets } from './listDesignAssets';
 

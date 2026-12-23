@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/binder/testing/renderFeature';
+import { createImageFile } from '@features/images/testing/createImageFile';
 
-import { createImageFile } from '../testing/createImageFile';
 import { ArtPromptDialog } from './ArtPromptDialog';
 
 it('needs pockets before it offers a prompt', async () => {
