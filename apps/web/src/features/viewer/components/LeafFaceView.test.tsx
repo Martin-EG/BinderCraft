@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { LeafStage } from '../testing/LeafStage';
 import { renderScene } from '../testing/renderScene';

@@ -2,8 +2,8 @@ import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it } from 'vitest';
 
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { testShared } from '../testing/sharedFixture';
 import { SharedCardDetails } from './SharedCardDetails';

@@ -1,6 +1,7 @@
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+
 import type { BinderRepository } from '../types/repository';
 import { getPendingSave, trackSave } from './pendingSave';
-import { useWorkspaceStore } from './workspaceStore';
 
 export const flushWorkspace = async (repository: BinderRepository): Promise<void> => {
   const { saveStatus, session } = useWorkspaceStore.getState();

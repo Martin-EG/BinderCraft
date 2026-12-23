@@ -6,8 +6,8 @@ import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { PageFaceView } from './PageFaceView';
 
 const binder = buildBinder([{ front: [[0, 1, 'sample-1']] }]);

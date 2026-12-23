@@ -2,8 +2,8 @@ import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import type { BinderMotion, PageHit } from '../types/viewer';
 import { useBinderGestures } from './useBinderGestures';

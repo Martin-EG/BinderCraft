@@ -8,8 +8,8 @@ import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { CardImage } from '@features/cards/components/CardImage';
 import { getCardTone } from '@features/cards/data/getCardTone';
 import { useCardLookup } from '@features/cards/hooks/useCardLookup';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { ThumbnailCard, ThumbnailPage } from './PageThumbnail.styles';
 import { PocketFrame } from './Pocket.styles';
 

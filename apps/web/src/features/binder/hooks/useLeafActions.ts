@@ -1,9 +1,8 @@
 import { createLeaf, hasLeafContent } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
-
-import { useWorkspaceStore } from '../data/workspaceStore';
-import { useWorkspaceBinder } from './useWorkspaceBinder';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 
 export const useLeafActions = () => {
   const { binder, template } = useWorkspaceBinder();

@@ -1,7 +1,7 @@
 import { CardDetailsDialog } from '@features/binder/components/workspace/CardDetailsDialog';
 import { describeAddress } from '@features/binder/data/describeAddress';
-import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
-import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 export const SharedCardDetails = () => {

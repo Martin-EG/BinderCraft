@@ -4,8 +4,7 @@ import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 import { useCards } from '@features/cards/hooks/useCards';
 import { isSameCatalogCard } from '@features/catalog/data/isSameCatalogCard';
 import type { CatalogPrinting } from '@features/catalog/types/catalog';
-
-import { usePlacementSelection } from './usePlacementSelection';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 
 export const useCatalogPick = () => {
   const { data: cards = [] } = useCards();

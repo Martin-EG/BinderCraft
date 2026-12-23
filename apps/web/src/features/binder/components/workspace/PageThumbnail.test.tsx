@@ -7,8 +7,8 @@ import { testDesign } from '@features/artwork/testing/designFixture';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { pickedCard } from '@features/cards/testing/pickedCard';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { PageThumbnail } from './PageThumbnail';
 
 const binder = buildBinder([

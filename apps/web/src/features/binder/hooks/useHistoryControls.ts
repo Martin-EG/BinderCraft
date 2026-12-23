@@ -1,6 +1,5 @@
 import { useHistoryShortcuts } from '@bindercraft/shared/history';
-
-import { useWorkspaceStore } from '../data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 export const useHistoryControls = () => {
   const undo = useWorkspaceStore((state) => state.undo);

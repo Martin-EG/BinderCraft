@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { RevisionConflictError } from '@bindercraft/shared/saving';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { createRepositoryStub } from '../testing/createRepositoryStub';
 import { saveWorkspace } from './saveWorkspace';
-import { useWorkspaceStore } from './workspaceStore';
 
 const binder = buildBinder();
 

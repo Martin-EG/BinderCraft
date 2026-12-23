@@ -2,10 +2,10 @@ import { Canvas } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 
 import { getFaceSize, getSpineWidth, mmToWorldUnits } from '@bindercraft/geometry';
-import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
-import { useSpread } from '@features/binder/hooks/useSpread';
-import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
 import { PlacedCard } from '@features/cards/components/PlacedCard';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 import { getCoverSize } from '../data/coverSize';

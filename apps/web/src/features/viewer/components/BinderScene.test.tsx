@@ -2,7 +2,7 @@ import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { renderScene } from '../testing/renderScene';
 import type { BinderMotion } from '../types/viewer';

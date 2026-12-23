@@ -11,10 +11,10 @@ import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedAr
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { useCardName } from '@features/cards/hooks/useCardName';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
-import { usePlacementSelection } from '../../hooks/usePlacementSelection';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { FaceSurface } from './PageFaceView.styles';
 import { Pocket } from './Pocket';
 import { ReadOnlyPocket } from './ReadOnlyPocket';

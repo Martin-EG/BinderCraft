@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { expect, it } from 'vitest';
 
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { testShared } from '../testing/sharedFixture';
 import { useSharedSession } from './useSharedSession';

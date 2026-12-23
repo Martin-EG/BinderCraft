@@ -1,8 +1,8 @@
 import { RevisionConflictError } from '@bindercraft/shared/saving';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import type { BinderRepository } from '../types/repository';
 import { trackSave } from './pendingSave';
-import { useWorkspaceStore } from './workspaceStore';
 
 export const saveWorkspace = async (repository: BinderRepository): Promise<void> => {
   const { session } = useWorkspaceStore.getState();

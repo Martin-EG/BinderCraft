@@ -5,8 +5,8 @@ import type { Group } from 'three';
 
 import type { PocketAddress } from '@bindercraft/domain';
 import { getFaceSize, getSpineWidth, mmToWorldUnits } from '@bindercraft/geometry';
-import { useSpread } from '@features/binder/hooks/useSpread';
-import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 
 import { advanceMotion } from '../data/advanceMotion';
 import { getCoverSize } from '../data/coverSize';

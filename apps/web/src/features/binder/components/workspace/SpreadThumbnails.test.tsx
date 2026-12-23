@@ -7,8 +7,8 @@ import { getAxeViolations } from '@bindercraft/shared/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { SpreadThumbnails } from './SpreadThumbnails';
 
 const binder = buildBinder([{ back: [[0, 0, 'sample-1']] }, {}]);

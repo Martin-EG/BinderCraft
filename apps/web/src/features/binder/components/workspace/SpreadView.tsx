@@ -2,10 +2,10 @@ import { Notice } from '@bindercraft/shared/ui';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { ViewSwitch } from '@features/viewer/components/ViewSwitch';
 import { useBinderView } from '@features/viewer/hooks/useBinderView';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
-import { useSpread } from '../../hooks/useSpread';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { LeafToolbar } from './LeafToolbar';
 import { SpreadNavigator } from './SpreadNavigator';
 import { SpreadPages } from './SpreadPages';

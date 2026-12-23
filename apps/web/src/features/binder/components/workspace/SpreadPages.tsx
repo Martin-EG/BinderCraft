@@ -1,9 +1,9 @@
 import { LazyBinderViewer } from '@features/viewer/components/LazyBinderViewer';
 import type { BinderView } from '@features/viewer/types/viewer';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
-import { useSpread } from '../../hooks/useSpread';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { PageFaceView } from './PageFaceView';
 import { InsideCover, OpenBinder } from './SpreadView.styles';
 

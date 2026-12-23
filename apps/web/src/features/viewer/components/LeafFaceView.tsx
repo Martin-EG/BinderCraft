@@ -2,7 +2,7 @@ import type { PageFace, PocketAddress } from '@bindercraft/domain';
 import { getFaceGeometry, isSameAddress, listPocketPositions } from '@bindercraft/domain';
 import { getPocketRect } from '@bindercraft/geometry';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
-import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 
 import { getFilledPositions } from '../data/getFilledPositions';
 import { useLeafFace } from '../hooks/useLeafFace';

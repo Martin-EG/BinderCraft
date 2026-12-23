@@ -1,4 +1,4 @@
-import { useWorkspaceStore } from '../data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 export const usePlacementConflict = () => ({
   cancel: useWorkspaceStore((state) => state.cancelConflict),

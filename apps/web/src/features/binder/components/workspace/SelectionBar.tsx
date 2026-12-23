@@ -2,11 +2,11 @@ import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
 import { useCardName } from '@features/cards/hooks/useCardName';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 import { describeAddress } from '../../data/describeAddress';
-import { usePlacementSelection } from '../../hooks/usePlacementSelection';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { CardDetailsDialog } from './CardDetailsDialog';
 import { Bar } from './SelectionBar.styles';
 

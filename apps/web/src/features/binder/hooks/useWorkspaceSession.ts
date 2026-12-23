@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+
 import { binderRepository } from '../data/binderRepository';
 import { flushWorkspace } from '../data/flushWorkspace';
 import { readAfterSave } from '../data/pendingSave';
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { binderKeys } from './binderKeys';
 import { useAutosave } from './useAutosave';
 import { useUnsavedChangesWarning } from './useUnsavedChangesWarning';
