@@ -1,5 +1,7 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { EmptyState, Page } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
@@ -14,9 +16,10 @@ import { WorkspaceHeader } from './WorkspaceHeader';
 
 interface BinderWorkspaceProps {
   readonly binderId: string;
+  readonly headerActions?: ReactNode;
 }
 
-export const BinderWorkspace = ({ binderId }: BinderWorkspaceProps) => {
+export const BinderWorkspace = ({ binderId, headerActions }: BinderWorkspaceProps) => {
   const messages = useMessages();
   const { reload, status } = useWorkspaceSession(binderId);
 
@@ -49,7 +52,7 @@ export const BinderWorkspace = ({ binderId }: BinderWorkspaceProps) => {
 
   return (
     <Page>
-      <WorkspaceHeader onReload={reload} />
+      <WorkspaceHeader actions={headerActions} onReload={reload} />
       <WorkspaceLayout>
         <SpreadView />
         <CardPicker />

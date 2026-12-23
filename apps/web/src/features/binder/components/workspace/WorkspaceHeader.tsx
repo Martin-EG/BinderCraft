@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { HeaderControls, PageHeading } from '@bindercraft/shared/ui';
 import { HistoryButtons } from '@features/common/components/HistoryButtons';
-import { ShareButton } from '@features/share/components/ShareButton';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
@@ -9,10 +10,11 @@ import { SaveStatusIndicator } from './SaveStatusIndicator';
 import { BackLink, BinderName } from './WorkspaceHeader.styles';
 
 interface WorkspaceHeaderProps {
+  readonly actions?: ReactNode;
   readonly onReload: () => void;
 }
 
-export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
+export const WorkspaceHeader = ({ actions, onReload }: WorkspaceHeaderProps) => {
   const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const historyControls = useHistoryControls();
@@ -26,7 +28,7 @@ export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
       <HeaderControls>
         <SaveStatusIndicator onReload={onReload} />
         <HistoryButtons {...historyControls} />
-        <ShareButton binderId={binder.id} />
+        {actions}
       </HeaderControls>
     </PageHeading>
   );
