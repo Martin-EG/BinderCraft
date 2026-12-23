@@ -25,4 +25,15 @@ describe('WorkspaceHeader', () => {
     expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Redo' })).toBeEnabled();
   });
+
+  it('shows the actions of the page', () => {
+    renderFeature(
+      <WorkspaceHeader
+        actions={<button type="button">Extra</button>}
+        onReload={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Extra' })).toBeVisible();
+  });
 });

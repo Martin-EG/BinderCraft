@@ -28,12 +28,12 @@ features used but one of them owned, such as identifiers, page styles and links.
   spread. `binder`, `viewer` and `share` use it, and it imports no other feature.
   Loading and saving stay in `binder`, because they need its repository.
 - `viewer` comes after `binder` and before `artwork`.
-- The ESLint rule `feature-dependencies` lists what each feature may import. It also
-  covers `auth`, `catalog`, `invitations` and `shell`, which already went one way.
+- `share` comes before `binder`, because the shared page shows the binder. The page
+  `app/binders/[binderId]` passes the share button to the header of the binder.
+- The ESLint rule `feature-dependencies` lists what each feature may import. It covers
+  every feature and rejects one that is not listed.
 
 ## Known gaps
 
 - `artworkStorage` keeps its name in `images`, although it also stores card photos.
   The name matches the storage bucket.
-- `binder` and `share` still depend on each other, so the rule does not limit these
-  two features.
