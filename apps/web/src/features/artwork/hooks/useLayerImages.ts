@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { countPixels } from '../data/countPixels';
+import { getResultPlacement } from '../data/getResultPlacement';
 import { ImageLoadError } from '../data/ImageLoadError';
 import { MAX_TOTAL_PIXELS } from '../data/layerLimits';
 import { listImageLayers } from '../data/listImageLayers';
 import { loadArtworkImage } from '../data/loadArtworkImage';
 import { releaseImage } from '../data/releaseImage';
+import type { PagePicture } from '../types/artPrompt';
 import type { ArtworkImage, ImageErrorCode } from '../types/artwork';
-import type { EditedLayer } from '../types/layer';
+import type { EditedLayer, LayerSettings } from '../types/layer';
 
 const listImages = (layers: readonly EditedLayer[]): ArtworkImage[] =>
   listImageLayers(layers).map(({ image }) => image);
 
 export const useLayerImages = (
   layers: readonly EditedLayer[],
-  onOpen: (image: ArtworkImage) => void,
+  onOpen: (image: ArtworkImage, placement?: Partial<LayerSettings>) => void,
   retainedLayers: readonly EditedLayer[] = layers,
 ) => {
   const [error, setError] = useState<ImageErrorCode | null>(null);
@@ -37,7 +39,7 @@ export const useLayerImages = (
     };
   }, []);
 
-  const load = async (file: File): Promise<void> => {
+  const load = async (file: File, picture?: PagePicture): Promise<boolean> => {
     try {
       const source = await loadArtworkImage(file);
       const image = { file, source, url: URL.createObjectURL(file) };
@@ -46,13 +48,15 @@ export const useLayerImages = (
       if (!isActive.current || isTooLarge) {
         releaseImage(image);
         if (isTooLarge) setError('total');
-        return;
+        return false;
       }
       added.current = [...added.current, image];
-      onOpen(image);
+      onOpen(image, picture ? getResultPlacement(picture, source) : undefined);
       setError(null);
+      return true;
     } catch (loadError) {
       setError(loadError instanceof ImageLoadError ? loadError.code : 'damaged');
+      return false;
     }
   };
 

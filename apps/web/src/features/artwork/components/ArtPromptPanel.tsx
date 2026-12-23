@@ -15,8 +15,8 @@ interface ArtPromptPanelProps {
   readonly face: PageFace;
   readonly studio: Pick<
     ReturnType<typeof useStudio>,
-    'gapMode' | 'geometry' | 'plan' | 'selectEmptyPockets'
-  >;
+    'addImage' | 'gapMode' | 'geometry' | 'imageError' | 'plan' | 'selectEmptyPockets'
+  > & { readonly stack: Pick<ReturnType<typeof useStudio>['stack'], 'isFull'> };
 }
 
 export const ArtPromptPanel = ({ face, studio }: ArtPromptPanelProps) => {
@@ -33,6 +33,9 @@ export const ArtPromptPanel = ({ face, studio }: ArtPromptPanelProps) => {
   const dialog = isOpen ? (
     <ArtPromptDialog
       cards={cards}
+      imageError={studio.imageError}
+      isFull={studio.stack.isFull}
+      onAddImage={studio.addImage}
       onClose={() => setIsOpen(false)}
       onSelectAll={studio.selectEmptyPockets}
       prompt={prompt}

@@ -365,8 +365,11 @@ export const en = {
     pictureReady: 'Page picture downloaded.',
     pictureFailed:
       'The page picture could not be created. Check your connection and try again.',
+    finished: 'Add the finished picture',
+    finishedNote:
+      'BinderCraft puts it in the exact place of the page picture. The part under a card is not printed.',
     steps: {
-      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then use Add an image to bring the result here and check its print quality.',
+      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality.',
       photo:
         'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
       none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',

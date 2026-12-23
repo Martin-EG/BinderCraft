@@ -86,7 +86,12 @@ export interface TextLayout {
 }
 
 export type LayerAction =
-  | { readonly type: 'add'; readonly image: ArtworkImage; readonly id: string }
+  | {
+      readonly type: 'add';
+      readonly image: ArtworkImage;
+      readonly id: string;
+      readonly placement?: Partial<LayerSettings> | undefined;
+    }
   | { readonly type: 'change'; readonly changes: LayerChanges; readonly id: string }
   | { readonly type: 'duplicate'; readonly id: string; readonly name: string }
   | { readonly type: 'insert'; readonly layer: FillLayer | TextLayer }

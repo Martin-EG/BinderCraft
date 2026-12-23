@@ -4,6 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/binder/testing/renderFeature';
 
+import { createImageFile } from '../testing/createImageFile';
 import { ArtPromptDialog } from './ArtPromptDialog';
 
 it('needs pockets before it offers a prompt', async () => {
@@ -16,7 +17,15 @@ it('needs pockets before it offers a prompt', async () => {
     settings: { cardPocket: null, direction: 'faithful', extent: 'artwork', scene: '' },
     text: '',
   } as const;
-  const props = { cards: [], onClose, onSelectAll };
+  const onAddImage = vi.fn().mockResolvedValue(true);
+  const props = {
+    cards: [],
+    imageError: null,
+    isFull: false,
+    onAddImage,
+    onClose,
+    onSelectAll,
+  };
   const { rerender } = renderFeature(<ArtPromptDialog {...props} prompt={prompt} />);
   expect(screen.getByRole('status')).toHaveTextContent(
     'Choose at least one empty pocket',
@@ -33,8 +42,10 @@ it('needs pockets before it offers a prompt', async () => {
   expect(screen.queryByRole('button', { name: 'Download page picture' })).toBeNull();
 
   const picture = {
+    art: { height: 7, left: 0, top: 0, width: 5 },
     card: { pocket: 5, left: 0, top: 0, right: 5, bottom: 7 },
     height: 7,
+    otherCards: [],
     url: 'https://files/card',
     width: 5,
   };
@@ -47,6 +58,10 @@ it('needs pockets before it offers a prompt', async () => {
   );
   expect(screen.getByRole('button', { name: 'Download page picture' })).toBeVisible();
   expect(screen.getByText(/attach only the page picture/)).toBeVisible();
-  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  const file = createImageFile();
+  await userEvent.upload(screen.getByLabelText(/Add the finished picture/), file);
+  expect(onAddImage).toHaveBeenCalledWith(file, picture);
   expect(onClose).toHaveBeenCalledOnce();
+  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(onClose).toHaveBeenCalledTimes(2);
 });

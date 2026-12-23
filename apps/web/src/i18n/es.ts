@@ -377,8 +377,11 @@ export const es: Messages = {
     pictureReady: 'Imagen de la página descargada.',
     pictureFailed:
       'No se pudo crear la imagen de la página. Revisa tu conexión e inténtalo de nuevo.',
+    finished: 'Agregar la imagen terminada',
+    finishedNote:
+      'BinderCraft la coloca en el lugar exacto de la imagen de la página. La parte que queda debajo de una carta no se imprime.',
     steps: {
-      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego agrégalo abajo y revisa su calidad de impresión.',
       photo:
         'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
       none: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',

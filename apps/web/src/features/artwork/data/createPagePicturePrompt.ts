@@ -1,4 +1,4 @@
-import type { ArtPromptSettings, PromptArea, PromptLayout } from '../types/artPrompt';
+import type { ArtPromptSettings, PagePicture } from '../types/artPrompt';
 import { createPromptSection } from './createPromptSection';
 import { describeOpenSides } from './describeOpenSides';
 import { describePromptArea } from './describePromptArea';
@@ -26,22 +26,16 @@ const getPercent = (part: number, whole: number): number =>
   Math.round((part / whole) * 100);
 
 export const createPagePicturePrompt = (
-  layout: PromptLayout,
+  picture: Omit<PagePicture, 'art' | 'url'>,
   { direction, extent, scene }: Omit<ArtPromptSettings, 'cardPocket'>,
-  card: PromptArea,
 ): string => {
-  const { cards, height, width } = layout;
+  const { card, height, otherCards, width } = picture;
   const { bottom, left, right, top } = getPaintedArea(card);
   const share = getPercent((right - left) * (bottom - top), width * height);
   const place = `from ${getPercent(left, width)}% to ${getPercent(right, width)}% of the width and from ${getPercent(top, height)}% to ${getPercent(bottom, height)}% of the height`;
   const wishes = scene.trim();
-  const others = cards.filter(
-    (area) =>
-      area !== card &&
-      area.right > 0 &&
-      area.bottom > 0 &&
-      area.left < width &&
-      area.top < height,
+  const others = otherCards.filter(
+    (area) => area.right > 0 && area.bottom > 0 && area.left < width && area.top < height,
   );
 
   return [
@@ -53,7 +47,7 @@ export const createPagePicturePrompt = (
     ]),
     createPromptSection('Paint what lies beyond its edges', [
       'First look along each edge and find every object, surface, line and light that the edge cuts off.',
-      ...describeOpenSides(card, layout),
+      ...describeOpenSides(card, picture),
       'Each of them crosses the edge at the same point, with the same size, angle, color and thickness. There is no visible seam, outline or change of light at the edge.',
       ...extents[extent],
     ]),
@@ -72,7 +66,7 @@ export const createPagePicturePrompt = (
       ? [
           createPromptSection(
             'Places that will be covered later. Continue the scene there without important details',
-            others.map((area) => `A place ${describePromptArea(area, layout)}.`),
+            others.map((area) => `A place ${describePromptArea(area, picture)}.`),
           ),
         ]
       : []),

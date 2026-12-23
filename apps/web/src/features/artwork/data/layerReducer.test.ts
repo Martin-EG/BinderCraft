@@ -25,6 +25,18 @@ describe('layerReducer', () => {
     expect(two.selectedId).toBe('two');
   });
 
+  it('adds an image in a given place', () => {
+    const placement = { scale: 120, x: 76, y: 50 };
+    const { layers } = layerReducer(empty, {
+      type: 'add',
+      id: 'one',
+      image: createTestImage(),
+      placement,
+    });
+
+    expect(layers).toMatchObject([placement]);
+  });
+
   it('starts colors at the bottom and text on top', () => {
     const image = createTestImage();
     const color = layerReducer(createStack('top'), {

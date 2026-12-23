@@ -11,7 +11,7 @@ export const createPagePicture = async ({
   height,
   url,
   width,
-}: PagePicture): Promise<DownloadFile> => {
+}: Pick<PagePicture, 'card' | 'height' | 'url' | 'width'>): Promise<DownloadFile> => {
   const image = await loadRemoteImage(url);
   const canvas = document.createElement('canvas');
   canvas.width = width;

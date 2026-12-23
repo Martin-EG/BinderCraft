@@ -16,8 +16,10 @@ it('reports a failure and lets the user try again', async () => {
     .mockRejectedValueOnce(new Error('Offline'))
     .mockResolvedValue({ bytes: new Uint8Array(), mimeType: 'image/png', name: 'a' });
   const picture = {
+    art: { height: 7, left: 0, top: 0, width: 5 },
     card: { pocket: 1, left: 0, top: 0, right: 5, bottom: 7 },
     height: 7,
+    otherCards: [],
     url: 'https://files/card',
     width: 5,
   };

@@ -5,7 +5,12 @@ import { createFillLayer, createTextLayer } from '../data/createLayer';
 import { getLayerName } from '../data/getLayerName';
 import { MAX_LAYERS } from '../data/layerLimits';
 import type { ArtworkImage } from '../types/artwork';
-import type { LayerAction, LayerChanges, LayerStack } from '../types/layer';
+import type {
+  LayerAction,
+  LayerChanges,
+  LayerSettings,
+  LayerStack,
+} from '../types/layer';
 import { useEditGroup } from './useEditGroup';
 
 export const useLayers = (
@@ -18,7 +23,8 @@ export const useLayers = (
   const selected = layers[selectedIndex] ?? null;
 
   return {
-    add: (image: ArtworkImage) => dispatch({ type: 'add', id: createId(), image }),
+    add: (image: ArtworkImage, placement?: Partial<LayerSettings>) =>
+      dispatch({ type: 'add', id: createId(), image, placement }),
     addFill: () => dispatch({ type: 'insert', layer: createFillLayer(createId()) }),
     addText: () =>
       dispatch({

@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createImageFile } from '../testing/createImageFile';
 import type { ArtworkImage } from '../types/artwork';
-import type { EditedLayer } from '../types/layer';
+import type { EditedLayer, LayerSettings } from '../types/layer';
 import { useLayerImages } from './useLayerImages';
 
 const close = vi.fn();
 const noLayers: readonly EditedLayer[] = [];
-const onOpen = vi.fn<(image: ArtworkImage) => void>();
+const onOpen = vi.fn<(image: ArtworkImage, placement?: Partial<LayerSettings>) => void>();
 let size = { height: 10, width: 10 };
 
 const setup = () =>
@@ -44,6 +44,27 @@ describe('useLayerImages', () => {
     expect(close).not.toHaveBeenCalled();
     rerender({ layers: [] });
     expect(close).toHaveBeenCalledOnce();
+  });
+
+  it('places the result of a page picture and reports success', async () => {
+    const { result } = setup();
+    const picture = {
+      art: { height: 70, left: 0, top: 0, width: 100 },
+      card: { pocket: 2, left: 110, top: 0, right: 160, bottom: 70 },
+      height: 70,
+      otherCards: [],
+      url: 'https://files/card',
+      width: 160,
+    };
+    size = { height: 70, width: 160 };
+    await act(async () =>
+      expect(await result.current.load(createImageFile(), picture)).toBe(true),
+    );
+    expect(onOpen.mock.lastCall?.[1]).toEqual({ scale: 100, x: 80, y: 50 });
+
+    await act(async () =>
+      expect(await result.current.load(new File(['text'], 'notes.txt'))).toBe(false),
+    );
   });
 
   it('frees added images on unmount', async () => {

@@ -36,7 +36,7 @@ export const useArtPrompt = (
   const getText = () => {
     if (!layout) return '';
     return picture
-      ? createPagePicturePrompt(layout, settings, picture.card)
+      ? createPagePicturePrompt(picture, settings)
       : createArtPrompt(layout, settings);
   };
 

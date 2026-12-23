@@ -24,8 +24,15 @@ export interface PromptLayout {
 }
 
 export interface PagePicture {
+  readonly art: {
+    readonly height: number;
+    readonly left: number;
+    readonly top: number;
+    readonly width: number;
+  };
   readonly card: PromptArea;
   readonly height: number;
+  readonly otherCards: readonly PromptArea[];
   readonly url: string;
   readonly width: number;
 }

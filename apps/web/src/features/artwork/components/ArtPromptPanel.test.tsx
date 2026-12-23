@@ -21,10 +21,13 @@ const { front: face } = leaf;
 
 it('starts with the first card and keeps choices after closing', async () => {
   const studio = {
+    addImage: vi.fn(),
     gapMode: 'compensated',
     geometry: testTemplate.geometry,
+    imageError: null,
     plan: createTestPlan(),
     selectEmptyPockets: vi.fn(),
+    stack: { isFull: false },
   } as const;
   renderFeature(<ArtPromptPanel face={face} studio={studio} />);
   const open = screen.getByRole('button', { name: 'Create a prompt' });

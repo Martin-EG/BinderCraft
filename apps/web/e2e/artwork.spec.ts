@@ -319,6 +319,36 @@ test('creates a page picture with the card in place', async ({ page }) => {
   await expect(dialog.getByText('Page picture downloaded.')).toBeVisible();
 });
 
+test('places the result of a page picture beside its card', async ({ page }) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Beside');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
+  await page.getByRole('searchbox').fill('sparkit 4/102');
+  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
+  await page.getByRole('button', { name: 'Pocket 3, empty' }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { name: 'Create a prompt' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
+  await expect(dialog.getByText('The art will cover 2 pockets.')).toBeVisible();
+
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download page picture' }).click();
+  const file = await pending;
+  const buffer = await readFile(await file.path());
+  expect([buffer.readUInt32BE(16), buffer.readUInt32BE(20)]).toEqual([2404, 1050]);
+
+  await dialog
+    .getByLabel(/Add the finished picture/)
+    .setInputFiles({ buffer, mimeType: 'image/png', name: 'result.png' });
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('slider', { name: 'Size' })).toHaveValue('100');
+  await expect(page.getByRole('slider', { name: 'Horizontal position' })).toHaveValue(
+    '76',
+  );
+});
+
 test('accepts an image dropped on the field', async ({ isMobile, page }, testInfo) => {
   test.skip(isMobile, 'Touch devices choose files');
   await page.goto('/binders/new');

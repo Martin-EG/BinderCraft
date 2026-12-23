@@ -50,7 +50,10 @@ export const layerReducer = (stack: LayerStack, action: LayerAction): LayerStack
   if (action.type === 'add') {
     if (layers.length >= MAX_LAYERS) return stack;
     const scale = listImageLayers(layers).length === 0 ? FIRST_SCALE : NEXT_SCALE;
-    const layer = createImageLayer(action.id, action.image, scale);
+    const layer = {
+      ...createImageLayer(action.id, action.image, scale),
+      ...action.placement,
+    };
     return { layers: [...layers, layer], selectedId: layer.id };
   }
   if (action.type === 'insert') {
