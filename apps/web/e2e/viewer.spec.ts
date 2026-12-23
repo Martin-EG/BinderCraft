@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 import { addCard } from './support/addCard';
+import { openScene } from './support/openScene';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -16,16 +17,6 @@ const createBinder = async (page: Page, layout = /Compact 4/) => {
   await addCard(page, 'Mossfang');
   await button(page, /^Mossfang/).click();
   await button(page, 'Pocket 1, empty').click();
-};
-
-const openScene = async (page: Page) => {
-  await page.getByRole('radio', { name: '3D' }).check();
-  const scene = page.getByRole('img', { name: /3D view of Spatial/ });
-  await expect(scene.locator('canvas')).toBeVisible();
-  // An unstarted canvas keeps its default width and has no camera to control.
-  await expect(scene.locator('canvas')).not.toHaveJSProperty('clientWidth', 300);
-  await scene.scrollIntoViewIfNeeded();
-  return scene;
 };
 
 const getPoint = async (page: Page, x: number, y: number) => {
