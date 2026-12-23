@@ -705,6 +705,22 @@ test('fits long file names on the screen', async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
+test('scrolls the controls while the page stays in view', async ({ isMobile, page }) => {
+  test.skip(isMobile, 'Small screens scroll as one page');
+  await openArtwork(page);
+  const pocket = page.getByRole('button', { name: /^Pocket 1, / });
+  const save = page.getByRole('button', { name: 'Save design' });
+  await page.getByRole('heading', { name: 'Layers' }).hover();
+  await expect(save).not.toBeInViewport();
+  const before = await pocket.boundingBox();
+
+  await page.mouse.wheel(0, 500);
+  await expect(page.getByRole('heading', { name: 'Layers' })).not.toBeInViewport();
+  expect(await pocket.boundingBox()).toEqual(before);
+  await save.focus();
+  await expect(save).toBeInViewport({ ratio: 1 });
+});
+
 test('asks before leaving an unsaved design', async ({ page }) => {
   await openArtwork(page);
   await page.getByRole('button', { name: 'Back to binder' }).click();

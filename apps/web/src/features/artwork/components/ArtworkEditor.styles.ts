@@ -19,6 +19,17 @@ export const Controls = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: ${({ theme }) => theme.spacing.xl};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    /* The space inside keeps focus outlines visible at the clipped edges. */
+    margin: ${({ theme }) => `-${theme.spacing.sm}`};
+    padding: ${({ theme }) => theme.spacing.sm};
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 `;
 
 export const EditorTitle = styled.h1`
