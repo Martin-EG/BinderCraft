@@ -1,5 +1,5 @@
 import type { Binder } from '@bindercraft/domain';
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 
 import { copyDesignAssets } from './copyDesignAssets';
 import { designRepository } from './designRepository';

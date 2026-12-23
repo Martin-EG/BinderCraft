@@ -2,10 +2,10 @@ import { useState } from 'react';
 
 import type { FaceSide } from '@bindercraft/domain';
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
-import { NavigationLink } from '../common/NavigationLink';
 import { LeafLabel, Toolbar } from './LeafToolbar.styles';
 
 interface LeafToolbarProps {

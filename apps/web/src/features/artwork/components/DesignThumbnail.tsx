@@ -1,5 +1,5 @@
+import { useImageStatus } from '@bindercraft/shared/images';
 import { Skeleton } from '@bindercraft/shared/ui';
-import { useImageStatus } from '@features/binder/hooks/useImageStatus';
 
 import { ThumbnailFrame, ThumbnailImage } from './DesignSwitcher.styles';
 

@@ -3,9 +3,9 @@ import { create } from 'zustand';
 import type { Binder } from '@bindercraft/domain';
 import { applyBinderCommand, getPlacement, getTemplate } from '@bindercraft/domain';
 import { historyReducer } from '@bindercraft/shared/history';
+import { createId } from '@bindercraft/shared/identity';
 
 import type { BinderHistory, WorkspaceState } from '../types/workspace';
-import { createId } from './createId';
 import { resolvePocketActivation } from './resolvePocketActivation';
 
 const closedState = {

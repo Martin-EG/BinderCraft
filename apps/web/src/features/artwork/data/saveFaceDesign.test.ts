@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createFillLayer } from '../testing/createFillLayer';

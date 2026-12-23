@@ -1,7 +1,6 @@
 'use client';
 
-import { Button, EmptyState } from '@bindercraft/shared/ui';
-import { Page } from '@features/binder/components/common/Page.styles';
+import { Button, EmptyState, Page } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 interface ErrorPageProps {

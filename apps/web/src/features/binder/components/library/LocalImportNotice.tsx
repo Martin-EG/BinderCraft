@@ -1,8 +1,7 @@
-import { Button } from '@bindercraft/shared/ui';
+import { Button, Notice } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLocalImport } from '../../hooks/useLocalImport';
-import { Notice } from '../common/Page.styles';
 import { ImportPanel, ImportTitle } from './LocalImportNotice.styles';
 
 export const LocalImportNotice = () => {

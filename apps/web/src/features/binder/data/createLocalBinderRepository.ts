@@ -1,8 +1,8 @@
 import { binderSchema } from '@bindercraft/contracts';
 import type { Binder } from '@bindercraft/domain';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import type { BinderRepository } from '../types/repository';
-import { RevisionConflictError } from './RevisionConflictError';
 
 const KEY_PREFIX = 'bindercraft:binder:';
 

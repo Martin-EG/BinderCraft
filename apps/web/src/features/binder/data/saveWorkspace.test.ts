@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import { createRepositoryStub } from '../testing/createRepositoryStub';
-import { RevisionConflictError } from './RevisionConflictError';
 import { saveWorkspace } from './saveWorkspace';
 import { useWorkspaceStore } from './workspaceStore';
 

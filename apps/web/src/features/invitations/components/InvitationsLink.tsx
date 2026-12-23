@@ -1,4 +1,4 @@
-import { NavigationLink } from '@features/binder/components/common/NavigationLink';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useCanInvite } from '../hooks/useCanInvite';

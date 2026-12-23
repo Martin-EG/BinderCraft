@@ -1,4 +1,4 @@
-import { Page } from '@features/binder/components/common/Page.styles';
+import { Page } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 export const ArtworkLoading = () => {

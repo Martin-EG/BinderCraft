@@ -1,12 +1,12 @@
+import { HeaderControls, PageHeading } from '@bindercraft/shared/ui';
+import { HistoryButtons } from '@features/common/components/HistoryButtons';
 import { ShareButton } from '@features/share/components/ShareButton';
 import { useMessages } from '@i18n/useMessages';
 
 import { useHistoryControls } from '../../hooks/useHistoryControls';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
-import { HistoryButtons } from '../common/HistoryButtons';
-import { PageHeading } from '../common/Page.styles';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
-import { BackLink, BinderName, HeaderControls } from './WorkspaceHeader.styles';
+import { BackLink, BinderName } from './WorkspaceHeader.styles';
 
 interface WorkspaceHeaderProps {
   readonly onReload: () => void;

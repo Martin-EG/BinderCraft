@@ -1,8 +1,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Button, ConfirmDialog, Notice } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import type { useDesignSaving } from '../hooks/useDesignSaving';

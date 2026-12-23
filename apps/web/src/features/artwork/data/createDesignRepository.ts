@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
-import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import type { DesignRepository } from '../types/design';
 import { toDesign } from './toDesign';

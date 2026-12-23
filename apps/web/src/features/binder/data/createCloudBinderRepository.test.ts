@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import { createBinderRow } from '../testing/createBinderRow';
 import { createSupabaseStub } from '../testing/createSupabaseStub';
 import { createCloudBinderRepository } from './createCloudBinderRepository';
-import { RevisionConflictError } from './RevisionConflictError';
 
 const id = 'b7b3f3c2-6c0f-4c51-9d0b-0a4f4f1f2a10';
 const binder = { ...buildBinder([{ front: [[0, 0, 'sample-1']] }]), id };

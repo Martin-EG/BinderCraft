@@ -8,6 +8,9 @@
     "./design": "./design/index.ts",
     "./design/colorModeScript": "./design/colorMode/colorModeScript.ts",
     "./history": "./history/index.ts",
+    "./identity": "./identity/index.ts",
+    "./images": "./images/index.ts",
+    "./saving": "./saving/index.ts",
     "./ui": "./ui/index.ts",
     "./testing": "./testing/index.ts"
   },

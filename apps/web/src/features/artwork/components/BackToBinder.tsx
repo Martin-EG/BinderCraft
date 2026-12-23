@@ -2,7 +2,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
-import { NavigationLink } from '@features/binder/components/common/NavigationLink';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { LeaveDialog } from './LeaveDialog';

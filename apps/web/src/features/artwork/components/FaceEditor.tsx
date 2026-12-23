@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Binder, PageFace } from '@bindercraft/domain';
 import { getFaceGeometry, getTemplate } from '@bindercraft/domain';
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 
 import { useOpenedDesign } from '../hooks/useOpenedDesign';
 import { useSavedDesign } from '../hooks/useSavedDesign';

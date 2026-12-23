@@ -21,9 +21,9 @@ export const PageTitle = styled.h1`
   font-size: ${({ theme }) => theme.typography.size.display};
 `;
 
-export const Notice = styled.p`
-  padding: ${({ theme }) => theme.spacing.sm};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  background: ${({ theme }) => theme.colors.status.errorSurface};
-  color: ${({ theme }) => theme.colors.status.error};
+export const HeaderControls = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
 `;

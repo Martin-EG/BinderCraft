@@ -2,7 +2,7 @@ import type { PointerEvent } from 'react';
 import { useRef } from 'react';
 
 import type { CropPlan, PocketGridGeometry, PointMm } from '@bindercraft/geometry';
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 
 import { getDraggedRotation } from '../data/getDraggedRotation';
 import type { CornerIndex } from '../data/resizeByCorner';

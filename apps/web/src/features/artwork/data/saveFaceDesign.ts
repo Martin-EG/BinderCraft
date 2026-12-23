@@ -1,5 +1,5 @@
 import type { CropPlan } from '@bindercraft/geometry';
-import { RevisionConflictError } from '@features/binder/data/RevisionConflictError';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import type { DesignLayout, SavedDesign } from '../types/design';
 import type { DesignLayer, EditedLayer } from '../types/layer';

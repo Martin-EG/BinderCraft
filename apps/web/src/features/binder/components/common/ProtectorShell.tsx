@@ -1,4 +1,4 @@
-import { InsertFrame } from '@features/artwork/components/InsertFrame';
+import { InsertFrame } from '@features/common/components/InsertFrame';
 
 import type { PocketFit } from '../../types/pocketFit';
 import { Shell } from './ProtectorShell.styles';

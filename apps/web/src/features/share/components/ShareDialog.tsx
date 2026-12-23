@@ -1,6 +1,4 @@
-import { Button, Dialog } from '@bindercraft/shared/ui';
-import { DialogActions } from '@features/binder/components/common/DialogForm.styles';
-import { Notice } from '@features/binder/components/common/Page.styles';
+import { Button, Dialog, DialogActions, Notice } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useShareLink } from '../hooks/useShareLink';

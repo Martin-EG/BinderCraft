@@ -10,10 +10,3 @@ export const BinderName = styled.h1`
   overflow-wrap: anywhere;
   font-size: ${({ theme }) => theme.typography.size.title};
 `;
-
-export const HeaderControls = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xs};
-`;

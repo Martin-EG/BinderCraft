@@ -1,8 +1,8 @@
 import type { Binder, BinderLeaf, PageFace } from '@bindercraft/domain';
 import { duplicateBinder } from '@bindercraft/domain';
+import { createId } from '@bindercraft/shared/identity';
 
 import type { BinderRepository, CardRepository } from '../types/repository';
-import { createId } from './createId';
 import { createLocalBinderRepository } from './createLocalBinderRepository';
 import { createLocalCardRepository } from './createLocalCardRepository';
 import type { ImportHistory } from './importHistory';

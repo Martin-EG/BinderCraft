@@ -1,4 +1,4 @@
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 import { useMessages } from '@i18n/useMessages';
 
 import { createFillLayer, createTextLayer } from '../data/createLayer';

@@ -1,9 +1,8 @@
 import type { ComponentProps } from 'react';
 
 import type { FaceSide } from '@bindercraft/domain';
-import { HistoryButtons } from '@features/binder/components/common/HistoryButtons';
-import { PageHeading } from '@features/binder/components/common/Page.styles';
-import { HeaderControls } from '@features/binder/components/workspace/WorkspaceHeader.styles';
+import { HeaderControls, PageHeading } from '@bindercraft/shared/ui';
+import { HistoryButtons } from '@features/common/components/HistoryButtons';
 import { useMessages } from '@i18n/useMessages';
 
 import { EditorSubtitle, EditorTitle } from './ArtworkEditor.styles';

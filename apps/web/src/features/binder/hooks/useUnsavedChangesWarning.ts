@@ -1,5 +1,6 @@
+import { useLeaveWarning } from '@bindercraft/shared/saving';
+
 import { useWorkspaceStore } from '../data/workspaceStore';
-import { useLeaveWarning } from './useLeaveWarning';
 
 export const useUnsavedChangesWarning = (): void =>
   useLeaveWarning(

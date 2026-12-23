@@ -1,6 +1,5 @@
-import { EmptyState } from '@bindercraft/shared/ui';
-import { NavigationLink } from '@features/binder/components/common/NavigationLink';
-import { Page } from '@features/binder/components/common/Page.styles';
+import { EmptyState, Page } from '@bindercraft/shared/ui';
+import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 interface DesignLoadErrorProps {

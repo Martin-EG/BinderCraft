@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { RevisionConflictError } from '@bindercraft/shared/saving';
 
 import { createLocalBinderRepository } from './createLocalBinderRepository';
-import { RevisionConflictError } from './RevisionConflictError';
 
 const binder = { ...buildBinder([{ front: [[0, 0, 'card']] }]), revision: 0 };
 

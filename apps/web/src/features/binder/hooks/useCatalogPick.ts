@@ -1,7 +1,7 @@
+import { createId } from '@bindercraft/shared/identity';
 import { isSameCatalogCard } from '@features/catalog/data/isSameCatalogCard';
 import type { CatalogPrinting } from '@features/catalog/types/catalog';
 
-import { createId } from '../data/createId';
 import { usePickedCardStore } from '../data/pickedCardStore';
 import { useCardLookup } from './useCardLookup';
 import { useCards } from './useCards';

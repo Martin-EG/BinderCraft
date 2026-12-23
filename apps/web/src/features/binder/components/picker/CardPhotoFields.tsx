@@ -1,10 +1,9 @@
-import { Button } from '@bindercraft/shared/ui';
+import { Button, Notice } from '@bindercraft/shared/ui';
 import { FramingFields } from '@features/artwork/components/FramingFields';
 import { ImageField } from '@features/artwork/components/ImageField';
 import { useMessages } from '@i18n/useMessages';
 
 import type { useCardPhoto } from '../../hooks/useCardPhoto';
-import { Notice } from '../common/Page.styles';
 import { PhotoNote } from './CardPhotoFields.styles';
 import { CardPhotoPreview } from './CardPhotoPreview';
 

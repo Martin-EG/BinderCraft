@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  Notice,
-  Page,
-  PageHeading,
-  PageTitle,
-} from '@features/binder/components/common/Page.styles';
+import { Notice, Page, PageHeading, PageTitle } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { useCanInvite } from '../hooks/useCanInvite';

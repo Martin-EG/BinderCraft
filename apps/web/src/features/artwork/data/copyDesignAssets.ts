@@ -1,4 +1,4 @@
-import { createId } from '@features/binder/data/createId';
+import { createId } from '@bindercraft/shared/identity';
 
 import type { FaceDesign } from '../types/design';
 import { artworkStorage } from './artworkStorage';
