@@ -117,7 +117,6 @@ Use **columns × rows** throughout the system. Pocket positions are numbered fro
 | compact-4 | 2 × 2 | 4 | Foundation |
 | compact-6 | 3 × 2 | 6 | Foundation |
 | premium-9 | 3 × 3 | 9 | 3D beta |
-| premium-12 | 4 × 3 | 12 | 3D beta |
 | toploader-4 | 2 × 2 | 4 | 3D beta |
 | toploader-9 | 3 × 3 | 9 | 3D beta |
 
@@ -150,7 +149,6 @@ For standard tightly tiled art with no gutters:
 | 2 × 2 | 1500 × 2100 px | 3 |
 | 3 × 2 | 2250 × 2100 px | 5 |
 | 3 × 3 | 2250 × 3150 px | 8 |
-| 4 × 3 | 3000 × 3150 px | 11 |
 
 The 2 × 1 and 1 × 2 cases are art selections within a face, not additional binder templates. If both pockets are artwork, export both inserts. Gutter-aware compositions require a larger master canvas based on physical pocket pitch.
 
@@ -633,7 +631,7 @@ Structured logs and tracing use request, owner-safe, job and design revision ide
 
 - Unit tests: template indexing, front/back navigation, transforms, crop rounding, gap compensation, reservation rules, campaign date-only, cap-only and combined limits, quotas and ledger invariants.
 - Integration tests: authorized reads and signed URL scopes, atomic moves/swaps, populated leaf deletion, revision conflicts, duplicate job requests, multiple simultaneous redemptions including a race for the final available campaign slot, duplicate redemption by the same account, expiration boundary, failed/canceled AI reservations, duplicate billing webhooks and data cleanup.
-- Visual tests: screenshot fixtures for 2×2, 3×2, 3×3 and 4×3 art; checkerboard split to confirm alignment; representative page bending, page reversal and top loading.
+- Visual tests: screenshot fixtures for 2×2, 3×2 and 3×3 art; checkerboard split to confirm alignment; representative page bending, page reversal and top loading.
 - Golden image tests: same master, same transforms, same crops; transparent and opaque masks; reserved anchor always excluded; rotate/scale/text alignment within defined raster tolerance.
 - PDF tests: inspect physical media/trim coordinates, crop marks, margins and calibration line; verify Letter and A4 outputs and ZIP manifest.
 - End-to-end tests: create binder, search card, upload photo, drag/swap, page turn, edit art, export and reopen, redeem promo code, generate/approve/apply master, share and revoke.

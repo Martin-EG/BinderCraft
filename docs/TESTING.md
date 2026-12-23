@@ -80,7 +80,7 @@ and viewport configurations:
 
 ## 3. Visual and output testing
 
-Visual tests are required for representative 2×2, 3×2, 3×3 and 4×3 artwork
+Visual tests are required for representative 2×2, 3×2 and 3×3 artwork
 layouts. Include checkerboard or equivalent fixtures to confirm alignment across
 pockets and seams.
 
@@ -93,6 +93,19 @@ introduce harmless differences.
 Test representative page bending, page reversal, pocket placement and toploader
 rendering. The 3D renderer must never become the only way to test or access the
 underlying logical placement state.
+
+Screenshot tests live in `apps/web/e2e/visual` and compare whole screens in light and
+dark, on desktop and mobile. Browsers draw differently on each system, so the reference
+images come only from the Playwright Docker image that CI uses:
+
+- `pnpm test:visual` compares the screens and saves differences in
+  `apps/web/test-results`.
+- `pnpm test:visual:update` replaces the reference images after an intended change.
+  Review every changed image before committing it.
+- Use content that looks the same in every run. Cards without a picture get a color
+  from their random identifier, so use catalog cards.
+- When Playwright is updated, update the image version in the CI workflow and create the
+  reference images again.
 
 ## 4. Print and PDF testing
 

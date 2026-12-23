@@ -58,13 +58,14 @@ and how to put the app online.
 
 ## Commands
 
-| Command          | Purpose                                                         |
-| ---------------- | --------------------------------------------------------------- |
-| `pnpm dev`       | Start the app                                                   |
-| `pnpm validate`  | Check format, lint, types, coverage and the production build    |
-| `pnpm test`      | Run unit, database and component tests                          |
-| `pnpm test:e2e`  | Run browser and accessibility tests, without a Supabase project |
-| `pnpm storybook` | Browse the shared interface parts at http://localhost:6006      |
+| Command            | Purpose                                                         |
+| ------------------ | --------------------------------------------------------------- |
+| `pnpm dev`         | Start the app                                                   |
+| `pnpm validate`    | Check format, lint, types, coverage and the production build    |
+| `pnpm test`        | Run unit, database and component tests                          |
+| `pnpm test:e2e`    | Run browser and accessibility tests, without a Supabase project |
+| `pnpm test:visual` | Compare screens with their reference images, with Docker        |
+| `pnpm storybook`   | Browse the shared interface parts at http://localhost:6006      |
 
 To run the browser tests with your installed Chrome, set `PLAYWRIGHT_CHANNEL=chrome`.
 

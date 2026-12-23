@@ -19,6 +19,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @bindercraft/web test:e2e",
+    "test:visual": "bash apps/web/e2e/visual/runInDocker.sh",
+    "test:visual:update": "bash apps/web/e2e/visual/runInDocker.sh --update-snapshots",
     "validate": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build"
   },
   "devDependencies": {
