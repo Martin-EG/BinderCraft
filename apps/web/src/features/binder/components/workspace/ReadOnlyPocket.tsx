@@ -3,12 +3,14 @@ import type { ReactNode } from 'react';
 import type { RelativeRect } from '@bindercraft/geometry';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
+import type { PocketFit } from '../../types/pocketFit';
 import { PocketFrame } from './Pocket.styles';
 import { PocketContent } from './PocketContent';
 
 interface ReadOnlyPocketProps {
   readonly artwork?: ReactNode;
   readonly card: { readonly id: string; readonly name: string } | null;
+  readonly fit: PocketFit;
   readonly isLoading: boolean;
   readonly number: number;
   readonly rect: RelativeRect;
@@ -17,6 +19,7 @@ interface ReadOnlyPocketProps {
 export const ReadOnlyPocket = ({
   artwork = null,
   card,
+  fit,
   isLoading,
   number,
   rect,
@@ -32,6 +35,7 @@ export const ReadOnlyPocket = ({
       <PocketContent
         artwork={artwork}
         cardId={card?.id ?? null}
+        fit={fit}
         isLoading={isLoading}
         number={number}
       />

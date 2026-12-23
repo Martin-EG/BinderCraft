@@ -4,12 +4,14 @@ import { useState } from 'react';
 import type { RelativeRect } from '@bindercraft/geometry';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
+import type { PocketFit } from '../../types/pocketFit';
 import { PocketButton } from './Pocket.styles';
 import { PocketContent } from './PocketContent';
 
 interface PocketProps {
   readonly artwork?: ReactNode;
   readonly card: { readonly id: string; readonly name: string } | null;
+  readonly fit: PocketFit;
   readonly isLoading?: boolean;
   readonly isSelected: boolean;
   readonly number: number;
@@ -22,6 +24,7 @@ interface PocketProps {
 export const Pocket = ({
   artwork = null,
   card,
+  fit,
   isLoading = false,
   isSelected,
   number,
@@ -65,6 +68,7 @@ export const Pocket = ({
       <PocketContent
         artwork={artwork}
         cardId={card?.id ?? null}
+        fit={fit}
         isLoading={isLoading}
         number={number}
       />

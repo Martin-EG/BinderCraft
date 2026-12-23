@@ -1,5 +1,6 @@
 export const palette = {
   white: '#ffffff',
+  black: '#000000',
   mist50: '#f3f5fa',
   mist100: '#e6eaf4',
   mist200: '#cfd6e6',
@@ -32,6 +33,7 @@ export const palette = {
   sky200: '#bfdcfa',
   scrim: 'rgb(11 16 29 / 60%)',
   sheen: 'rgb(255 255 255 / 9%)',
+  rim: 'rgb(255 255 255 / 45%)',
   shade: 'rgb(11 16 29 / 18%)',
   shadeStrong: 'rgb(0 0 0 / 45%)',
 } as const;

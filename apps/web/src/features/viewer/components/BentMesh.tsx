@@ -34,7 +34,7 @@ export const BentMesh = ({
   rect,
   thickness,
 }: BentMeshProps) => {
-  const { faceSize, getProgress, side } = useLeafFace();
+  const { faceSize, getProgress, maxBend, side } = useLeafFace();
   const mesh = useRef<Mesh>(null);
   const bent = useRef<BentState>(null);
   const geometry = useFlatGeometry({
@@ -50,7 +50,7 @@ export const BentMesh = ({
     const current = mesh.current?.geometry;
     if (!current) return;
     if (bent.current?.geometry === current && bent.current.progress === progress) return;
-    bendGeometry(current, side, faceSize.width, progress);
+    bendGeometry(current, side, faceSize.width, progress, maxBend);
     bent.current = { geometry: current, progress };
   });
 

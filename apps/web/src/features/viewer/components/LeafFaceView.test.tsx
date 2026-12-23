@@ -35,14 +35,31 @@ describe('LeafFaceView', () => {
         <LeafFaceView
           face={face}
           highlights={[highlight, { ...highlight, faceId: 'other' }]}
-          pageTexture={new Texture()}
+          textures={{ page: new Texture(), sleeve: new Texture() }}
         />
       </LeafStage>,
     );
 
     expect(findMeshes('card')).toHaveLength(1);
+    expect(findMeshes('protector')).toHaveLength(0);
     expect(findMeshes('highlight')).toHaveLength(1);
     expect(findMeshes('page')[0]?.userData.page).toMatchObject({ faceId: face.id });
     await waitFor(() => expect(findMeshes('artwork')).toHaveLength(1));
+  });
+
+  it('puts filled pockets of a toploader binder in protectors', async () => {
+    if (!face) throw new Error('Expected a face');
+    useWorkspaceStore.getState().open({ ...binder, templateKey: 'toploader-4' });
+    const { findMeshes } = await renderScene(
+      <LeafStage>
+        <LeafFaceView
+          face={face}
+          highlights={[]}
+          textures={{ page: new Texture(), sleeve: new Texture() }}
+        />
+      </LeafStage>,
+    );
+
+    expect(findMeshes('protector')).toHaveLength(1);
   });
 });

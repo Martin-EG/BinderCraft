@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { binderTemplates } from '@bindercraft/domain';
 import { buildBinder } from '@bindercraft/domain/testing';
 
 import { binderSchema } from './binderSchema';
@@ -9,6 +10,12 @@ const binder = buildBinder([{ front: [[0, 1, 'card']] }]);
 describe('binderSchema', () => {
   it('round-trips a serialized binder', () => {
     expect(binderSchema.parse(JSON.parse(JSON.stringify(binder)))).toEqual(binder);
+  });
+
+  it('accepts every binder template', () => {
+    for (const { key } of binderTemplates) {
+      expect(binderSchema.safeParse({ ...binder, templateKey: key }).success).toBe(true);
+    }
   });
 
   it.each([

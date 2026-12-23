@@ -2,12 +2,15 @@ import type { ReactNode } from 'react';
 
 import { Skeleton } from '@bindercraft/shared/ui';
 
-import { PlacedCard } from '../common/PlacedCard';
+import type { PocketFit } from '../../types/pocketFit';
+import { PocketCard } from '../common/PocketCard';
+import { ProtectorShell } from '../common/ProtectorShell';
 import { PocketNumber } from './Pocket.styles';
 
 interface PocketContentProps {
   readonly artwork: ReactNode;
   readonly cardId: string | null;
+  readonly fit: PocketFit;
   readonly isLoading: boolean;
   readonly number: number;
 }
@@ -15,10 +18,22 @@ interface PocketContentProps {
 export const PocketContent = ({
   artwork,
   cardId,
+  fit,
   isLoading,
   number,
 }: PocketContentProps) => {
-  if (cardId) return <PlacedCard cardId={cardId} />;
-  if (artwork) return artwork;
+  const content = cardId ? (
+    <PocketCard aperture={fit.aperture} cardId={cardId} />
+  ) : (
+    artwork
+  );
+  if (content) {
+    return (
+      <>
+        {content}
+        <ProtectorShell {...fit} />
+      </>
+    );
+  }
   return isLoading ? <Skeleton /> : <PocketNumber>{number}</PocketNumber>;
 };

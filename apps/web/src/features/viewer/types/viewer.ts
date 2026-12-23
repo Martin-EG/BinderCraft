@@ -1,5 +1,12 @@
+import type { Texture } from 'three';
+
 import type { FaceSide } from '@bindercraft/domain';
-import type { PocketGridGeometry, PocketPosition, SizeMm } from '@bindercraft/geometry';
+import type {
+  LeafDepths,
+  PocketGridGeometry,
+  PocketPosition,
+  SizeMm,
+} from '@bindercraft/geometry';
 
 export type BinderView = 'flat' | 'spatial';
 
@@ -47,8 +54,15 @@ export interface SceneControls {
   readonly zoom: (factor: number) => void;
 }
 
+export interface FaceTextures {
+  readonly page: Texture;
+  readonly sleeve: Texture;
+}
+
 export interface LeafFaceSurface {
+  readonly depths: LeafDepths;
   readonly faceSize: SizeMm;
   readonly getProgress: () => number;
+  readonly maxBend: number;
   readonly side: FaceSide;
 }

@@ -19,7 +19,13 @@ const faceSchema = z.object({
 export const binderSchema: z.ZodType<Binder> = z.object({
   id: z.string().min(1),
   name: z.string().min(1).max(60),
-  templateKey: z.enum(['standard-9', 'compact-6', 'compact-4']),
+  templateKey: z.enum([
+    'standard-9',
+    'compact-6',
+    'compact-4',
+    'toploader-4',
+    'toploader-9',
+  ]),
   templateVersion: z.number().int().positive(),
   coverColor: z.enum(['cobalt', 'crimson', 'forest', 'graphite', 'violet']),
   revision: z.number().int().nonnegative(),

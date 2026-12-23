@@ -1,15 +1,20 @@
 import { useFrame } from '@react-three/fiber';
 import type { RefObject } from 'react';
 import { useMemo, useRef } from 'react';
-import type { Group, Texture } from 'three';
+import type { Group } from 'three';
 
 import type { BinderLeaf, PocketAddress } from '@bindercraft/domain';
-import type { SizeMm } from '@bindercraft/geometry';
-import { getLeafBinding, getLeafProgress, getSpineWidth } from '@bindercraft/geometry';
+import type { LeafProfile, SizeMm } from '@bindercraft/geometry';
+import {
+  getLeafBinding,
+  getLeafDepths,
+  getLeafProgress,
+  getSpineWidth,
+} from '@bindercraft/geometry';
 
 import { placeOnCover } from '../data/placeOnCover';
 import { LeafFaceContext } from '../hooks/useLeafFace';
-import type { BinderMotion } from '../types/viewer';
+import type { BinderMotion, FaceTextures } from '../types/viewer';
 import { LeafFaceView } from './LeafFaceView';
 
 interface LeafViewProps {
@@ -19,7 +24,8 @@ interface LeafViewProps {
   readonly leafCount: number;
   readonly leafIndex: number;
   readonly motion: RefObject<BinderMotion>;
-  readonly textures: { readonly back: Texture; readonly front: Texture };
+  readonly profile: LeafProfile;
+  readonly textures: { readonly back: FaceTextures; readonly front: FaceTextures };
 }
 
 export const LeafView = ({
@@ -29,17 +35,24 @@ export const LeafView = ({
   leafCount,
   leafIndex,
   motion,
+  profile,
   textures,
 }: LeafViewProps) => {
   const cover = useRef<Group>(null);
   const binding = useRef<Group>(null);
   const surfaces = useMemo(() => {
     const getProgress = () => getLeafProgress(motion.current.position, leafIndex);
+    const shared = {
+      depths: getLeafDepths(profile),
+      faceSize,
+      getProgress,
+      maxBend: profile.maxBend,
+    };
     return {
-      back: { faceSize, getProgress, side: 'back' },
-      front: { faceSize, getProgress, side: 'front' },
+      back: { ...shared, side: 'back' },
+      front: { ...shared, side: 'front' },
     } as const;
-  }, [faceSize, leafIndex, motion]);
+  }, [faceSize, leafIndex, motion, profile]);
 
   useFrame(() => {
     if (!cover.current || !binding.current) return;
@@ -49,10 +62,16 @@ export const LeafView = ({
     placeOnCover(
       cover.current,
       'board',
-      getSpineWidth(leafCount),
+      getSpineWidth(leafCount, profile.pitch),
       isTurned ? closure : 0,
     );
-    const { x, z } = getLeafBinding({ closure, leafCount, leafIndex, progress });
+    const { x, z } = getLeafBinding({
+      closure,
+      leafCount,
+      leafIndex,
+      leafPitch: profile.pitch,
+      progress,
+    });
     binding.current.position.set(x, 0, z);
   });
 
@@ -63,14 +82,14 @@ export const LeafView = ({
           <LeafFaceView
             face={leaf.front}
             highlights={highlights}
-            pageTexture={textures.front}
+            textures={textures.front}
           />
         </LeafFaceContext>
         <LeafFaceContext value={surfaces.back}>
           <LeafFaceView
             face={leaf.back}
             highlights={highlights}
-            pageTexture={textures.back}
+            textures={textures.back}
           />
         </LeafFaceContext>
       </group>

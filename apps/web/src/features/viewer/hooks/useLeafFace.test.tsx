@@ -1,11 +1,15 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { getLeafDepths } from '@bindercraft/geometry';
+
 import { LeafFaceContext, useLeafFace } from './useLeafFace';
 
 const surface = {
+  depths: getLeafDepths({ protector: null }),
   faceSize: { width: 1, height: 1 },
   getProgress: () => 0,
+  maxBend: 0.5,
   side: 'front' as const,
 };
 

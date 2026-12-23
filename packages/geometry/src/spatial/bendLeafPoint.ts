@@ -1,15 +1,15 @@
 import type { BentPoint, LeafPoint } from '../types/spatial';
 
-const MAX_BEND = 0.5;
 const FLAT_CURVATURE = 1e-9;
 
 export const bendLeafPoint = (
   { distance, offset }: LeafPoint,
   leafWidth: number,
   progress: number,
+  maxBend: number,
 ): BentPoint => {
   const turn = Math.PI * progress;
-  const bend = MAX_BEND * Math.sin(turn);
+  const bend = maxBend * Math.sin(turn);
   const bindingAngle = turn + bend;
   const curvature = (-2 * bend) / leafWidth;
   const angle = bindingAngle + curvature * distance;

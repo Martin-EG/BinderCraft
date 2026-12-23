@@ -1,6 +1,7 @@
 export { createCropPlan } from './crop/createCropPlan';
 export { getCoverRect } from './crop/getCoverRect';
 export { getLayerRect } from './crop/getLayerRect';
+export { centerRect } from './pockets/centerRect';
 export { findPocketAt } from './pockets/findPocketAt';
 export { getFaceSize } from './pockets/getFaceSize';
 export { getPocketRect } from './pockets/getPocketRect';
@@ -9,9 +10,9 @@ export { toRelativeRect } from './pockets/toRelativeRect';
 export { bendLeafPoint } from './spatial/bendLeafPoint';
 export { getCoverPose } from './spatial/getCoverPose';
 export { getLeafBinding } from './spatial/getLeafBinding';
+export { CARD_THICKNESS_MM, getLeafDepths } from './spatial/getLeafDepths';
 export { getLeafProgress } from './spatial/getLeafProgress';
 export { getSpineWidth } from './spatial/getSpineWidth';
-export { LEAF_PITCH_MM } from './spatial/leafPitch';
 export type * from './types/crop';
 export type * from './types/framing';
 export type * from './types/geometry';

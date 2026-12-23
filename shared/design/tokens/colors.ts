@@ -6,8 +6,10 @@ const binderColors = {
   pocketBorder: palette.mist400,
   pocketNumber: palette.mist200,
   sheen: palette.sheen,
+  rim: palette.rim,
   ring: palette.mist200,
   gloss: palette.white,
+  unlit: palette.black,
   selection: palette.marigold300,
   cardText: palette.ink900,
 };

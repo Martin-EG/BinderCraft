@@ -7,10 +7,10 @@ import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 
-const createBinder = async (page: Page) => {
+const createBinder = async (page: Page, layout = /Compact 4/) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Spatial');
-  await page.getByRole('radio', { name: /Compact 4/ }).check();
+  await page.getByRole('radio', { name: layout }).check();
   await button(page, 'Create binder').click();
   await addCard(page, 'Tidewhisk');
   await addCard(page, 'Mossfang');
@@ -122,6 +122,19 @@ test('shows card details and drags the card to another pocket', async ({ page })
   await page.getByRole('radio', { name: 'Flat' }).check();
   await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
   await expect(button(page, 'Pocket 1, empty')).toBeVisible();
+});
+
+test('selects a card in a toploader binder', async ({ page }) => {
+  await createBinder(page, /Toploader 4/);
+  await openScene(page);
+  const pocket = await getPoint(page, 0.66, 0.38);
+
+  await expect(async () => {
+    await page.mouse.click(pocket.x, pocket.y);
+    await expect(button(page, 'Card details')).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await button(page, 'Next').click();
+  await expect(page.getByText('Spread 2 of')).toBeVisible();
 });
 
 test('moves the zoomed view by dragging a page', async ({ page }) => {

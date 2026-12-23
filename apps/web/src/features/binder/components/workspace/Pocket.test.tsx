@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { testFit } from '../../testing/pocketFit';
 import { renderFeature } from '../../testing/renderFeature';
 import { Pocket } from './Pocket';
 
@@ -16,6 +17,7 @@ const renderPocket = (overrides: Partial<ComponentProps<typeof Pocket>> = {}) =>
       onActivate={onActivate}
       onDragEnd={vi.fn()}
       onDragStart={vi.fn()}
+      fit={testFit}
       rect={{ left: 0, top: 0, width: 0.3, height: 0.3 }}
       {...overrides}
     />,

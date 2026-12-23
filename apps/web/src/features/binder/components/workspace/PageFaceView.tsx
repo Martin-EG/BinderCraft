@@ -32,6 +32,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
   const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
+  const fit = { aperture: geometry.aperture, protector: template.leaf.protector };
 
   const renderPocket = (position: PocketPosition) => {
     const artwork = findArtworkAt(artworks, position);
@@ -46,6 +47,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
     const content = {
       artwork: artwork && renderPlacedArtwork(artwork, face, geometry, position),
       card,
+      fit,
       isLoading,
       number: getPocketNumber(geometry, position),
       rect: toRelativeRect(getPocketRect(geometry, position), faceSize),

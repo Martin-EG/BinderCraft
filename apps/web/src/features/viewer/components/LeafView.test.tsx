@@ -11,6 +11,7 @@ import { LeafView } from './LeafView';
 
 const binder = buildBinder([{}, {}]);
 const [leaf] = binder.leaves;
+const textures = { page: new Texture(), sleeve: new Texture() };
 
 beforeEach(() => useWorkspaceStore.getState().open(binder));
 
@@ -28,7 +29,8 @@ describe('LeafView', () => {
         leafCount={2}
         leafIndex={0}
         motion={motion}
-        textures={{ back: new Texture(), front: new Texture() }}
+        profile={testTemplate.leaf}
+        textures={{ back: textures, front: textures }}
       />,
     );
     const getBox = () => {

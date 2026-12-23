@@ -1,26 +1,28 @@
-import type { Texture } from 'three';
-
 import type { PageFace, PocketAddress } from '@bindercraft/domain';
 import { getFaceGeometry, isSameAddress, listPocketPositions } from '@bindercraft/domain';
 import { getPocketRect } from '@bindercraft/geometry';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
 
+import { getFilledPositions } from '../data/getFilledPositions';
 import { useLeafFace } from '../hooks/useLeafFace';
 import { useSceneColors } from '../hooks/useSceneColors';
+import type { FaceTextures } from '../types/viewer';
 import { ArtworkMeshes } from './ArtworkMeshes';
 import { BentMesh } from './BentMesh';
 import { CardMesh } from './CardMesh';
+import { ProtectorMeshes } from './ProtectorMeshes';
+import { SleeveMesh } from './SleeveMesh';
 
 interface LeafFaceViewProps {
   readonly face: PageFace;
   readonly highlights: readonly PocketAddress[];
-  readonly pageTexture: Texture;
+  readonly textures: FaceTextures;
 }
 
-export const LeafFaceView = ({ face, highlights, pageTexture }: LeafFaceViewProps) => {
+export const LeafFaceView = ({ face, highlights, textures }: LeafFaceViewProps) => {
   const { binder, template } = useWorkspaceBinder();
-  const { faceSize } = useLeafFace();
+  const { depths, faceSize } = useLeafFace();
   const colors = useSceneColors();
   const geometry = getFaceGeometry(template.geometry, face.side);
   const artworks = useBinderArtwork(binder.id).getArtworks(face.id);
@@ -37,6 +39,18 @@ export const LeafFaceView = ({ face, highlights, pageTexture }: LeafFaceViewProp
       key={artwork.design.id}
     />
   ));
+  const { protector } = template.leaf;
+  const filledPositions = getFilledPositions(
+    face,
+    geometry,
+    artworks.map(({ design }) => design.region),
+  );
+  const protectors = protector ? (
+    <ProtectorMeshes
+      pockets={filledPositions.map((position) => getPocketRect(geometry, position))}
+      size={protector}
+    />
+  ) : null;
   const highlightElements = listPocketPositions(geometry)
     .filter((position) =>
       highlights.some((address) => isSameAddress(address, { faceId: face.id, position })),
@@ -45,7 +59,7 @@ export const LeafFaceView = ({ face, highlights, pageTexture }: LeafFaceViewProp
       <BentMesh
         key={`${position.row}-${position.column}`}
         name="highlight"
-        offset={0.9}
+        offset={depths.highlight}
         rect={getPocketRect(geometry, position)}
       >
         <meshBasicMaterial
@@ -61,24 +75,17 @@ export const LeafFaceView = ({ face, highlights, pageTexture }: LeafFaceViewProp
     <>
       <BentMesh
         name="page"
-        offset={0.1}
+        offset={depths.page}
         page={{ faceId: face.id, geometry, side: face.side }}
         rect={pageRect}
       >
-        <meshStandardMaterial map={pageTexture} roughness={0.8} />
+        <meshStandardMaterial map={textures.page} roughness={0.8} />
       </BentMesh>
       {artworkElements}
       {cardElements}
+      {protectors}
       {highlightElements}
-      <BentMesh name="sleeve" offset={1} rect={pageRect}>
-        <meshStandardMaterial
-          color={colors.binder.gloss}
-          depthWrite={false}
-          opacity={0.04}
-          roughness={0.2}
-          transparent
-        />
-      </BentMesh>
+      <SleeveMesh rect={pageRect} texture={textures.sleeve} />
     </>
   );
 };

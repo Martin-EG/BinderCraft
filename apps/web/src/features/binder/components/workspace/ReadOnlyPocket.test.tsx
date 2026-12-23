@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { testFit } from '../../testing/pocketFit';
 import { renderFeature } from '../../testing/renderFeature';
 import { ReadOnlyPocket } from './ReadOnlyPocket';
 
@@ -13,6 +14,7 @@ describe('ReadOnlyPocket', () => {
         card={{ id: 'sample-1', name: 'Mossfang' }}
         isLoading={false}
         number={3}
+        fit={testFit}
         rect={rect}
       />,
     );
@@ -28,6 +30,7 @@ describe('ReadOnlyPocket', () => {
         card={null}
         isLoading={false}
         number={1}
+        fit={testFit}
         rect={rect}
       />,
     );

@@ -1,10 +1,17 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { testFit } from '../../testing/pocketFit';
 import { renderFeature } from '../../testing/renderFeature';
 import { PocketContent } from './PocketContent';
 
-const content = { artwork: null, cardId: null, isLoading: false, number: 4 };
+const content = {
+  artwork: null,
+  cardId: null,
+  fit: testFit,
+  isLoading: false,
+  number: 4,
+};
 
 describe('PocketContent', () => {
   it('shows a card before artwork, and artwork before the number', () => {

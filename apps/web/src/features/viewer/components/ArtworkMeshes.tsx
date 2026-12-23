@@ -4,6 +4,7 @@ import { getArtworkWindows } from '@features/artwork/data/getArtworkWindows';
 import type { FaceArtwork } from '@features/artwork/types/design';
 
 import { useArtworkTexture } from '../hooks/useArtworkTexture';
+import { useLeafFace } from '../hooks/useLeafFace';
 import { BentMesh } from './BentMesh';
 
 interface ArtworkMeshesProps {
@@ -13,6 +14,7 @@ interface ArtworkMeshesProps {
 }
 
 export const ArtworkMeshes = ({ artwork, face, geometry }: ArtworkMeshesProps) => {
+  const { depths } = useLeafFace();
   const texture = useArtworkTexture(artwork.previewUrl);
   if (!texture) return null;
 
@@ -22,7 +24,7 @@ export const ArtworkMeshes = ({ artwork, face, geometry }: ArtworkMeshesProps) =
         crop={crop}
         key={`${position.row}-${position.column}`}
         name="artwork"
-        offset={0.3}
+        offset={depths.card}
         rect={rect}
       >
         <meshStandardMaterial map={texture} roughness={0.6} />

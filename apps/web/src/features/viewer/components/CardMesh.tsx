@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import type { RectMm } from '@bindercraft/geometry';
+import { CARD_THICKNESS_MM, centerRect } from '@bindercraft/geometry';
 import { getCardTone } from '@features/binder/data/getCardTone';
 import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
 import { useCardLookup } from '@features/binder/hooks/useCardLookup';
@@ -10,6 +11,7 @@ import { cardSize } from '../data/cardSize';
 import { drawCard } from '../data/drawCard';
 import { useArtworkTexture } from '../hooks/useArtworkTexture';
 import { useCanvasTexture } from '../hooks/useCanvasTexture';
+import { useLeafFace } from '../hooks/useLeafFace';
 import { useSceneColors } from '../hooks/useSceneColors';
 import { BentMesh } from './BentMesh';
 
@@ -18,11 +20,10 @@ interface CardMeshProps {
   readonly pocket: RectMm;
 }
 
-const OFFSET_MM = 0.3;
-const THICKNESS_MM = 0.4;
 const EDGE_MATERIALS = [0, 1, 2, 3, 5];
 
 export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
+  const { depths } = useLeafFace();
   const colors = useSceneColors();
   const name = useCardName()(cardId);
   const { urls: imageUrls } = useCardImageUrls(useCardLookup()(cardId));
@@ -33,11 +34,6 @@ export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   const drawnTexture = useCanvasTexture(canvas);
   const imageTexture = useArtworkTexture(imageUrls?.large ?? null);
   const texture = imageTexture ?? drawnTexture;
-  const rect = {
-    ...cardSize,
-    x: pocket.x + (pocket.width - cardSize.width) / 2,
-    y: pocket.y + (pocket.height - cardSize.height) / 2,
-  };
   const edgeElements = EDGE_MATERIALS.map((index) => (
     <meshStandardMaterial
       attach={`material-${index}`}
@@ -47,7 +43,12 @@ export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   ));
 
   return (
-    <BentMesh name="card" offset={OFFSET_MM} rect={rect} thickness={THICKNESS_MM}>
+    <BentMesh
+      name="card"
+      offset={depths.card}
+      rect={centerRect(cardSize, pocket)}
+      thickness={CARD_THICKNESS_MM}
+    >
       {edgeElements}
       <meshStandardMaterial
         alphaTest={0.5}

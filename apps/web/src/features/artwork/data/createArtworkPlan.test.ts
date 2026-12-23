@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { getTemplate } from '@bindercraft/domain';
 import { testTemplate } from '@bindercraft/domain/testing';
 
 import { artworkFace } from '../testing/artworkFixture';
@@ -24,6 +25,14 @@ describe('createArtworkPlan', () => {
     const plan = createArtworkPlan({ ...input, gapMode: 'compensated' });
 
     expect(plan?.windows[1]?.originMm.x).toBe(testTemplate.geometry.pitch.x);
+  });
+
+  it('prints card-sized inserts for toploader pockets', () => {
+    const { geometry } = getTemplate('toploader-4', 1);
+    const plan = createArtworkPlan({ ...input, gapMode: 'compensated', geometry });
+
+    expect(plan?.windows[0]?.trim).toEqual({ width: 63.5, height: 88.9 });
+    expect(plan?.windows[1]?.originMm.x).toBe(geometry.pitch.x);
   });
 
   it('has no plan without a region', () => {

@@ -13,6 +13,7 @@ export const bendGeometry = (
   side: FaceSide,
   leafWidth: number,
   progress: number,
+  maxBend: number,
 ): void => {
   const { flatNormals, flatPositions } = geometry.userData as FlatAttributes;
   const normals = geometry.getAttribute('normal');
@@ -23,7 +24,12 @@ export const bendGeometry = (
     const flatX = flatPositions.getX(index);
     const distance = side === 'front' ? flatX : leafWidth - flatX;
     const offset = flatPositions.getZ(index) * direction;
-    const { angle, x, z } = bendLeafPoint({ distance, offset }, leafWidth, progress);
+    const { angle, x, z } = bendLeafPoint(
+      { distance, offset },
+      leafWidth,
+      progress,
+      maxBend,
+    );
     positions.setXYZ(index, x, flatPositions.getY(index), z);
 
     const along = flatNormals.getX(index) * direction;

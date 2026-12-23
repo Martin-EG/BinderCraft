@@ -22,6 +22,7 @@ describe('LeafStack', () => {
         count={5}
         faceSize={faceSize}
         leafCount={10}
+        leafPitch={2.4}
         motion={createMotion(closure)}
         side={side}
       />,
@@ -40,6 +41,7 @@ describe('LeafStack', () => {
         count={0}
         faceSize={faceSize}
         leafCount={2}
+        leafPitch={2.4}
         motion={createMotion(0)}
         side="left"
       />,

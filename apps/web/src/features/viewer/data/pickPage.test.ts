@@ -17,7 +17,7 @@ const setup = (side: 'front' | 'back') => {
     offset: 0,
     rect: { x: 0, y: 0, ...faceSize },
   });
-  bendGeometry(geometry, side, faceSize.width, side === 'front' ? 0 : 1);
+  bendGeometry(geometry, side, faceSize.width, side === 'front' ? 0 : 1, 0.5);
   const mesh = new Mesh(geometry, new MeshBasicMaterial());
   const faceGeometry = getFaceGeometry(testTemplate.geometry, side);
   mesh.userData.page = { faceId: side, geometry: faceGeometry, side };

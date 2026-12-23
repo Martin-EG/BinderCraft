@@ -5,7 +5,12 @@ import type {
   RectMm,
   RelativeRect,
 } from '@bindercraft/geometry';
-import { getCoverRect, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
+import {
+  centerRect,
+  getCoverRect,
+  getPocketRect,
+  toRelativeRect,
+} from '@bindercraft/geometry';
 
 import type { FaceDesign } from '../types/design';
 import { createArtworkPlan } from './createArtworkPlan';
@@ -35,11 +40,7 @@ export const getArtworkWindows = (
         cover,
       ),
       position,
-      rect: {
-        ...trim,
-        x: pocket.x + (pocket.width - trim.width) / 2,
-        y: pocket.y + (pocket.height - trim.height) / 2,
-      },
+      rect: centerRect(trim, pocket),
     };
   });
 };
