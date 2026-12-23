@@ -1,6 +1,6 @@
 import { designRepository } from '@features/artwork/data/designRepository';
-import { discardAsset } from '@features/artwork/data/discardAsset';
 import { listDesignAssets } from '@features/artwork/data/listDesignAssets';
+import { discardAsset } from '@features/images/data/discardAsset';
 
 import { binderRepository } from './binderRepository';
 

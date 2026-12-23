@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
-import { createSplitCanvas } from '@features/artwork/testing/createSplitCanvas';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
 import { cardRepository } from '../../data/cardRepository';
 import { photoCard } from '../../testing/photoCard';

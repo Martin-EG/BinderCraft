@@ -1,11 +1,11 @@
 import { testTemplate } from '@bindercraft/domain/testing';
 import type { PocketPosition } from '@bindercraft/geometry';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { NO_MASK } from '../data/maskOptions';
 import type { PrintDesign } from '../types/print';
 import { artworkFace } from './artworkFixture';
-import { createSplitCanvas } from './createSplitCanvas';
 
 interface PrintDesignOptions extends Partial<PrintDesign> {
   readonly size?: { readonly height: number; readonly width: number };

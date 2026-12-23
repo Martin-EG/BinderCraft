@@ -1,4 +1,5 @@
-import type { ArtworkImage } from '../types/artwork';
+import type { ArtworkImage } from '@features/images/types/image';
+
 import type { DesignImageLayer, EditedImageLayer } from '../types/layer';
 
 export const toEditedLayer = (

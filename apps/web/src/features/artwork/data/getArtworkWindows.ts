@@ -11,10 +11,10 @@ import {
   getPocketRect,
   toRelativeRect,
 } from '@bindercraft/geometry';
+import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 
 import type { FaceDesign } from '../types/design';
 import { createArtworkPlan } from './createArtworkPlan';
-import { toArtworkFraming } from './toArtworkFraming';
 
 interface ArtworkWindow {
   readonly crop: RelativeRect;

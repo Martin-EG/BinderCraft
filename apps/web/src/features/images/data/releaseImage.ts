@@ -1,4 +1,4 @@
-import type { ArtworkImage } from '../types/artwork';
+import type { ArtworkImage } from '../types/image';
 
 export const releaseImage = ({ source, url }: ArtworkImage): void => {
   source.close();

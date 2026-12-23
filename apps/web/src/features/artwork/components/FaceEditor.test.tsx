@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/binder/testing/renderFeature';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
-import { artworkStorage } from '../data/artworkStorage';
 import { designRepository } from '../data/designRepository';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { testDesign } from '../testing/designFixture';
 import { FaceEditor } from './FaceEditor';
 

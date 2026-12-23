@@ -1,10 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { createImageFile } from '@features/images/testing/createImageFile';
+import type { ArtworkImage } from '@features/images/types/image';
+
 import { alignResult } from '../data/alignResult';
 import { createEditedLayer } from '../testing/createEditedLayer';
-import { createImageFile } from '../testing/createImageFile';
-import type { ArtworkImage } from '../types/artwork';
 import type { EditedLayer, LayerSettings } from '../types/layer';
 import { useLayerImages } from './useLayerImages';
 

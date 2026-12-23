@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createFillLayer } from '../testing/createFillLayer';
-import { createTestImage } from '../testing/createTestImage';
 import { testDesign } from '../testing/designFixture';
 import { isDesignChanged } from './isDesignChanged';
 

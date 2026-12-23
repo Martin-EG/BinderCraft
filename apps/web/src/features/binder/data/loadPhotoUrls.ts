@@ -1,4 +1,4 @@
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { createPhotoUrlLoader } from './createPhotoUrlLoader';
 

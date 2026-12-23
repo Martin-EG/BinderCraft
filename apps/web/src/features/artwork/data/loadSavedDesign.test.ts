@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
+import { createTestImage } from '@features/images/testing/createTestImage';
 
 import { artworkFace } from '../testing/artworkFixture';
-import { createTestImage } from '../testing/createTestImage';
 import { testDesign, testLayer } from '../testing/designFixture';
 import { artworkUploads } from './artworkUploads';
 import { designRepository } from './designRepository';

@@ -1,10 +1,10 @@
 import type { CropPlan } from '@bindercraft/geometry';
 import { RevisionConflictError } from '@bindercraft/shared/saving';
+import { createPreview } from '@features/images/data/createPreview';
 
 import type { DesignLayout, SavedDesign } from '../types/design';
 import type { DesignLayer, EditedLayer } from '../types/layer';
 import { artworkUploads } from './artworkUploads';
-import { createPreview } from './createPreview';
 import { designRepository } from './designRepository';
 import { listDesignAssets } from './listDesignAssets';
 import { listImageLayers } from './listImageLayers';

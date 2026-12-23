@@ -1,8 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { createImageFile } from '@features/images/testing/createImageFile';
+
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
-import { createImageFile } from '../testing/createImageFile';
 import { testDesign } from '../testing/designFixture';
 import type { SavedDesign } from '../types/design';
 import { useStudio } from './useStudio';

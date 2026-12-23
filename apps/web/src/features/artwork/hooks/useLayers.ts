@@ -1,10 +1,10 @@
 import { createId } from '@bindercraft/shared/identity';
+import type { ArtworkImage } from '@features/images/types/image';
 import { useMessages } from '@i18n/useMessages';
 
 import { createFillLayer, createTextLayer } from '../data/createLayer';
 import { getLayerName } from '../data/getLayerName';
 import { MAX_LAYERS } from '../data/layerLimits';
-import type { ArtworkImage } from '../types/artwork';
 import type {
   LayerAction,
   LayerChanges,

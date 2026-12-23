@@ -1,7 +1,7 @@
 import { FileField } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
-import type { ImageErrorCode } from '../types/artwork';
+import type { ImageErrorCode } from '../types/image';
 
 interface ImageFieldProps {
   readonly error: ImageErrorCode | null;

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderWithDesign } from '@bindercraft/shared/testing';
-import { createTestImage } from '@features/artwork/testing/createTestImage';
+import { createTestImage } from '@features/images/testing/createTestImage';
 
 import { CardPhotoFields } from './CardPhotoFields';
 

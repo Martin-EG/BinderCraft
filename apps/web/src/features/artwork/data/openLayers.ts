@@ -1,8 +1,9 @@
-import type { ArtworkImage } from '../types/artwork';
+import { loadArtworkImage } from '@features/images/data/loadArtworkImage';
+import { releaseImage } from '@features/images/data/releaseImage';
+import type { ArtworkImage } from '@features/images/types/image';
+
 import type { DesignFiles } from '../types/design';
 import type { EditedLayer } from '../types/layer';
-import { loadArtworkImage } from './loadArtworkImage';
-import { releaseImage } from './releaseImage';
 import { toEditedLayer } from './toEditedLayer';
 
 interface OpenedImages {

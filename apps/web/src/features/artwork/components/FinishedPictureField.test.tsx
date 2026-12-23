@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/binder/testing/renderFeature';
+import { createImageFile } from '@features/images/testing/createImageFile';
 
-import { createImageFile } from '../testing/createImageFile';
 import { FinishedPictureField } from './FinishedPictureField';
 
 const label = /Add the finished picture/;

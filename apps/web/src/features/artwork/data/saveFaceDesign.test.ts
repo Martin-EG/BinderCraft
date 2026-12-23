@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RevisionConflictError } from '@bindercraft/shared/saving';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createFillLayer } from '../testing/createFillLayer';
 import { createTextLayer } from '../testing/createTextLayer';
 import { testDesign } from '../testing/designFixture';
-import { artworkStorage } from './artworkStorage';
 import { artworkUploads } from './artworkUploads';
 import { designRepository } from './designRepository';
 import { listDesignAssets } from './listDesignAssets';

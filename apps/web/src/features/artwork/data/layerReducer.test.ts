@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createFillLayer } from '../testing/createFillLayer';
-import { createTestImage } from '../testing/createTestImage';
 import { createTextLayer } from '../testing/createTextLayer';
 import type { LayerStack } from '../types/layer';
 import { layerReducer } from './layerReducer';

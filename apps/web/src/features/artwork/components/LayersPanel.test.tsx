@@ -4,9 +4,9 @@ import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations, renderWithDesign } from '@bindercraft/shared/testing';
+import { createImageFile } from '@features/images/testing/createImageFile';
 
 import { createEditedLayer } from '../testing/createEditedLayer';
-import { createImageFile } from '../testing/createImageFile';
 import { LayersPanel } from './LayersPanel';
 
 const bottom = createEditedLayer({ id: 'bottom', name: 'bottom.png' });

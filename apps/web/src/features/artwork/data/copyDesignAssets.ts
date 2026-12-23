@@ -1,8 +1,8 @@
 import { createId } from '@bindercraft/shared/identity';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { discardAsset } from '@features/images/data/discardAsset';
 
 import type { FaceDesign } from '../types/design';
-import { artworkStorage } from './artworkStorage';
-import { discardAsset } from './discardAsset';
 import { listDesignAssets } from './listDesignAssets';
 
 export const copyDesignAssets = async (design: FaceDesign): Promise<FaceDesign> => {

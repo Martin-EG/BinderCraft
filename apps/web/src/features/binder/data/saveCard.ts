@@ -1,5 +1,5 @@
 import type { Card } from '@bindercraft/domain';
-import { discardAsset } from '@features/artwork/data/discardAsset';
+import { discardAsset } from '@features/images/data/discardAsset';
 
 import type { CardDetails, PhotoChange } from '../types/cardForm';
 import { cardRepository } from './cardRepository';

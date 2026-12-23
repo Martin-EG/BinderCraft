@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
+import { ImageField } from '@features/images/components/ImageField';
+import type { ImageErrorCode } from '@features/images/types/image';
 import { useMessages } from '@i18n/useMessages';
 
-import type { ImageErrorCode } from '../types/artwork';
-import { ImageField } from './ImageField';
 import { PanelNote } from './Panel.styles';
 
 interface FinishedPictureFieldProps {

@@ -1,6 +1,7 @@
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { NO_MASK } from '../data/maskOptions';
 import type { EditedImageLayer } from '../types/layer';
-import { createTestImage } from './createTestImage';
 
 export const createEditedLayer = (
   overrides: Partial<EditedImageLayer> = {},

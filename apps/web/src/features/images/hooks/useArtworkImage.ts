@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ImageLoadError } from '../data/ImageLoadError';
 import { loadArtworkImage } from '../data/loadArtworkImage';
-import type { ArtworkImage, ImageErrorCode } from '../types/artwork';
+import type { ArtworkImage, ImageErrorCode } from '../types/image';
 
 export const useArtworkImage = (initialFile: File | null = null) => {
   const [image, setImage] = useState<ArtworkImage | null>(null);

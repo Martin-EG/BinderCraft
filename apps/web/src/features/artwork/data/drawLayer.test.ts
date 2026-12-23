@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+
 import { createFillLayer } from '../testing/createFillLayer';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { createTextLayer } from '../testing/createTextLayer';
 import type { RenderedLayer } from '../types/layer';
 import { drawLayer } from './drawLayer';

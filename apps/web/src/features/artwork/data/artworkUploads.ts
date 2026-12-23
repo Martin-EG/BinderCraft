@@ -1,9 +1,8 @@
 import { createId } from '@bindercraft/shared/identity';
-
-import type { ArtworkImage } from '../types/artwork';
-import { artworkStorage } from './artworkStorage';
-import { createPreview } from './createPreview';
-import { discardAsset } from './discardAsset';
+import { artworkStorage } from '@features/images/data/artworkStorage';
+import { createPreview } from '@features/images/data/createPreview';
+import { discardAsset } from '@features/images/data/discardAsset';
+import type { ArtworkImage } from '@features/images/types/image';
 
 // Retrying a save must send the same asset so the server can recognize it.
 const uploadedAssets = new WeakMap<File, string>();

@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
 import { renderFeature } from '@features/binder/testing/renderFeature';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+import { createTestImage } from '@features/images/testing/createTestImage';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createEditedLayer } from '../testing/createEditedLayer';
-import { createSplitCanvas } from '../testing/createSplitCanvas';
-import { createTestImage } from '../testing/createTestImage';
 import { testDesign } from '../testing/designFixture';
 import { ExportPanel } from './ExportPanel';
 

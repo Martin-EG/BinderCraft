@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 
 import { getCoverRect } from '@bindercraft/geometry';
+import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 
 import { testDesign } from '../testing/designFixture';
 import { getLayerBounds } from './getLayerBounds';
-import { toArtworkFraming } from './toArtworkFraming';
 import { toSingleLayer } from './toSingleLayer';
 
 it.each([

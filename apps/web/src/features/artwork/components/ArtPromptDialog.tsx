@@ -1,9 +1,9 @@
 import { Button, Dialog } from '@bindercraft/shared/ui';
+import type { ImageErrorCode } from '@features/images/types/image';
 import { useMessages } from '@i18n/useMessages';
 
 import type { useArtPrompt } from '../hooks/useArtPrompt';
 import type { PagePicture } from '../types/artPrompt';
-import type { ImageErrorCode } from '../types/artwork';
 import { ArtPromptFields } from './ArtPromptFields';
 import { ArtPromptResult } from './ArtPromptResult';
 import { FinishedPictureField } from './FinishedPictureField';

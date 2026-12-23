@@ -1,7 +1,8 @@
 import { loadImage } from '@napi-rs/canvas';
 import { expect, it, vi } from 'vitest';
 
-import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
+
 import { createPagePicture } from './createPagePicture';
 import { loadRemoteImage } from './loadRemoteImage';
 

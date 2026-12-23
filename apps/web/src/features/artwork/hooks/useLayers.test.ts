@@ -2,9 +2,10 @@ import { act, renderHook } from '@testing-library/react';
 import { useReducer } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { createTestImage } from '@features/images/testing/createTestImage';
+
 import { layerReducer } from '../data/layerReducer';
 import { createEditedLayer } from '../testing/createEditedLayer';
-import { createTestImage } from '../testing/createTestImage';
 import type { EditedLayer } from '../types/layer';
 import { useLayers } from './useLayers';
 

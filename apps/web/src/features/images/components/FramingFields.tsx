@@ -2,7 +2,7 @@ import { RangeField } from '@bindercraft/shared/ui';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import type { FramingPercent } from '../types/artwork';
+import type { FramingPercent } from '../types/image';
 
 interface FramingFieldsProps {
   readonly disabled: boolean;

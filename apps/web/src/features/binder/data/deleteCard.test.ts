@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { artworkStorage } from '@features/artwork/data/artworkStorage';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { photoCard } from '../testing/photoCard';
 import { buildPickedBinder, pickedCard } from '../testing/pickedCard';

@@ -58,13 +58,13 @@ HTMLDialogElement.prototype.close ??= function close() {
 
 vi.mock('./apps/web/src/features/artwork/data/designRepository', async () => {
   const { createMemoryDesignRepository } =
-    await import('./apps/web/src/features/artwork/testing/createMemoryArtwork');
+    await import('./apps/web/src/features/artwork/testing/createMemoryDesignRepository');
   return { designRepository: createMemoryDesignRepository(localStorage) };
 });
 
-vi.mock('./apps/web/src/features/artwork/data/artworkStorage', async () => {
+vi.mock('./apps/web/src/features/images/data/artworkStorage', async () => {
   const { createMemoryArtworkStorage } =
-    await import('./apps/web/src/features/artwork/testing/createMemoryArtwork');
+    await import('./apps/web/src/features/images/testing/createMemoryArtworkStorage');
   return { artworkStorage: createMemoryArtworkStorage(localStorage) };
 });
 
