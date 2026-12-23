@@ -1,9 +1,10 @@
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useVisibleItems } from '../hooks/useVisibleItems';
 import { ShareNote, VisibleList } from './ShareDialog.styles';
 
 export const VisibleItemsSummary = () => {
+  const messages = useMessages();
   const { artworks, cards, photos } = useVisibleItems();
   const items = [
     messages.share.visibleLayout,

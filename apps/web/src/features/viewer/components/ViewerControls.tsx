@@ -1,5 +1,6 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { ViewStep } from '../types/viewer';
 import { ControlBar } from './BinderViewer.styles';
@@ -14,7 +15,7 @@ interface ViewerControlsProps {
 }
 
 const ZOOM_STEP = 1.25;
-const moves = [
+const getMoves = (messages: Messages) => [
   { label: messages.viewer.moveLeft, step: { x: -1, y: 0 } },
   { label: messages.viewer.moveRight, step: { x: 1, y: 0 } },
   { label: messages.viewer.moveUp, step: { x: 0, y: 1 } },
@@ -29,7 +30,11 @@ export const ViewerControls = ({
   onToggle,
   onZoom,
 }: ViewerControlsProps) => {
-  const moveActions = moves.map(({ label, step }) => ({ label, run: () => onPan(step) }));
+  const messages = useMessages();
+  const moveActions = getMoves(messages).map(({ label, step }) => ({
+    label,
+    run: () => onPan(step),
+  }));
   const actions = [
     { label: isOpen ? messages.viewer.close : messages.viewer.open, run: onToggle },
     { label: messages.viewer.zoomIn, run: () => onZoom(ZOOM_STEP) },

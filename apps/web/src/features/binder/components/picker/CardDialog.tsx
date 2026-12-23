@@ -3,7 +3,8 @@ import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
 import { Button, Dialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { createId } from '../../data/createId';
 import { useCardPhoto } from '../../hooks/useCardPhoto';
@@ -20,12 +21,12 @@ interface CardDialogProps {
   readonly onClose: () => void;
 }
 
-const emptyDetails: CardDetails = {
+const getEmptyDetails = (messages: Messages): CardDetails => ({
   collectorNumber: '',
   game: messages.cards.defaultGame,
   name: '',
   setName: '',
-};
+});
 
 const getDetails = ({
   collectorNumber,
@@ -40,9 +41,12 @@ const getDetails = ({
 });
 
 export const CardDialog = ({ card, onClose }: CardDialogProps) => {
+  const messages = useMessages();
   const { isError, isPending, mutate } = useSaveCard();
   const [id] = useState(() => card?.id ?? createId());
-  const [details, setDetails] = useState(card ? getDetails(card) : emptyDetails);
+  const [details, setDetails] = useState(
+    card ? getDetails(card) : getEmptyDetails(messages),
+  );
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const photo = useCardPhoto(card?.photo);
   const isValid = details.name.trim().length > 0;

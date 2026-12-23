@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Binder } from '@bindercraft/domain';
 import { getTemplate } from '@bindercraft/domain';
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { countPlacements } from '../../data/countPlacements';
 import { TemplatePreview } from '../common/TemplatePreview';
@@ -27,6 +27,7 @@ export const BinderTile = ({
   onDuplicate,
   onRename,
 }: BinderTileProps) => {
+  const messages = useMessages();
   const [openDialog, setOpenDialog] = useState<'rename' | 'delete' | null>(null);
   const template = getTemplate(binder.templateKey, binder.templateVersion);
   const closeDialog = () => setOpenDialog(null);
@@ -82,7 +83,7 @@ export const BinderTile = ({
         <TileName>{binder.name}</TileName>
         <TileSummary>
           {messages.library.summary(
-            template.name,
+            messages.create.templates[binder.templateKey],
             binder.leaves.length,
             countPlacements(binder),
           )}

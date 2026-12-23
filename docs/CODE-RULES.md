@@ -152,3 +152,9 @@ or constraint, not repeat what the code does.
 Do not use comments to preserve dead code, narrate obvious statements or work
 around unclear naming. Remove stale comments when the related implementation
 changes.
+
+## 10. User-facing text
+
+- Add every text to both `apps/web/src/i18n/en.ts` and `es.ts`.
+- Read texts with `useMessages` in components and hooks. Pass `messages` as the first
+  argument to other functions.

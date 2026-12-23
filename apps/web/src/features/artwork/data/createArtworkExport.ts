@@ -10,7 +10,7 @@ import {
   paperSizes,
   standardInsertProfile,
 } from '@bindercraft/print';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
 
 import type { DownloadFile, ExportFormat } from '../types/artwork';
 import type { PrintDesign } from '../types/print';
@@ -25,14 +25,10 @@ export interface ArtworkExportInput {
   readonly side: FaceSide;
 }
 
-export const createArtworkExport = async ({
-  binder,
-  designs,
-  format,
-  leafNumber,
-  paper,
-  side,
-}: ArtworkExportInput): Promise<DownloadFile> => {
+export const createArtworkExport = async (
+  messages: Messages,
+  { binder, designs, format, leafNumber, paper, side }: ArtworkExportInput,
+): Promise<DownloadFile> => {
   const template = getTemplate(binder.templateKey, binder.templateVersion);
   const isPage = designs.length > 1;
   const baseName = `bindercraft-leaf-${leafNumber}-${side}${isPage ? '-page' : ''}`;

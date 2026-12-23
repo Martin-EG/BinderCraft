@@ -4,7 +4,7 @@ import { EmptyState } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/binder/components/common/NavigationLink';
 import { Page } from '@features/binder/components/common/Page.styles';
 import { useSavedBinder } from '@features/binder/hooks/useSavedBinder';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useBinderArtwork } from '../hooks/useBinderArtwork';
 import { ArtworkLoading } from './ArtworkLoading';
@@ -17,6 +17,7 @@ interface ArtworkWorkspaceProps {
 }
 
 export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) => {
+  const messages = useMessages();
   const { data: binder, isError } = useSavedBinder(binderId);
   const artwork = useBinderArtwork(binderId);
   const isLoading = (binder === undefined && !isError) || artwork.isLoading;

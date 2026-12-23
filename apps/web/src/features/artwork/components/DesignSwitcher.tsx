@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { FaceArtwork } from '../types/design';
 import { DesignButton, DesignList } from './DesignSwitcher.styles';
@@ -25,6 +25,7 @@ export const DesignSwitcher = ({
   onOpen,
   shouldFocus,
 }: DesignSwitcherProps) => {
+  const messages = useMessages();
   const title = useRef<HTMLHeadingElement>(null);
   const isNew = !artworks.some(({ design }) => design.id === currentId);
 

@@ -1,5 +1,5 @@
 import { Button, Dialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { useArtPrompt } from '../hooks/useArtPrompt';
 import { ArtPromptFields } from './ArtPromptFields';
@@ -19,6 +19,7 @@ export const ArtPromptDialog = ({
   onSelectAll,
   prompt: { change, insertCount, settings, text },
 }: ArtPromptDialogProps) => {
+  const messages = useMessages();
   const result = text ? (
     <ArtPromptResult hasCard={settings.cardPocket !== null} text={text} />
   ) : null;

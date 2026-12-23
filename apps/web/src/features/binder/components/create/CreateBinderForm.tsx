@@ -7,7 +7,8 @@ import { useState } from 'react';
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
 import { binderTemplates } from '@bindercraft/domain';
 import { Button, ChoiceGroup, TextField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { isBinderNameValid } from '../../data/isBinderNameValid';
 import { useCreateBinder } from '../../hooks/useCreateBinder';
@@ -15,12 +16,13 @@ import { Notice, Page, PageTitle } from '../common/Page.styles';
 import { TemplatePreview } from '../common/TemplatePreview';
 import { ColorSwatch, CreateForm } from './CreateBinderForm.styles';
 
-const templateChoices = binderTemplates.map(({ geometry, key, name }) => ({
-  value: key,
-  label: name,
-  description: messages.create.pockets(geometry.columns, geometry.rows),
-  visual: <TemplatePreview geometry={geometry} />,
-}));
+const getTemplateChoices = (messages: Messages) =>
+  binderTemplates.map(({ geometry, key }) => ({
+    value: key,
+    label: messages.create.templates[key],
+    description: messages.create.pockets(geometry.columns, geometry.rows),
+    visual: <TemplatePreview geometry={geometry} />,
+  }));
 
 const coverColors: readonly CoverColor[] = [
   'cobalt',
@@ -29,13 +31,15 @@ const coverColors: readonly CoverColor[] = [
   'graphite',
   'violet',
 ];
-const coverChoices = coverColors.map((color) => ({
-  value: color,
-  label: messages.create.colors[color],
-  visual: <ColorSwatch $color={color} />,
-}));
+const getCoverChoices = (messages: Messages) =>
+  coverColors.map((color) => ({
+    value: color,
+    label: messages.create.colors[color],
+    visual: <ColorSwatch $color={color} />,
+  }));
 
 export const CreateBinderForm = () => {
+  const messages = useMessages();
   const router = useRouter();
   const { isError, isPending, mutate } = useCreateBinder();
   const [name, setName] = useState('');
@@ -71,13 +75,13 @@ export const CreateBinderForm = () => {
           value={name}
         />
         <ChoiceGroup
-          choices={templateChoices}
+          choices={getTemplateChoices(messages)}
           legend={messages.create.template}
           onChange={setTemplateKey}
           value={templateKey}
         />
         <ChoiceGroup
-          choices={coverChoices}
+          choices={getCoverChoices(messages)}
           legend={messages.create.cover}
           onChange={setCoverColor}
           value={coverColor}

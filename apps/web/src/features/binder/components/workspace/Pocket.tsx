@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import type { RelativeRect } from '@bindercraft/geometry';
+import { useMessages } from '@i18n/useMessages';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
 import type { PocketFit } from '../../types/pocketFit';
@@ -33,8 +34,9 @@ export const Pocket = ({
   onDragStart,
   rect,
 }: PocketProps) => {
+  const messages = useMessages();
   const [isDropTarget, setIsDropTarget] = useState(false);
-  const label = getPocketLabel({
+  const label = getPocketLabel(messages, {
     cardName: card?.name ?? null,
     hasArtwork: Boolean(artwork),
     number,

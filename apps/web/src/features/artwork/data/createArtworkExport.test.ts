@@ -3,6 +3,8 @@ import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
 import { readPngSize } from '@bindercraft/print';
+import { en } from '@i18n/en';
+import { es } from '@i18n/es';
 
 import { artworkBinder } from '../testing/artworkFixture';
 import { createPrintDesign } from '../testing/createPrintDesign';
@@ -18,8 +20,12 @@ const wide = createPrintDesign({
   ],
 });
 
-const createExport = (format: ExportFormat, designs: readonly PrintDesign[] = [wide]) =>
-  createArtworkExport({
+const createExport = (
+  format: ExportFormat,
+  designs: readonly PrintDesign[] = [wide],
+  messages = en,
+) =>
+  createArtworkExport(messages, {
     binder: artworkBinder,
     designs,
     format,
@@ -43,6 +49,12 @@ describe('createArtworkExport', () => {
       mimeType: 'application/pdf',
     });
     expect((await PDFDocument.load(file.bytes)).getPageCount()).toBe(1);
+  });
+
+  it('writes the page in the chosen language', async () => {
+    const { bytes } = await createExport('pdf', [wide], es);
+
+    expect((await PDFDocument.load(bytes)).getTitle()).toBe(es.artwork.pdfTitle);
   });
 
   it('bundles only printable inserts with their manifest', async () => {

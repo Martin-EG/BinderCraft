@@ -1,8 +1,11 @@
 import { Page } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
-export const ArtworkLoading = () => (
-  <Page>
-    <p role="status">{messages.common.loading}</p>
-  </Page>
-);
+export const ArtworkLoading = () => {
+  const messages = useMessages();
+  return (
+    <Page>
+      <p role="status">{messages.common.loading}</p>
+    </Page>
+  );
+};

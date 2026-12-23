@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
 import { Button, Icon, TextField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { filterCards } from '../../data/filterCards';
 import { useCards } from '../../hooks/useCards';
@@ -13,6 +13,7 @@ import { CardList, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
 
 export const OwnCards = () => {
+  const messages = useMessages();
   const { data: cards, isError, isPending } = useCards();
   const { clear, select, selectedCardId } = usePlacementSelection();
   const [query, setQuery] = useState('');

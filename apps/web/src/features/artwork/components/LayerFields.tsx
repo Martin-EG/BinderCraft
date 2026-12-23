@@ -1,6 +1,6 @@
 import type { SizeMm } from '@bindercraft/geometry';
 import { RangeField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { getPositionRange } from '../data/getPositionRange';
 import { MAX_SCALE, MIN_SCALE } from '../data/layerLimits';
@@ -15,6 +15,8 @@ interface LayerFieldsProps {
 }
 
 export const LayerFields = ({ artboard, layer, onChange }: LayerFieldsProps) => {
+  const messages = useMessages();
+
   useTextFont(layer.kind === 'text' ? layer : null);
   const range = getPositionRange(layer, artboard);
   const placementFields = [

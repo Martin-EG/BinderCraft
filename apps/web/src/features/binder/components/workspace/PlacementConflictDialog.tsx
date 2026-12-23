@@ -1,10 +1,11 @@
 import { ConfirmDialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCardName } from '../../hooks/useCardName';
 import { usePlacementConflict } from '../../hooks/usePlacementConflict';
 
-const conflictCopy = {
+const getConflictCopy = (messages: Messages) => ({
   replace: {
     title: messages.workspace.replaceTitle,
     describe: messages.workspace.replaceDescription,
@@ -15,14 +16,15 @@ const conflictCopy = {
     describe: messages.workspace.swapDescription,
     confirm: messages.workspace.swap,
   },
-};
+});
 
 export const PlacementConflictDialog = () => {
+  const messages = useMessages();
   const { cancel, confirm, conflict } = usePlacementConflict();
   const getCardName = useCardName();
   if (!conflict) return null;
 
-  const copy = conflictCopy[conflict.kind];
+  const copy = getConflictCopy(messages)[conflict.kind];
 
   return (
     <ConfirmDialog

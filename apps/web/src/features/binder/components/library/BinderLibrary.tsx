@@ -3,7 +3,7 @@
 import type { Binder } from '@bindercraft/domain';
 import { EmptyState } from '@bindercraft/shared/ui';
 import { InvitationsLink } from '@features/invitations/components/InvitationsLink';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useLibraryActions } from '../../hooks/useLibraryActions';
 import { useLibraryBinders } from '../../hooks/useLibraryBinders';
@@ -15,6 +15,7 @@ import { BinderTile } from './BinderTile';
 import { LocalImportNotice } from './LocalImportNotice';
 
 export const BinderLibrary = () => {
+  const messages = useMessages();
   const { active, archived, hasArchiveError, isError, isLoading } = useLibraryBinders();
   const { duplicate, hasError, lastArchived, remove, rename, setArchived } =
     useLibraryActions();

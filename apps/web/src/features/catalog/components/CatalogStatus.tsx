@@ -1,5 +1,5 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { StatusError } from './CatalogStatus.styles';
 
@@ -18,6 +18,8 @@ export const CatalogStatus = ({
   isSearching,
   onRetry,
 }: CatalogStatusProps) => {
+  const messages = useMessages();
+
   if (hasError) {
     return (
       <StatusError role="alert">

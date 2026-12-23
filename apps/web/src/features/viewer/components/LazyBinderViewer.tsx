@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { ViewerBoundary } from './ViewerBoundary';
 
@@ -13,10 +13,13 @@ const BinderViewer = lazy(async () => {
   return { default: module.BinderViewer };
 });
 
-export const LazyBinderViewer = ({ onFailure }: LazyBinderViewerProps) => (
-  <ViewerBoundary onFailure={onFailure}>
-    <Suspense fallback={<p role="status">{messages.common.loading}</p>}>
-      <BinderViewer onFailure={onFailure} />
-    </Suspense>
-  </ViewerBoundary>
-);
+export const LazyBinderViewer = ({ onFailure }: LazyBinderViewerProps) => {
+  const messages = useMessages();
+  return (
+    <ViewerBoundary onFailure={onFailure}>
+      <Suspense fallback={<p role="status">{messages.common.loading}</p>}>
+        <BinderViewer onFailure={onFailure} />
+      </Suspense>
+    </ViewerBoundary>
+  );
+};

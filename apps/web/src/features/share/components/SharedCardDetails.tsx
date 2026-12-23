@@ -2,8 +2,10 @@ import { CardDetailsDialog } from '@features/binder/components/workspace/CardDet
 import { describeAddress } from '@features/binder/data/describeAddress';
 import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
+import { useMessages } from '@i18n/useMessages';
 
 export const SharedCardDetails = () => {
+  const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const { clear, placedCardId, selectedAddress } = usePlacementSelection();
 
@@ -12,7 +14,7 @@ export const SharedCardDetails = () => {
     <CardDetailsDialog
       cardId={placedCardId}
       onClose={clear}
-      place={describeAddress(binder, selectedAddress)}
+      place={describeAddress(messages, binder, selectedAddress)}
     />
   );
 };

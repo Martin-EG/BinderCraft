@@ -1,7 +1,7 @@
 'use client';
 
 import { EmptyState } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useWorkspaceSession } from '../../hooks/useWorkspaceSession';
 import { NavigationLink } from '../common/NavigationLink';
@@ -18,6 +18,7 @@ interface BinderWorkspaceProps {
 }
 
 export const BinderWorkspace = ({ binderId }: BinderWorkspaceProps) => {
+  const messages = useMessages();
   const { reload, status } = useWorkspaceSession(binderId);
 
   if (status === 'loading') {

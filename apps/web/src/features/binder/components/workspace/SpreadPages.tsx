@@ -1,6 +1,6 @@
 import { LazyBinderViewer } from '@features/viewer/components/LazyBinderViewer';
 import type { BinderView } from '@features/viewer/types/viewer';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useSpread } from '../../hooks/useSpread';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
@@ -13,6 +13,7 @@ interface SpreadPagesProps {
 }
 
 export const SpreadPages = ({ onFailure, view }: SpreadPagesProps) => {
+  const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const { left, right } = useSpread();
   if (view === 'spatial') return <LazyBinderViewer onFailure={onFailure} />;

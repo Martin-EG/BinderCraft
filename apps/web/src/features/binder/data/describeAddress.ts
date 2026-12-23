@@ -1,8 +1,9 @@
 import type { Binder, PocketAddress } from '@bindercraft/domain';
 import { getFaceGeometry, getPocketNumber, getTemplate } from '@bindercraft/domain';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
 
 export const describeAddress = (
+  messages: Messages,
   binder: Binder,
   { faceId, position }: PocketAddress,
 ): string | null => {

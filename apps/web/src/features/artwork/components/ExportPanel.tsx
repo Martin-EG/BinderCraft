@@ -5,7 +5,8 @@ import type { CropPlan, PocketGridGeometry } from '@bindercraft/geometry';
 import type { GapMode, PaperKey } from '@bindercraft/print';
 import { Button, ChoiceGroup } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { toEditedPrintDesign } from '../data/toEditedPrintDesign';
 import { toSavedPrintDesign } from '../data/toSavedPrintDesign';
@@ -27,20 +28,23 @@ interface ExportPanelProps {
   readonly plan: CropPlan | null;
 }
 
-const paperChoices = (['letter', 'a4'] as const).map((value) => ({
-  value,
-  label: messages.artwork.papers[value],
-}));
+const getPaperChoices = (messages: Messages) =>
+  (['letter', 'a4'] as const).map((value) => ({
+    value,
+    label: messages.artwork.papers[value],
+  }));
 
-const scopeChoices = (['page', 'design'] as const).map((value) => ({
-  value,
-  label: messages.artwork.printScopes[value],
-}));
+const getScopeChoices = (messages: Messages) =>
+  (['page', 'design'] as const).map((value) => ({
+    value,
+    label: messages.artwork.printScopes[value],
+  }));
 
-const downloads = [
-  { format: 'pdf', label: messages.artwork.downloadPdf, variant: 'primary' },
-  { format: 'zip', label: messages.artwork.downloadZip, variant: 'secondary' },
-] as const;
+const getDownloads = (messages: Messages) =>
+  [
+    { format: 'pdf', label: messages.artwork.downloadPdf, variant: 'primary' },
+    { format: 'zip', label: messages.artwork.downloadZip, variant: 'secondary' },
+  ] as const;
 
 export const ExportPanel = ({
   binder,
@@ -52,6 +56,7 @@ export const ExportPanel = ({
   others,
   plan,
 }: ExportPanelProps) => {
+  const messages = useMessages();
   const [paper, setPaper] = useState<PaperKey>('letter');
   const [scope, setScope] = useState<PrintScope>('page');
   const { isError, isPending, mutate, variables } = useArtworkExport();
@@ -74,7 +79,7 @@ export const ExportPanel = ({
   const scopeChoice =
     saved.length > 0 ? (
       <ChoiceGroup
-        choices={scopeChoices}
+        choices={getScopeChoices(messages)}
         legend={messages.artwork.printScope}
         onChange={setScope}
         value={scope}
@@ -91,7 +96,7 @@ export const ExportPanel = ({
       <PanelNote>{messages.artwork.exportNotice}</PanelNote>
       {scopeChoice}
       <ChoiceGroup
-        choices={paperChoices}
+        choices={getPaperChoices(messages)}
         legend={messages.artwork.paper}
         onChange={setPaper}
         value={paper}
@@ -99,7 +104,7 @@ export const ExportPanel = ({
       <p role="status">{getReadiness()}</p>
       {resolutionNote}
       {errorNotice}
-      {downloads.map(({ format, label, variant }) => (
+      {getDownloads(messages).map(({ format, label, variant }) => (
         <Button
           disabled={!isReady || isPending}
           isLoading={isPending && variables.format === format}

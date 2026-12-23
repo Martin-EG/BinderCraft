@@ -1,6 +1,7 @@
 'use client';
 
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { authRepository } from '../data/authRepository';
 import { navigateTo } from '../data/navigateTo';
@@ -9,9 +10,12 @@ import type { Credentials } from '../types/auth';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
-const links = [{ href: '/login', label: messages.auth.haveAccount }];
+const getLinks = (messages: Messages) => [
+  { href: '/login', label: messages.auth.haveAccount },
+];
 
 export const SignUpScreen = () => {
+  const messages = useMessages();
   const { errorCode, isPending, isSuccess, result, run, submitted } = useAuthAction(
     async (credentials: Credentials) => {
       const signUpResult = await authRepository.signUp(credentials);
@@ -33,7 +37,7 @@ export const SignUpScreen = () => {
   return (
     <AuthScreen
       description={messages.auth.signUpDescription}
-      links={links}
+      links={getLinks(messages)}
       title={messages.auth.signUpTitle}
     >
       <AuthForm

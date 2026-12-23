@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 
+import { en } from '@i18n/en';
+
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createFillLayer } from '../testing/createFillLayer';
 import { createTextLayer } from '../testing/createTextLayer';
@@ -12,5 +14,5 @@ it.each([
   [createTextLayer({ content: ' ' }), 'Text'],
   [createFillLayer(), 'Background color'],
 ])('names %j', (layer, name) => {
-  expect(getLayerName(layer)).toBe(name);
+  expect(getLayerName(en, layer)).toBe(name);
 });

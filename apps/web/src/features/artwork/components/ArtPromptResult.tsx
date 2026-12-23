@@ -1,6 +1,7 @@
 import { useCopyText } from '@bindercraft/shared/clipboard';
 import { Button, TextAreaField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { downloadFile } from '../data/downloadFile';
 import { LayerActions } from './LayerSettingsPanel.styles';
@@ -12,13 +13,14 @@ interface ArtPromptResultProps {
 }
 
 const PROMPT_ROWS = 8;
-const copyMessages = {
+const getCopyMessages = (messages: Messages) => ({
   idle: '',
   copied: messages.artPrompt.copied,
   failed: messages.artPrompt.copyFailed,
-};
+});
 
 export const ArtPromptResult = ({ hasCard, text }: ArtPromptResultProps) => {
+  const messages = useMessages();
   const { copy, status } = useCopyText(text);
   const steps = hasCard ? messages.artPrompt.cardSteps : messages.artPrompt.steps;
   const download = () =>
@@ -43,7 +45,7 @@ export const ArtPromptResult = ({ hasCard, text }: ArtPromptResultProps) => {
           {messages.artPrompt.download}
         </Button>
       </LayerActions>
-      <PanelNote role="status">{copyMessages[status]}</PanelNote>
+      <PanelNote role="status">{getCopyMessages(messages)[status]}</PanelNote>
       <PanelNote>{steps}</PanelNote>
       <PanelNote>{messages.artPrompt.privacy}</PanelNote>
     </>

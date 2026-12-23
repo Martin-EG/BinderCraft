@@ -1,5 +1,6 @@
 import { TextField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { CardDetails } from '../../types/cardForm';
 
@@ -9,19 +10,21 @@ interface CardDetailFieldsProps {
   readonly onChange: (details: CardDetails) => void;
 }
 
-const fields = [
-  { key: 'name', label: messages.cards.name, maxLength: 80 },
-  { key: 'game', label: messages.cards.game, maxLength: 40 },
-  { key: 'setName', label: messages.cards.setName, maxLength: 80 },
-  { key: 'collectorNumber', label: messages.cards.number, maxLength: 20 },
-] as const;
+const getFields = (messages: Messages) =>
+  [
+    { key: 'name', label: messages.cards.name, maxLength: 80 },
+    { key: 'game', label: messages.cards.game, maxLength: 40 },
+    { key: 'setName', label: messages.cards.setName, maxLength: 80 },
+    { key: 'collectorNumber', label: messages.cards.number, maxLength: 20 },
+  ] as const;
 
 export const CardDetailFields = ({
   details,
   nameError,
   onChange,
-}: CardDetailFieldsProps) =>
-  fields.map(({ key, ...field }) => (
+}: CardDetailFieldsProps) => {
+  const messages = useMessages();
+  return getFields(messages).map(({ key, ...field }) => (
     <TextField
       {...field}
       error={key === 'name' ? nameError : undefined}
@@ -30,3 +33,4 @@ export const CardDetailFields = ({
       value={details[key]}
     />
   ));
+};

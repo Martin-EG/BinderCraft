@@ -1,15 +1,19 @@
 'use client';
 
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { authRepository } from '../data/authRepository';
 import { useAuthAction } from '../hooks/useAuthAction';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
-const links = [{ href: '/login', label: messages.auth.backToSignIn }];
+const getLinks = (messages: Messages) => [
+  { href: '/login', label: messages.auth.backToSignIn },
+];
 
 export const ForgotPasswordScreen = () => {
+  const messages = useMessages();
   const { errorCode, isPending, isSuccess, run, submitted } = useAuthAction(
     authRepository.requestReset,
   );
@@ -27,7 +31,7 @@ export const ForgotPasswordScreen = () => {
   return (
     <AuthScreen
       description={messages.auth.forgotDescription}
-      links={links}
+      links={getLinks(messages)}
       title={messages.auth.forgotTitle}
     >
       <AuthForm

@@ -1,5 +1,5 @@
 import type { Card } from '@bindercraft/domain';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { CardImage } from '../common/CardImage';
 import {
@@ -25,6 +25,7 @@ export const CardPickerItem = ({
   onDragStart,
   onToggle,
 }: CardPickerItemProps) => {
+  const messages = useMessages();
   const isMissingImage = card.catalog?.imageUrl === null && !card.photo;
   const imageNote = isMissingImage ? messages.catalog.noImage : '';
   const hasImage = Boolean(card.catalog ?? card.photo);

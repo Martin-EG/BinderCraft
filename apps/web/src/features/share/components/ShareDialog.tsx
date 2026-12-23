@@ -1,7 +1,7 @@
 import { Button, Dialog } from '@bindercraft/shared/ui';
 import { DialogActions } from '@features/binder/components/common/DialogForm.styles';
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useShareLink } from '../hooks/useShareLink';
 import { ShareControls } from './ShareControls';
@@ -15,6 +15,7 @@ interface ShareDialogProps {
 }
 
 export const ShareDialog = ({ binderId, onClose }: ShareDialogProps) => {
+  const messages = useMessages();
   const { createLink, hasActionError, hasLoadError, isPending, setActive, status, url } =
     useShareLink(binderId);
 

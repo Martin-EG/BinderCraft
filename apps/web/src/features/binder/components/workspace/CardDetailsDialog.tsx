@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 import { Button, Dialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCardLookup } from '../../hooks/useCardLookup';
 import { useCardName } from '../../hooks/useCardName';
@@ -16,6 +16,7 @@ interface CardDetailsDialogProps {
 }
 
 export const CardDetailsDialog = ({ cardId, onClose, place }: CardDetailsDialogProps) => {
+  const messages = useMessages();
   const card = useCardLookup()(cardId);
   const name = useCardName()(cardId);
   const facts = [

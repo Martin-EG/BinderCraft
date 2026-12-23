@@ -1,5 +1,5 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
 import { useSpread } from '../../hooks/useSpread';
@@ -7,6 +7,7 @@ import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { Navigator, SpreadPosition } from './SpreadNavigator.styles';
 
 export const SpreadNavigator = () => {
+  const messages = useMessages();
   const { goToSpread, index, total } = useSpread();
   const { addLeaf, canAdd } = useLeafActions();
   const { isReadOnly } = useWorkspaceBinder();

@@ -1,7 +1,7 @@
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { authRepository } from '../data/authRepository';
 import { isPublicPath } from '../data/isPublicPath';
@@ -9,6 +9,7 @@ import { navigateTo } from '../data/navigateTo';
 import { useAuthAction } from '../hooks/useAuthAction';
 
 export const SignOutButton = () => {
+  const messages = useMessages();
   const pathname = usePathname();
   const { errorCode, isPending, run } = useAuthAction(async () => {
     await authRepository.signOut();

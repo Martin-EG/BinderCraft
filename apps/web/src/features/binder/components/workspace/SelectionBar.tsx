@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { describeAddress } from '../../data/describeAddress';
 import { useCardName } from '../../hooks/useCardName';
@@ -11,6 +11,7 @@ import { CardDetailsDialog } from './CardDetailsDialog';
 import { Bar } from './SelectionBar.styles';
 
 export const SelectionBar = () => {
+  const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const { clear, placedCardId, removeSelected, selectedAddress, selectedCardId } =
     usePlacementSelection();
@@ -52,7 +53,9 @@ export const SelectionBar = () => {
       <CardDetailsDialog
         cardId={activeCardId}
         onClose={() => setIsShowingDetails(false)}
-        place={selectedAddress ? describeAddress(binder, selectedAddress) : null}
+        place={
+          selectedAddress ? describeAddress(messages, binder, selectedAddress) : null
+        }
       />
     ) : null;
 

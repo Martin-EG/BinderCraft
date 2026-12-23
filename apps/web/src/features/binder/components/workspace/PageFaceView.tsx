@@ -10,7 +10,7 @@ import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometr
 import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedArtwork';
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCardName } from '../../hooks/useCardName';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
@@ -25,6 +25,7 @@ interface PageFaceViewProps {
 }
 
 export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
+  const messages = useMessages();
   const { binder, isReadOnly, template } = useWorkspaceBinder();
   const { getArtworks, isLoading } = useBinderArtwork(binder.id);
   const artworks = getArtworks(face.id);

@@ -4,7 +4,7 @@ import type { CropPlan, PocketGridGeometry, PocketPosition } from '@bindercraft/
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
 import { PocketCard } from '@features/binder/components/common/PocketCard';
 import { useCardName } from '@features/binder/hooks/useCardName';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { findArtworkAt } from '../data/findArtworkAt';
 import type { FaceArtwork } from '../types/design';
@@ -38,6 +38,7 @@ export const ArtworkFace = ({
   plan,
   region,
 }: ArtworkFaceProps) => {
+  const messages = useMessages();
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
   const hasArtwork = layers.some(({ isVisible }) => isVisible);

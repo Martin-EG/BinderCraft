@@ -1,8 +1,8 @@
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
 
 import type { EditedLayer } from '../types/layer';
 
-export const getLayerName = (layer: EditedLayer): string => {
+export const getLayerName = (messages: Messages, layer: EditedLayer): string => {
   switch (layer.kind) {
     case 'fill':
       return messages.layers.fillName;

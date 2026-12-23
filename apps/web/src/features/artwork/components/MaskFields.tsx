@@ -1,6 +1,7 @@
 import type { SizeMm } from '@bindercraft/geometry';
 import { RangeField, SelectField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { clampPosition } from '../data/clampPosition';
 import { getMaskedBounds } from '../data/getMaskedBounds';
@@ -15,12 +16,14 @@ interface MaskFieldsProps {
 }
 
 const MIN_HIDDEN_MM = 0.01;
-const shapeOptions = maskShapes.map((value) => ({
-  value,
-  label: messages.layers.masks[value],
-}));
+const getShapeOptions = (messages: Messages) =>
+  maskShapes.map((value) => ({
+    value,
+    label: messages.layers.masks[value],
+  }));
 
 export const MaskFields = ({ artboard, layer, onChange }: MaskFieldsProps) => {
+  const messages = useMessages();
   const { box, image } = getMaskedBounds(layer.image.source, artboard, layer);
   const fields = [
     { key: 'maskZoom', isFixed: false, max: MAX_MASK_ZOOM, min: MIN_MASK_ZOOM },
@@ -56,7 +59,7 @@ export const MaskFields = ({ artboard, layer, onChange }: MaskFieldsProps) => {
         disabled={layer.isLocked}
         label={messages.layers.mask}
         onChange={changeShape}
-        options={shapeOptions}
+        options={getShapeOptions(messages)}
         value={layer.mask}
       />
       {imageFields}

@@ -16,7 +16,7 @@ const Consumer = () => {
 describe('AppProviders', () => {
   it('provides server state and theme contexts', () => {
     render(
-      <AppProviders>
+      <AppProviders locale="en">
         <Consumer />
       </AppProviders>,
     );

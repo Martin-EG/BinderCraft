@@ -2,13 +2,15 @@
 
 import { Button, EmptyState } from '@bindercraft/shared/ui';
 import { Page } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 interface ErrorPageProps {
   readonly retry: () => void;
 }
 
 export default function ErrorPage({ retry }: ErrorPageProps) {
+  const messages = useMessages();
+
   return (
     <Page>
       <EmptyState

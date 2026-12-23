@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { ShareDialog } from './ShareDialog';
 
@@ -10,6 +10,7 @@ interface ShareButtonProps {
 }
 
 export const ShareButton = ({ binderId }: ShareButtonProps) => {
+  const messages = useMessages();
   const [isOpen, setIsOpen] = useState(false);
   const dialog = isOpen ? (
     <ShareDialog binderId={binderId} onClose={() => setIsOpen(false)} />

@@ -1,6 +1,6 @@
 import type { SizeMm } from '@bindercraft/geometry';
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { getLayerName } from '../data/getLayerName';
 import type { useLayers } from '../hooks/useLayers';
@@ -27,8 +27,9 @@ export const LayerSettingsPanel = ({
   layer,
   stack,
 }: LayerSettingsPanelProps) => {
+  const messages = useMessages();
   const { id, isLocked } = layer;
-  const title = messages.layers.settings(getLayerName(layer));
+  const title = messages.layers.settings(getLayerName(messages, layer));
   const fillAction = {
     isDisabled: isLocked,
     label: messages.layers.fill,

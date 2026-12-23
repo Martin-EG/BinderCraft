@@ -1,5 +1,6 @@
 import { ChoiceGroup, SelectField, TextAreaField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { ArtPromptSettings } from '../types/artPrompt';
 
@@ -12,16 +13,18 @@ interface ArtPromptFieldsProps {
 const NO_CARD = 'none';
 const MAX_SCENE_LENGTH = 500;
 
-const directionChoices = (['faithful', 'enhanced', 'creative'] as const).map((value) => ({
-  value,
-  ...messages.artPrompt.directions[value],
-}));
+const getDirectionChoices = (messages: Messages) =>
+  (['faithful', 'enhanced', 'creative'] as const).map((value) => ({
+    value,
+    ...messages.artPrompt.directions[value],
+  }));
 
 export const ArtPromptFields = ({
   cards,
   onChange,
   settings: { cardPocket, direction, scene },
 }: ArtPromptFieldsProps) => {
+  const messages = useMessages();
   const cardOptions = [
     ...cards.map(({ name, pocket }) => ({
       label: messages.artPrompt.cardOption(pocket, name),
@@ -43,7 +46,7 @@ export const ArtPromptFields = ({
   const directionField =
     cardPocket === null ? null : (
       <ChoiceGroup
-        choices={directionChoices}
+        choices={getDirectionChoices(messages)}
         legend={messages.artPrompt.direction}
         onChange={(value) => onChange({ direction: value })}
         value={direction}

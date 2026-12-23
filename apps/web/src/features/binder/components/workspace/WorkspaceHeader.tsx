@@ -1,5 +1,5 @@
 import { ShareButton } from '@features/share/components/ShareButton';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useHistoryControls } from '../../hooks/useHistoryControls';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
@@ -13,6 +13,7 @@ interface WorkspaceHeaderProps {
 }
 
 export const WorkspaceHeader = ({ onReload }: WorkspaceHeaderProps) => {
+  const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const historyControls = useHistoryControls();
 

@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { useDesignSaving } from '../hooks/useDesignSaving';
 import { Panel, PanelNote, PanelTitle } from './Panel.styles';
@@ -14,6 +14,7 @@ interface DesignActionsProps {
 }
 
 export const DesignActions = ({ binderHref, saving }: DesignActionsProps) => {
+  const messages = useMessages();
   const router = useRouter();
   const [isConfirming, setIsConfirming] = useState(false);
   const isBusy = saving.isSaving || saving.isRemoving;

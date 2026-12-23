@@ -1,5 +1,5 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { useLayers } from '../hooks/useLayers';
 import type { ImageErrorCode } from '../types/artwork';
@@ -23,6 +23,7 @@ export const LayersPanel = ({
   onAdd,
   stack: { addFill, addText, change, isFull, layers, select, selected },
 }: LayersPanelProps) => {
+  const messages = useMessages();
   const list =
     layers.length > 0 ? (
       <>

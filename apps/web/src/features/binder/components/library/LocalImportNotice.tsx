@@ -1,11 +1,12 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useLocalImport } from '../../hooks/useLocalImport';
 import { Notice } from '../common/Page.styles';
 import { ImportPanel, ImportTitle } from './LocalImportNotice.styles';
 
 export const LocalImportNotice = () => {
+  const messages = useMessages();
   const { count, hasError, importBinders, isImporting } = useLocalImport();
   if (count === 0) return null;
   const title = messages.localImport.title(count);

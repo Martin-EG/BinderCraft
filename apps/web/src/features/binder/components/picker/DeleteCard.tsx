@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useDeleteCard } from '../../hooks/useDeleteCard';
 import { Notice } from '../common/Page.styles';
@@ -13,6 +13,7 @@ interface DeleteCardProps {
 }
 
 export const DeleteCard = ({ card, onDeleted }: DeleteCardProps) => {
+  const messages = useMessages();
   const { deleteCard, hasError, isDeleting, isInUse } = useDeleteCard();
   const [isConfirming, setIsConfirming] = useState(false);
   const errorMessage = isInUse ? messages.cards.deleteInUse : messages.cards.deleteError;

@@ -1,5 +1,5 @@
 import { createId } from '@features/binder/data/createId';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { createFillLayer, createTextLayer } from '../data/createLayer';
 import { getLayerName } from '../data/getLayerName';
@@ -12,6 +12,7 @@ export const useLayers = (
   { layers, selectedId }: LayerStack,
   dispatch: (action: LayerAction, group?: string) => void,
 ) => {
+  const messages = useMessages();
   const getGroup = useEditGroup();
   const selectedIndex = layers.findIndex(({ id }) => id === selectedId);
   const selected = layers[selectedIndex] ?? null;
@@ -34,7 +35,7 @@ export const useLayers = (
         id: createId(),
         name:
           selected?.kind === 'image'
-            ? messages.layers.copyName(getLayerName(selected))
+            ? messages.layers.copyName(getLayerName(messages, selected))
             : '',
       }),
     isFull: layers.length >= MAX_LAYERS,

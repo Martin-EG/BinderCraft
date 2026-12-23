@@ -1,5 +1,5 @@
 import { Button, Icon } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { getLayerName } from '../data/getLayerName';
 import type { EditedLayer, LayerState } from '../types/layer';
@@ -14,8 +14,9 @@ interface LayerItemProps {
 }
 
 export const LayerItem = ({ isSelected, layer, onChange, onSelect }: LayerItemProps) => {
+  const messages = useMessages();
   const { isLocked, isVisible } = layer;
-  const name = getLayerName(layer);
+  const name = getLayerName(messages, layer);
   const visibilityAction = isVisible ? messages.layers.hide : messages.layers.show;
   const lockAction = isLocked ? messages.layers.unlock : messages.layers.lock;
 

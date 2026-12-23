@@ -1,5 +1,5 @@
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { ShareStatus } from '../types/share';
 import { ShareActions, ShareNote } from './ShareDialog.styles';
@@ -17,6 +17,8 @@ export const ShareControls = ({
   onCreate,
   status,
 }: ShareControlsProps) => {
+  const messages = useMessages();
+
   if (status === 'none') {
     return (
       <ShareActions>

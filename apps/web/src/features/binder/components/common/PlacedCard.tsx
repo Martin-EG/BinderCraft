@@ -1,5 +1,5 @@
 import { Skeleton } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCardLookup } from '../../hooks/useCardLookup';
 import { useCards } from '../../hooks/useCards';
@@ -11,6 +11,7 @@ interface PlacedCardProps {
 }
 
 export const PlacedCard = ({ cardId }: PlacedCardProps) => {
+  const messages = useMessages();
   const card = useCardLookup()(cardId);
   const { isPending } = useCards();
   if (!card && isPending) {

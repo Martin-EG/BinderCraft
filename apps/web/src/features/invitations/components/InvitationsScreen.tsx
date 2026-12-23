@@ -6,12 +6,13 @@ import {
   PageHeading,
   PageTitle,
 } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCanInvite } from '../hooks/useCanInvite';
 import { InvitationList } from './InvitationList';
 
 export const InvitationsScreen = () => {
+  const messages = useMessages();
   const { data: canInvite, isError } = useCanInvite();
 
   const renderContent = () => {

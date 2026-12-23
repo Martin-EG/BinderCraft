@@ -1,6 +1,6 @@
 'use client';
 
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { authRepository } from '../data/authRepository';
 import { navigateTo } from '../data/navigateTo';
@@ -10,6 +10,7 @@ import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
 export const ResetPasswordScreen = () => {
+  const messages = useMessages();
   const { errorCode, isPending, isSuccess, run } = useAuthAction(
     async (credentials: Credentials) => {
       await authRepository.updatePassword(credentials);

@@ -1,7 +1,7 @@
 import { Page, PageHeading } from '@features/binder/components/common/Page.styles';
 import { SpreadView } from '@features/binder/components/workspace/SpreadView';
 import { BinderName } from '@features/binder/components/workspace/WorkspaceHeader.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useSharedSession } from '../hooks/useSharedSession';
 import type { SharedBinder } from '../types/share';
@@ -14,6 +14,7 @@ interface SharedBinderViewProps {
 }
 
 export const SharedBinderView = ({ shared }: SharedBinderViewProps) => {
+  const messages = useMessages();
   const isOpen = useSharedSession(shared.binder);
   const content = isOpen ? (
     <>

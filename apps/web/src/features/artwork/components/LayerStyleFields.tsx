@@ -1,5 +1,5 @@
 import { ColorField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { EditedLayer, LayerChanges } from '../types/layer';
 import { TextFields } from './TextFields';
@@ -10,6 +10,8 @@ interface LayerStyleFieldsProps {
 }
 
 export const LayerStyleFields = ({ layer, onChange }: LayerStyleFieldsProps) => {
+  const messages = useMessages();
+
   if (layer.kind === 'image') return null;
   const textFields =
     layer.kind === 'text' ? <TextFields layer={layer} onChange={onChange} /> : null;

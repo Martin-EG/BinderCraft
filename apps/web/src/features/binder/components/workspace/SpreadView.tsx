@@ -1,7 +1,7 @@
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { ViewSwitch } from '@features/viewer/components/ViewSwitch';
 import { useBinderView } from '@features/viewer/hooks/useBinderView';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useSpread } from '../../hooks/useSpread';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
@@ -13,6 +13,7 @@ import { SpreadThumbnails } from './SpreadThumbnails';
 import { LeafToolbars, Stage } from './SpreadView.styles';
 
 export const SpreadView = () => {
+  const messages = useMessages();
   const { binder, isReadOnly } = useWorkspaceBinder();
   const { left, right } = useSpread();
   const { hasError } = useBinderArtwork(binder.id);

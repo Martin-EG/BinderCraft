@@ -2,13 +2,14 @@
 
 import { EmptyState } from '@bindercraft/shared/ui';
 import { Page } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useSharedBinder } from '../hooks/useSharedBinder';
 import { useShareToken } from '../hooks/useShareToken';
 import { SharedBinderView } from './SharedBinderView';
 
 export const SharedBinderScreen = () => {
+  const messages = useMessages();
   const token = useShareToken();
   const { data: shared, isPending } = useSharedBinder(token ?? '');
 

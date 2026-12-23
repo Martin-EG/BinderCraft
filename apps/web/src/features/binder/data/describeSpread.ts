@@ -1,7 +1,8 @@
 import type { Spread } from '@bindercraft/domain';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
 
 export const describeSpread = (
+  messages: Messages,
   { left, right }: Spread,
   number: number,
   hasArtwork: boolean,

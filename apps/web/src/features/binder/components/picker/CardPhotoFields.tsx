@@ -1,7 +1,7 @@
 import { Button } from '@bindercraft/shared/ui';
 import { FramingFields } from '@features/artwork/components/FramingFields';
 import { ImageField } from '@features/artwork/components/ImageField';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { useCardPhoto } from '../../hooks/useCardPhoto';
 import { Notice } from '../common/Page.styles';
@@ -13,6 +13,7 @@ interface CardPhotoFieldsProps {
 }
 
 export const CardPhotoFields = ({ photo }: CardPhotoFieldsProps) => {
+  const messages = useMessages();
   const { error, framing, hasLoadError, image, isLoading } = photo;
   const loadingNote = isLoading ? (
     <p role="status">{messages.cards.photoLoading}</p>

@@ -3,7 +3,7 @@ import { getPocketNumber } from '@bindercraft/domain';
 import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
 import { PocketCard } from '@features/binder/components/common/PocketCard';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { FaceArtwork } from '../types/design';
 import { MutedPocket } from './ArtworkFace.styles';
@@ -26,6 +26,7 @@ export const TakenPocket = ({
   onOpen,
   position,
 }: TakenPocketProps) => {
+  const messages = useMessages();
   const placement = face.placements.find(
     (candidate) =>
       candidate.position.row === position.row &&

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { RelativeRect } from '@bindercraft/geometry';
+import { useMessages } from '@i18n/useMessages';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
 import type { PocketFit } from '../../types/pocketFit';
@@ -26,7 +27,8 @@ export const ReadOnlyPocket = ({
   onOpen,
   rect,
 }: ReadOnlyPocketProps) => {
-  const label = getPocketLabel({
+  const messages = useMessages();
+  const label = getPocketLabel(messages, {
     cardName: card?.name ?? null,
     hasArtwork: Boolean(artwork),
     number,

@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/binder/components/common/NavigationLink';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { LeaveDialog } from './LeaveDialog';
 
@@ -13,6 +13,7 @@ interface BackToBinderProps {
 }
 
 export const BackToBinder = ({ hasUnsavedChanges, href }: BackToBinderProps) => {
+  const messages = useMessages();
   const router = useRouter();
   const [isConfirming, setIsConfirming] = useState(false);
 

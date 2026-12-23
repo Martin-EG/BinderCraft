@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { Binder } from '@bindercraft/domain';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { ArchiveContent, ArchiveDetails, ArchiveSummary } from './ArchivedBinders.styles';
 import { BinderGrid } from './BinderLibrary.styles';
@@ -12,6 +12,8 @@ interface ArchivedBindersProps {
 }
 
 export const ArchivedBinders = ({ binders, renderTile }: ArchivedBindersProps) => {
+  const messages = useMessages();
+
   if (binders.length === 0) return null;
 
   return (

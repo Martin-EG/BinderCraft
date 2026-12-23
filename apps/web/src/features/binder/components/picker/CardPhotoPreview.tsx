@@ -3,7 +3,7 @@ import { InsertImage } from '@features/artwork/components/InsertPreview.styles';
 import { toArtworkFraming } from '@features/artwork/data/toArtworkFraming';
 import type { ArtworkImage, FramingPercent } from '@features/artwork/types/artwork';
 import { cardSize } from '@features/viewer/data/cardSize';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { PhotoFrame } from './CardPhotoPreview.styles';
 
@@ -15,6 +15,7 @@ interface CardPhotoPreviewProps {
 }
 
 export const CardPhotoPreview = ({ framing, image }: CardPhotoPreviewProps) => {
+  const messages = useMessages();
   const cover = getCoverRect(image.source, cardSize, toArtworkFraming(framing));
 
   return (

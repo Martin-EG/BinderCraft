@@ -6,7 +6,7 @@ import { PlacedCard } from '@features/binder/components/common/PlacedCard';
 import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
 import { useSpread } from '@features/binder/hooks/useSpread';
 import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { getCoverSize } from '../data/coverSize';
 import { getViewerHint } from '../data/getViewerHint';
@@ -25,6 +25,7 @@ const CAMERA = { far: 60, fov: 35, near: 0.1 };
 const PIXEL_RATIO: [number, number] = [1, 2];
 
 export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
+  const messages = useMessages();
   const { binder, template } = useWorkspaceBinder();
   const { index } = useSpread();
   const { placedCardId, selectedAddress } = usePlacementSelection();
@@ -61,7 +62,7 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
         <PlacedCard cardId={placedCardId} />
       </DraggedCard>
     ) : null;
-  const hint = getViewerHint({ hasSelection: placedCardId !== null, isZoomed });
+  const hint = getViewerHint(messages, { hasSelection: placedCardId !== null, isZoomed });
 
   return (
     <Viewer>

@@ -1,7 +1,8 @@
 'use client';
 
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { authRepository } from '../data/authRepository';
 import { getSafePath } from '../data/getSafePath';
@@ -16,12 +17,13 @@ interface SignInScreenProps {
   readonly nextPath?: string | undefined;
 }
 
-const links = [
+const getLinks = (messages: Messages) => [
   { href: '/signup', label: messages.auth.needAccount },
   { href: '/forgot-password', label: messages.auth.forgotLink },
 ];
 
 export const SignInScreen = ({ hasLinkError = false, nextPath }: SignInScreenProps) => {
+  const messages = useMessages();
   const { errorCode, isPending, isSuccess, run } = useAuthAction(
     async (credentials: Credentials) => {
       await authRepository.signIn(credentials);
@@ -35,7 +37,7 @@ export const SignInScreen = ({ hasLinkError = false, nextPath }: SignInScreenPro
   return (
     <AuthScreen
       description={messages.auth.signInDescription}
-      links={links}
+      links={getLinks(messages)}
       title={messages.auth.signInTitle}
     >
       {linkNotice}

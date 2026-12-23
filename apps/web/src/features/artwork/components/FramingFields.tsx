@@ -1,5 +1,6 @@
 import { RangeField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import type { FramingPercent } from '../types/artwork';
 
@@ -9,14 +10,16 @@ interface FramingFieldsProps {
   readonly onChange: (framing: FramingPercent) => void;
 }
 
-const framingFields = [
-  { key: 'zoom', label: messages.artwork.zoom, min: 100, max: 400 },
-  { key: 'horizontal', label: messages.artwork.horizontal, min: 0, max: 100 },
-  { key: 'vertical', label: messages.artwork.vertical, min: 0, max: 100 },
-] as const;
+const getFramingFields = (messages: Messages) =>
+  [
+    { key: 'zoom', label: messages.artwork.zoom, min: 100, max: 400 },
+    { key: 'horizontal', label: messages.artwork.horizontal, min: 0, max: 100 },
+    { key: 'vertical', label: messages.artwork.vertical, min: 0, max: 100 },
+  ] as const;
 
-export const FramingFields = ({ disabled, framing, onChange }: FramingFieldsProps) =>
-  framingFields.map(({ key, ...field }) => (
+export const FramingFields = ({ disabled, framing, onChange }: FramingFieldsProps) => {
+  const messages = useMessages();
+  return getFramingFields(messages).map(({ key, ...field }) => (
     <RangeField
       {...field}
       disabled={disabled}
@@ -26,3 +29,4 @@ export const FramingFields = ({ disabled, framing, onChange }: FramingFieldsProp
       value={framing[key]}
     />
   ));
+};

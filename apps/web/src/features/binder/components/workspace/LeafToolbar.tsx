@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { FaceSide } from '@bindercraft/domain';
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
 import { NavigationLink } from '../common/NavigationLink';
@@ -15,6 +15,7 @@ interface LeafToolbarProps {
 }
 
 export const LeafToolbar = ({ artworkHref, leafIndex, side }: LeafToolbarProps) => {
+  const messages = useMessages();
   const { hasContent, leafCount, moveLeaf, removeLeaf } = useLeafActions();
   const [isConfirming, setIsConfirming] = useState(false);
   const leafNumber = leafIndex + 1;

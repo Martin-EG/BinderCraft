@@ -1,8 +1,9 @@
 import { useColorMode } from '@bindercraft/shared/design';
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 export const ColorModeToggle = () => {
+  const messages = useMessages();
   const { mode, toggleMode } = useColorMode();
   const isDark = mode === 'dark';
   const indicator = isDark ? '●' : '○';

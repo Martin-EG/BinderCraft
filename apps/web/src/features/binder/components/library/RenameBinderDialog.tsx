@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Button, Dialog, TextField } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { isBinderNameValid } from '../../data/isBinderNameValid';
 import { DialogActions, DialogForm } from '../common/DialogForm.styles';
@@ -17,6 +17,7 @@ export const RenameBinderDialog = ({
   onCancel,
   onRename,
 }: RenameBinderDialogProps) => {
+  const messages = useMessages();
   const [name, setName] = useState(currentName);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const isValid = isBinderNameValid(name);

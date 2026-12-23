@@ -1,6 +1,6 @@
 import { useCopyText } from '@bindercraft/shared/clipboard';
 import { Button } from '@bindercraft/shared/ui';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { formatInvitationCode } from '../data/formatInvitationCode';
 import type { Invitation } from '../types/invitation';
@@ -17,6 +17,7 @@ export const InvitationItem = ({
   isPending,
   onRemove,
 }: InvitationItemProps) => {
+  const messages = useMessages();
   const readableCode = formatInvitationCode(code);
   const { copy, status } = useCopyText(readableCode);
   const copyStatus = {

@@ -1,6 +1,6 @@
 import { getSpreads } from '@bindercraft/domain';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { describeSpread } from '../../data/describeSpread';
 import { useCenteredItem } from '../../hooks/useCenteredItem';
@@ -15,6 +15,7 @@ import {
 } from './SpreadThumbnails.styles';
 
 export const SpreadThumbnails = () => {
+  const messages = useMessages();
   const { binder } = useWorkspaceBinder();
   const { goToSpread, index: currentIndex } = useSpread();
   const { getArtworks } = useBinderArtwork(binder.id);
@@ -29,7 +30,7 @@ export const SpreadThumbnails = () => {
       <li key={right?.id ?? 'end'}>
         <ThumbnailButton
           aria-current={index === currentIndex}
-          aria-label={describeSpread(spread, index + 1, hasArtwork)}
+          aria-label={describeSpread(messages, spread, index + 1, hasArtwork)}
           onClick={() => goToSpread(index)}
           type="button"
         >

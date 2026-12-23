@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { Button, TextField } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { validateCredentials } from '../data/validateCredentials';
 import type { AuthErrorCode, AuthField, Credentials } from '../types/auth';
@@ -28,6 +28,7 @@ export const AuthForm = ({
   onSubmit,
   submitLabel,
 }: AuthFormProps) => {
+  const messages = useMessages();
   const [credentials, setCredentials] = useState<Credentials>({
     email: '',
     password: '',

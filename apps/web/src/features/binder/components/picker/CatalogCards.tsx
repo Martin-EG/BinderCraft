@@ -5,7 +5,7 @@ import { CatalogFilterFields } from '@features/catalog/components/CatalogFilterF
 import { CatalogStatus } from '@features/catalog/components/CatalogStatus';
 import { useCatalogSearch } from '@features/catalog/hooks/useCatalogSearch';
 import type { CatalogFilters } from '@features/catalog/types/catalog';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useCatalogPick } from '../../hooks/useCatalogPick';
 import { CardList, SourceNote } from './CardPicker.styles';
@@ -14,6 +14,7 @@ import { CardPickerItem } from './CardPickerItem';
 const PAGE_SIZE = 60;
 
 export const CatalogCards = () => {
+  const messages = useMessages();
   const [filters, setFilters] = useState<CatalogFilters>({
     language: 'en',
     query: '',

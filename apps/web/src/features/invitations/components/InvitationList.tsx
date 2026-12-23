@@ -1,12 +1,13 @@
 import { Button } from '@bindercraft/shared/ui';
 import { Notice } from '@features/binder/components/common/Page.styles';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useInvitations } from '../hooks/useInvitations';
 import { InvitationItem } from './InvitationItem';
 import { Codes } from './InvitationList.styles';
 
 export const InvitationList = () => {
+  const messages = useMessages();
   const { create, hasActionError, hasLoadError, invitations, isPending, remove } =
     useInvitations();
 

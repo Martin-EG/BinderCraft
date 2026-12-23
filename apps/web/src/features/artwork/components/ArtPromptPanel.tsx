@@ -4,7 +4,7 @@ import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber } from '@bindercraft/domain';
 import { Button } from '@bindercraft/shared/ui';
 import { useCardName } from '@features/binder/hooks/useCardName';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { useArtPrompt } from '../hooks/useArtPrompt';
 import type { useStudio } from '../hooks/useStudio';
@@ -20,6 +20,7 @@ interface ArtPromptPanelProps {
 }
 
 export const ArtPromptPanel = ({ face, studio }: ArtPromptPanelProps) => {
+  const messages = useMessages();
   const [isOpen, setIsOpen] = useState(false);
   const getCardName = useCardName();
   const cards = face.placements

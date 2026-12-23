@@ -1,5 +1,5 @@
 import { standardInsertProfile } from '@bindercraft/print';
-import { messages } from '@i18n/messages';
+import { useMessages } from '@i18n/useMessages';
 
 import { getLowestPpi } from '../data/getLowestPpi';
 import type { PrintDesign } from '../types/print';
@@ -10,6 +10,7 @@ interface ResolutionNoteProps {
 }
 
 export const ResolutionNote = ({ designs }: ResolutionNoteProps) => {
+  const messages = useMessages();
   const ppi = getLowestPpi(designs);
   const { lowPageResolution, lowResolution, pageResolution, resolution } =
     messages.artwork;

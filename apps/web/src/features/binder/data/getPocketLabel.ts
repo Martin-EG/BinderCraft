@@ -1,4 +1,4 @@
-import { messages } from '@i18n/messages';
+import type { Messages } from '@i18n/types/messages';
 
 interface LabelledPocket {
   readonly cardName: string | null;
@@ -6,11 +6,10 @@ interface LabelledPocket {
   readonly number: number;
 }
 
-export const getPocketLabel = ({
-  cardName,
-  hasArtwork,
-  number,
-}: LabelledPocket): string => {
+export const getPocketLabel = (
+  messages: Messages,
+  { cardName, hasArtwork, number }: LabelledPocket,
+): string => {
   if (cardName !== null) return messages.workspace.pocketFilled(number, cardName);
   return hasArtwork
     ? messages.workspace.pocketArtwork(number)
