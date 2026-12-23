@@ -17,6 +17,7 @@ export const useArtPrompt = (
   const [settings, setSettings] = useState<ArtPromptSettings>({
     cardPocket: firstCardPocket,
     direction: 'faithful',
+    extent: 'artwork',
     scene: '',
   });
   const layout = getPromptLayout({ face, gapMode, geometry, plan });

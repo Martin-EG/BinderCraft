@@ -12,7 +12,12 @@ const layout: PromptLayout = {
   ],
   inserts: [{ pocket: 1, left: 0, top: 0, right: 750, bottom: 1050 }],
 };
-const settings: ArtPromptSettings = { cardPocket: 3, direction: 'faithful', scene: '' };
+const settings: ArtPromptSettings = {
+  cardPocket: 3,
+  direction: 'faithful',
+  extent: 'artwork',
+  scene: '',
+};
 
 describe('createArtPrompt', () => {
   it('describes the image, the card and what to leave out', () => {
@@ -21,8 +26,11 @@ describe('createArtPrompt', () => {
     expect(prompt).toContain('1500 × 2100 pixels, aspect ratio 0.71:1');
     expect(prompt).toContain('from x 0 to 750 and y 1050 to 2100 pixels');
     expect(prompt).toContain('A card will sit outside the image, to the right.');
-    expect(prompt).toContain('Characters, creatures and their silhouettes.');
-    expect(prompt).not.toContain('Scene\n');
+    expect(prompt).toContain('No second character');
+    expect(prompt).toContain(
+      '[1] [not used] [another card]\n[THE CARD] [not used] [not used]',
+    );
+    expect(prompt).not.toContain('Wishes');
   });
 
   it('includes layout data that can be read back', () => {
@@ -30,7 +38,7 @@ describe('createArtPrompt', () => {
     const data: unknown = JSON.parse(prompt.slice(prompt.indexOf('{')));
 
     expect(data).toEqual({
-      version: 'extended-background-1',
+      version: 'extended-art-2',
       unit: 'pixel',
       image: { width: 1500, height: 2100 },
       referencePocket: 3,
@@ -46,15 +54,22 @@ describe('createArtPrompt', () => {
       scene: '  A misty lake ',
     });
 
-    expect(prompt).toContain('Imagine a new place');
-    expect(prompt).toContain('Scene\nA misty lake\n');
+    expect(prompt).toContain('Creative:');
+    expect(prompt).toContain('Wishes for the scene\nA misty lake\n');
+  });
+
+  it('keeps scenery free of characters', () => {
+    const prompt = createArtPrompt(layout, { ...settings, extent: 'scenery' });
+
+    expect(prompt).toContain('No character, silhouette or body part is visible.');
   });
 
   it('works without a reference card', () => {
     const prompt = createArtPrompt({ ...layout, cards: [] }, settings);
 
     expect(prompt).not.toContain('attached');
-    expect(prompt).not.toContain('Reference card');
+    expect(prompt).not.toContain('Study');
+    expect(prompt).toContain('Characters, creatures and their silhouettes.');
     expect(prompt).not.toContain('Other cards');
     expect(prompt).toContain('"referencePocket": null');
   });

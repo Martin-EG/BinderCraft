@@ -1,8 +1,10 @@
 export type ArtDirection = 'creative' | 'enhanced' | 'faithful';
+export type ArtExtent = 'artwork' | 'scenery';
 
 export interface ArtPromptSettings {
   readonly cardPocket: number | null;
   readonly direction: ArtDirection;
+  readonly extent: ArtExtent;
   readonly scene: string;
 }
 

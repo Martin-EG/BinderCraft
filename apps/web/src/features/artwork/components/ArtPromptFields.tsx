@@ -3,6 +3,7 @@ import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
 import type { ArtPromptSettings } from '../types/artPrompt';
+import { PanelNote } from './Panel.styles';
 
 interface ArtPromptFieldsProps {
   readonly cards: readonly { readonly name: string; readonly pocket: number }[];
@@ -19,10 +20,16 @@ const getDirectionChoices = (messages: Messages) =>
     ...messages.artPrompt.directions[value],
   }));
 
+const getExtentChoices = (messages: Messages) =>
+  (['artwork', 'scenery'] as const).map((value) => ({
+    value,
+    ...messages.artPrompt.extents[value],
+  }));
+
 export const ArtPromptFields = ({
   cards,
   onChange,
-  settings: { cardPocket, direction, scene },
+  settings: { cardPocket, direction, extent, scene },
 }: ArtPromptFieldsProps) => {
   const messages = useMessages();
   const cardOptions = [
@@ -42,21 +49,31 @@ export const ArtPromptFields = ({
         options={cardOptions}
         value={cardPocket === null ? NO_CARD : String(cardPocket)}
       />
-    ) : null;
-  const directionField =
+    ) : (
+      <PanelNote>{messages.artPrompt.needsCard}</PanelNote>
+    );
+  const cardChoices =
     cardPocket === null ? null : (
-      <ChoiceGroup
-        choices={getDirectionChoices(messages)}
-        legend={messages.artPrompt.direction}
-        onChange={(value) => onChange({ direction: value })}
-        value={direction}
-      />
+      <>
+        <ChoiceGroup
+          choices={getExtentChoices(messages)}
+          legend={messages.artPrompt.extent}
+          onChange={(value) => onChange({ extent: value })}
+          value={extent}
+        />
+        <ChoiceGroup
+          choices={getDirectionChoices(messages)}
+          legend={messages.artPrompt.direction}
+          onChange={(value) => onChange({ direction: value })}
+          value={direction}
+        />
+      </>
     );
 
   return (
     <>
       {cardField}
-      {directionField}
+      {cardChoices}
       <TextAreaField
         label={messages.artPrompt.scene}
         maxLength={MAX_SCENE_LENGTH}

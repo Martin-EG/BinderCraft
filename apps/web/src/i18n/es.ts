@@ -334,7 +334,7 @@ export const es: Messages = {
   artPrompt: {
     title: 'Arte extendido con IA',
     description:
-      'Crea instrucciones para la herramienta de imágenes que uses y luego agrega aquí la imagen terminada.',
+      'Continúa el arte de una carta en los bolsillos que la rodean. Crea instrucciones para la herramienta de imágenes que uses y luego agrega aquí la imagen terminada.',
     open: 'Crear instrucciones',
     dialogTitle: 'Instrucciones para arte extendido',
     pockets: (amount) =>
@@ -345,21 +345,33 @@ export const es: Messages = {
     card: 'Carta que se extenderá',
     cardOption: (pocket, name) => `Bolsillo ${pocket}, ${name}`,
     noCard: 'Ninguna carta',
+    needsCard: 'Primero coloca una carta en esta página para extender su arte.',
+    extent: 'Qué extender',
+    extents: {
+      artwork: {
+        label: 'El arte',
+        description: 'Los efectos y las partes cortadas salen de la carta',
+      },
+      scenery: {
+        label: 'Solo el paisaje',
+        description: 'Únicamente el lugar que rodea al personaje',
+      },
+    },
     direction: 'Estilo',
     directions: {
-      faithful: { label: 'Fiel', description: 'Continúa la escena de la carta' },
-      enhanced: { label: 'Mejorado', description: 'Agrega profundidad y luz' },
-      creative: { label: 'Creativo', description: 'Imagina un lugar nuevo' },
+      faithful: { label: 'Fiel', description: 'Se parece mucho a la carta' },
+      enhanced: { label: 'Mejorado', description: 'Agrega paisaje, profundidad y luz' },
+      creative: { label: 'Creativo', description: 'Crea un mundo más elaborado' },
     },
     scene: 'Escena (opcional)',
-    sceneExample: 'Por ejemplo, un lago con niebla al amanecer',
+    sceneExample: 'Por ejemplo, un volcán en erupción detrás de las llamas',
     result: 'Instrucciones',
     copy: 'Copiar instrucciones',
     copied: 'Instrucciones copiadas.',
     copyFailed: 'Las instrucciones no se copiaron. Selecciona el texto y cópialo.',
     download: 'Descargar como texto',
     cardSteps:
-      'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una foto de la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
+      'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
     steps:
       'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
     privacy:

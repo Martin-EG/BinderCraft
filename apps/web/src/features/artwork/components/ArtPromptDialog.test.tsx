@@ -12,7 +12,7 @@ it('needs pockets before it offers a prompt', async () => {
   const prompt = {
     change: vi.fn(),
     insertCount: 0,
-    settings: { cardPocket: null, direction: 'faithful', scene: '' },
+    settings: { cardPocket: null, direction: 'faithful', extent: 'artwork', scene: '' },
     text: '',
   } as const;
   const props = { cards: [], onClose, onSelectAll };

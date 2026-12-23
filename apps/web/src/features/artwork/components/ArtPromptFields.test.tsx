@@ -7,7 +7,12 @@ import { renderWithDesign } from '@bindercraft/shared/testing';
 import type { ArtPromptSettings } from '../types/artPrompt';
 import { ArtPromptFields } from './ArtPromptFields';
 
-const settings: ArtPromptSettings = { cardPocket: 3, direction: 'faithful', scene: '' };
+const settings: ArtPromptSettings = {
+  cardPocket: 3,
+  direction: 'faithful',
+  extent: 'artwork',
+  scene: '',
+};
 const cards = [
   { name: 'Mossfang', pocket: 3 },
   { name: 'Glintowl', pocket: 4 },
@@ -26,11 +31,13 @@ describe('ArtPromptFields', () => {
     expect(onChange).toHaveBeenLastCalledWith({ cardPocket: null });
     await userEvent.click(screen.getByRole('radio', { name: /Creative/ }));
     expect(onChange).toHaveBeenLastCalledWith({ direction: 'creative' });
+    await userEvent.click(screen.getByRole('radio', { name: /Only the scenery/ }));
+    expect(onChange).toHaveBeenLastCalledWith({ extent: 'scenery' });
     await userEvent.type(screen.getByRole('textbox'), 'A');
     expect(onChange).toHaveBeenLastCalledWith({ scene: 'A' });
   });
 
-  it('asks only for the scene without cards', () => {
+  it('explains what is needed without cards', () => {
     renderWithDesign(
       <ArtPromptFields
         cards={[]}
@@ -41,6 +48,7 @@ describe('ArtPromptFields', () => {
 
     expect(screen.queryByRole('combobox')).toBeNull();
     expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.getByText(/Place a card on this page/)).toBeVisible();
     expect(screen.getByRole('textbox')).toBeVisible();
   });
 

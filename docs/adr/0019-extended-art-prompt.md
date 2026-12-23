@@ -1,6 +1,6 @@
 # 0019: Extended art through an external prompt
 
-- Status: accepted
+- Status: accepted, changed by 0024
 - Date: 2026-12-22
 
 ## Context

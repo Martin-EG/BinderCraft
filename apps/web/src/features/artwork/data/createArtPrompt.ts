@@ -1,59 +1,56 @@
 import type { ArtPromptSettings, PromptLayout } from '../types/artPrompt';
+import { createCardSections } from './createCardSections';
+import { createPromptSection } from './createPromptSection';
 import { describePromptArea } from './describePromptArea';
+import { drawPromptMap } from './drawPromptMap';
 
-const PROMPT_VERSION = 'extended-background-1';
-
-const directions = {
-  faithful: 'Continue the place shown on the card as it would naturally look.',
-  enhanced:
-    'Continue the place shown on the card, with more depth, detail and dramatic light.',
-  creative:
-    'Imagine a new place inspired by the colors, mood and environment of the card.',
-};
-
-const toSection = (title: string, lines: readonly string[]): string =>
-  [title, ...lines.map((line) => `- ${line}`)].join('\n');
+const PROMPT_VERSION = 'extended-art-2';
 
 export const createArtPrompt = (
   layout: PromptLayout,
-  { cardPocket, direction, scene }: ArtPromptSettings,
+  settings: ArtPromptSettings,
 ): string => {
+  const { cardPocket, extent, scene } = settings;
   const { cards, height, inserts, width } = layout;
   const card = cards.find(({ pocket }) => pocket === cardPocket);
   const others = cards.filter((area) => area !== card);
   const wishes = scene.trim();
 
   const intro = card
-    ? 'Create one continuous background illustration that extends the scene of the attached trading card photo.'
-    : 'Create one continuous background illustration for a page of a trading card binder.';
-  const image = toSection('Image', [
-    `Size: ${width} × ${height} pixels, aspect ratio ${(width / height).toFixed(2)}:1. If this size is unavailable, use the closest aspect ratio at the largest size. Never stretch the picture.`,
-    'Paint a single picture. Do not draw a grid, panels, borders or gaps.',
-    'Keep important details away from the outer edges.',
-  ]);
-  const reference = card
-    ? [
-        toSection('Reference card', [
-          `The real card will sit ${describePromptArea(card, layout)}.`,
-          'Match its palette, light direction, perspective and depth so the background flows out from the card.',
-          'Do not paint the card or its main character. Continue plain scenery where the card will sit.',
-          directions[direction],
-        ]),
-      ]
-    : [];
+    ? 'You are an illustrator of extended art for trading cards. Create one picture that continues the artwork of the attached card into the binder pockets around it. All choices are made below, so do not ask questions. Create the picture now.'
+    : 'You are an illustrator of trading card binders. Create one continuous background illustration for a binder page. All choices are made below, so do not ask questions. Create the picture now.';
   const covered = others.length
     ? [
-        toSection(
+        createPromptSection(
           'Other cards on the page',
           others.map((area) => `A card will sit ${describePromptArea(area, layout)}.`),
         ),
       ]
     : [];
-  const requested = wishes ? [`Scene\n${wishes}`] : [];
-  const exclusions = toSection('Leave out', [
-    'Characters, creatures and their silhouettes.',
-    'Cards, card frames, text, letters, numbers, symbols and logos.',
+  const requested = wishes ? [`Wishes for the scene\n${wishes}`] : [];
+  const image = createPromptSection('Image', [
+    `Size: ${width} × ${height} pixels, aspect ratio ${(width / height).toFixed(2)}:1. If this size is unavailable, use the closest aspect ratio at the largest size. Never stretch the picture.`,
+    'Paint a single continuous picture. Do not draw a grid, panels, borders or gaps. It is cut into pockets later.',
+    'Keep important details away from the outer edges and from the lines between pockets.',
   ]);
+  const exclusions = createPromptSection('Leave out', [
+    'Cards, card frames, text, letters, numbers, symbols, logos and signatures.',
+    'A copy of the card illustration. Everything you paint is new.',
+    ...(card ? [] : ['Characters, creatures and their silhouettes.']),
+  ]);
+  const checks = card
+    ? [
+        createPromptSection('Check before you finish, and paint again if one fails', [
+          'The art lines up with the card at every edge listed above.',
+          extent === 'artwork'
+            ? 'No second character, face or repeated body part is visible.'
+            : 'No character, silhouette or body part is visible.',
+          'Style, palette and light match the card.',
+          'There is no text, frame, grid or logo.',
+        ]),
+      ]
+    : [];
+  const map = `Map of the page, for reference only. Do not draw it.\n${drawPromptMap(layout, card?.pocket ?? null)}`;
   const data = JSON.stringify(
     {
       version: PROMPT_VERSION,
@@ -69,11 +66,13 @@ export const createArtPrompt = (
 
   return [
     intro,
-    image,
-    ...reference,
+    ...(card ? createCardSections(card, layout, settings) : []),
     ...covered,
     ...requested,
+    image,
     exclusions,
+    ...checks,
+    map,
     `Layout data, for reference only. Do not draw it.\n${data}`,
   ].join('\n\n');
 };

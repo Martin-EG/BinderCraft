@@ -36,9 +36,9 @@ describe('ArtPromptResult', () => {
 
   it('asks for a card photo only when a card is used', async () => {
     const { rerender } = renderWithDesign(<ArtPromptResult hasCard text="Paint" />);
-    expect(screen.getByText(/attach a photo of the card/)).toBeVisible();
+    expect(screen.getByText(/picture of the whole card/)).toBeVisible();
     rerender(<ArtPromptResult hasCard={false} text="Paint" />);
-    expect(screen.queryByText(/attach a photo of the card/)).toBeNull();
+    expect(screen.queryByText(/picture of the whole card/)).toBeNull();
 
     const field = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Prompt' });
     await userEvent.click(field);

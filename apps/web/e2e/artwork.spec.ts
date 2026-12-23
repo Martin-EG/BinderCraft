@@ -262,6 +262,9 @@ test('creates a prompt that surrounds a card', async ({ page }) => {
   expect(text).toBe(await dialog.getByRole('textbox', { name: 'Prompt' }).inputValue());
   expect(text).toContain('A misty lake');
   expect(text).toContain('The real card will sit inside the image');
+  expect(text).toContain('[4] [THE CARD] [6]');
+  expect(text).toContain('left edge of the card: continues into pocket 4');
+  expect(text).toContain('No second character');
   await dialog.getByRole('button', { name: 'Close' }).click();
   await expect(page.getByText('Add or show a layer to export.')).toBeVisible();
 });

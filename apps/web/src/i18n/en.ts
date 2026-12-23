@@ -322,7 +322,7 @@ export const en = {
   artPrompt: {
     title: 'Extended art with AI',
     description:
-      'Create a prompt for the image tool you use, then add the finished picture here as an image.',
+      'Continue the artwork of a card into the pockets around it. Create a prompt for the image tool you use, then add the finished picture here.',
     open: 'Create a prompt',
     dialogTitle: 'Extended art prompt',
     pockets: (count: number) =>
@@ -333,21 +333,33 @@ export const en = {
     card: 'Card to extend',
     cardOption: (pocket: number, name: string) => `Pocket ${pocket}, ${name}`,
     noCard: 'No card',
+    needsCard: 'Place a card on this page first to extend its artwork.',
+    extent: 'What to extend',
+    extents: {
+      artwork: {
+        label: 'The artwork',
+        description: 'Effects and cut-off parts flow out of the card',
+      },
+      scenery: {
+        label: 'Only the scenery',
+        description: 'Just the place around the character',
+      },
+    },
     direction: 'Style',
     directions: {
-      faithful: { label: 'Faithful', description: 'Continues the card scene' },
-      enhanced: { label: 'Enhanced', description: 'Adds depth and light' },
-      creative: { label: 'Creative', description: 'Imagines a new place' },
+      faithful: { label: 'Faithful', description: 'Matches the card closely' },
+      enhanced: { label: 'Enhanced', description: 'Adds scenery, depth and light' },
+      creative: { label: 'Creative', description: 'Builds a richer world' },
     },
     scene: 'Scene (optional)',
-    sceneExample: 'For example, a misty lake at sunrise',
+    sceneExample: 'For example, a volcano erupting behind the flames',
     result: 'Prompt',
     copy: 'Copy prompt',
     copied: 'Prompt copied.',
     copyFailed: 'The prompt was not copied. Select the text and copy it.',
     download: 'Download as text',
     cardSteps:
-      'Paste the prompt in your image tool and attach a photo of the card. Then use Add an image to bring the result here and check its print quality.',
+      'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
     steps:
       'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',
     privacy:
