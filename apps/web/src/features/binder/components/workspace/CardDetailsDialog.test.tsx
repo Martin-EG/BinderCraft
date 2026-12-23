@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
-import { renderFeature } from '../../testing/renderFeature';
 import { CardDetailsDialog } from './CardDetailsDialog';
 
 beforeEach(() => localStorage.clear());

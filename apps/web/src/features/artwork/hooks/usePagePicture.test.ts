@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { createPagePicture } from '../data/createPagePicture';
 import { downloadFile } from '../data/downloadFile';

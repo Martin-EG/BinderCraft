@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { downloadFile } from '../data/downloadFile';
 import { artworkBinder } from '../testing/artworkFixture';

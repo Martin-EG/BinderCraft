@@ -1,7 +1,7 @@
 import type { Card } from '@bindercraft/domain';
+import { CardImage } from '@features/cards/components/CardImage';
 import { useMessages } from '@i18n/useMessages';
 
-import { CardImage } from '../common/CardImage';
 import {
   ItemButton,
   ItemDetail,

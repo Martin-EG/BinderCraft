@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useBinderGestures } from '../hooks/useBinderGestures';
 import { BinderViewer } from './BinderViewer';

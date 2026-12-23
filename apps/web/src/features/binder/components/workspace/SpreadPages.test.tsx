@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { renderFeature } from '../../testing/renderFeature';
 import { SpreadPages } from './SpreadPages';
 
 vi.mock('@features/viewer/components/LazyBinderViewer', () => ({

@@ -1,4 +1,4 @@
-import type { Binder, Card } from '@bindercraft/domain';
+import type { Binder } from '@bindercraft/domain';
 
 export interface BinderRepository {
   readonly list: () => Promise<Binder[]>;
@@ -10,11 +10,4 @@ export interface BinderRepository {
 export interface BinderArchive {
   readonly listIds: () => Promise<string[]>;
   readonly setArchived: (id: string, isArchived: boolean) => Promise<void>;
-}
-
-export interface CardRepository {
-  readonly list: () => Promise<Card[]>;
-  readonly remove: (id: string) => Promise<void>;
-  readonly save: (card: Card) => Promise<Card>;
-  readonly update: (card: Card) => Promise<Card>;
 }

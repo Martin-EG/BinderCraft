@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { renderFeature } from '../../testing/renderFeature';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
 
 beforeEach(() => {

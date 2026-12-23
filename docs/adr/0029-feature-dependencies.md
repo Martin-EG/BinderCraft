@@ -19,11 +19,14 @@ features used but one of them owned, such as identifiers, page styles and links.
 - Independent code goes to `shared/`. Code that needs Next.js, translations or a
   domain package goes to `features/common`, so the design library stays free of
   them. This covers links, history buttons and the frame of an insert.
+- `BinderSource` is split into `CardSource` and `ArtworkSource`. Both read the
+  account by default, so a shared binder must provide both. A test checks that a
+  visitor never reads their own account.
 
 ## Known gaps
 
-- The first two steps are done. The `cards` feature does not exist yet and ESLint
-  does not check the direction between features.
+- The first three steps are done. `artwork` still loads the binder of the studio
+  screen, and ESLint does not check the direction between features.
 - `artworkStorage` keeps its name in `images`, although it also stores card photos.
   The name matches the storage bucket.
 - `binder` also has mutual dependencies with `viewer` and `share`.

@@ -2,16 +2,16 @@ import { useQuery } from '@tanstack/react-query';
 
 import { mergeSavedPicks } from '../data/mergeSavedPicks';
 import { usePickedCardStore } from '../data/pickedCardStore';
-import { binderKeys } from './binderKeys';
-import { useBinderSource } from './useBinderSource';
+import { cardKeys } from './cardKeys';
+import { useCardSource } from './useCardSource';
 
 export const useCards = () => {
-  const { loadCards } = useBinderSource();
+  const { loadCards } = useCardSource();
   const picked = usePickedCardStore((state) => state.cards);
   const savedIds = usePickedCardStore((state) => state.savedIds);
 
   return useQuery({
-    queryKey: binderKeys.cards,
+    queryKey: cardKeys.all,
     queryFn: loadCards,
     select: (cards) => mergeSavedPicks(cards, picked, savedIds),
   });

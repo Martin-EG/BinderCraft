@@ -1,8 +1,8 @@
 import type { Card } from '@bindercraft/domain';
+import { cardRepository } from '@features/cards/data/cardRepository';
 import { discardAsset } from '@features/images/data/discardAsset';
 
 import type { CardDetails, PhotoChange } from '../types/cardForm';
-import { cardRepository } from './cardRepository';
 import { uploadCardPhoto } from './uploadCardPhoto';
 
 interface SaveCardInput {

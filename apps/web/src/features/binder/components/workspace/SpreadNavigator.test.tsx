@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
 import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { renderFeature } from '../../testing/renderFeature';
 import { SpreadNavigator } from './SpreadNavigator';
 
 describe('SpreadNavigator', () => {

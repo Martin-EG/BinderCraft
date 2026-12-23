@@ -1,8 +1,8 @@
 import { ConfirmDialog } from '@bindercraft/shared/ui';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import { useCardName } from '../../hooks/useCardName';
 import { usePlacementConflict } from '../../hooks/usePlacementConflict';
 
 const getConflictCopy = (messages: Messages) => ({

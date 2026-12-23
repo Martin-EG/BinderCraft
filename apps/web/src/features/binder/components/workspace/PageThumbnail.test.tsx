@@ -4,11 +4,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { pickedCard } from '@features/cards/testing/pickedCard';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
-import { usePickedCardStore } from '../../data/pickedCardStore';
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { pickedCard } from '../../testing/pickedCard';
-import { renderFeature } from '../../testing/renderFeature';
 import { PageThumbnail } from './PageThumbnail';
 
 const binder = buildBinder([

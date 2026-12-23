@@ -1,6 +1,6 @@
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
-import { useCardLookup } from '@features/binder/hooks/useCardLookup';
 import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
+import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 
 import { countVisibleItems } from '../data/countVisibleItems';
 

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { RevisionConflictError } from '@bindercraft/shared/saving';
+import { createSupabaseStub } from '@features/common/testing/createSupabaseStub';
 
 import { createBinderRow } from '../testing/createBinderRow';
-import { createSupabaseStub } from '../testing/createSupabaseStub';
 import { createCloudBinderRepository } from './createCloudBinderRepository';
 
 const id = 'b7b3f3c2-6c0f-4c51-9d0b-0a4f4f1f2a10';

@@ -1,8 +1,8 @@
 import { getCoverRect, toRelativeRect } from '@bindercraft/geometry';
+import { cardSize } from '@features/cards/data/cardSize';
 import { InsertImage } from '@features/common/components/InsertFrame.styles';
 import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 import type { ArtworkImage, FramingPercent } from '@features/images/types/image';
-import { cardSize } from '@features/viewer/data/cardSize';
 import { useMessages } from '@i18n/useMessages';
 
 import { PhotoFrame } from './CardPhotoPreview.styles';

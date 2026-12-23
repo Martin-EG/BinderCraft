@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { catalogProvider } from '../data/catalogProvider';
 import type { CatalogFilters } from '../types/catalog';

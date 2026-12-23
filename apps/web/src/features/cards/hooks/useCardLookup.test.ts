@@ -1,11 +1,12 @@
 import { waitFor } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
+
 import { cardRepository } from '../data/cardRepository';
 import { usePickedCardStore } from '../data/pickedCardStore';
 import { photoCard } from '../testing/photoCard';
 import { pickedCard } from '../testing/pickedCard';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useCardLookup } from './useCardLookup';
 
 beforeEach(() => {

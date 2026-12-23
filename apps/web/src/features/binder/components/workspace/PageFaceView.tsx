@@ -10,9 +10,9 @@ import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometr
 import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedArtwork';
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import { useMessages } from '@i18n/useMessages';
 
-import { useCardName } from '../../hooks/useCardName';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { FaceSurface } from './PageFaceView.styles';

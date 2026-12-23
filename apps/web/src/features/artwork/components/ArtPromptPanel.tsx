@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber } from '@bindercraft/domain';
 import { Button } from '@bindercraft/shared/ui';
-import { useCardName } from '@features/binder/hooks/useCardName';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import { useMessages } from '@i18n/useMessages';
 
 import { useArtPrompt } from '../hooks/useArtPrompt';

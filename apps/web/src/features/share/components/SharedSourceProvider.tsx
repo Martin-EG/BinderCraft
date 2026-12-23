@@ -2,9 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 
-import { BinderSourceContext } from '@features/binder/hooks/useBinderSource';
+import { ArtworkSourceContext } from '@features/artwork/hooks/useArtworkSource';
+import { CardSourceContext } from '@features/cards/hooks/useCardSource';
 
-import { toBinderSource } from '../data/toBinderSource';
+import { toArtworkSource } from '../data/toArtworkSource';
+import { toCardSource } from '../data/toCardSource';
 import type { SharedBinder } from '../types/share';
 
 interface SharedSourceProviderProps {
@@ -20,15 +22,18 @@ const createSharedClient = () =>
 
 export const SharedSourceProvider = ({ children, shared }: SharedSourceProviderProps) => {
   const [client] = useState(createSharedClient);
-  const source = useMemo(() => toBinderSource(shared), [shared]);
+  const artworkSource = useMemo(() => toArtworkSource(shared), [shared]);
+  const cardSource = useMemo(() => toCardSource(shared), [shared]);
 
   useEffect(() => {
     void client.invalidateQueries();
-  }, [client, source]);
+  }, [artworkSource, cardSource, client]);
 
   return (
     <QueryClientProvider client={client}>
-      <BinderSourceContext value={source}>{children}</BinderSourceContext>
+      <CardSourceContext value={cardSource}>
+        <ArtworkSourceContext value={artworkSource}>{children}</ArtworkSourceContext>
+      </CardSourceContext>
     </QueryClientProvider>
   );
 };

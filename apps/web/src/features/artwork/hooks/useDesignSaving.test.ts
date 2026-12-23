@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { designRepository } from '../data/designRepository';
 import { createEditedLayer } from '../testing/createEditedLayer';

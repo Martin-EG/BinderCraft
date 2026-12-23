@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { shareRepository } from '../data/shareRepository';
 import { testShared } from '../testing/sharedFixture';

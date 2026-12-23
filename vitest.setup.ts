@@ -11,11 +11,11 @@ vi.mock('./apps/web/src/features/binder/data/binderRepository', async () => {
   const { createLocalBinderRepository } =
     await import('./apps/web/src/features/binder/data/createLocalBinderRepository');
   const { cardRepository } =
-    await import('./apps/web/src/features/binder/data/cardRepository');
+    await import('./apps/web/src/features/cards/data/cardRepository');
   const { withPickedCards } =
     await import('./apps/web/src/features/binder/data/withPickedCards');
   const { createCloudStorage } =
-    await import('./apps/web/src/features/binder/testing/createCloudStorage');
+    await import('./apps/web/src/features/common/testing/createCloudStorage');
   return {
     binderRepository: withPickedCards(
       createLocalBinderRepository(() => createCloudStorage(localStorage)),
@@ -30,11 +30,11 @@ vi.mock('./apps/web/src/features/binder/data/binderArchive', async () => {
   return { binderArchive: createLocalArchive(localStorage) };
 });
 
-vi.mock('./apps/web/src/features/binder/data/cardRepository', async () => {
+vi.mock('./apps/web/src/features/cards/data/cardRepository', async () => {
   const { createLocalCardRepository } =
-    await import('./apps/web/src/features/binder/data/createLocalCardRepository');
+    await import('./apps/web/src/features/cards/data/createLocalCardRepository');
   const { createCloudStorage } =
-    await import('./apps/web/src/features/binder/testing/createCloudStorage');
+    await import('./apps/web/src/features/common/testing/createCloudStorage');
   return {
     cardRepository: createLocalCardRepository(() => createCloudStorage(localStorage)),
   };

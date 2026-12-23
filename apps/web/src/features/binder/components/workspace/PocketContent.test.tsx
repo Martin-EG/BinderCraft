@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { testFit } from '../../testing/pocketFit';
-import { renderFeature } from '../../testing/renderFeature';
 import { PocketContent } from './PocketContent';
 
 const content = {

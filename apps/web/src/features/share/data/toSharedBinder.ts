@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { toDesign } from '@features/artwork/data/toDesign';
 import { toBinder } from '@features/binder/data/toBinder';
-import { toCard } from '@features/binder/data/toCard';
+import { toCard } from '@features/cards/data/toCard';
 
 import type { SharedBinder } from '../types/share';
 

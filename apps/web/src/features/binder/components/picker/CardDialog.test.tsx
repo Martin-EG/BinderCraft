@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { photoCard } from '@features/cards/testing/photoCard';
+import { renderFeature } from '@features/common/testing/renderFeature';
 import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
-import { cardRepository } from '../../data/cardRepository';
-import { photoCard } from '../../testing/photoCard';
-import { renderFeature } from '../../testing/renderFeature';
 import { CardDialog } from './CardDialog';
 
 const fill = (name: string, value: string) =>

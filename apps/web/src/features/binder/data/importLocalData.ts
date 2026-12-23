@@ -1,13 +1,14 @@
 import type { Binder, BinderLeaf, PageFace } from '@bindercraft/domain';
 import { duplicateBinder } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
+import { createLocalCardRepository } from '@features/cards/data/createLocalCardRepository';
+import { sampleCards } from '@features/cards/data/sampleCards';
+import type { CardRepository } from '@features/cards/types/repository';
 
-import type { BinderRepository, CardRepository } from '../types/repository';
+import type { BinderRepository } from '../types/repository';
 import { createLocalBinderRepository } from './createLocalBinderRepository';
-import { createLocalCardRepository } from './createLocalCardRepository';
 import type { ImportHistory } from './importHistory';
 import { readImportHistory, recordImport } from './importHistory';
-import { sampleCards } from './sampleCards';
 
 interface ImportTarget {
   readonly binders: BinderRepository;

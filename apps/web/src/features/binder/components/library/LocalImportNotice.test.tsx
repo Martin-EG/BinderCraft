@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { binderRepository } from '../../data/binderRepository';
 import { createLocalBinderRepository } from '../../data/createLocalBinderRepository';
-import { renderFeature } from '../../testing/renderFeature';
 import { LocalImportNotice } from './LocalImportNotice';
 
 const saveLocalBinder = () =>

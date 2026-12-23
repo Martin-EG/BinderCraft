@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { CardInUseError } from '@features/cards/data/CardInUseError';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { photoCard } from '@features/cards/testing/photoCard';
+import { buildPickedBinder, pickedCard } from '@features/cards/testing/pickedCard';
 import { artworkStorage } from '@features/images/data/artworkStorage';
 
-import { photoCard } from '../testing/photoCard';
-import { buildPickedBinder, pickedCard } from '../testing/pickedCard';
-import { CardInUseError } from './CardInUseError';
-import { cardRepository } from './cardRepository';
 import { deleteCard } from './deleteCard';
-import { usePickedCardStore } from './pickedCardStore';
 import { useWorkspaceStore } from './workspaceStore';
 
 beforeEach(async () => {

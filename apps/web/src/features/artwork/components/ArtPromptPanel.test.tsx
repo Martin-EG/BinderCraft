@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { createTestPlan } from '../testing/createTestPlan';
 import { ArtPromptPanel } from './ArtPromptPanel';

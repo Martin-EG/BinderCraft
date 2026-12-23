@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { pickedCard } from '../../testing/pickedCard';
-import { renderFeature } from '../../testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
+import { pickedCard } from '../testing/pickedCard';
 import { CardFace } from './CardFace';
 
 describe('CardFace', () => {

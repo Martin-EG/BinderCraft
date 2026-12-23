@@ -1,27 +1,70 @@
 import { screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { useCards } from '@features/binder/hooks/useCards';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { designRepository } from '@features/artwork/data/designRepository';
+import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { useCardImageUrls } from '@features/cards/hooks/useCardImageUrls';
+import { useCards } from '@features/cards/hooks/useCards';
+import { renderFeature } from '@features/common/testing/renderFeature';
+import { artworkStorage } from '@features/images/data/artworkStorage';
 
 import { testShared } from '../testing/sharedFixture';
 import { SharedSourceProvider } from './SharedSourceProvider';
 
+const [sharedDesign] = testShared.designs;
+const photoCard = testShared.cards.find(({ photo }) => photo) ?? null;
+
 const CardNames = () => <p>{useCards().data?.map(({ name }) => name)}</p>;
 
-it('serves shared cards and follows renewed content', async () => {
-  const { rerender } = renderFeature(
-    <SharedSourceProvider shared={testShared}>
+const SharedContent = () => {
+  const { getArtworks } = useBinderArtwork(testShared.binder.id);
+  const { urls } = useCardImageUrls(photoCard);
+  const [artwork] = getArtworks(sharedDesign?.faceId ?? '');
+  return (
+    <>
       <CardNames />
-    </SharedSourceProvider>,
+      <p>Artwork: {artwork?.previewUrl}</p>
+      <p>Photo: {urls?.large}</p>
+    </>
   );
-  expect(await screen.findByText('Snapshot')).toBeVisible();
+};
 
-  const cards = testShared.cards.map((card) => ({ ...card, name: 'Renamed' }));
-  rerender(
-    <SharedSourceProvider shared={{ ...testShared, cards }}>
-      <CardNames />
-    </SharedSourceProvider>,
-  );
-  expect(await screen.findByText('Renamed')).toBeVisible();
+afterEach(() => vi.restoreAllMocks());
+
+describe('SharedSourceProvider', () => {
+  it('serves shared cards and follows renewed content', async () => {
+    const { rerender } = renderFeature(
+      <SharedSourceProvider shared={testShared}>
+        <CardNames />
+      </SharedSourceProvider>,
+    );
+    expect(await screen.findByText('Snapshot')).toBeVisible();
+
+    const cards = testShared.cards.map((card) => ({ ...card, name: 'Renamed' }));
+    rerender(
+      <SharedSourceProvider shared={{ ...testShared, cards }}>
+        <CardNames />
+      </SharedSourceProvider>,
+    );
+    expect(await screen.findByText('Renamed')).toBeVisible();
+  });
+
+  it('never reads the account of the visitor', async () => {
+    const accountReads = [
+      vi.spyOn(cardRepository, 'list'),
+      vi.spyOn(designRepository, 'list'),
+      vi.spyOn(artworkStorage, 'getPreviewUrls'),
+    ];
+    renderFeature(
+      <SharedSourceProvider shared={testShared}>
+        <SharedContent />
+      </SharedSourceProvider>,
+    );
+
+    expect(await screen.findByText('Snapshot')).toBeVisible();
+    expect(await screen.findByText('Artwork: https://files/asset')).toBeVisible();
+    expect(await screen.findByText(/^Photo: https:\/\/files\//)).toBeVisible();
+    accountReads.forEach((read) => expect(read).not.toHaveBeenCalled());
+  });
 });

@@ -3,8 +3,8 @@ import type { MeshStandardMaterial } from 'three';
 import { Texture, TextureLoader } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { usePickedCardStore } from '@features/binder/data/pickedCardStore';
-import { pickedCard } from '@features/binder/testing/pickedCard';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { pickedCard } from '@features/cards/testing/pickedCard';
 
 import { LeafStage } from '../testing/LeafStage';
 import { renderScene } from '../testing/renderScene';

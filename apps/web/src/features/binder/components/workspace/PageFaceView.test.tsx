@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { renderFeature } from '../../testing/renderFeature';
 import { PageFaceView } from './PageFaceView';
 
 const binder = buildBinder([{ front: [[0, 1, 'sample-1']] }]);

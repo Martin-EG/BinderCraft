@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { RevisionConflictError } from '@bindercraft/shared/saving';
-import { createSupabaseStub } from '@features/binder/testing/createSupabaseStub';
+import { createSupabaseStub } from '@features/common/testing/createSupabaseStub';
 
 import { testDesign, testLayer } from '../testing/designFixture';
 import { createDesignRepository } from './createDesignRepository';

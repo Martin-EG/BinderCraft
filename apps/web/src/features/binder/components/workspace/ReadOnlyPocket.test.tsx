@@ -2,8 +2,9 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { testFit } from '../../testing/pocketFit';
-import { renderFeature } from '../../testing/renderFeature';
 import { ReadOnlyPocket } from './ReadOnlyPocket';
 
 const rect = { left: 0, top: 0, width: 0.3, height: 0.3 };

@@ -2,7 +2,7 @@ import { AuthApiError } from '@supabase/supabase-js';
 import { act, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { useAuthAction } from './useAuthAction';
 

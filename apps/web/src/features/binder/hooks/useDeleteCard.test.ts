@@ -1,11 +1,12 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-import { CardInUseError } from '../data/CardInUseError';
-import { cardRepository } from '../data/cardRepository';
-import { photoCard } from '../testing/photoCard';
-import { renderFeatureHook } from '../testing/renderFeature';
-import { useCards } from './useCards';
+import { CardInUseError } from '@features/cards/data/CardInUseError';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { useCards } from '@features/cards/hooks/useCards';
+import { photoCard } from '@features/cards/testing/photoCard';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
+
 import { useDeleteCard } from './useDeleteCard';
 
 beforeEach(async () => {

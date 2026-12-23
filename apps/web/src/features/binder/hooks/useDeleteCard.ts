@@ -1,15 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { CardInUseError } from '../data/CardInUseError';
+import { CardInUseError } from '@features/cards/data/CardInUseError';
+import { cardKeys } from '@features/cards/hooks/cardKeys';
+
 import { deleteCard } from '../data/deleteCard';
-import { binderKeys } from './binderKeys';
 
 export const useDeleteCard = () => {
   const queryClient = useQueryClient();
   const { error, isPending, mutate } = useMutation({
     mutationFn: deleteCard,
     networkMode: 'always',
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: binderKeys.cards }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cardKeys.all }),
   });
 
   return {

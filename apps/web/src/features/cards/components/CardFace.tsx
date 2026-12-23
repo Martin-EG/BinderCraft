@@ -1,6 +1,6 @@
 import type { Card } from '@bindercraft/domain';
 
-import { getCardTone } from '../../data/getCardTone';
+import { getCardTone } from '../data/getCardTone';
 import { ArtworkPlaceholder, CardFrame, CardSurface } from './CardFace.styles';
 import { CardImage } from './CardImage';
 
