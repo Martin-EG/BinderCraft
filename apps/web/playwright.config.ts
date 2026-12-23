@@ -12,6 +12,7 @@ const channelOption = channel ? { channel } : {};
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/visual/**',
   globalSetup: './e2e/support/startSupabase.ts',
   forbidOnly: Boolean(process.env.CI),
   fullyParallel: true,

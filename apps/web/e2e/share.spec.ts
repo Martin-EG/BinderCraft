@@ -1,28 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Browser, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 import { addCard } from './support/addCard';
 import { supabaseUrl } from './support/config';
-import { mockCatalog } from './support/mockCatalog';
+import { createPicture } from './support/createPicture';
+import { openAsVisitor } from './support/openAsVisitor';
 import { test } from './support/test';
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name, exact: true });
-
-const createPicture = async (page: Page): Promise<Buffer> => {
-  const dataUrl = await page.evaluate(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1500;
-    canvas.height = 1050;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas is unavailable');
-    context.fillStyle = 'rgb(20, 120, 160)';
-    context.fillRect(0, 0, 1500, 1050);
-    return canvas.toDataURL('image/png');
-  });
-  return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
-};
 
 const createSharedBinder = async (page: Page): Promise<void> => {
   await page.goto('/binders/new');
@@ -48,14 +35,6 @@ const createSharedBinder = async (page: Page): Promise<void> => {
 
 const readLink = (page: Page) =>
   page.getByRole('textbox', { name: 'Link', exact: true }).inputValue();
-
-const openAsVisitor = async (browser: Browser, url: string): Promise<Page> => {
-  const context = await browser.newContext();
-  const visitor = await context.newPage();
-  await mockCatalog(visitor);
-  await visitor.goto(url);
-  return visitor;
-};
 
 test('shares a binder, then turns the link off and replaces it', async ({
   browser,
