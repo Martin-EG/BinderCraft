@@ -23,6 +23,16 @@ describe('applyStudioEdit', () => {
     ).toBe('continuous');
   });
 
+  it('replaces the chosen pockets', () => {
+    const state = createStudio();
+    const region = [{ column: 1, row: 1 }];
+
+    expect(applyStudioEdit(state, { type: 'region', region }).region).toBe(region);
+    expect(applyStudioEdit(state, { type: 'region', region: [...state.region] })).toBe(
+      state,
+    );
+  });
+
   it('keeps the same state when nothing changes', () => {
     const state = createStudio();
 

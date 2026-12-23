@@ -63,6 +63,15 @@ describe('useStudio', () => {
     expect(result.current.plan?.windows).toHaveLength(1);
   });
 
+  it('selects every empty pocket in one step', () => {
+    const { result } = setup();
+    act(() => result.current.selectEmptyPockets());
+    expect(result.current.plan?.windows).toHaveLength(3);
+
+    act(() => result.current.history.undo());
+    expect(result.current.plan?.windows).toHaveLength(2);
+  });
+
   it('changes the master when gaps are ignored', () => {
     const { result } = setup();
     expect(result.current.plan?.masterMm.width).toBe(133.5);

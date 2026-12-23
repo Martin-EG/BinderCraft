@@ -282,6 +282,40 @@ export const messages = {
     duplicate: 'Duplicate',
     delete: 'Delete layer',
   },
+  artPrompt: {
+    title: 'Extended art with AI',
+    description:
+      'Create a prompt for the image tool you use, then add the finished picture here as an image.',
+    open: 'Create a prompt',
+    dialogTitle: 'Extended art prompt',
+    pockets: (count: number) =>
+      count === 0
+        ? 'Choose at least one empty pocket.'
+        : `The art will cover ${count} ${count === 1 ? 'pocket' : 'pockets'}.`,
+    selectAll: 'Use all empty pockets',
+    card: 'Card to extend',
+    cardOption: (pocket: number, name: string) => `Pocket ${pocket}, ${name}`,
+    noCard: 'No card',
+    direction: 'Style',
+    directions: {
+      faithful: { label: 'Faithful', description: 'Continues the card scene' },
+      enhanced: { label: 'Enhanced', description: 'Adds depth and light' },
+      creative: { label: 'Creative', description: 'Imagines a new place' },
+    },
+    scene: 'Scene (optional)',
+    sceneExample: 'For example, a misty lake at sunrise',
+    result: 'Prompt',
+    copy: 'Copy prompt',
+    copied: 'Prompt copied.',
+    copyFailed: 'The prompt was not copied. Select the text and copy it.',
+    download: 'Download as text',
+    cardSteps:
+      'Paste the prompt in your image tool and attach a photo of the card. Then use Add an image to bring the result here and check its print quality.',
+    steps:
+      'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',
+    privacy:
+      'BinderCraft does not send anything. The tool you choose receives what you paste and attach.',
+  },
   artwork: {
     open: 'Design art',
     title: 'Art across pockets',

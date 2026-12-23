@@ -1,17 +1,14 @@
 import type { PageFace } from '@bindercraft/domain';
-import { listPocketPositions } from '@bindercraft/domain';
 import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
+
+import { listEmptyPockets } from './listEmptyPockets';
 
 export const getDefaultSelection = (
   face: PageFace,
   geometry: PocketGridGeometry,
   taken: readonly PocketPosition[] = [],
 ): PocketPosition[] => {
-  const isEmpty = ({ column, row }: PocketPosition): boolean =>
-    ![...taken, ...face.placements.map(({ position }) => position)].some(
-      (position) => position.row === row && position.column === column,
-    );
-  const empty = listPocketPositions(geometry).filter(isEmpty);
+  const empty = listEmptyPockets(face, geometry, taken);
   const pairStart = empty.find(({ column, row }) =>
     empty.some((other) => other.row === row && other.column === column + 1),
   );

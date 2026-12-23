@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { renderWithDesign } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/binder/testing/renderFeature';
 
 import { useStudio } from '../hooks/useStudio';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
@@ -17,6 +17,7 @@ const layers = [
 ];
 const Studio = ({ region = testDesign.region }: Partial<DesignLayout>) => (
   <DesignControls
+    face={artworkFace}
     studio={useStudio({
       binder: artworkBinder,
       face: artworkFace,
@@ -28,7 +29,7 @@ const Studio = ({ region = testDesign.region }: Partial<DesignLayout>) => (
 
 describe('DesignControls', () => {
   it('shows settings for the selected layer', async () => {
-    renderWithDesign(<Studio />);
+    renderFeature(<Studio />);
     expect(screen.getByRole('heading', { name: 'Settings for top.png' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'base.png' }));
     expect(screen.getByRole('heading', { name: 'Settings for base.png' })).toBeVisible();
@@ -39,7 +40,7 @@ describe('DesignControls', () => {
   });
 
   it('has no layer settings without pockets', () => {
-    renderWithDesign(<Studio region={[]} />);
+    renderFeature(<Studio region={[]} />);
 
     expect(screen.getByRole('button', { name: 'top.png' })).toBeVisible();
     expect(screen.queryByRole('slider')).toBeNull();

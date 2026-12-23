@@ -9,6 +9,7 @@ export interface StudioState extends DesignLayout, LayerStack {}
 export type StudioEdit =
   | LayerAction
   | { readonly type: 'gapMode'; readonly gapMode: GapMode }
+  | { readonly type: 'region'; readonly region: readonly PocketPosition[] }
   | { readonly type: 'togglePocket'; readonly position: PocketPosition };
 
 export type StudioAction =

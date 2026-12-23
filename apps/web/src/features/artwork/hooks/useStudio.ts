@@ -5,6 +5,7 @@ import type { GapMode } from '@bindercraft/print';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { createStudioState } from '../data/createStudioState';
+import { listEmptyPockets } from '../data/listEmptyPockets';
 import type { SavedDesign } from '../types/design';
 import { useLayerImages } from './useLayerImages';
 import { useLayers } from './useLayers';
@@ -35,6 +36,8 @@ export const useStudio = ({ binder, face, saved, taken }: StudioInput) => {
     imageError: error,
     plan: createArtworkPlan({ face, gapMode, geometry, region }),
     region,
+    selectEmptyPockets: () =>
+      edit({ type: 'region', region: listEmptyPockets(face, geometry, taken) }),
     setGapMode: (value: GapMode) => edit({ type: 'gapMode', gapMode: value }),
     stack,
     togglePocket: (position: PocketPosition) => edit({ type: 'togglePocket', position }),

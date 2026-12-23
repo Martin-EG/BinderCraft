@@ -5,6 +5,7 @@ import { unzipSync } from 'fflate';
 import { readFile, writeFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
 
+import { addCard } from './support/addCard';
 import { test } from './support/test';
 
 const createCheckerboard = async (
@@ -235,6 +236,34 @@ test('places different images on one page', async ({ page }) => {
   await page.getByRole('button', { name: 'Remove design' }).click();
   await page.getByRole('button', { exact: true, name: 'Delete' }).click();
   await expect(artworks).toHaveCount(2);
+});
+
+test('creates a prompt that surrounds a card', async ({ page }) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Prompt');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await addCard(page, 'Mossfang');
+  await page.getByRole('button', { name: /^Mossfang/ }).click();
+  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('button', { name: 'Create a prompt' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
+  await expect(dialog.getByText('The art will cover 2 pockets.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
+  await expect(dialog.getByText('The art will cover 8 pockets.')).toBeVisible();
+  await dialog.getByRole('textbox', { name: /Scene/ }).fill('A misty lake');
+  const results = await new AxeBuilder({ page }).include('dialog').analyze();
+  expect(results.violations).toEqual([]);
+
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download as text' }).click();
+  const file = await pending;
+  const text = await readFile(await file.path(), 'utf8');
+  expect(text).toBe(await dialog.getByRole('textbox', { name: 'Prompt' }).inputValue());
+  expect(text).toContain('A misty lake');
+  expect(text).toContain('The real card will sit inside the image');
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByText('Add or show a layer to export.')).toBeVisible();
 });
 
 test('accepts an image dropped on the field', async ({ isMobile, page }, testInfo) => {

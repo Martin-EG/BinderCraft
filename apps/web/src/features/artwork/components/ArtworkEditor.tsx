@@ -109,7 +109,7 @@ export const ArtworkEditor = ({
         </PreviewStage>
         <Controls>
           {switcher}
-          <DesignControls studio={studio} />
+          <DesignControls face={face} studio={studio} />
           <DesignActions binderHref={binderHref} saving={saving} />
           <ExportPanel
             binder={binder}

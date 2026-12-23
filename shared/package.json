@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./clipboard": "./clipboard/index.ts",
     "./design": "./design/index.ts",
     "./design/colorModeScript": "./design/colorMode/colorModeScript.ts",
     "./history": "./history/index.ts",

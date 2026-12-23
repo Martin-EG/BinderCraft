@@ -1,7 +1,7 @@
+import { useCopyText } from '@bindercraft/shared/clipboard';
 import { Button, TextField } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
-import { useCopyText } from '../hooks/useCopyText';
 import { ShareContent, ShareNote } from './ShareDialog.styles';
 
 interface ShareLinkFieldProps {
