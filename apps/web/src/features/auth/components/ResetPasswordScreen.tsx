@@ -2,21 +2,13 @@
 
 import { useMessages } from '@i18n/useMessages';
 
-import { authRepository } from '../data/authRepository';
-import { navigateTo } from '../data/navigateTo';
-import { useAuthAction } from '../hooks/useAuthAction';
-import type { Credentials } from '../types/auth';
+import { useUpdatePassword } from '../hooks/useUpdatePassword';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
 export const ResetPasswordScreen = () => {
   const messages = useMessages();
-  const { errorCode, isPending, isSuccess, run } = useAuthAction(
-    async (credentials: Credentials) => {
-      await authRepository.updatePassword(credentials);
-      navigateTo('/');
-    },
-  );
+  const { errorCode, isPending, isSuccess, run } = useUpdatePassword();
 
   return (
     <AuthScreen

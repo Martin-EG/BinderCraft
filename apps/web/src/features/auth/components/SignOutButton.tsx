@@ -3,18 +3,13 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
-import { authRepository } from '../data/authRepository';
 import { isPublicPath } from '../data/isPublicPath';
-import { navigateTo } from '../data/navigateTo';
-import { useAuthAction } from '../hooks/useAuthAction';
+import { useSignOut } from '../hooks/useSignOut';
 
 export const SignOutButton = () => {
   const messages = useMessages();
   const pathname = usePathname();
-  const { errorCode, isPending, run } = useAuthAction(async () => {
-    await authRepository.signOut();
-    navigateTo('/login');
-  });
+  const { errorCode, isPending, run } = useSignOut();
   if (isPublicPath(pathname)) return null;
   const errorMessage = errorCode ? (
     <span role="alert">{messages.auth.signOutError}</span>

@@ -21,6 +21,11 @@ Types are kept in a separate `types/` directory. Components must not bypass the
 data layer by directly calling APIs or reading stores when a hook can provide
 the required interface.
 
+Components may import pure functions and constants from `data/`. They must not import
+stores, repositories, clients or other modules that read or change state. ESLint
+recognizes those modules by name: `fetch*`, `*Archive`, `*Client`, `*Provider`,
+`*Repository`, `*Source`, `*Storage` and `*Store`. Pure `to*` converters are exempt.
+
 ### Hooks
 
 Hooks consume data-layer functions and expose state, derived data or behavior to
@@ -136,8 +141,11 @@ At minimum, ESLint must enforce:
 - The project's TypeScript and React rules.
 - No unused variables or imports.
 - Consistent hooks usage.
+- The layer direction: `types/` imports no other layer, `data/` imports no hooks or
+  components, and `hooks/` imports no components.
+- No direct store, repository or client access from components.
 
-Rules that cannot be reliably automated, such as responsibility boundaries,
+Rules that cannot be reliably automated, such as single responsibility,
 remain mandatory and must be checked during code review.
 
 ## 9. Comments
