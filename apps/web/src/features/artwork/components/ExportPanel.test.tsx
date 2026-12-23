@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 import { createTestImage } from '@features/images/testing/createTestImage';
 

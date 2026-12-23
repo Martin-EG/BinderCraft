@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { renderFeature } from '../../testing/renderFeature';
-import { saveSampleCards } from '../../testing/saveSampleCards';
 import { CardPicker } from './CardPicker';
 
 it('switches between own cards and the catalog', async () => {

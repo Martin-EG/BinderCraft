@@ -2,14 +2,14 @@ import { act, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { useCards } from '@features/cards/hooks/useCards';
+import { pickedCard } from '@features/cards/testing/pickedCard';
 import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
-import { cardRepository } from '../data/cardRepository';
-import { usePickedCardStore } from '../data/pickedCardStore';
 import { useWorkspaceStore } from '../data/workspaceStore';
-import { pickedCard } from '../testing/pickedCard';
-import { renderFeatureHook } from '../testing/renderFeature';
-import { useCards } from './useCards';
 import { useCatalogPick } from './useCatalogPick';
 
 beforeEach(() => {

@@ -3,9 +3,9 @@ import { afterEach, expect, it } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
 import type { CropPlan } from '@bindercraft/geometry';
-import { usePickedCardStore } from '@features/binder/data/pickedCardStore';
-import { pickedCard } from '@features/binder/testing/pickedCard';
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { pickedCard } from '@features/cards/testing/pickedCard';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { artworkFace } from '../testing/artworkFixture';

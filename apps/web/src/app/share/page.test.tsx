@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import SharePage from './page';
 

@@ -5,11 +5,11 @@ import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometr
 import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedArtwork';
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { CardImage } from '@features/cards/components/CardImage';
+import { getCardTone } from '@features/cards/data/getCardTone';
+import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 
-import { getCardTone } from '../../data/getCardTone';
-import { useCardLookup } from '../../hooks/useCardLookup';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
-import { CardImage } from '../common/CardImage';
 import { ThumbnailCard, ThumbnailPage } from './PageThumbnail.styles';
 import { PocketFrame } from './Pocket.styles';
 

@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useVisibleItems } from '../hooks/useVisibleItems';
 import { VisibleItemsSummary } from './VisibleItemsSummary';

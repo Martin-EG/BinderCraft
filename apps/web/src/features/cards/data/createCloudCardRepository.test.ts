@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSupabaseStub } from '../testing/createSupabaseStub';
+import { createSupabaseStub } from '@features/common/testing/createSupabaseStub';
+
 import { CardInUseError } from './CardInUseError';
 import { createCloudCardRepository } from './createCloudCardRepository';
 

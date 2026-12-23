@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { photoCard } from '@features/binder/testing/photoCard';
+import { photoCard } from '@features/cards/testing/photoCard';
 
 import { countVisibleItems } from './countVisibleItems';
 

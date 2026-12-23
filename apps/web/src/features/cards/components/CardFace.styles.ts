@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import type { CardTone } from '../../types/cardTone';
+import type { CardTone } from '../types/cardTone';
 
 export const CardFrame = styled.span`
   position: absolute;

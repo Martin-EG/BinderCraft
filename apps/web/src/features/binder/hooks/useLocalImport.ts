@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { cardRepository } from '@features/cards/data/cardRepository';
+
 import { binderRepository } from '../data/binderRepository';
-import { cardRepository } from '../data/cardRepository';
 import { importLocalData, listPendingBinders } from '../data/importLocalData';
 import { binderKeys } from './binderKeys';
 

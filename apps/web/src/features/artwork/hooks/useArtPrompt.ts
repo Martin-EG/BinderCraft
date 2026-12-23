@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber } from '@bindercraft/domain';
-import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
-import { useCardLookup } from '@features/binder/hooks/useCardLookup';
+import { useCardImageUrls } from '@features/cards/hooks/useCardImageUrls';
+import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 
 import { createArtPrompt } from '../data/createArtPrompt';
 import { createPagePicturePrompt } from '../data/createPagePicturePrompt';

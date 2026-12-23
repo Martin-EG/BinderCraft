@@ -1,8 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { pickedCard } from '../../testing/pickedCard';
-import { renderFeature } from '../../testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
+import { pickedCard } from '../testing/pickedCard';
 import { CardImage } from './CardImage';
 
 const setup = (card: typeof pickedCard | null = pickedCard) => {

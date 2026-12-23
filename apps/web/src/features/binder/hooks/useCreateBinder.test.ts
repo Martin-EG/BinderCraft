@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
+
 import { binderRepository } from '../data/binderRepository';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useCreateBinder } from './useCreateBinder';
 
 beforeEach(() => localStorage.clear());

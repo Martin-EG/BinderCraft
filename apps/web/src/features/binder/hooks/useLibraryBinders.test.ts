@@ -2,10 +2,10 @@ import { waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { binderArchive } from '../data/binderArchive';
 import { binderRepository } from '../data/binderRepository';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useLibraryBinders } from './useLibraryBinders';
 
 beforeEach(async () => {

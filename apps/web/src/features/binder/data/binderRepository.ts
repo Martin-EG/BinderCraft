@@ -1,6 +1,6 @@
 import { getSupabaseClient } from '@features/auth/data/getSupabaseClient';
+import { cardRepository } from '@features/cards/data/cardRepository';
 
-import { cardRepository } from './cardRepository';
 import { createCloudBinderRepository } from './createCloudBinderRepository';
 import { withPickedCards } from './withPickedCards';
 

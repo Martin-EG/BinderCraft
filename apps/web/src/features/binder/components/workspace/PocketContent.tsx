@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { Skeleton } from '@bindercraft/shared/ui';
+import { PocketCard } from '@features/cards/components/PocketCard';
 
 import type { PocketFit } from '../../types/pocketFit';
-import { PocketCard } from '../common/PocketCard';
 import { ProtectorShell } from '../common/ProtectorShell';
 import { PocketNumber } from './Pocket.styles';
 

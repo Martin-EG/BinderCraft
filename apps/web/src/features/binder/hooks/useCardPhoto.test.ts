@@ -1,11 +1,11 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { photoCard } from '@features/cards/testing/photoCard';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 import { artworkStorage } from '@features/images/data/artworkStorage';
 import { createImageFile } from '@features/images/testing/createImageFile';
 
-import { photoCard } from '../testing/photoCard';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useCardPhoto } from './useCardPhoto';
 
 beforeEach(() => {

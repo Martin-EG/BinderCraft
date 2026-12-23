@@ -2,7 +2,7 @@ import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { designRepository } from '../data/designRepository';
 import { artworkFace } from '../testing/artworkFixture';

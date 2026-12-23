@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { photoCard } from '@features/cards/testing/photoCard';
+import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
-import { cardRepository } from '../../data/cardRepository';
 import { useWorkspaceStore } from '../../data/workspaceStore';
-import { photoCard } from '../../testing/photoCard';
-import { renderFeature } from '../../testing/renderFeature';
-import { saveSampleCards } from '../../testing/saveSampleCards';
 import { OwnCards } from './OwnCards';
 
 beforeEach(() => {

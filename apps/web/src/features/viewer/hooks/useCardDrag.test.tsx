@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PocketAddress } from '@bindercraft/domain';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { useCardDrag } from './useCardDrag';
 

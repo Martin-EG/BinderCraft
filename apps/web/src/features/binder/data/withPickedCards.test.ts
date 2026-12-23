@@ -1,8 +1,9 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { buildPickedBinder, pickedCard } from '@features/cards/testing/pickedCard';
+
 import { createRepositoryStub } from '../testing/createRepositoryStub';
-import { buildPickedBinder, pickedCard } from '../testing/pickedCard';
-import { usePickedCardStore } from './pickedCardStore';
 import { withPickedCards } from './withPickedCards';
 
 beforeEach(() => usePickedCardStore.setState({ cards: [pickedCard], savedIds: [] }));

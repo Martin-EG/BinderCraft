@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import { useMessages } from '@i18n/useMessages';
 
 import { describeAddress } from '../../data/describeAddress';
-import { useCardName } from '../../hooks/useCardName';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { CardDetailsDialog } from './CardDetailsDialog';

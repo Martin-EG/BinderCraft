@@ -1,7 +1,8 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 
-import { renderFeature } from '../../testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { PocketCard } from './PocketCard';
 
 it('keeps the size of the card in a larger pocket', () => {

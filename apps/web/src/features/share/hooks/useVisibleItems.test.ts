@@ -2,9 +2,9 @@ import { waitFor } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 
 import { designRepository } from '@features/artwork/data/designRepository';
-import { cardRepository } from '@features/binder/data/cardRepository';
 import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
-import { renderFeatureHook } from '@features/binder/testing/renderFeature';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { testShared } from '../testing/sharedFixture';
 import { useVisibleItems } from './useVisibleItems';

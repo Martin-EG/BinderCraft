@@ -2,10 +2,10 @@ import { act, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { binderArchive } from '../data/binderArchive';
 import { binderRepository } from '../data/binderRepository';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useLibraryActions } from './useLibraryActions';
 
 const listNames = async () => (await binderRepository.list()).map(({ name }) => name);

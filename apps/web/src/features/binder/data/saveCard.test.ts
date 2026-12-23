@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { photoCard } from '@features/cards/testing/photoCard';
 import { artworkStorage } from '@features/images/data/artworkStorage';
 import { createTestImage } from '@features/images/testing/createTestImage';
 
-import { photoCard } from '../testing/photoCard';
-import { cardRepository } from './cardRepository';
 import { saveCard } from './saveCard';
 
 const details = { collectorNumber: '', game: '', name: 'Nova', setName: '' };

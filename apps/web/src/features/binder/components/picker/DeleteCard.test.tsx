@@ -2,10 +2,11 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-import { CardInUseError } from '../../data/CardInUseError';
-import { cardRepository } from '../../data/cardRepository';
-import { photoCard } from '../../testing/photoCard';
-import { renderFeature } from '../../testing/renderFeature';
+import { CardInUseError } from '@features/cards/data/CardInUseError';
+import { cardRepository } from '@features/cards/data/cardRepository';
+import { photoCard } from '@features/cards/testing/photoCard';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { DeleteCard } from './DeleteCard';
 
 const click = (name: string) => userEvent.click(screen.getByRole('button', { name }));

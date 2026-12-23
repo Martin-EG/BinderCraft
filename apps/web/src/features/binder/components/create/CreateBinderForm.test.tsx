@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { binderRepository } from '../../data/binderRepository';
-import { renderFeature } from '../../testing/renderFeature';
 import { CreateBinderForm } from './CreateBinderForm';
 
 const push = vi.hoisted(() => vi.fn());

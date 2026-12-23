@@ -22,9 +22,10 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
   `x-share-token` header read only the previews that the shared binder uses. A server
   route creates links to them that last ten minutes. The page renews them every eight.
 - Previews are re-encoded copies without photo metadata. Originals are never shared.
-- The visitor page reuses the binder and 3D views. `BinderSourceContext` replaces the
-  account as the source of cards and artwork, in a separate query cache. A read-only
-  workspace ignores every edit, and nothing on the page can save.
+- The visitor page reuses the binder and 3D views. `CardSourceContext` and
+  `ArtworkSourceContext` replace the account as the source of cards and artwork, in a
+  separate query cache. A read-only workspace ignores every edit, and nothing on the
+  page can save.
 - Visitors open the details of a card by choosing its pocket in either view. The
   selection stays in the read-only workspace and nothing more is loaded, because
   the shared cards already include these details.

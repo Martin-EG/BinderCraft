@@ -1,7 +1,7 @@
 import type { SemanticColors } from '@bindercraft/shared/design';
 import { typography } from '@bindercraft/shared/design';
+import { cardSize } from '@features/cards/data/cardSize';
 
-import { cardSize } from './cardSize';
 import { createDrawing } from './createDrawing';
 import { wrapText } from './wrapText';
 

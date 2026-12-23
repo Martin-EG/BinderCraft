@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 
 import type { RectMm } from '@bindercraft/geometry';
 import { CARD_THICKNESS_MM, centerRect } from '@bindercraft/geometry';
-import { getCardTone } from '@features/binder/data/getCardTone';
-import { useCardImageUrls } from '@features/binder/hooks/useCardImageUrls';
-import { useCardLookup } from '@features/binder/hooks/useCardLookup';
-import { useCardName } from '@features/binder/hooks/useCardName';
+import { cardSize } from '@features/cards/data/cardSize';
+import { getCardTone } from '@features/cards/data/getCardTone';
+import { useCardImageUrls } from '@features/cards/hooks/useCardImageUrls';
+import { useCardLookup } from '@features/cards/hooks/useCardLookup';
+import { useCardName } from '@features/cards/hooks/useCardName';
 
-import { cardSize } from '../data/cardSize';
 import { drawCard } from '../data/drawCard';
 import { useArtworkTexture } from '../hooks/useArtworkTexture';
 import { useCanvasTexture } from '../hooks/useCanvasTexture';

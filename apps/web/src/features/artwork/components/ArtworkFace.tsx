@@ -2,8 +2,8 @@ import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber, listPocketPositions } from '@bindercraft/domain';
 import type { CropPlan, PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
-import { PocketCard } from '@features/binder/components/common/PocketCard';
-import { useCardName } from '@features/binder/hooks/useCardName';
+import { PocketCard } from '@features/cards/components/PocketCard';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import { useMessages } from '@i18n/useMessages';
 
 import { findArtworkAt } from '../data/findArtworkAt';

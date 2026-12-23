@@ -1,4 +1,6 @@
-import type { BinderRepository, CardRepository } from '../types/repository';
+import type { CardRepository } from '@features/cards/types/repository';
+
+import type { BinderRepository } from '../types/repository';
 import { savePickedCards } from './savePickedCards';
 
 export const withPickedCards = (

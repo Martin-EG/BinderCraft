@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { binderArchive } from '../../data/binderArchive';
 import { binderRepository } from '../../data/binderRepository';
-import { renderFeature } from '../../testing/renderFeature';
 import { BinderLibrary } from './BinderLibrary';
 
 beforeEach(() => localStorage.clear());

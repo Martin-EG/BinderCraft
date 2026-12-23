@@ -1,7 +1,8 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 
-import { renderFeature } from '../../testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { PlacedCard } from './PlacedCard';
 
 it('shows the stored card or a missing card', async () => {

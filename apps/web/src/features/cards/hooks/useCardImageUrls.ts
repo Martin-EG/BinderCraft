@@ -4,16 +4,16 @@ import type { Card } from '@bindercraft/domain';
 import { getCardImageUrls } from '@features/catalog/data/getCardImageUrls';
 
 import { PHOTO_URL_LIFETIME } from '../data/createPhotoUrlLoader';
-import { binderKeys } from './binderKeys';
-import { useBinderSource } from './useBinderSource';
+import { cardKeys } from './cardKeys';
 import { useCards } from './useCards';
+import { useCardSource } from './useCardSource';
 
 export const useCardImageUrls = (card: Pick<Card, 'catalog' | 'photo'> | null) => {
-  const { loadPhotoUrls } = useBinderSource();
+  const { loadPhotoUrls } = useCardSource();
   const { data: cards = [] } = useCards();
   const assetIds = cards.flatMap(({ photo }) => (photo ? [photo.assetId] : []));
   const { data: photoUrls = {}, isLoading } = useQuery({
-    queryKey: binderKeys.cardPhotos(assetIds),
+    queryKey: cardKeys.photos(assetIds),
     queryFn: () => loadPhotoUrls(assetIds),
     enabled: assetIds.length > 0,
     placeholderData: keepPreviousData,

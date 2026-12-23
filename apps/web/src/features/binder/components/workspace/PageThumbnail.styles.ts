@@ -1,8 +1,7 @@
 import styled from 'styled-components';
 
 import type { SizeMm } from '@bindercraft/geometry';
-
-import type { CardTone } from '../../types/cardTone';
+import type { CardTone } from '@features/cards/types/cardTone';
 
 export const ThumbnailPage = styled.span<{
   readonly $isBlank?: boolean;

@@ -1,6 +1,6 @@
 import { buildBinder } from '@bindercraft/domain/testing';
 import { testDesign } from '@features/artwork/testing/designFixture';
-import { photoCard } from '@features/binder/testing/photoCard';
+import { photoCard } from '@features/cards/testing/photoCard';
 
 import type { SharedBinder } from '../types/share';
 

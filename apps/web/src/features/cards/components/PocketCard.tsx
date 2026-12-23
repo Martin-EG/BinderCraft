@@ -1,7 +1,7 @@
 import type { SizeMm } from '@bindercraft/geometry';
 import { InsertFrame } from '@features/common/components/InsertFrame';
 
-import { cardSlot } from '../../data/cardSlot';
+import { cardSlot } from '../data/cardSlot';
 import { PlacedCard } from './PlacedCard';
 
 interface PocketCardProps {

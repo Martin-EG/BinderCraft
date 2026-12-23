@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { buildPickedBinder, pickedCard } from '@features/cards/testing/pickedCard';
 
-import { buildPickedBinder, pickedCard } from '../testing/pickedCard';
-import { usePickedCardStore } from './pickedCardStore';
 import { savePickedCards } from './savePickedCards';
 
 beforeEach(() => usePickedCardStore.setState({ cards: [pickedCard], savedIds: [] }));

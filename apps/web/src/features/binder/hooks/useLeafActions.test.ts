@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { useWorkspaceStore } from '../data/workspaceStore';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useLeafActions } from './useLeafActions';
 
 const getLeafIds = () =>

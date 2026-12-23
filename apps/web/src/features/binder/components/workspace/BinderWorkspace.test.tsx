@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { binderRepository } from '../../data/binderRepository';
-import { renderFeature } from '../../testing/renderFeature';
-import { saveSampleCards } from '../../testing/saveSampleCards';
 import { BinderWorkspace } from './BinderWorkspace';
 
 const click = (name: string | RegExp) =>

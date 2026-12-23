@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
 
 import { Button, Dialog, DialogActions } from '@bindercraft/shared/ui';
+import { PlacedCard } from '@features/cards/components/PlacedCard';
+import { useCardLookup } from '@features/cards/hooks/useCardLookup';
+import { useCardName } from '@features/cards/hooks/useCardName';
 import { useMessages } from '@i18n/useMessages';
 
-import { useCardLookup } from '../../hooks/useCardLookup';
-import { useCardName } from '../../hooks/useCardName';
-import { PlacedCard } from '../common/PlacedCard';
 import { Details, Facts, Picture } from './CardDetailsDialog.styles';
 
 interface CardDetailsDialogProps {

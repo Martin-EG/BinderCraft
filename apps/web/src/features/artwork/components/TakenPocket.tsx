@@ -2,7 +2,7 @@ import type { PageFace } from '@bindercraft/domain';
 import { getPocketNumber } from '@bindercraft/domain';
 import type { PocketGridGeometry, PocketPosition } from '@bindercraft/geometry';
 import { getFaceSize, getPocketRect, toRelativeRect } from '@bindercraft/geometry';
-import { PocketCard } from '@features/binder/components/common/PocketCard';
+import { PocketCard } from '@features/cards/components/PocketCard';
 import { useMessages } from '@i18n/useMessages';
 
 import type { FaceArtwork } from '../types/design';

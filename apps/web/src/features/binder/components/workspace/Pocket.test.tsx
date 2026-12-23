@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { testFit } from '../../testing/pocketFit';
-import { renderFeature } from '../../testing/renderFeature';
 import { Pocket } from './Pocket';
 
 const renderPocket = (overrides: Partial<ComponentProps<typeof Pocket>> = {}) => {

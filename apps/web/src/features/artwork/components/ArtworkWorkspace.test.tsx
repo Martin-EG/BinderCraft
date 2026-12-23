@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { binderRepository } from '@features/binder/data/binderRepository';
-import { renderFeature } from '@features/binder/testing/renderFeature';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { designRepository } from '../data/designRepository';
 import { artworkBinder } from '../testing/artworkFixture';

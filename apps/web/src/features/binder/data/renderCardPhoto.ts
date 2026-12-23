@@ -1,7 +1,7 @@
 import { getCoverRect } from '@bindercraft/geometry';
+import { cardSize } from '@features/cards/data/cardSize';
 import { toArtworkFraming } from '@features/images/data/toArtworkFraming';
 import type { FramingPercent } from '@features/images/types/image';
-import { cardSize } from '@features/viewer/data/cardSize';
 
 const PIXELS_PER_MM = 14;
 

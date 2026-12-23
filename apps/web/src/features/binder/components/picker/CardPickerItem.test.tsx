@@ -2,8 +2,9 @@ import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { pickedCard } from '../../testing/pickedCard';
-import { renderFeature } from '../../testing/renderFeature';
+import { pickedCard } from '@features/cards/testing/pickedCard';
+import { renderFeature } from '@features/common/testing/renderFeature';
+
 import { CardPickerItem } from './CardPickerItem';
 
 const card = { id: 'a', name: 'Mossfang', setName: 'Forest', collectorNumber: '1/9' };

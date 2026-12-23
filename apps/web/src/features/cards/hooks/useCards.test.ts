@@ -1,9 +1,10 @@
 import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
+
 import { cardRepository } from '../data/cardRepository';
 import { photoCard } from '../testing/photoCard';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useCards } from './useCards';
 
 beforeEach(() => localStorage.clear());

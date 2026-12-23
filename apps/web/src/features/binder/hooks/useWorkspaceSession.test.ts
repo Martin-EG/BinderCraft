@@ -2,10 +2,10 @@ import { act, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { binderRepository } from '../data/binderRepository';
 import { useWorkspaceStore } from '../data/workspaceStore';
-import { renderFeatureHook } from '../testing/renderFeature';
 import { useWorkspaceSession } from './useWorkspaceSession';
 
 beforeEach(() => localStorage.clear());

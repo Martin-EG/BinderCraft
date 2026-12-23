@@ -1,7 +1,6 @@
 import type { Binder } from '@bindercraft/domain';
-
-import type { CardRepository } from '../types/repository';
-import { usePickedCardStore } from './pickedCardStore';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import type { CardRepository } from '@features/cards/types/repository';
 
 export const savePickedCards = async (
   repository: Pick<CardRepository, 'save'>,

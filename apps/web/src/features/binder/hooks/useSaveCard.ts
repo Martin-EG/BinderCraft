@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { cardKeys } from '@features/cards/hooks/cardKeys';
+
 import { saveCard } from '../data/saveCard';
-import { binderKeys } from './binderKeys';
 
 export const useSaveCard = () => {
   const queryClient = useQueryClient();
@@ -9,6 +10,6 @@ export const useSaveCard = () => {
   return useMutation({
     mutationFn: saveCard,
     networkMode: 'always',
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: binderKeys.cards }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cardKeys.all }),
   });
 };

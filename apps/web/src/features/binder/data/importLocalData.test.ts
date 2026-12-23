@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Binder } from '@bindercraft/domain';
 import { buildBinder } from '@bindercraft/domain/testing';
+import { createLocalCardRepository } from '@features/cards/data/createLocalCardRepository';
+import type { CardRepository } from '@features/cards/types/repository';
 
 import { createRepositoryStub } from '../testing/createRepositoryStub';
-import type { CardRepository } from '../types/repository';
 import { createLocalBinderRepository } from './createLocalBinderRepository';
-import { createLocalCardRepository } from './createLocalCardRepository';
 import { importLocalData, listPendingBinders } from './importLocalData';
 
 const localBinders = createLocalBinderRepository(() => localStorage);
