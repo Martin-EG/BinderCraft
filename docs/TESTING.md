@@ -94,8 +94,9 @@ Test representative page bending, page reversal, pocket placement and toploader
 rendering. The 3D renderer must never become the only way to test or access the
 underlying logical placement state.
 
-Screenshot tests live in `apps/web/e2e/visual` and compare whole screens in light and
-dark, on desktop and mobile. Browsers draw differently on each system, so the reference
+Screenshot tests live in `apps/web/e2e/visual`. They compare whole screens in light and
+dark, on desktop and mobile. Artwork layouts, the 3D view and printed inserts do not
+depend on the screen, so they are compared once. Browsers draw differently on each system, so the reference
 images come only from the Playwright Docker image that CI uses:
 
 - `pnpm test:visual` compares the screens and saves differences in
