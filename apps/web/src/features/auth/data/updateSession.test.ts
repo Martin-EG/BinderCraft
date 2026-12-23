@@ -29,9 +29,13 @@ describe('updateSession', () => {
 
   it('lets verified sessions through', async () => {
     getClaims.mockResolvedValue({ data: { claims: { sub: 'user' } } });
-    const response = await updateSession(new NextRequest('http://localhost/binders/new'));
+    const response = await updateSession(
+      new NextRequest('http://localhost/binders/new'),
+      new Headers({ 'x-nonce': 'abc' }),
+    );
 
     expect(response.headers.get('location')).toBeNull();
+    expect(response.headers.get('x-middleware-request-x-nonce')).toBe('abc');
     expect(applySession).toHaveBeenLastCalledWith(response);
   });
 });

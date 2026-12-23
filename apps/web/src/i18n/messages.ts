@@ -10,6 +10,11 @@ export const messages = {
     brand: 'BinderCraft',
     description: 'Arrange your trading card binder before you touch a sleeve.',
     darkTheme: 'Dark theme',
+    errorTitle: 'Something went wrong',
+    errorDescription: 'Changes that show as saved are safe. Try to open this page again.',
+    notFoundTitle: 'Page not found',
+    notFoundDescription: 'The address may be incomplete, or the page no longer exists.',
+    retry: 'Try again',
   },
   auth: {
     signInTitle: 'Sign in',

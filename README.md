@@ -19,6 +19,8 @@ allow `http://localhost:3000/**` in Authentication > URL Configuration.
 The app runs at http://localhost:3000. The card catalog uses the public TCGdex API and
 needs no key. Read `docs/adr/0006-pokemon-card-catalog.md` before a public launch.
 
+To put the app online, follow `docs/HOSTING.md`.
+
 ## Commands
 
 | Command          | Purpose                                                          |

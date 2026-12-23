@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 
 import { colorModeScript } from '@bindercraft/shared/design/colorModeScript';
@@ -26,11 +27,17 @@ interface RootLayoutProps {
   readonly children: ReactNode;
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default async function RootLayout({ children }: RootLayoutProps) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: colorModeScript }}
+          nonce={nonce}
+          suppressHydrationWarning
+        />
       </head>
       <body>
         <AppProviders>

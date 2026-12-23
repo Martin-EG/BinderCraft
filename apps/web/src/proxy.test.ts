@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { updateSession } from '@features/auth/data/updateSession';
 
@@ -7,18 +7,32 @@ import { config, proxy } from './proxy';
 
 vi.mock('@features/auth/data/updateSession', () => ({ updateSession: vi.fn() }));
 
-describe('proxy', () => {
-  it('checks the session on every page', async () => {
-    const response = NextResponse.next();
-    vi.mocked(updateSession).mockResolvedValue(response);
+afterEach(() => vi.unstubAllEnvs());
 
-    expect(await proxy(new NextRequest('http://localhost/'))).toBe(response);
+describe('proxy', () => {
+  it('checks the session and sends a new script policy with every page', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'http://localhost:1');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'public');
+    vi.mocked(updateSession).mockImplementation(async () => NextResponse.next());
+    const request = new NextRequest('http://localhost/');
+    const responses = [await proxy(request), await proxy(request)];
+    const policies = responses.map(({ headers }) =>
+      headers.get('Content-Security-Policy'),
+    );
+    const forwarded = vi.mocked(updateSession).mock.calls.map(([, headers]) => headers);
+
+    expect(policies[0]).not.toBe(policies[1]);
+    expect(forwarded.map((headers) => headers?.get('Content-Security-Policy'))).toEqual(
+      policies,
+    );
+    expect(policies[0]).toContain(`'nonce-${forwarded[0]?.get('x-nonce')}'`);
   });
 
   it.each([
     ['/', true],
     ['/binders/1', true],
     ['/_next/static/chunk.js', false],
+    ['/icon.svg', false],
   ])('matches %s: %s', (pathname, expected) => {
     expect(new RegExp(`^${config.matcher[0]}$`).test(pathname)).toBe(expected);
   });

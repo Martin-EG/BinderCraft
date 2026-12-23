@@ -4,7 +4,10 @@ import { NextResponse } from 'next/server';
 import { createRequestClient } from './createRequestClient';
 import { getSessionRedirect } from './getSessionRedirect';
 
-export const updateSession = async (request: NextRequest): Promise<NextResponse> => {
+export const updateSession = async (
+  request: NextRequest,
+  headers: Headers = request.headers,
+): Promise<NextResponse> => {
   const { applySession, client } = createRequestClient(request);
   const { data } = await client.auth.getClaims();
   const redirectPath = getSessionRedirect(request.nextUrl, Boolean(data?.claims));
@@ -12,6 +15,6 @@ export const updateSession = async (request: NextRequest): Promise<NextResponse>
   return applySession(
     redirectPath
       ? NextResponse.redirect(new URL(redirectPath, request.url))
-      : NextResponse.next(),
+      : NextResponse.next({ request: { headers } }),
   );
 };

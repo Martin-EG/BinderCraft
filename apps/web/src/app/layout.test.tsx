@@ -8,11 +8,16 @@ vi.mock('next/navigation', () => ({
   useServerInsertedHTML: vi.fn(),
 }));
 
+vi.mock('next/headers', () => ({
+  headers: async () => new Headers({ 'x-nonce': 'abc' }),
+}));
+
 describe('RootLayout', () => {
-  it('renders the language, shell and page', () => {
-    const markup = renderToStaticMarkup(<RootLayout>Page content</RootLayout>);
+  it('renders the language, shell and page', async () => {
+    const markup = renderToStaticMarkup(await RootLayout({ children: 'Page content' }));
 
     expect(markup).toContain('<html lang="en"');
+    expect(markup).toContain('nonce="abc"');
     expect(markup).toContain('BinderCraft');
     expect(markup).toContain('Page content');
   });
