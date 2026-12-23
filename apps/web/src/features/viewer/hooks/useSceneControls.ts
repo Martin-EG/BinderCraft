@@ -44,6 +44,10 @@ export const useSceneControls = (
         return pickPage(scene, camera, point);
       },
       resetView: () => orbit.reset(),
+      setDragging: (isEnabled) => {
+        orbit.enablePan = isEnabled;
+        orbit.enableRotate = isEnabled;
+      },
       setRotation: (isEnabled) => {
         orbit.enableRotate = isEnabled;
       },

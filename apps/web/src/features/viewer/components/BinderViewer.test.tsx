@@ -8,6 +8,7 @@ import { getAxeViolations } from '@bindercraft/shared/testing';
 import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
 import { renderFeature } from '@features/binder/testing/renderFeature';
 
+import { useBinderGestures } from '../hooks/useBinderGestures';
 import { BinderViewer } from './BinderViewer';
 
 vi.mock('@react-three/fiber', () => ({
@@ -16,6 +17,13 @@ vi.mock('@react-three/fiber', () => ({
   ),
   invalidate: vi.fn(),
 }));
+
+vi.mock('../hooks/useBinderGestures', async (importOriginal) => {
+  const original = await importOriginal<{
+    useBinderGestures: typeof useBinderGestures;
+  }>();
+  return { useBinderGestures: vi.fn(original.useBinderGestures) };
+});
 
 beforeEach(() => useWorkspaceStore.getState().open(buildBinder()));
 
@@ -34,5 +42,30 @@ describe('BinderViewer', () => {
 
     act(() => useWorkspaceStore.getState().goToSpread(1));
     expect(screen.getByRole('button', { name: 'Close binder' })).toBeVisible();
+  });
+
+  it('shows the card that is being moved and explains how', () => {
+    useWorkspaceStore.getState().open(buildBinder([{ front: [[0, 0, 'sample-1']] }]));
+    vi.mocked(useBinderGestures).mockReturnValue({
+      dropTarget: null,
+      handlers: {
+        onDragLeave: vi.fn(),
+        onDragOver: vi.fn(),
+        onDrop: vi.fn(),
+        onPointerDown: vi.fn(),
+      },
+      isDraggingCard: true,
+    });
+    renderFeature(<BinderViewer onFailure={vi.fn()} />);
+    expect(screen.queryByText('Mossfang')).not.toBeInTheDocument();
+
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    expect(screen.getByText('Mossfang')).toBeInTheDocument();
+    expect(screen.getByText(/Drag the selected card/)).toBeVisible();
   });
 });

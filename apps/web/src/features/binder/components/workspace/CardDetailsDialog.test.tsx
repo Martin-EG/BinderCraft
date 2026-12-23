@@ -1,0 +1,38 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { getAxeViolations } from '@bindercraft/shared/testing';
+
+import { renderFeature } from '../../testing/renderFeature';
+import { CardDetailsDialog } from './CardDetailsDialog';
+
+beforeEach(() => localStorage.clear());
+
+describe('CardDetailsDialog', () => {
+  it('lists what is known about the card and its place', async () => {
+    const onClose = vi.fn();
+    const { container } = renderFeature(
+      <CardDetailsDialog cardId="sample-2" onClose={onClose} place="Leaf 1, pocket 3" />,
+    );
+
+    expect(screen.getByRole('dialog', { name: 'Tidewhisk' })).toBeVisible();
+    const terms = screen.getAllByRole('term').map(({ textContent }) => textContent);
+    const values = screen
+      .getAllByRole('definition')
+      .map(({ textContent }) => textContent);
+    expect(terms).toEqual(['Set', 'Number', 'Place']);
+    expect(values).toEqual(['Sample set', '2/8', 'Leaf 1, pocket 3']);
+    expect(await getAxeViolations(container)).toEqual([]);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('opens for a card that is no longer available', async () => {
+    renderFeature(<CardDetailsDialog cardId="gone" onClose={vi.fn()} place={null} />);
+
+    expect(await screen.findByRole('dialog', { name: 'Unknown card' })).toBeVisible();
+    expect(screen.queryByRole('term')).not.toBeInTheDocument();
+  });
+});

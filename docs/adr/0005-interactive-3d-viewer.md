@@ -23,6 +23,8 @@ its layout.
   existing select-then-place flow. A second finger cancels a turn and zooms.
   While zoomed in, a drag moves the view instead and pages turn with buttons.
   Normal scrolling stays with the page; pinch and buttons zoom.
+- A selected card can be dragged to another pocket. See
+  `0016-card-details-and-3d-dragging.md`.
 - The viewer loads on request. Missing WebGL, a lost context or a scene error
   returns to the flat view with a notice.
 - The flat view is the keyboard and screen reader alternative. Reduced motion
@@ -39,6 +41,5 @@ median frame 16.7 ms, 95th percentile 17.4 ms, one 200 ms frame.
 
 - Performance and memory on phones are not measured.
 - Firefox and Safari are not tested.
-- Moving a placed card inside 3D uses select-then-place, not dragging.
 - There are no shadows, toploader models or card insertion animation.
 - Cover, ring and leaf thickness are visual estimates.

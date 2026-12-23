@@ -1,13 +1,21 @@
+import { useState } from 'react';
+
 import { Button } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
+import { describeAddress } from '../../data/describeAddress';
 import { useCardName } from '../../hooks/useCardName';
 import { usePlacementSelection } from '../../hooks/usePlacementSelection';
+import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
+import { CardDetailsDialog } from './CardDetailsDialog';
 import { Bar } from './SelectionBar.styles';
 
 export const SelectionBar = () => {
-  const { clear, placedCardId, removeSelected, selectedCardId } = usePlacementSelection();
+  const { binder } = useWorkspaceBinder();
+  const { clear, placedCardId, removeSelected, selectedAddress, selectedCardId } =
+    usePlacementSelection();
   const getCardName = useCardName();
+  const [isShowingDetails, setIsShowingDetails] = useState(false);
   const activeCardId = placedCardId ?? selectedCardId;
   const isActive = activeCardId !== null;
 
@@ -24,17 +32,35 @@ export const SelectionBar = () => {
       {messages.workspace.removeCard}
     </Button>
   ) : null;
-  const cancelButton = isActive ? (
-    <Button onClick={clear} size="compact" variant="quiet">
-      {messages.common.cancel}
-    </Button>
+  const cardButtons = isActive ? (
+    <>
+      <Button
+        onClick={() => setIsShowingDetails(true)}
+        size="compact"
+        variant="secondary"
+      >
+        {messages.cardDetails.open}
+      </Button>
+      {removeButton}
+      <Button onClick={clear} size="compact" variant="quiet">
+        {messages.common.cancel}
+      </Button>
+    </>
   ) : null;
+  const details =
+    isActive && isShowingDetails ? (
+      <CardDetailsDialog
+        cardId={activeCardId}
+        onClose={() => setIsShowingDetails(false)}
+        place={selectedAddress ? describeAddress(binder, selectedAddress) : null}
+      />
+    ) : null;
 
   return (
     <Bar $isActive={isActive}>
       <p role="status">{instruction}</p>
-      {removeButton}
-      {cancelButton}
+      {cardButtons}
+      {details}
     </Bar>
   );
 };

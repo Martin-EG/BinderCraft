@@ -76,6 +76,34 @@ test('drops a card on a 3D pocket', async ({ isMobile, page }) => {
   await expect(button(page, 'Pocket 3, Tidewhisk')).toBeVisible();
 });
 
+test('shows card details and drags the card to another pocket', async ({ page }) => {
+  await createBinder(page);
+  await openScene(page);
+  const pocket = await getPoint(page, 0.62, 0.38);
+  await expect(async () => {
+    await page.mouse.click(pocket.x, pocket.y);
+    await expect(button(page, 'Card details')).toBeVisible({ timeout: 500 });
+  }).toPass();
+
+  await button(page, 'Card details').click();
+  const details = page.getByRole('dialog', { name: 'Mossfang' });
+  await expect(details.getByText('Leaf 1 · front, pocket 1')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(({ id }) => id)).toEqual([]);
+  await details.getByRole('button', { name: 'Close' }).click();
+
+  const start = await getPoint(page, 0.62, 0.38);
+  const end = await getPoint(page, 0.62, 0.6);
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(end.x, end.y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.getByText('Spread 1 of')).toBeVisible();
+  await page.getByRole('radio', { name: 'Flat' }).check();
+  await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
+  await expect(button(page, 'Pocket 1, empty')).toBeVisible();
+});
+
 test('moves the zoomed view by dragging a page', async ({ page }) => {
   await createBinder(page);
   const scene = await openScene(page);

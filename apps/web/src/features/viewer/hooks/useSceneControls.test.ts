@@ -35,6 +35,7 @@ describe('useSceneControls', () => {
     controls.current?.resetView();
     expect(onZoomChange).toHaveBeenLastCalledWith(false);
     expect(camera.position.length()).toBeCloseTo(start, 6);
+    controls.current?.setDragging(false);
     controls.current?.setRotation(false);
     expect(controls.current?.pickPage(200, 200)).toBeNull();
 

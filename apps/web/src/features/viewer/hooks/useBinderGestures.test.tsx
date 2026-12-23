@@ -19,6 +19,7 @@ const controls = {
     pan: vi.fn(),
     pickPage,
     resetView: vi.fn(),
+    setDragging: vi.fn(),
     setRotation,
     zoom: vi.fn(),
   },
@@ -26,9 +27,10 @@ const controls = {
 const motion = {
   current: { closure: 0, dragPosition: null, position: 0 } as BinderMotion,
 };
+const position = { row: 0, column: 0 };
 const hit: PageHit = {
   faceId: 'leaf-0-front',
-  position: { row: 0, column: 0 },
+  position,
   side: 'front',
 };
 
@@ -84,6 +86,33 @@ describe('useBinderGestures', () => {
     expect(getState()).toMatchObject({ selection: null, spreadIndex: 1 });
   });
 
+  it('moves the selected card instead of the page', () => {
+    getState().select({ kind: 'pocket', address: { faceId: hit.faceId, position } });
+    renderFeature(<Surface />);
+    fireEvent.pointerDown(getSurface(), at(300));
+    pickPage.mockReturnValue({ ...hit, position: { row: 1, column: 1 } });
+    fireEvent.pointerMove(window, at(100));
+    expect(getSurface()).toHaveTextContent('leaf-0-front');
+    expect(motion.current.dragPosition).toBeNull();
+    fireEvent.pointerUp(window, at(100));
+
+    expect(getState().spreadIndex).toBe(0);
+    expect(getState().session?.history.present.leaves[0]?.front.placements).toEqual([
+      expect.objectContaining({ position: { row: 1, column: 1 } }),
+    ]);
+  });
+
+  it('keeps the card when a second finger interrupts its move', () => {
+    getState().select({ kind: 'pocket', address: { faceId: hit.faceId, position } });
+    renderFeature(<Surface />);
+    fireEvent.pointerDown(getSurface(), at(300));
+    fireEvent.pointerMove(window, at(100));
+    fireEvent.pointerDown(getSurface(), at(0, { isPrimary: false }));
+    fireEvent.pointerUp(window, at(100));
+
+    expect(getState().session?.history.past).toEqual([]);
+  });
+
   it('leaves drags to the camera while zoomed in but keeps taps', () => {
     isZoomed.mockReturnValueOnce(true).mockReturnValueOnce(true);
     renderFeature(<Surface />);
@@ -130,8 +159,8 @@ describe('useBinderGestures', () => {
   });
 
   it('previews and places a dropped card', () => {
-    const position = { row: 1, column: 1 };
-    pickPage.mockReturnValue({ ...hit, position });
+    const target = { row: 1, column: 1 };
+    pickPage.mockReturnValue({ ...hit, position: target });
     getState().select({ kind: 'card', cardId: 'sample-2' });
     renderFeature(<Surface />);
     fireEvent.dragOver(getSurface(), at(300));
@@ -142,7 +171,7 @@ describe('useBinderGestures', () => {
     fireEvent.drop(getSurface(), at(300));
     expect(
       getState().session?.history.present.leaves[0]?.front.placements,
-    ).toContainEqual(expect.objectContaining({ cardId: 'sample-2', position }));
+    ).toContainEqual(expect.objectContaining({ cardId: 'sample-2', position: target }));
   });
 
   it('ignores a drop outside every pocket', () => {

@@ -2,14 +2,16 @@ import type { DragEvent, PointerEvent, RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { PocketAddress } from '@bindercraft/domain';
+import { isSameAddress } from '@bindercraft/domain';
 import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
 import { useSpread } from '@features/binder/hooks/useSpread';
 
 import { dragPage } from '../data/dragPage';
+import { isBeyondTap } from '../data/isBeyondTap';
 import { resolvePageDrag } from '../data/resolvePageDrag';
 import type { BinderMotion, SceneControls } from '../types/viewer';
+import { useCardDrag } from './useCardDrag';
 
-const TAP_DISTANCE_PX = 8;
 const TURN_FRACTION = 0.45;
 
 export const useBinderGestures = (
@@ -18,7 +20,7 @@ export const useBinderGestures = (
   isOpen: boolean,
 ) => {
   const { goToSpread, index, total } = useSpread();
-  const { activatePocket } = usePlacementSelection();
+  const { activatePocket, selectedAddress } = usePlacementSelection();
   const [dropTarget, setDropTarget] = useState<PocketAddress | null>(null);
   const gesture = useRef<AbortController | null>(null);
 
@@ -35,13 +37,26 @@ export const useBinderGestures = (
     return hit?.position ? { faceId: hit.faceId, position: hit.position } : null;
   };
 
+  const { cancelCardDrag, isDraggingCard, startCardDrag } = useCardDrag({
+    controls,
+    findPocket,
+    onTarget: setDropTarget,
+  });
+
   const onPointerDown = (start: PointerEvent<HTMLElement>) => {
     if (!start.isPrimary) {
       endGesture();
+      cancelCardDrag();
       return;
     }
     const hit = isOpen ? controls.current?.pickPage(start.clientX, start.clientY) : null;
     if (!hit || start.button !== 0) return;
+    const { faceId, position } = hit;
+    const address = position ? { faceId, position } : null;
+    if (address && selectedAddress && isSameAddress(address, selectedAddress)) {
+      startCardDrag(start, address);
+      return;
+    }
     const turnDistance = start.currentTarget.clientWidth * TURN_FRACTION;
     const { signal } = (gesture.current = new AbortController());
     let isDragging = false;
@@ -59,11 +74,7 @@ export const useBinderGestures = (
       });
     const onMove = (event: globalThis.PointerEvent) => {
       if (!event.isPrimary) return;
-      const travel = Math.hypot(
-        event.clientX - start.clientX,
-        event.clientY - start.clientY,
-      );
-      isDragging ||= travel > TAP_DISTANCE_PX;
+      isDragging ||= isBeyondTap(start, event);
       if (isDragging && canTurn) dragPage(motion.current, resolveDrag(event).position);
     };
     const onUp = (event: globalThis.PointerEvent) => {
@@ -71,8 +82,8 @@ export const useBinderGestures = (
       endGesture();
       if (isDragging) {
         if (canTurn) goToSpread(resolveDrag(event).target);
-      } else if (hit.position) {
-        activatePocket({ faceId: hit.faceId, position: hit.position });
+      } else if (address) {
+        activatePocket(address);
       }
     };
     window.addEventListener('pointermove', onMove, { signal });
@@ -100,5 +111,6 @@ export const useBinderGestures = (
       onDrop,
       onPointerDown,
     },
+    isDraggingCard,
   };
 };

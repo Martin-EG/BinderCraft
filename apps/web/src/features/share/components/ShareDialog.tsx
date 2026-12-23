@@ -44,7 +44,7 @@ export const ShareDialog = ({ binderId, onClose }: ShareDialogProps) => {
         {controls}
         <DialogActions>
           <Button onClick={onClose} variant="secondary">
-            {messages.share.close}
+            {messages.common.close}
           </Button>
         </DialogActions>
       </ShareContent>

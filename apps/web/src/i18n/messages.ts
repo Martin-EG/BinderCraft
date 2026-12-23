@@ -1,5 +1,11 @@
 export const messages = {
-  common: { cancel: 'Cancel', delete: 'Delete', loading: 'Loading…', save: 'Save' },
+  common: {
+    cancel: 'Cancel',
+    close: 'Close',
+    delete: 'Delete',
+    loading: 'Loading…',
+    save: 'Save',
+  },
   shell: {
     brand: 'BinderCraft',
     description: 'Arrange your trading card binder before you touch a sleeve.',
@@ -116,6 +122,7 @@ export const messages = {
     reload: 'Load latest version',
     insideCover: 'Inside cover',
     face: (leaf: number, side: 'front' | 'back') => `Leaf ${leaf} · ${side}`,
+    pocketPlace: (face: string, pocket: number) => `${face}, pocket ${pocket}`,
     pocketEmpty: (pocket: number) => `Pocket ${pocket}, empty`,
     pocketArtwork: (pocket: number) => `Pocket ${pocket}, artwork`,
     pocketFilled: (pocket: number, card: string) => `Pocket ${pocket}, ${card}`,
@@ -171,13 +178,19 @@ export const messages = {
     replace: 'Replace link',
     replaceNote:
       'Replacing creates a new link and the old one stops working for good. Pages already open can keep showing pictures for up to 10 minutes.',
-    close: 'Close',
     error: 'That change was not saved. Try again.',
     loadError: 'Sharing could not be loaded. Check your connection and try again.',
     readOnly: 'Shared with you. View only.',
     unavailableTitle: 'This link does not work',
     unavailableDescription:
       'It may be incomplete, or the owner may have turned it off. Ask them for a new link.',
+  },
+  cardDetails: {
+    open: 'Card details',
+    game: 'Game',
+    setName: 'Set',
+    number: 'Number',
+    place: 'Place',
   },
   viewer: {
     view: 'View',
@@ -187,6 +200,10 @@ export const messages = {
       `3D view of ${binder}. Choose the flat view to use a keyboard or screen reader.`,
     hint: 'Drag a page to turn it. Drag the background to look around.',
     zoomedHint: 'Drag to move the view. Use Previous and Next to turn pages.',
+    selectedHint:
+      'Drag the selected card to another pocket, or choose a pocket. Drag anywhere else to turn the page.',
+    selectedZoomedHint:
+      'Drag the selected card to another pocket, or choose a pocket. Drag anywhere else to move the view.',
     moveLeft: 'Move left',
     moveRight: 'Move right',
     moveUp: 'Move up',

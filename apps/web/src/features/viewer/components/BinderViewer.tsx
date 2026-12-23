@@ -2,16 +2,18 @@ import { Canvas } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 
 import { getFaceSize, getSpineWidth, mmToWorldUnits } from '@bindercraft/geometry';
+import { PlacedCard } from '@features/binder/components/common/PlacedCard';
 import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
 import { useSpread } from '@features/binder/hooks/useSpread';
 import { useWorkspaceBinder } from '@features/binder/hooks/useWorkspaceBinder';
 import { messages } from '@i18n/messages';
 
 import { getCoverSize } from '../data/coverSize';
+import { getViewerHint } from '../data/getViewerHint';
 import { useBinderGestures } from '../hooks/useBinderGestures';
 import type { BinderMotion, SceneControls } from '../types/viewer';
 import { BinderScene } from './BinderScene';
-import { Hint, Surface, Viewer } from './BinderViewer.styles';
+import { DraggedCard, Hint, Surface, Viewer } from './BinderViewer.styles';
 import { SceneCamera } from './SceneCamera';
 import { ViewerControls } from './ViewerControls';
 
@@ -25,7 +27,7 @@ const PIXEL_RATIO: [number, number] = [1, 2];
 export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
   const { binder, template } = useWorkspaceBinder();
   const { index } = useSpread();
-  const { selectedAddress } = usePlacementSelection();
+  const { placedCardId, selectedAddress } = usePlacementSelection();
   const [isOpen, setIsOpen] = useState(true);
   const [isZoomed, setIsZoomed] = useState(false);
   const [lastIndex, setLastIndex] = useState(index);
@@ -35,7 +37,11 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
     dragPosition: null,
     position: index,
   });
-  const { dropTarget, handlers } = useBinderGestures(controls, motion, isOpen);
+  const { dropTarget, handlers, isDraggingCard } = useBinderGestures(
+    controls,
+    motion,
+    isOpen,
+  );
 
   if (lastIndex !== index) {
     setLastIndex(index);
@@ -49,10 +55,17 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
     width: mmToWorldUnits(coverSize.width * 2 + spineWidth),
   };
   const highlights = [selectedAddress, dropTarget].filter((address) => address !== null);
+  const draggedCard =
+    isDraggingCard && placedCardId ? (
+      <DraggedCard aria-hidden>
+        <PlacedCard cardId={placedCardId} />
+      </DraggedCard>
+    ) : null;
+  const hint = getViewerHint({ hasSelection: placedCardId !== null, isZoomed });
 
   return (
     <Viewer>
-      <Surface {...handlers}>
+      <Surface $isDraggingCard={isDraggingCard} {...handlers}>
         <Canvas
           aria-label={messages.viewer.canvas(binder.name)}
           camera={CAMERA}
@@ -69,8 +82,9 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
           />
           <BinderScene highlights={highlights} isOpen={isOpen} motion={motion} />
         </Canvas>
+        {draggedCard}
       </Surface>
-      <Hint>{isZoomed ? messages.viewer.zoomedHint : messages.viewer.hint}</Hint>
+      <Hint>{hint}</Hint>
       <ViewerControls
         isOpen={isOpen}
         isZoomed={isZoomed}

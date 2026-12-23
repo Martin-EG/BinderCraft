@@ -27,6 +27,11 @@ export interface PageHit {
   readonly side: FaceSide;
 }
 
+export interface PointerSpot {
+  readonly clientX: number;
+  readonly clientY: number;
+}
+
 export interface ViewStep {
   readonly x: number;
   readonly y: number;
@@ -37,6 +42,7 @@ export interface SceneControls {
   readonly pan: (step: ViewStep) => void;
   readonly pickPage: (clientX: number, clientY: number) => PageHit | null;
   readonly resetView: () => void;
+  readonly setDragging: (isEnabled: boolean) => void;
   readonly setRotation: (isEnabled: boolean) => void;
   readonly zoom: (factor: number) => void;
 }

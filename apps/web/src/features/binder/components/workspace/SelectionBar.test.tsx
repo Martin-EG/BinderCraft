@@ -26,6 +26,23 @@ describe('SelectionBar', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
+  it('shows the details of a placed card and keeps it selected', async () => {
+    renderFeature(<SelectionBar />);
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Card details' }));
+    expect(screen.getByRole('dialog', { name: 'Mossfang' })).toBeVisible();
+    expect(screen.getByText('Leaf 1 · front, pocket 1')).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove card' })).toBeVisible();
+  });
+
   it('removes a placed card', async () => {
     renderFeature(<SelectionBar />);
     act(() =>
