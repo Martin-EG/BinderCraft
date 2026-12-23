@@ -35,4 +35,4 @@ A design could be exported but not reopened or seen inside its binder.
 - The browser back button does not warn about unsaved design changes.
 - Originals keep their embedded metadata, such as location. Remove it before any
   sharing feature exposes originals.
-- There is no mask or design history. Layers are described in ADR 0009 and ADR 0010.
+- There is no design history. Layers are described in ADR 0009, 0010 and 0014.

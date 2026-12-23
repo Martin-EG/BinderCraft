@@ -32,6 +32,12 @@ describe('PlacedLayer', () => {
     });
   });
 
+  it('cuts an image with a mask', () => {
+    const mask = setup(createEditedLayer({ mask: 'star' })).querySelector('span');
+
+    expect(mask?.style.clipPath).toContain('polygon');
+  });
+
   it('shows text', () => {
     expect(setup(createTextLayer()).querySelector('text')).toHaveTextContent('Hello');
   });

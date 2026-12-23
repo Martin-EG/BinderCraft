@@ -1,9 +1,11 @@
+import { NO_MASK } from '../data/maskOptions';
 import type { EditedImageLayer } from '../types/layer';
 import { createTestImage } from './createTestImage';
 
 export const createEditedLayer = (
   overrides: Partial<EditedImageLayer> = {},
 ): EditedImageLayer => ({
+  ...NO_MASK,
   id: 'layer',
   image: createTestImage(),
   kind: 'image',

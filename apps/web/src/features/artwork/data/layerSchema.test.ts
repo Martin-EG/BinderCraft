@@ -4,6 +4,7 @@ import { createFillLayer } from '../testing/createFillLayer';
 import { createTextLayer } from '../testing/createTextLayer';
 import { testLayer } from '../testing/designFixture';
 import { layerSchema } from './layerSchema';
+import { NO_MASK } from './maskOptions';
 
 it('reads every kind of layer and rejects unknown ones', () => {
   const layers = [testLayer, createTextLayer(), createFillLayer()];
@@ -13,4 +14,14 @@ it('reads every kind of layer and rejects unknown ones', () => {
   expect(layerSchema.safeParse({ ...createTextLayer(), font: 'other' }).success).toBe(
     false,
   );
+});
+
+it('opens images saved before masks', () => {
+  const isMaskSetting = ([key]: [string, unknown]) => key in NO_MASK;
+  const older = Object.fromEntries(
+    Object.entries(testLayer).filter((entry) => !isMaskSetting(entry)),
+  );
+
+  expect(layerSchema.parse(older)).toEqual({ ...older, ...NO_MASK });
+  expect(layerSchema.safeParse({ ...testLayer, mask: 'cloud' }).success).toBe(false);
 });

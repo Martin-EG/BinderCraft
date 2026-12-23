@@ -5,6 +5,7 @@ import { createSplitCanvas } from '../testing/createSplitCanvas';
 import { createTextLayer } from '../testing/createTextLayer';
 import type { RenderedLayer } from '../types/layer';
 import { drawLayer } from './drawLayer';
+import { NO_MASK } from './maskOptions';
 
 const artboard = { height: 100, width: 200 };
 let context: CanvasRenderingContext2D;
@@ -41,6 +42,7 @@ describe('drawLayer', () => {
 
   it('places an image and restores the canvas', () => {
     const image: RenderedLayer = {
+      ...NO_MASK,
       image: { source: createSplitCanvas(200, 100, ['red']) },
       kind: 'image',
       opacity: 100,

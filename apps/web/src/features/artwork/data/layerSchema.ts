@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { maskShapes, NO_MASK } from './maskOptions';
 import { textFonts } from './textFonts';
 
 const stateSchema = z.object({
@@ -20,6 +21,11 @@ export const layerSchema = z.discriminatedUnion('kind', [
     assetId: z.string(),
     width: z.number(),
     height: z.number(),
+    // Images saved before masks do not have these settings.
+    mask: z.enum(maskShapes).default(NO_MASK.mask),
+    maskX: z.number().default(NO_MASK.maskX),
+    maskY: z.number().default(NO_MASK.maskY),
+    maskZoom: z.number().default(NO_MASK.maskZoom),
   }),
   stateSchema.extend({
     kind: z.literal('text'),

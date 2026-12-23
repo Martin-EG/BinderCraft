@@ -1,6 +1,7 @@
 import type { SizeMm } from '@bindercraft/geometry';
 
 import type { RenderedLayer } from '../types/layer';
+import { drawImageLayer } from './drawImageLayer';
 import { drawText } from './drawText';
 import { getPlacedBounds } from './getPlacedBounds';
 
@@ -25,7 +26,7 @@ export const drawLayer = (
     context.translate(bounds.x * scaleX + width / 2, bounds.y * scaleY + height / 2);
     context.rotate((layer.rotation * Math.PI) / 180);
     if (layer.kind === 'text') drawText(context, layer, width);
-    else context.drawImage(layer.image.source, -width / 2, -height / 2, width, height);
+    else drawImageLayer(context, layer, artboard);
   }
   context.restore();
 };

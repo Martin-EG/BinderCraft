@@ -2,18 +2,22 @@ import type { ArtworkImage } from '../types/artwork';
 import type { DesignImageLayer, EditedImageLayer } from '../types/layer';
 
 export const toEditedLayer = (
-  { id, isLocked, isVisible, name, opacity, rotation, scale, x, y }: DesignImageLayer,
+  layer: DesignImageLayer,
   image: ArtworkImage,
 ): EditedImageLayer => ({
-  id,
+  id: layer.id,
   image,
-  isLocked,
-  isVisible,
+  isLocked: layer.isLocked,
+  isVisible: layer.isVisible,
   kind: 'image',
-  name,
-  opacity,
-  rotation,
-  scale,
-  x,
-  y,
+  mask: layer.mask,
+  maskX: layer.maskX,
+  maskY: layer.maskY,
+  maskZoom: layer.maskZoom,
+  name: layer.name,
+  opacity: layer.opacity,
+  rotation: layer.rotation,
+  scale: layer.scale,
+  x: layer.x,
+  y: layer.y,
 });

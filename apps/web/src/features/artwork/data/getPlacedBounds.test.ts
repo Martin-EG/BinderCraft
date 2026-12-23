@@ -20,5 +20,6 @@ it('measures every kind of layer', () => {
   expect(getPlacedBounds(image, artboard)).toEqual(
     getLayerBounds(image.image.source, artboard, image),
   );
+  expect(getPlacedBounds({ ...image, mask: 'circle' }, artboard).width).toBe(100);
   expect(getPlacedBounds(text, artboard)).toEqual(getTextBounds(text, artboard));
 });

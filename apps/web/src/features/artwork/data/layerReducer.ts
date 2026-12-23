@@ -7,6 +7,7 @@ import type {
 } from '../types/layer';
 import { MAX_LAYER_NAME_LENGTH, MAX_LAYERS } from './layerLimits';
 import { listImageLayers } from './listImageLayers';
+import { NO_MASK } from './maskOptions';
 
 const FIRST_SCALE = 100;
 const NEXT_SCALE = 50;
@@ -16,6 +17,7 @@ const createImageLayer = (
   image: ArtworkImage,
   scale: number,
 ): EditedImageLayer => ({
+  ...NO_MASK,
   id,
   image,
   isLocked: false,

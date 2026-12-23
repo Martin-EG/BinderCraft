@@ -1,3 +1,4 @@
+import { NO_MASK } from '../data/maskOptions';
 import type { FaceDesign } from '../types/design';
 import type { DesignImageLayer } from '../types/layer';
 
@@ -18,6 +19,7 @@ export const testDesign: FaceDesign = {
 };
 
 export const testLayer: DesignImageLayer = {
+  ...NO_MASK,
   id: 'layer',
   kind: 'image',
   assetId: 'image',

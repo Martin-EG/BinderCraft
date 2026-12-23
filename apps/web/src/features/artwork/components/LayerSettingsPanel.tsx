@@ -8,6 +8,7 @@ import type { EditedLayer } from '../types/layer';
 import { LayerFields } from './LayerFields';
 import { LayerActions, LayerHeading } from './LayerSettingsPanel.styles';
 import { LayerStyleFields } from './LayerStyleFields';
+import { MaskFields } from './MaskFields';
 import { Panel, PanelNote } from './Panel.styles';
 
 interface LayerSettingsPanelProps {
@@ -52,6 +53,14 @@ export const LayerSettingsPanel = ({
     },
     { isDisabled: isLocked, label: messages.layers.delete, run: stack.remove },
   ];
+  const maskFields =
+    layer.kind === 'image' ? (
+      <MaskFields
+        artboard={artboard}
+        layer={layer}
+        onChange={(changes) => stack.change(id, changes)}
+      />
+    ) : null;
   const lockedNote = isLocked ? <PanelNote>{messages.layers.locked}</PanelNote> : null;
 
   return (
@@ -59,6 +68,7 @@ export const LayerSettingsPanel = ({
       <LayerHeading>{title}</LayerHeading>
       {lockedNote}
       <LayerStyleFields layer={layer} onChange={(changes) => stack.change(id, changes)} />
+      {maskFields}
       <LayerFields
         artboard={artboard}
         layer={layer}

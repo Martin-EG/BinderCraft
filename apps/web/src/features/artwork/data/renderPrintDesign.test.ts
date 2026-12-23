@@ -4,6 +4,7 @@ import { readPngSize } from '@bindercraft/print';
 
 import { createPrintDesign } from '../testing/createPrintDesign';
 import { createSplitCanvas } from '../testing/createSplitCanvas';
+import { NO_MASK } from './maskOptions';
 import { renderPrintDesign } from './renderPrintDesign';
 
 const setup = (width: number) => {
@@ -11,6 +12,7 @@ const setup = (width: number) => {
   const source = createSplitCanvas(width, 10, ['red']);
   const layers = [
     {
+      ...NO_MASK,
       image: { source },
       kind: 'image' as const,
       opacity: 100,

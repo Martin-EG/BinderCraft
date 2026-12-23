@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { binderTemplates, createBinder } from '@bindercraft/domain';
 
+import { maskShapes } from '../../apps/web/src/features/artwork/data/maskOptions';
 import { textFonts } from '../../apps/web/src/features/artwork/data/textFonts';
 import type { TestDatabase } from '../testing/createTestDatabase';
 import { createTestDatabase } from '../testing/createTestDatabase';
@@ -44,6 +45,7 @@ const buildLayer = (changes: object = {}) => ({
   isLocked: false,
   ...changes,
 });
+const mask = { mask: 'star', maskX: 0, maskY: 100, maskZoom: 400 };
 const buildText = (changes: object = {}) =>
   buildLayer({
     kind: 'text',
@@ -138,6 +140,12 @@ describe('design layers', () => {
     ]);
   });
 
+  it.each(maskShapes)('accepts the shape %s', async (shape) => {
+    const layers = [buildLayer({ ...mask, mask: shape })];
+
+    await expect(save(buildDesign(layers))).resolves.toBeDefined();
+  });
+
   it.each(textFonts)('accepts the font %s', async (font) => {
     await expect(save(buildDesign([buildText({ font })]))).resolves.toBeDefined();
   });
@@ -155,6 +163,11 @@ describe('design layers', () => {
     ['a position out of range', () => [buildLayer({ x: 10_001 })]],
     ['an image that is too large', () => [buildLayer({ width: 60_000, height: 1001 })]],
     ['an image without a file', () => [buildLayer({ assetId: undefined })]],
+    ['an unknown shape', () => [buildLayer({ ...mask, mask: 'cloud' })]],
+    ['an incomplete mask', () => [buildLayer({ mask: 'star' })]],
+    ['a mask zoom out of range', () => [buildLayer({ ...mask, maskZoom: 99 })]],
+    ['a mask position out of range', () => [buildLayer({ ...mask, maskX: 101 })]],
+    ['a mask on text', () => [buildText(mask)]],
     ['text without content', () => [buildText({ content: undefined })]],
     ['long text', () => [buildText({ content: 'a'.repeat(201) })]],
     ['an unknown font', () => [buildText({ font: 'other' })]],

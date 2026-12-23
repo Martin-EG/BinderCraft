@@ -13,6 +13,16 @@ describe('getLowestPpi', () => {
       images: sharp.images.flatMap((image) => [image, { ...image, scale: 200 }]),
     };
 
+    const masked = {
+      ...sharp,
+      images: sharp.images.map((image) => ({
+        ...image,
+        mask: 'star' as const,
+        maskZoom: 200,
+      })),
+    };
+
+    expect(getLowestPpi([masked])).toBe(150);
     expect(getLowestPpi([sharp])).toBe(300);
     expect(getLowestPpi([zoomed])).toBe(150);
     expect(getLowestPpi([sharp, soft])).toBe(150);

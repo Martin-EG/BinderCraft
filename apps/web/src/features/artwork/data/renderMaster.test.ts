@@ -4,6 +4,7 @@ import { createCropPlan } from '@bindercraft/geometry';
 
 import { createSplitCanvas } from '../testing/createSplitCanvas';
 import type { LayerSettings } from '../types/layer';
+import { NO_MASK } from './maskOptions';
 import { renderMaster } from './renderMaster';
 
 const plan = createCropPlan({
@@ -24,6 +25,7 @@ const createLayer = (
   source: HTMLCanvasElement,
   settings: Partial<LayerSettings> = {},
 ) => ({
+  ...NO_MASK,
   image: { source },
   kind: 'image' as const,
   opacity: 100,

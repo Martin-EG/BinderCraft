@@ -3,6 +3,7 @@ import { getCoverRect } from '@bindercraft/geometry';
 
 import type { FaceDesign } from '../types/design';
 import type { DesignImageLayer } from '../types/layer';
+import { NO_MASK } from './maskOptions';
 import { toArtworkFraming } from './toArtworkFraming';
 
 export const toSingleLayer = (
@@ -12,6 +13,7 @@ export const toSingleLayer = (
   const rect = getCoverRect({ height, width }, artboard, toArtworkFraming(framing));
 
   return {
+    ...NO_MASK,
     assetId,
     height,
     id,

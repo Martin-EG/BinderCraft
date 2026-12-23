@@ -2,6 +2,7 @@ import { testTemplate } from '@bindercraft/domain/testing';
 import type { PocketPosition } from '@bindercraft/geometry';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
+import { NO_MASK } from '../data/maskOptions';
 import type { PrintDesign } from '../types/print';
 import { artworkFace } from './artworkFixture';
 import { createSplitCanvas } from './createSplitCanvas';
@@ -24,7 +25,7 @@ export const createPrintDesign = ({
     region,
   });
   if (!plan) throw new Error('Expected a plan');
-  const settings = { opacity: 100, rotation: 0, scale: 100, x: 50, y: 50 };
+  const settings = { ...NO_MASK, opacity: 100, rotation: 0, scale: 100, x: 50, y: 50 };
   const source = createSplitCanvas(150, 210, ['red', 'blue']);
   return {
     gapMode,

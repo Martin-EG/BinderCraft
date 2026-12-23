@@ -1,4 +1,5 @@
 import type { ArtworkImage } from './artwork';
+import type { MaskSettings } from './mask';
 
 export interface LayerSettings {
   readonly opacity: number;
@@ -44,19 +45,19 @@ export interface FillLayer extends LayerState {
   readonly kind: 'fill';
 }
 
-export interface DesignImageLayer extends LayerState {
+export interface DesignImageLayer extends LayerState, MaskSettings {
   readonly assetId: string;
   readonly height: number;
   readonly kind: 'image';
   readonly width: number;
 }
 
-export interface EditedImageLayer extends LayerState {
+export interface EditedImageLayer extends LayerState, MaskSettings {
   readonly image: ArtworkImage;
   readonly kind: 'image';
 }
 
-export interface RenderedImageLayer extends LayerSettings {
+export interface RenderedImageLayer extends LayerSettings, MaskSettings {
   readonly image: { readonly source: ImageBitmap | HTMLCanvasElement };
   readonly kind: 'image';
 }
@@ -65,9 +66,9 @@ export type DesignLayer = DesignImageLayer | FillLayer | TextLayer;
 export type EditedLayer = EditedImageLayer | FillLayer | TextLayer;
 export type RenderedLayer = FillLayer | RenderedImageLayer | TextLayer;
 
-export type LayerChanges = Partial<LayerState & TextSettings>;
+export type LayerChanges = Partial<LayerState & MaskSettings & TextSettings>;
 
-export interface MeasuredImage extends LayerSettings {
+export interface MeasuredImage extends LayerSettings, MaskSettings {
   readonly height: number;
   readonly width: number;
 }

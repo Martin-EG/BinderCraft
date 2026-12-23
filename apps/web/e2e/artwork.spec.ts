@@ -44,6 +44,34 @@ const createSolidImage = async (page: Page, color: string): Promise<Buffer> => {
   return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
 };
 
+const compareRed = async (
+  page: Page,
+  printed: Uint8Array | undefined,
+  preview: Uint8Array,
+) =>
+  page.evaluate(
+    async (images) => {
+      const [first, second] = await Promise.all(
+        images.map(async (image) => {
+          const bitmap = await createImageBitmap(new Blob([new Uint8Array(image)]));
+          const canvas = new OffscreenCanvas(100, 140);
+          const context = canvas.getContext('2d');
+          if (context) context.imageSmoothingQuality = 'high';
+          context?.drawImage(bitmap, 0, 0, 100, 140);
+          return context?.getImageData(0, 0, 100, 140).data ?? new Uint8ClampedArray();
+        }),
+      );
+      const isRed = (data: Uint8ClampedArray | undefined, index: number) =>
+        (data?.[index * 4] ?? 0) > (data?.[index * 4 + 1] ?? 0);
+      const pixels = Array.from({ length: 14_000 }, (_, index) => index);
+      return {
+        different: pixels.filter((index) => isRed(first, index) !== isRed(second, index))
+          .length,
+        red: pixels.filter((index) => isRed(first, index)).length,
+      };
+    },
+    [[...(printed ?? [])], [...preview]],
+  );
 const openArtwork = async (page: Page) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Artwork');
@@ -308,32 +336,44 @@ test('combines text and a background color', async ({ page }) => {
   const insert = page.getByRole('button', { name: 'Pocket 1, included' });
   await insert.scrollIntoViewIfNeeded();
   const preview = await insert.locator('> span').screenshot();
-  const difference = await page.evaluate(
-    async (images) => {
-      const [first, second] = await Promise.all(
-        images.map(async (image) => {
-          const bitmap = await createImageBitmap(new Blob([new Uint8Array(image)]));
-          const canvas = new OffscreenCanvas(100, 140);
-          const context = canvas.getContext('2d');
-          if (context) context.imageSmoothingQuality = 'high';
-          context?.drawImage(bitmap, 0, 0, 100, 140);
-          return context?.getImageData(0, 0, 100, 140).data ?? new Uint8ClampedArray();
-        }),
-      );
-      const isRed = (data: Uint8ClampedArray | undefined, index: number) =>
-        (data?.[index * 4] ?? 0) > (data?.[index * 4 + 1] ?? 0);
-      const pixels = Array.from({ length: 14_000 }, (_, index) => index);
-      return {
-        different: pixels.filter((index) => isRed(first, index) !== isRed(second, index))
-          .length,
-        red: pixels.filter((index) => isRed(first, index)).length,
-      };
-    },
-    [[...(printed ?? [])], [...preview]],
-  );
+  const difference = await compareRed(page, printed, preview);
 
   expect(difference.red).toBeGreaterThan(1000);
   expect(difference.different).toBeLessThan(difference.red * 0.12);
+});
+
+test('cuts an image to the same shape on screen and in print', async ({ page }) => {
+  await page.goto('/binders/new');
+  await page.getByRole('textbox', { name: 'Binder name' }).fill('Shapes');
+  await page.getByRole('button', { name: 'Create binder' }).click();
+  await page.getByRole('link', { name: 'Design art' }).click();
+  await page.getByRole('radio', { name: /Keep all artwork/ }).check();
+  await page.getByLabel('Add an image').setInputFiles({
+    name: 'red.png',
+    mimeType: 'image/png',
+    buffer: await createSolidImage(page, 'rgb(255, 0, 0)'),
+  });
+  await page.getByRole('combobox', { name: 'Shape' }).selectOption('star');
+  await page.getByRole('slider', { name: 'Rotation' }).fill('20');
+  await page.getByRole('button', { name: 'Add background color' }).click();
+  await page.getByLabel('Color', { exact: true }).fill('#00ff00');
+  await page.getByRole('button', { name: 'Save design' }).click();
+  await expect(page.getByRole('button', { name: 'Remove design' })).toBeVisible();
+
+  await page.reload();
+  await page.getByRole('button', { exact: true, name: 'red.png' }).click();
+  await expect(page.getByRole('combobox', { name: 'Shape' })).toHaveValue('star');
+  const { bytes } = await download(page, 'Download PNGs and PDF');
+  const printed = unzipSync(bytes)['inserts/leaf-01-front-row-1-column-1.png'];
+  await page.getByRole('button', { name: 'Lock red.png' }).click();
+  const insert = page.getByRole('button', { name: 'Pocket 1, included' });
+  await insert.scrollIntoViewIfNeeded();
+  const preview = await insert.locator('> span').screenshot();
+  const difference = await compareRed(page, printed, preview);
+
+  expect(difference.red).toBeGreaterThan(1000);
+  expect(difference.red).toBeLessThan(10_000);
+  expect(difference.different).toBeLessThan(difference.red * 0.06);
 });
 
 test('shows every font with its own letters', async ({ page }) => {
