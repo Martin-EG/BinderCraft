@@ -4,11 +4,7 @@ import { Notice } from '@features/binder/components/common/Page.styles';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import { authRepository } from '../data/authRepository';
-import { getSafePath } from '../data/getSafePath';
-import { navigateTo } from '../data/navigateTo';
-import { useAuthAction } from '../hooks/useAuthAction';
-import type { Credentials } from '../types/auth';
+import { useSignIn } from '../hooks/useSignIn';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
@@ -24,12 +20,7 @@ const getLinks = (messages: Messages) => [
 
 export const SignInScreen = ({ hasLinkError = false, nextPath }: SignInScreenProps) => {
   const messages = useMessages();
-  const { errorCode, isPending, isSuccess, run } = useAuthAction(
-    async (credentials: Credentials) => {
-      await authRepository.signIn(credentials);
-      navigateTo(getSafePath(nextPath));
-    },
-  );
+  const { errorCode, isPending, isSuccess, run } = useSignIn(nextPath);
   const linkNotice = hasLinkError ? (
     <Notice role="alert">{messages.auth.linkError}</Notice>
   ) : null;

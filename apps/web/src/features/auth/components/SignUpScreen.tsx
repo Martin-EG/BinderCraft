@@ -3,10 +3,7 @@
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import { authRepository } from '../data/authRepository';
-import { navigateTo } from '../data/navigateTo';
-import { useAuthAction } from '../hooks/useAuthAction';
-import type { Credentials } from '../types/auth';
+import { useSignUp } from '../hooks/useSignUp';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
@@ -16,13 +13,7 @@ const getLinks = (messages: Messages) => [
 
 export const SignUpScreen = () => {
   const messages = useMessages();
-  const { errorCode, isPending, isSuccess, result, run, submitted } = useAuthAction(
-    async (credentials: Credentials) => {
-      const signUpResult = await authRepository.signUp(credentials);
-      if (signUpResult.isSignedIn) navigateTo('/');
-      return signUpResult;
-    },
-  );
+  const { errorCode, isPending, isSuccess, result, run, submitted } = useSignUp();
 
   if (submitted && result?.isSignedIn === false) {
     return (

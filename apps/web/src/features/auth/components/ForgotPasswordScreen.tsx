@@ -3,8 +3,7 @@
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
-import { authRepository } from '../data/authRepository';
-import { useAuthAction } from '../hooks/useAuthAction';
+import { useRequestReset } from '../hooks/useRequestReset';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
@@ -14,9 +13,7 @@ const getLinks = (messages: Messages) => [
 
 export const ForgotPasswordScreen = () => {
   const messages = useMessages();
-  const { errorCode, isPending, isSuccess, run, submitted } = useAuthAction(
-    authRepository.requestReset,
-  );
+  const { errorCode, isPending, isSuccess, run, submitted } = useRequestReset();
 
   if (isSuccess && submitted) {
     return (
