@@ -16,6 +16,9 @@ it('shows pages, cards and artwork without editing tools', async () => {
   expect(screen.getAllByRole('button').map(({ textContent }) => textContent)).toEqual([
     'Previous',
     'Next',
+    '1',
+    '2',
+    '3',
   ]);
   expect(screen.queryByRole('link')).toBeNull();
 

@@ -130,6 +130,11 @@ export const messages = {
     previous: 'Previous',
     next: 'Next',
     spread: (current: number, total: number) => `Spread ${current} of ${total}`,
+    thumbnails: 'Page thumbnails',
+    goToSpread: (spread: number, cards: number, hasArtwork: boolean) => {
+      const count = cards === 1 ? '1 card' : `${cards || 'no'} cards`;
+      return `Go to spread ${spread}: ${count}${hasArtwork ? ', artwork' : ''}`;
+    },
     addLeaf: 'Add leaf',
     leafFull: 'This layout is at full capacity.',
     earlier: 'Move earlier',

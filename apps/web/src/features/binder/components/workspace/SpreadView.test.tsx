@@ -16,7 +16,7 @@ describe('SpreadView', () => {
     expect(screen.getByText('Inside cover')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Go to spread 2/ }));
 
     expect(screen.getByRole('group', { name: 'Leaf 1 · back' })).toBeVisible();
     expect(screen.getByRole('group', { name: 'Leaf 2 · front' })).toBeVisible();

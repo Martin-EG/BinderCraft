@@ -9,6 +9,7 @@ import { Notice } from '../common/Page.styles';
 import { LeafToolbar } from './LeafToolbar';
 import { SpreadNavigator } from './SpreadNavigator';
 import { SpreadPages } from './SpreadPages';
+import { SpreadThumbnails } from './SpreadThumbnails';
 import { LeafToolbars, Stage } from './SpreadView.styles';
 
 export const SpreadView = () => {
@@ -52,6 +53,7 @@ export const SpreadView = () => {
       <ViewSwitch onChange={changeView} view={view} />
       {toolbars}
       <SpreadNavigator />
+      <SpreadThumbnails />
     </Stage>
   );
 };

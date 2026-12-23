@@ -40,6 +40,7 @@ export const InsertPreview = ({
       <InsertImage
         $rect={imageRect}
         alt=""
+        loading="lazy"
         onError={onError}
         onLoad={onLoad}
         src={image.url}

@@ -61,6 +61,26 @@ test('shares cards and navigation between both views', async ({ page }) => {
   await expect(button(page, 'Pocket 1, empty')).toBeVisible();
 });
 
+test('jumps between spreads with thumbnails and keeps the selection', async ({
+  page,
+}) => {
+  await createBinder(page);
+  await button(page, 'Pocket 1, Mossfang').click();
+  await button(page, 'Go to spread 9: no cards').click();
+  await expect(button(page, 'Go to spread 9: no cards')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('Spread 9 of')).toBeVisible();
+  await page
+    .getByRole('group', { name: 'Leaf 9 · front' })
+    .getByRole('button', { name: 'Pocket 2, empty' })
+    .click();
+  await expect(button(page, 'Go to spread 9: 1 card')).toBeVisible();
+
+  await openScene(page);
+  await button(page, 'Go to spread 1: no cards').click();
+  await expect(page.getByText('Spread 1 of')).toBeVisible();
+  await expect(button(page, 'Go to spread 1: no cards')).toBeInViewport();
+});
+
 test('drops a card on a 3D pocket', async ({ isMobile, page }) => {
   test.skip(isMobile, 'Touch devices use select-then-place');
   await createBinder(page);
