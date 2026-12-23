@@ -24,6 +24,10 @@ features used but one of them owned, such as identifiers, page styles and links.
   visitor never reads their own account.
 - The studio screen lives in `binder`, because it loads a binder and then opens the
   editor of `artwork`.
+- `workspace` owns the state of the open binder: its history, selection and visible
+  spread. `binder`, `viewer` and `share` use it, and it imports no other feature.
+  Loading and saving stay in `binder`, because they need its repository.
+- `viewer` comes after `binder` and before `artwork`.
 - The ESLint rule `feature-dependencies` lists what each feature may import. It also
   covers `auth`, `catalog`, `invitations` and `shell`, which already went one way.
 
@@ -31,5 +35,5 @@ features used but one of them owned, such as identifiers, page styles and links.
 
 - `artworkStorage` keeps its name in `images`, although it also stores card photos.
   The name matches the storage bucket.
-- `binder` also has mutual dependencies with `viewer` and `share`, so the rule does
-  not limit these three features.
+- `binder` and `share` still depend on each other, so the rule does not limit these
+  two features.

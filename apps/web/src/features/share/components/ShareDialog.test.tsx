@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { shareRepository } from '../data/shareRepository';
 import { testShared, testToken } from '../testing/sharedFixture';

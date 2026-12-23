@@ -1,11 +1,11 @@
 import { getSpreads } from '@bindercraft/domain';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 import { describeSpread } from '../../data/describeSpread';
 import { useCenteredItem } from '../../hooks/useCenteredItem';
-import { useSpread } from '../../hooks/useSpread';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { PageThumbnail } from './PageThumbnail';
 import {
   Strip,

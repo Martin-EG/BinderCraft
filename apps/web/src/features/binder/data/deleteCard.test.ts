@@ -7,9 +7,9 @@ import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { photoCard } from '@features/cards/testing/photoCard';
 import { buildPickedBinder, pickedCard } from '@features/cards/testing/pickedCard';
 import { artworkStorage } from '@features/images/data/artworkStorage';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { deleteCard } from './deleteCard';
-import { useWorkspaceStore } from './workspaceStore';
 
 beforeEach(async () => {
   localStorage.clear();

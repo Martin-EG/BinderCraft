@@ -5,8 +5,8 @@ import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { useLeafActions } from './useLeafActions';
 
 const getLeafIds = () =>

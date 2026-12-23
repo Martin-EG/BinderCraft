@@ -12,6 +12,8 @@ const ALLOWED_FEATURES = {
   images: ['auth', 'common'],
   invitations: ['auth', 'common'],
   shell: ['auth', 'common'],
+  viewer: ['artwork', 'cards', 'common', 'workspace'],
+  workspace: [],
 };
 
 export const featureDependencies = {

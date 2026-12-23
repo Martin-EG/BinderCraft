@@ -13,6 +13,8 @@ const artwork = `${features}/artwork/components/Editor.tsx`;
 const binder = `${features}/binder/components/studio/Studio.tsx`;
 const cards = `${features}/cards/hooks/useCards.ts`;
 const common = `${features}/common/components/Link.tsx`;
+const viewer = `${features}/viewer/components/BinderViewer.tsx`;
+const workspace = `${features}/workspace/hooks/useSpread.ts`;
 const errors = [{ messageId: 'forbidden' }];
 
 const tester = new RuleTester({ languageOptions: { parser: tseslint.parser } });
@@ -24,6 +26,10 @@ tester.run('feature-dependencies', featureDependencies, {
     { filename: artwork, code: "import { useState } from 'react';" },
     { filename: binder, code: "import { a } from '@features/artwork/data/design';" },
     { filename: binder, code: "import { a } from '@features/viewer/hooks/useView';" },
+    {
+      filename: viewer,
+      code: "import { a } from '@features/workspace/hooks/useSpread';",
+    },
     {
       filename: '/repo/apps/web/src/app/page.tsx',
       code: "import { a } from '@features/binder/components/Library';",
@@ -47,6 +53,8 @@ tester.run('feature-dependencies', featureDependencies, {
     },
     { filename: cards, code: "import { a } from '@features/artwork/data/a';", errors },
     { filename: cards, code: "export * from '@features/binder/data/a';", errors },
+    { filename: viewer, code: "import { a } from '@features/binder/data/a';", errors },
+    { filename: workspace, code: "import { a } from '@features/binder/data/a';", errors },
     { filename: common, code: "import('@features/auth/data/a');", errors },
   ],
 });

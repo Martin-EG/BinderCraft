@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { PocketAddress } from '@bindercraft/domain';
 import { isSameAddress } from '@bindercraft/domain';
-import { usePlacementSelection } from '@features/binder/hooks/usePlacementSelection';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 
 import { isBeyondTap } from '../data/isBeyondTap';
 import { moveDraggedCard } from '../data/moveDraggedCard';

@@ -7,8 +7,8 @@ import { getAxeViolations } from '@bindercraft/shared/testing';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { catalogProvider } from '@features/catalog/data/catalogProvider';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { CatalogCards } from './CatalogCards';
 
 const search = (query: string) => userEvent.type(screen.getByRole('searchbox'), query);

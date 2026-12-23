@@ -2,9 +2,9 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { binderRepository } from '../data/binderRepository';
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { useAutosave } from './useAutosave';
 
 const placeCard = (column: number) =>

@@ -2,8 +2,8 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { usePlacementConflict } from './usePlacementConflict';
 
 beforeEach(() => {

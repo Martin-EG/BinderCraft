@@ -3,9 +3,9 @@ import { CardInUseError } from '@features/cards/data/CardInUseError';
 import { cardRepository } from '@features/cards/data/cardRepository';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { discardAsset } from '@features/images/data/discardAsset';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { readAfterSave } from './pendingSave';
-import { useWorkspaceStore } from './workspaceStore';
 
 export const deleteCard = async (card: Card): Promise<void> => {
   const { select, selection, session } = useWorkspaceStore.getState();

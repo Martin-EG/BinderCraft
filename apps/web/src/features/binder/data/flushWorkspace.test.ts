@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Binder } from '@bindercraft/domain';
 import { buildBinder } from '@bindercraft/domain/testing';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { createRepositoryStub } from '../testing/createRepositoryStub';
 import { flushWorkspace } from './flushWorkspace';
 import { saveWorkspace } from './saveWorkspace';
-import { useWorkspaceStore } from './workspaceStore';
 
 const addLeaf = () =>
   useWorkspaceStore.getState().execute({

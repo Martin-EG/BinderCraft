@@ -3,10 +3,10 @@ import { useState } from 'react';
 import type { Card } from '@bindercraft/domain';
 import { Button, Icon, Notice, TextField } from '@bindercraft/shared/ui';
 import { useCards } from '@features/cards/hooks/useCards';
+import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 import { useMessages } from '@i18n/useMessages';
 
 import { filterCards } from '../../data/filterCards';
-import { usePlacementSelection } from '../../hooks/usePlacementSelection';
 import { CardDialog } from './CardDialog';
 import { CardList, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';

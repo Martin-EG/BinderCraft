@@ -1,10 +1,10 @@
 import { HeaderControls, PageHeading } from '@bindercraft/shared/ui';
 import { HistoryButtons } from '@features/common/components/HistoryButtons';
 import { ShareButton } from '@features/share/components/ShareButton';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 import { useHistoryControls } from '../../hooks/useHistoryControls';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
 import { BackLink, BinderName } from './WorkspaceHeader.styles';
 

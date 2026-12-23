@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { SpreadPages } from './SpreadPages';
 
 vi.mock('@features/viewer/components/LazyBinderViewer', () => ({

@@ -8,8 +8,8 @@ import { useCards } from '@features/cards/hooks/useCards';
 import { pickedCard } from '@features/cards/testing/pickedCard';
 import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { useCatalogPick } from './useCatalogPick';
 
 beforeEach(() => {

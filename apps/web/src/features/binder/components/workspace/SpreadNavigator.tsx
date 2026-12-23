@@ -1,9 +1,9 @@
 import { Button } from '@bindercraft/shared/ui';
+import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLeafActions } from '../../hooks/useLeafActions';
-import { useSpread } from '../../hooks/useSpread';
-import { useWorkspaceBinder } from '../../hooks/useWorkspaceBinder';
 import { Navigator, SpreadPosition } from './SpreadNavigator.styles';
 
 export const SpreadNavigator = () => {

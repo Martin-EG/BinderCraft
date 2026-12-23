@@ -5,8 +5,8 @@ import { expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { CardPicker } from './CardPicker';
 
 it('switches between own cards and the catalog', async () => {

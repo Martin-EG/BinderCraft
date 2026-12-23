@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { binderRepository } from '../data/binderRepository';
-import { useWorkspaceStore } from '../data/workspaceStore';
 import { useWorkspaceSession } from './useWorkspaceSession';
 
 beforeEach(() => localStorage.clear());

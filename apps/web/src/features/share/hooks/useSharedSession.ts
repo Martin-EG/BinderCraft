@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import type { Binder } from '@bindercraft/domain';
-import { useWorkspaceStore } from '@features/binder/data/workspaceStore';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 export const useSharedSession = (binder: Binder): boolean => {
   const open = useWorkspaceStore((state) => state.open);

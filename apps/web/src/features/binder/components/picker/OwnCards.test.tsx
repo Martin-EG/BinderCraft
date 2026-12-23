@@ -8,8 +8,8 @@ import { cardRepository } from '@features/cards/data/cardRepository';
 import { photoCard } from '@features/cards/testing/photoCard';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
-import { useWorkspaceStore } from '../../data/workspaceStore';
 import { OwnCards } from './OwnCards';
 
 beforeEach(() => {

@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+
 import { binderRepository } from '../data/binderRepository';
 import { saveWorkspace } from '../data/saveWorkspace';
-import { useWorkspaceStore } from '../data/workspaceStore';
 
 export const useAutosave = (): void => {
   const saveStatus = useWorkspaceStore((state) => state.saveStatus);
