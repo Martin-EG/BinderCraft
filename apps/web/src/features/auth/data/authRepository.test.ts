@@ -6,17 +6,20 @@ import { createAuthRepository } from './authRepository';
 
 const credentials = { email: 'collector@example.com', password: 'long-password' };
 
-const setup = (error: Error | null = null) => {
+const invited = { ...credentials, invitationCode: 'a1b2-c3d4-e5f6' };
+
+const setup = (error: Error | null = null, isOpen = true) => {
   const respond = () => vi.fn(async () => ({ data: {}, error }));
   const auth = {
     signInWithPassword: respond(),
-    signUp: respond(),
+    signUp: vi.fn(async () => ({ data: { session: null as object | null }, error })),
     signOut: respond(),
     resetPasswordForEmail: respond(),
     updateUser: respond(),
   };
-  const client = { auth } as unknown as SupabaseClient;
-  return { auth, repository: createAuthRepository(() => client) };
+  const rpc = vi.fn(async () => ({ data: isOpen, error: null as Error | null }));
+  const client = { auth, rpc } as unknown as SupabaseClient;
+  return { auth, rpc, repository: createAuthRepository(() => client) };
 };
 
 describe('authRepository', () => {
@@ -31,18 +34,39 @@ describe('authRepository', () => {
 
   it('returns email links to this site', async () => {
     const { auth, repository } = setup();
-    await repository.signUp(credentials);
+    expect(await repository.signUp(invited)).toEqual({ isSignedIn: false });
     await repository.requestReset(credentials);
     const callback = `${window.location.origin}/auth/callback`;
 
     expect(auth.signUp).toHaveBeenCalledExactlyOnceWith({
       ...credentials,
-      options: { emailRedirectTo: `${callback}?next=%2F` },
+      options: {
+        data: { invitation_code: 'A1B2C3D4E5F6' },
+        emailRedirectTo: `${callback}?next=%2F`,
+      },
     });
     expect(auth.resetPasswordForEmail).toHaveBeenCalledExactlyOnceWith(
       credentials.email,
       { redirectTo: `${callback}?next=%2Freset-password` },
     );
+  });
+
+  it('knows when no email confirmation is needed', async () => {
+    const { auth, repository } = setup();
+    auth.signUp.mockResolvedValue({ data: { session: {} }, error: null });
+
+    expect(await repository.signUp(invited)).toEqual({ isSignedIn: true });
+  });
+
+  it('stops before sign-up when the code does not work', async () => {
+    const { auth, repository, rpc } = setup(null, false);
+    await expect(repository.signUp(invited)).rejects.toMatchObject({
+      code: 'invitation_invalid',
+    });
+    rpc.mockResolvedValue({ data: false, error: new Error('Offline') });
+    await expect(repository.signUp(credentials)).rejects.toThrow('Offline');
+
+    expect(auth.signUp).not.toHaveBeenCalled();
   });
 
   it('updates only the password', async () => {
@@ -58,5 +82,6 @@ describe('authRepository', () => {
     const error = new AuthApiError('Invalid', 400, 'invalid_credentials');
 
     await expect(setup(error).repository.signIn(credentials)).rejects.toBe(error);
+    await expect(setup(error).repository.signUp(invited)).rejects.toBe(error);
   });
 });

@@ -37,10 +37,17 @@ export const AuthForm = ({
   const invalidFields = validateCredentials(credentials, { fields, minPasswordLength });
 
   const fieldSettings = {
+    invitationCode: {
+      autoComplete: 'off',
+      invalidMessage: messages.auth.invitationCodeInvalid,
+      label: messages.auth.invitationCode,
+      type: 'text',
+    },
     email: {
       autoComplete: 'email',
       invalidMessage: messages.auth.emailInvalid,
       label: messages.auth.email,
+      type: 'email',
     },
     password: {
       autoComplete: isNewPassword ? 'new-password' : 'current-password',
@@ -48,6 +55,7 @@ export const AuthForm = ({
         ? messages.auth.passwordInvalid
         : messages.auth.passwordMissing,
       label: isNewPassword ? messages.auth.newPassword : messages.auth.password,
+      type: 'password',
     },
   };
 
@@ -63,8 +71,7 @@ export const AuthForm = ({
         onChange={({ target }) =>
           setCredentials((current) => ({ ...current, [field]: target.value }))
         }
-        type={field}
-        value={credentials[field]}
+        value={credentials[field] ?? ''}
       />
     );
   };

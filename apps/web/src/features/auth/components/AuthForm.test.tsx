@@ -57,6 +57,19 @@ describe('AuthForm', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('asks for a complete invitation code', async () => {
+    const { onSubmit } = setup({ fields: ['invitationCode'] });
+    await userEvent.type(screen.getByLabelText('Invitation code'), 'A1B2');
+    await submit();
+    expect(screen.getByText('Enter the 12 characters of your code.')).toBeVisible();
+
+    await userEvent.type(screen.getByLabelText('Invitation code'), '-C3D4-E5F6');
+    await submit();
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ invitationCode: 'A1B2-C3D4-E5F6' }),
+    );
+  });
+
   it('shows a provider error', () => {
     setup({ errorCode: 'credentials' });
 

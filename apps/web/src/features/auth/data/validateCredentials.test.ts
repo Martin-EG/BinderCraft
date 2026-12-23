@@ -15,6 +15,22 @@ describe('validateCredentials', () => {
     );
   });
 
+  it.each([
+    [undefined, ['invitationCode']],
+    ['a1b2-c3d4', ['invitationCode']],
+    ['a1b2-c3d4-e5f6', []],
+  ])('checks the invitation code %s', (invitationCode, expected) => {
+    const credentials = {
+      email: '',
+      password: '',
+      ...(invitationCode ? { invitationCode } : {}),
+    };
+
+    expect(
+      validateCredentials(credentials, { ...rules, fields: ['invitationCode'] }),
+    ).toEqual(expected);
+  });
+
   it('checks only the visible fields', () => {
     expect(
       validateCredentials(

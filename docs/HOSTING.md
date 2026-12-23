@@ -43,13 +43,31 @@ Without this, links in confirmation and password emails open the wrong address.
 
 ## 3. Decide who can join
 
-Anyone who finds the site can create an account.
+A new account needs an invitation code. The database checks it, so the rule cannot be
+skipped. Until you share a code, only existing accounts can sign in.
 
-- **Only you:** turn off new sign-ups in the Supabase authentication settings. Existing
-  accounts and share links keep working.
-- **Other people:** set up
-  [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) first. The built-in
-  email service only delivers to members of the Supabase project team.
+1. Keep new sign-ups turned on in the Supabase authentication settings. Turning them off
+   also refuses people with a code.
+2. Choose how new people confirm their email. The built-in email service of Supabase only
+   delivers to members of the project team, so pick one:
+   - Set up [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp). This is the
+     better choice, and password resets work too.
+   - Turn off **Confirm email** for the email provider. New people get in right away, but
+     their address is not checked and they cannot reset a forgotten password by email.
+3. In the app, open **Invite people**, create a code and send it with the site address.
+   Each code creates up to 10 accounts. Delete it to stop it earlier.
+
+Accounts that existed when `20261223080000_invitations.sql` was run can invite others. In
+a new Supabase project there are none yet. Run this in the SQL editor, sign up with the
+returned code, and then run the second statement with your own email:
+
+```sql
+insert into public.invitations default values returning code;
+```
+
+```sql
+insert into public.inviters (user_id) select id from auth.users where email = 'you@example.com';
+```
 
 ## 4. Check the site
 

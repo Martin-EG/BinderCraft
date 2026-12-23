@@ -2,6 +2,7 @@
 
 import type { Binder } from '@bindercraft/domain';
 import { EmptyState } from '@bindercraft/shared/ui';
+import { InvitationsLink } from '@features/invitations/components/InvitationsLink';
 import { messages } from '@i18n/messages';
 
 import { useLibraryActions } from '../../hooks/useLibraryActions';
@@ -9,7 +10,7 @@ import { useLibraryBinders } from '../../hooks/useLibraryBinders';
 import { NavigationLink } from '../common/NavigationLink';
 import { Notice, Page, PageHeading, PageTitle } from '../common/Page.styles';
 import { ArchivedBinders } from './ArchivedBinders';
-import { ArchiveStatus, BinderGrid } from './BinderLibrary.styles';
+import { ArchiveStatus, BinderGrid, HeadingActions } from './BinderLibrary.styles';
 import { BinderTile } from './BinderTile';
 import { LocalImportNotice } from './LocalImportNotice';
 
@@ -71,7 +72,10 @@ export const BinderLibrary = () => {
     <Page>
       <PageHeading>
         <PageTitle>{messages.library.title}</PageTitle>
-        {headingAction}
+        <HeadingActions>
+          <InvitationsLink />
+          {headingAction}
+        </HeadingActions>
       </PageHeading>
       <LocalImportNotice />
       {actionError}

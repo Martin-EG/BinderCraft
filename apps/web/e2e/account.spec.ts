@@ -21,9 +21,16 @@ test('rejects wrong credentials', async ({ page }) => {
   await expect(page.getByText('The email or password is not correct.')).toBeVisible();
 });
 
-test('confirms a new account by email link', async ({ page }) => {
+test('confirms a new account by email link', async ({ browser, page }) => {
+  const inviterPage = await browser.newPage();
+  await inviterPage.goto('/invitations');
+  await signIn(inviterPage, await createAccount({ isInviter: true }));
+  await inviterPage.getByRole('button', { name: 'Create code' }).click();
+  const code = await inviterPage.getByRole('listitem').locator('strong').innerText();
+  await inviterPage.close();
   const email = `${crypto.randomUUID()}@example.com`;
   await page.goto('/signup');
+  await page.getByLabel('Invitation code').fill(code);
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('New password').fill(password);
   await page.getByRole('button', { name: 'Create account' }).click();

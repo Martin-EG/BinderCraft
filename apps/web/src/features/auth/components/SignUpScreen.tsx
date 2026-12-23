@@ -3,18 +3,24 @@
 import { messages } from '@i18n/messages';
 
 import { authRepository } from '../data/authRepository';
+import { navigateTo } from '../data/navigateTo';
 import { useAuthAction } from '../hooks/useAuthAction';
+import type { Credentials } from '../types/auth';
 import { AuthForm } from './AuthForm';
 import { AuthScreen } from './AuthScreen';
 
 const links = [{ href: '/login', label: messages.auth.haveAccount }];
 
 export const SignUpScreen = () => {
-  const { errorCode, isPending, isSuccess, run, submitted } = useAuthAction(
-    authRepository.signUp,
+  const { errorCode, isPending, isSuccess, result, run, submitted } = useAuthAction(
+    async (credentials: Credentials) => {
+      const signUpResult = await authRepository.signUp(credentials);
+      if (signUpResult.isSignedIn) navigateTo('/');
+      return signUpResult;
+    },
   );
 
-  if (isSuccess && submitted) {
+  if (submitted && result?.isSignedIn === false) {
     return (
       <AuthScreen
         description={messages.auth.confirmSent(submitted.email)}
@@ -32,9 +38,9 @@ export const SignUpScreen = () => {
     >
       <AuthForm
         errorCode={errorCode}
-        fields={['email', 'password']}
+        fields={['invitationCode', 'email', 'password']}
         isNewPassword
-        isPending={isPending}
+        isPending={isPending || isSuccess}
         onSubmit={run}
         submitLabel={messages.auth.signUp}
       />

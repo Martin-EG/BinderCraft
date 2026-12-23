@@ -71,6 +71,15 @@ const UPDATE_SHARE = `
   update binder_shares set is_active = $2 where binder_id = $1
   returning binder_id as result`;
 
+const SELECT_INVITERS = `
+  select coalesce(json_agg(json_build_object('user_id', user_id)), '[]') as result
+  from inviters`;
+
+const SELECT_INVITATIONS = `
+  select coalesce(json_agg(json_build_object(
+    'code', code, 'maxUses', max_uses, 'useCount', use_count
+  ) order by created_at desc), '[]') as result from invitations`;
+
 const toErrorResponse = (error: unknown): ApiResponse => {
   const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
   const statuses: Readonly<Record<string, number>> = { '42501': 403, PT409: 409 };
@@ -106,6 +115,23 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const document = JSON.stringify(body.document);
           const sql = 'select save_binder($1::jsonb) as result';
           return { status: 200, body: await run(userId, sql, [document]) };
+        }
+        case 'GET /inviters':
+          return { status: 200, body: await run(userId, SELECT_INVITERS) };
+        case 'GET /invitations':
+          return { status: 200, body: await run(userId, SELECT_INVITATIONS) };
+        case 'DELETE /invitations': {
+          const code = url.searchParams.get('code')?.replace('eq.', '');
+          await run(userId, 'delete from invitations where code = $1', [code]);
+          return { status: 204 };
+        }
+        case 'POST /rpc/create_invitation': {
+          const sql = 'select create_invitation() as result';
+          return { status: 200, body: await run(userId, sql) };
+        }
+        case 'POST /rpc/is_invitation_open': {
+          const sql = 'select is_invitation_open($1) as result';
+          return { status: 200, body: await run(userId, sql, [body.invitation_code]) };
         }
         case 'GET /binder_shares': {
           const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');

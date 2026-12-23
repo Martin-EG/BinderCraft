@@ -8,7 +8,7 @@ const stubPath = fileURLToPath(new URL('./authStub.sql', import.meta.url));
 
 export interface TestDatabase {
   readonly admin: PGlite;
-  readonly addUser: () => Promise<string>;
+  readonly addUser: (invitationCode?: string) => Promise<string>;
   readonly runAs: <Result>(
     userId: string | null,
     run: (transaction: Transaction) => Promise<Result>,
@@ -23,11 +23,20 @@ export const createTestDatabase = async (): Promise<TestDatabase> => {
     await admin.exec(await readFile(`${migrationsPath}${fileName}`, 'utf8'));
   }
 
+  const createCode = async (): Promise<string | undefined> => {
+    const sql = 'insert into invitations default values returning code';
+    return (await admin.query<{ code: string }>(sql)).rows[0]?.code;
+  };
+
   return {
     admin,
-    addUser: async () => {
+    addUser: async (invitationCode) => {
       const id = crypto.randomUUID();
-      await admin.query('insert into auth.users (id) values ($1)', [id]);
+      const data = { invitation_code: invitationCode ?? (await createCode()) };
+      await admin.query(
+        'insert into auth.users (id, raw_user_meta_data) values ($1, $2)',
+        [id, JSON.stringify(data)],
+      );
       return id;
     },
     runAs: (userId, run, headers = {}) =>

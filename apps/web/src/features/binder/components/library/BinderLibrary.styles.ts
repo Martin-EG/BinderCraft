@@ -17,3 +17,10 @@ export const ArchiveStatus = styled.p`
     position: absolute;
   }
 `;
+
+export const HeadingActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
+`;

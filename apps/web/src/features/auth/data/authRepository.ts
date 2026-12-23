@@ -1,7 +1,9 @@
-import type { AuthError, SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { AuthError } from '@supabase/supabase-js';
 
 import type { Credentials } from '../types/auth';
 import { getSupabaseClient } from './getSupabaseClient';
+import { normalizeInvitationCode } from './normalizeInvitationCode';
 
 const throwOnError = async (
   request: Promise<{ readonly error: AuthError | null }>,
@@ -16,13 +18,26 @@ const getCallbackUrl = (nextPath: string): string =>
 export const createAuthRepository = (getClient: () => SupabaseClient) => ({
   signIn: (credentials: Credentials) =>
     throwOnError(getClient().auth.signInWithPassword(credentials)),
-  signUp: (credentials: Credentials) =>
-    throwOnError(
-      getClient().auth.signUp({
-        ...credentials,
-        options: { emailRedirectTo: getCallbackUrl('/') },
-      }),
-    ),
+  signUp: async ({ email, invitationCode = '', password }: Credentials) => {
+    const client = getClient();
+    const code = normalizeInvitationCode(invitationCode);
+    const { data: isOpen, error: checkError } = await client.rpc('is_invitation_open', {
+      invitation_code: code,
+    });
+    if (checkError) throw checkError;
+    if (!isOpen) throw new AuthError('Invitation refused', 400, 'invitation_invalid');
+
+    const { data, error } = await client.auth.signUp({
+      email,
+      options: {
+        data: { invitation_code: code },
+        emailRedirectTo: getCallbackUrl('/'),
+      },
+      password,
+    });
+    if (error) throw error;
+    return { isSignedIn: data.session !== null };
+  },
   signOut: () => throwOnError(getClient().auth.signOut({ scope: 'local' })),
   requestReset: ({ email }: Credentials) =>
     throwOnError(

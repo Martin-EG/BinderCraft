@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next';
-import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 
 import { getSupabaseConfig } from './src/features/auth/data/getSupabaseConfig';
 
@@ -27,8 +26,7 @@ const nextConfig: NextConfig = {
   ],
 };
 
-export default function createConfig(phase: string): NextConfig {
-  // Public settings are fixed at build time, so a build without them never works.
-  if (phase === PHASE_PRODUCTION_BUILD) getSupabaseConfig();
-  return nextConfig;
-}
+// Public settings are fixed at build time. Generating types does not need them.
+if (process.argv.includes('build')) getSupabaseConfig();
+
+export default nextConfig;

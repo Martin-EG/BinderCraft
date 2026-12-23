@@ -1,26 +1,30 @@
 import { AuthApiError } from '@supabase/supabase-js';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/binder/testing/renderFeature';
 
 import { authRepository } from '../data/authRepository';
+import { navigateTo } from '../data/navigateTo';
 import { SignUpScreen } from './SignUpScreen';
 
 const email = 'collector@example.com';
 
 const submit = async () => {
+  await userEvent.type(screen.getByLabelText('Invitation code'), 'A1B2-C3D4-E5F6');
   await userEvent.type(screen.getByLabelText('Email'), email);
   await userEvent.type(screen.getByLabelText('New password'), 'long-password');
   await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
 };
 
+vi.mock('../data/navigateTo', () => ({ navigateTo: vi.fn() }));
+
 afterEach(() => vi.restoreAllMocks());
 
 describe('SignUpScreen', () => {
   it('asks the collector to check their email', async () => {
-    vi.spyOn(authRepository, 'signUp').mockResolvedValue();
+    vi.spyOn(authRepository, 'signUp').mockResolvedValue({ isSignedIn: false });
     renderFeature(<SignUpScreen />);
     await submit();
 
@@ -28,6 +32,15 @@ describe('SignUpScreen', () => {
       await screen.findByRole('heading', { name: 'Check your email' }),
     ).toBeVisible();
     expect(screen.getByText(new RegExp(email))).toBeVisible();
+  });
+
+  it('opens the app when no confirmation is needed', async () => {
+    vi.spyOn(authRepository, 'signUp').mockResolvedValue({ isSignedIn: true });
+    renderFeature(<SignUpScreen />);
+    await submit();
+
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    expect(screen.queryByText('Check your email')).not.toBeInTheDocument();
   });
 
   it('keeps the form after a failure', async () => {

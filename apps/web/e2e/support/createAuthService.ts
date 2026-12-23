@@ -32,12 +32,28 @@ export const createAuthService = (database: TestDatabase): AuthService => {
   const accounts = new Map<string, Account>();
   const sessions = new Map<string, Account>();
 
-  const addAccount = async (body: ApiRequest['body'], isConfirmed: boolean) => {
+  const addAccount = async (
+    body: ApiRequest['body'],
+    isConfirmed: boolean,
+    invitationCode?: string,
+  ) => {
     const email = String(body.email);
-    const id = await database.addUser();
+    const id = await database.addUser(invitationCode);
+    if (body.isInviter) {
+      await database.admin.query('insert into inviters values ($1)', [id]);
+    }
     const account = { email, id, isConfirmed, password: String(body.password) };
     accounts.set(email, account);
     return account;
+  };
+
+  const signUp = async (body: ApiRequest['body']): Promise<ApiResponse> => {
+    const { invitation_code: code } = Object(body.data);
+    try {
+      return { status: 200, body: toUser(await addAccount(body, false, String(code))) };
+    } catch {
+      return { ...fail('unexpected_failure'), status: 500 };
+    }
   };
 
   const openSession = (account: Account | undefined): ApiResponse => {
@@ -84,7 +100,7 @@ export const createAuthService = (database: TestDatabase): AuthService => {
         case '/test/accounts':
           return { status: 201, body: toUser(await addAccount(body, true)) };
         case '/auth/v1/signup':
-          return { status: 200, body: toUser(await addAccount(body, false)) };
+          return signUp(body);
         case '/auth/v1/token':
           return grantSession(request);
         case '/auth/v1/recover':

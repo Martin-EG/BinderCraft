@@ -10,6 +10,9 @@ describe('toAuthErrorCode', () => {
     ['weak_password', 'weakPassword'],
     ['same_password', 'samePassword'],
     ['over_email_send_rate_limit', 'rateLimit'],
+    ['invitation_invalid', 'invitation'],
+    ['signup_disabled', 'closed'],
+    ['user_already_exists', 'registered'],
     ['something_new', 'unknown'],
   ])('maps %s to %s', (code, expected) => {
     expect(toAuthErrorCode(new AuthApiError('Failed', 400, code))).toBe(expected);
