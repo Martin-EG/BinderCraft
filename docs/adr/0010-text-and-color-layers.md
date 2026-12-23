@@ -28,7 +28,7 @@ This extends the layer list from ADR 0009.
 
 ## Known gaps
 
-- There are two fonts. Characters they do not include, such as Japanese, use a font
-  of the device and can look different elsewhere.
+- More fonts followed in ADR 0013. Characters they do not include, such as Japanese,
+  use a font of the device and can look different elsewhere.
 - Text does not wrap by itself. Line breaks are typed.
 - Text has no outline, shadow or spacing settings.

@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
@@ -6,8 +6,10 @@ import { getFaceSize } from '@bindercraft/geometry';
 import { renderWithDesign } from '@bindercraft/shared/testing';
 
 import { getHandlePoints } from '../data/getHandlePoints';
+import * as measuring from '../data/measureTextWidth';
 import { createEditedLayer } from '../testing/createEditedLayer';
 import { createTestPlan } from '../testing/createTestPlan';
+import { createTextLayer } from '../testing/createTextLayer';
 import { LayerFrame } from './LayerFrame';
 
 const { geometry } = testTemplate;
@@ -74,6 +76,27 @@ describe('LayerFrame', () => {
       { rotation: 90 },
       expect.any(String),
     );
+  });
+
+  it('fits text again when its font arrives', async () => {
+    const pending = Promise.withResolvers<FontFace[]>();
+    vi.spyOn(document.fonts, 'load').mockReturnValue(pending.promise);
+    const measure = vi.spyOn(measuring, 'measureTextWidth').mockReturnValue(100);
+    const { container } = renderWithDesign(
+      <LayerFrame
+        geometry={geometry}
+        layer={createTextLayer()}
+        onChange={onChange}
+        plan={plan}
+      />,
+    );
+    const getPoints = () => container.querySelector('polygon')?.getAttribute('points');
+    const before = getPoints();
+    measure.mockReturnValue(200);
+    await act(async () => pending.resolve([]));
+
+    expect(getPoints()).not.toBe(before);
+    measure.mockRestore();
   });
 
   it('ignores a second finger', () => {

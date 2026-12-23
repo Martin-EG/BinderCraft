@@ -7,7 +7,14 @@ import { AppProviders } from '@features/shell/components/AppProviders';
 import { messages } from '@i18n/messages';
 
 import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/caveat';
+import '@fontsource-variable/cinzel';
 import '@fontsource-variable/figtree';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/orbitron';
+import '@fontsource-variable/oswald';
+import '@fontsource-variable/pixelify-sans';
+import '@fontsource-variable/playfair-display';
 
 export const metadata: Metadata = {
   title: messages.shell.brand,

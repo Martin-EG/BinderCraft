@@ -5,6 +5,7 @@ import { messages } from '@i18n/messages';
 import { getPositionRange } from '../data/getPositionRange';
 import { MAX_SCALE, MIN_SCALE } from '../data/layerLimits';
 import { resizeLayer } from '../data/resizeLayer';
+import { useTextFont } from '../hooks/useTextFont';
 import type { EditedLayer, LayerSettings } from '../types/layer';
 
 interface LayerFieldsProps {
@@ -14,6 +15,7 @@ interface LayerFieldsProps {
 }
 
 export const LayerFields = ({ artboard, layer, onChange }: LayerFieldsProps) => {
+  useTextFont(layer.kind === 'text' ? layer : null);
   const range = getPositionRange(layer, artboard);
   const placementFields = [
     { key: 'scale', max: MAX_SCALE, min: MIN_SCALE, unit: '%' },

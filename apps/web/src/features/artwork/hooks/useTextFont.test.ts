@@ -27,6 +27,13 @@ describe('useTextFont', () => {
     unmount();
   });
 
+  it('loads nothing for other layers', () => {
+    const load = vi.spyOn(document.fonts, 'load');
+    renderHook(() => useTextFont(null));
+
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it('keeps showing text when a font is unavailable', async () => {
     vi.spyOn(document.fonts, 'load').mockRejectedValue(new Error('Offline'));
 

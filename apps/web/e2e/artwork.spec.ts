@@ -336,6 +336,50 @@ test('combines text and a background color', async ({ page }) => {
   expect(difference.different).toBeLessThan(difference.red * 0.12);
 });
 
+test('shows every font with its own letters', async ({ page }) => {
+  await openArtwork(page);
+  await page.getByRole('button', { name: 'Add text' }).click();
+  const field = page.getByRole('combobox', { name: 'Font' });
+  const text = page.locator('button svg text').first();
+  const fonts = await field
+    .locator('option')
+    .evaluateAll((options) =>
+      options.map((option) => (option as HTMLOptionElement).value),
+    );
+  expect(fonts).toHaveLength(9);
+
+  for (const font of fonts) {
+    await field.selectOption(font);
+    for (const weight of ['regular', 'bold']) {
+      await page.getByRole('combobox', { name: 'Weight' }).selectOption(weight);
+      const statuses = await text.evaluate(async (element) => {
+        const { fontFamily, fontWeight } = getComputedStyle(element);
+        const faces = await document.fonts.load(
+          `${fontWeight} 100px ${fontFamily}`,
+          'Aé',
+        );
+        return faces.map(({ status }) => status);
+      });
+      expect(statuses, `${font} ${weight}`).toContain('loaded');
+      await expect(async () => {
+        const [graphic, left, right] = await Promise.all([
+          page
+            .locator('button svg:has(text)')
+            .first()
+            .evaluate((element) => ({
+              width: (element as SVGSVGElement).clientWidth,
+            })),
+          page.locator('[data-handle="0"]').boundingBox(),
+          page.locator('[data-handle="1"]').boundingBox(),
+        ]);
+        const frameWidth = (right?.x ?? 0) - (left?.x ?? 0);
+        // Pocket borders make the preview up to 3 px narrower than the frame.
+        expect(Math.abs(frameWidth - graphic.width)).toBeLessThan(4);
+      }).toPass({ timeout: 3000 });
+    }
+  }
+});
+
 test('drags a layer on the page and undoes it', async ({ page }) => {
   await openArtwork(page);
   await page.getByRole('button', { name: 'Add text' }).click();

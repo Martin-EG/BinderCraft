@@ -5,6 +5,7 @@ import { Icon } from '@bindercraft/shared/ui';
 import { getHandlePoints } from '../data/getHandlePoints';
 import type { useLayers } from '../hooks/useLayers';
 import { useLayerTransform } from '../hooks/useLayerTransform';
+import { useTextFont } from '../hooks/useTextFont';
 import type { EditedLayer } from '../types/layer';
 import {
   CornerMark,
@@ -26,6 +27,7 @@ const cornerIndexes = [0, 1, 2, 3] as const;
 const cursors = ['nwse-resize', 'nesw-resize'] as const;
 
 export const LayerFrame = ({ geometry, layer, onChange, plan }: LayerFrameProps) => {
+  useTextFont(layer.kind === 'text' ? layer : null);
   const getHandlers = useLayerTransform({ geometry, layer, onChange, plan });
   const page = getFaceSize(geometry);
   const { corners, outline, rotate } = getHandlePoints(layer, geometry, plan);

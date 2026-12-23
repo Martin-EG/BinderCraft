@@ -15,7 +15,16 @@ export interface LayerState extends LayerSettings {
   readonly name: string;
 }
 
-export type TextFont = 'bricolage' | 'figtree';
+export type TextFont =
+  | 'bricolage'
+  | 'figtree'
+  | 'caveat'
+  | 'cinzel'
+  | 'fredoka'
+  | 'orbitron'
+  | 'oswald'
+  | 'pixelify'
+  | 'playfair';
 export type TextAlignment = 'center' | 'left' | 'right';
 
 export interface TextSettings {

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { textFonts } from './textFonts';
+
 const stateSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -24,7 +26,7 @@ export const layerSchema = z.discriminatedUnion('kind', [
     align: z.enum(['center', 'left', 'right']),
     color: z.string(),
     content: z.string(),
-    font: z.enum(['bricolage', 'figtree']),
+    font: z.enum(textFonts),
     isBold: z.boolean(),
   }),
   stateSchema.extend({ kind: z.literal('fill'), color: z.string() }),

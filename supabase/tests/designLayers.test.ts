@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { binderTemplates, createBinder } from '@bindercraft/domain';
 
+import { textFonts } from '../../apps/web/src/features/artwork/data/textFonts';
 import type { TestDatabase } from '../testing/createTestDatabase';
 import { createTestDatabase } from '../testing/createTestDatabase';
 
@@ -135,6 +136,10 @@ describe('design layers', () => {
     expect(await run('select layers, asset_id from public.face_designs')).toEqual([
       { layers, asset_id: previewId },
     ]);
+  });
+
+  it.each(textFonts)('accepts the font %s', async (font) => {
+    await expect(save(buildDesign([buildText({ font })]))).resolves.toBeDefined();
   });
 
   it.each([

@@ -2,6 +2,7 @@ import { SelectField, TextAreaField } from '@bindercraft/shared/ui';
 import { messages } from '@i18n/messages';
 
 import { MAX_TEXT_LENGTH } from '../data/layerLimits';
+import { textFonts } from '../data/textFonts';
 import type { LayerChanges, TextLayer } from '../types/layer';
 
 interface TextFieldsProps {
@@ -9,7 +10,7 @@ interface TextFieldsProps {
   readonly onChange: (changes: LayerChanges) => void;
 }
 
-const fontOptions = (['bricolage', 'figtree'] as const).map((value) => ({
+const fontOptions = textFonts.map((value) => ({
   value,
   label: messages.layers.fonts[value],
 }));
