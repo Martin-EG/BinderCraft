@@ -1,11 +1,11 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { binderRepository } from '@features/binder/data/binderRepository';
+import { designRepository } from '@features/artwork/data/designRepository';
+import { artworkBinder } from '@features/artwork/testing/artworkFixture';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
-import { designRepository } from '../data/designRepository';
-import { artworkBinder } from '../testing/artworkFixture';
+import { binderRepository } from '../../data/binderRepository';
 import { ArtworkWorkspace } from './ArtworkWorkspace';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));

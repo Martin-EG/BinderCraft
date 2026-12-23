@@ -1,4 +1,4 @@
-import { ArtworkWorkspace } from '@features/artwork/components/ArtworkWorkspace';
+import { ArtworkWorkspace } from '@features/binder/components/studio/ArtworkWorkspace';
 
 interface ArtworkPageProps {
   readonly params: Promise<{ readonly binderId: string; readonly faceId: string }>;

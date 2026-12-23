@@ -3,12 +3,14 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import { featureDependencies } from './rules/featureDependencies.js';
 import { layerBoundaries } from './rules/layerBoundaries.js';
 import { noRawVisualValues } from './rules/noRawVisualValues.js';
 import { requireTestFile } from './rules/requireTestFile.js';
 
 const bindercraft = {
   rules: {
+    'feature-dependencies': featureDependencies,
     'layer-boundaries': layerBoundaries,
     'no-raw-visual-values': noRawVisualValues,
     'require-test-file': requireTestFile,
@@ -83,6 +85,10 @@ export const createEslintConfig = () =>
       files: ['{apps,packages}/*/src/**/*.{ts,tsx,js}', 'shared/**/*.{ts,tsx}'],
       ignores: UNTESTED_BY_DESIGN,
       rules: { 'bindercraft/require-test-file': 'error' },
+    },
+    {
+      files: ['apps/web/src/features/**/*.{ts,tsx}'],
+      rules: { 'bindercraft/feature-dependencies': 'error' },
     },
     {
       files: ['apps/web/src/**/*.{ts,tsx}'],
