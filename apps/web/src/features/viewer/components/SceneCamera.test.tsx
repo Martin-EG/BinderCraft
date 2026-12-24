@@ -15,7 +15,7 @@ describe('SceneCamera', () => {
     const controls = { current: null };
     const onFailure = vi.fn();
     const onZoomChange = vi.fn();
-    const content = { width: 4, height: 2 };
+    const content = { depth: 2, height: 2, width: 4 };
     await renderScene(
       <SceneCamera
         content={content}

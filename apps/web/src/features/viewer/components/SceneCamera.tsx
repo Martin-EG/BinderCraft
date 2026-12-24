@@ -1,13 +1,11 @@
 import type { RefObject } from 'react';
 
-import type { SizeMm } from '@bindercraft/geometry';
-
 import { useContextLoss } from '../hooks/useContextLoss';
 import { useSceneControls } from '../hooks/useSceneControls';
-import type { SceneControls } from '../types/viewer';
+import type { SceneContent, SceneControls } from '../types/viewer';
 
 interface SceneCameraProps {
-  readonly content: SizeMm;
+  readonly content: SceneContent;
   readonly controls: RefObject<SceneControls | null>;
   readonly onFailure: () => void;
   readonly onZoomChange: (isZoomed: boolean) => void;

@@ -34,6 +34,10 @@ export interface PageHit {
   readonly side: FaceSide;
 }
 
+export interface SceneContent extends SizeMm {
+  readonly depth: number;
+}
+
 export interface PointerSpot {
   readonly clientX: number;
   readonly clientY: number;

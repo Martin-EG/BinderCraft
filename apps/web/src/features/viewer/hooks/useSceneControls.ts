@@ -4,17 +4,15 @@ import { useEffect } from 'react';
 import type { PerspectiveCamera } from 'three';
 import { MOUSE, Vector2 } from 'three';
 
-import type { SizeMm } from '@bindercraft/geometry';
-
 import { createOrbit } from '../data/createOrbit';
 import { panCamera } from '../data/panCamera';
 import { pickPage } from '../data/pickPage';
 import { zoomCamera } from '../data/zoomCamera';
-import type { SceneControls } from '../types/viewer';
+import type { SceneContent, SceneControls } from '../types/viewer';
 
 export const useSceneControls = (
   controlsRef: RefObject<SceneControls | null>,
-  { height, width }: SizeMm,
+  { depth, height, width }: SceneContent,
   onZoomChange: (isZoomed: boolean) => void,
 ): void => {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
@@ -24,7 +22,7 @@ export const useSceneControls = (
   const aspect = useThree(({ size }) => size.width / size.height);
 
   useEffect(() => {
-    const orbit = createOrbit(camera, element, aspect, { height, width });
+    const orbit = createOrbit(camera, element, aspect, { depth, height, width });
     const isZoomed = () => orbit.mouseButtons.LEFT === MOUSE.PAN;
     const handleChange = () => {
       onZoomChange(isZoomed());
@@ -61,6 +59,7 @@ export const useSceneControls = (
     aspect,
     camera,
     controlsRef,
+    depth,
     element,
     height,
     invalidate,

@@ -22,9 +22,9 @@ test('bends a page and shows its back', async ({ page }) => {
   const box = await scene.boundingBox();
   if (!box) throw new Error('Expected a scene');
   const y = box.y + box.height / 2;
-  await page.mouse.move(box.x + box.width * 0.85, y);
+  await page.mouse.move(box.x + box.width * 0.78, y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.68, y, { steps: 8 });
+  await page.mouse.move(box.x + box.width * 0.58, y, { steps: 8 });
   await expect(scene).toHaveScreenshot('page-bent.png');
 
   await page.mouse.move(box.x + box.width * 0.3, y, { steps: 8 });

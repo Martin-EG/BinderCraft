@@ -6,7 +6,7 @@ import { createOrbit } from './createOrbit';
 const setup = () => {
   const camera = new PerspectiveCamera(35, 1);
   const element = document.createElement('div');
-  const controls = createOrbit(camera, element, 1, { width: 4, height: 2 });
+  const controls = createOrbit(camera, element, 1, { depth: 2, height: 2, width: 4 });
   return { camera, controls, element };
 };
 

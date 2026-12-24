@@ -19,7 +19,7 @@ describe('useSceneControls', () => {
   it('exposes camera actions while the scene exists', () => {
     const controls: { current: SceneControls | null } = { current: null };
     const onZoomChange = vi.fn();
-    const content = { width: 4, height: 2 };
+    const content = { depth: 1, height: 2, width: 4 };
     const { unmount } = renderHook(() =>
       useSceneControls(controls, content, onZoomChange),
     );

@@ -52,6 +52,7 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
   const coverSize = getCoverSize(getFaceSize(template.geometry));
   const spineWidth = getSpineWidth(binder.leaves.length, template.leaf.pitch);
   const content = {
+    depth: mmToWorldUnits(coverSize.width + spineWidth),
     height: mmToWorldUnits(coverSize.height),
     width: mmToWorldUnits(coverSize.width * 2 + spineWidth),
   };

@@ -84,7 +84,7 @@ test('shares a binder, then turns the link off and replaces it', async ({
   await expect(async () => {
     const box = await visitor.getByRole('img', { name: /3D view/ }).boundingBox();
     if (!box) throw new Error('Expected a scene');
-    await visitor.mouse.click(box.x + box.width * 0.62, box.y + box.height * 0.38);
+    await visitor.mouse.click(box.x + box.width * 0.62, box.y + box.height * 0.45);
     await expect(details).toBeVisible({ timeout: 500 });
   }).toPass();
   await button(visitor, 'Close').click();

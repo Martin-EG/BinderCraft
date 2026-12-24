@@ -28,7 +28,7 @@ const getPoint = async (page: Page, x: number, y: number) => {
 test('shares cards and navigation between both views', async ({ page }) => {
   await createBinder(page);
   await openScene(page);
-  const pocket = await getPoint(page, 0.62, 0.38);
+  const pocket = await getPoint(page, 0.62, 0.45);
 
   await expect(async () => {
     await page.mouse.click(pocket.x, pocket.y);
@@ -38,7 +38,7 @@ test('shares cards and navigation between both views', async ({ page }) => {
   }).toPass();
   await button(page, 'Remove card').click();
 
-  const start = await getPoint(page, 0.85, 0.5);
+  const start = await getPoint(page, 0.78, 0.5);
   const end = await getPoint(page, 0.3, 0.5);
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
@@ -90,7 +90,7 @@ test('drops a card on a 3D pocket', async ({ isMobile, page }) => {
 test('shows card details and drags the card to another pocket', async ({ page }) => {
   await createBinder(page);
   await openScene(page);
-  const pocket = await getPoint(page, 0.62, 0.38);
+  const pocket = await getPoint(page, 0.62, 0.45);
   await expect(async () => {
     await page.mouse.click(pocket.x, pocket.y);
     await expect(button(page, 'Card details')).toBeVisible({ timeout: 500 });
@@ -103,8 +103,8 @@ test('shows card details and drags the card to another pocket', async ({ page })
   expect(violations.map(({ id }) => id)).toEqual([]);
   await details.getByRole('button', { name: 'Close' }).click();
 
-  const start = await getPoint(page, 0.62, 0.38);
-  const end = await getPoint(page, 0.62, 0.6);
+  const start = await getPoint(page, 0.62, 0.45);
+  const end = await getPoint(page, 0.62, 0.68);
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
   await page.mouse.move(end.x, end.y, { steps: 8 });
@@ -118,7 +118,7 @@ test('shows card details and drags the card to another pocket', async ({ page })
 test('selects a card in a toploader binder', async ({ page }) => {
   await createBinder(page, /Toploader 4/);
   await openScene(page);
-  const pocket = await getPoint(page, 0.66, 0.38);
+  const pocket = await getPoint(page, 0.66, 0.45);
 
   await expect(async () => {
     await page.mouse.click(pocket.x, pocket.y);
