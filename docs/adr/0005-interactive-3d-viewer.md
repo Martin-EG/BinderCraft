@@ -19,6 +19,8 @@ its layout.
   mapping, so they bend slightly with the page and cannot slide or intersect it.
 - At most four leaves are drawn in detail. The rest are two solid stacks.
 - Frames are drawn only while something changes.
+- The camera leaves room for a page at the top of its turn. It aims above the center of
+  the binder on wide screens, because moving only farther away makes the binder small.
 - Dragging a page turns it, dragging the background orbits, and a tap uses the
   existing select-then-place flow. A second finger cancels a turn and zooms.
   While zoomed in, a drag moves the view instead and pages turn with buttons.

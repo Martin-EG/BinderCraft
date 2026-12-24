@@ -7,7 +7,7 @@ import { panCamera } from './panCamera';
 it('moves the view without changing its angle and stops at the edge', () => {
   const camera = new PerspectiveCamera(35, 1);
   const element = document.createElement('div');
-  const controls = createOrbit(camera, element, 1, { width: 4, height: 2 });
+  const controls = createOrbit(camera, element, 1, { depth: 0, height: 2, width: 4 });
   const offset = camera.position.clone().sub(controls.target);
   panCamera(controls, { x: -1, y: 0 });
   expect(controls.target.x).toBeLessThan(-0.5);
