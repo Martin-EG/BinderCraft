@@ -33,6 +33,8 @@ describe('ArtPromptFields', () => {
     expect(onChange).toHaveBeenLastCalledWith({ direction: 'creative' });
     await userEvent.click(screen.getByRole('radio', { name: /Only the scenery/ }));
     expect(onChange).toHaveBeenLastCalledWith({ extent: 'scenery' });
+    await userEvent.click(screen.getByRole('radio', { name: /Card as reference/ }));
+    expect(onChange).toHaveBeenLastCalledWith({ extent: 'reference' });
     await userEvent.type(screen.getByRole('textbox'), 'A');
     expect(onChange).toHaveBeenLastCalledWith({ scene: 'A' });
   });

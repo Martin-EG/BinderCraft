@@ -285,6 +285,13 @@ test('creates a page picture with the card in place', async ({ page }) => {
   await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
     /Outpaint the attached picture/,
   );
+  await dialog.getByRole('radio', { name: /Card as reference/ }).check();
+  await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
+    /only as a reference/,
+  );
+  await expect(
+    dialog.getByRole('button', { name: 'Download page picture' }),
+  ).toBeVisible();
   await dialog.getByRole('radio', { name: /Original scenery/ }).check();
   await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
     /Create one original landscape/,

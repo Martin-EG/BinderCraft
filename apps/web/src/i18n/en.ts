@@ -344,6 +344,10 @@ export const en = {
         label: 'Only the scenery',
         description: 'Just the place around the character',
       },
+      reference: {
+        label: 'Card as reference',
+        description: 'New scenery in the look of the card, which is left out',
+      },
       original: {
         label: 'Original scenery',
         description: 'A new place, without using the art of the card',
@@ -373,9 +377,9 @@ export const en = {
       'The page picture could not be created. Check your connection and try again.',
     finished: 'Add the finished picture',
     finishedNote:
-      'BinderCraft finds the card in it and lines up the art. Check the edges afterwards, and move the layer if needed. The part under a card is not printed.',
+      'If the card is visible in it, BinderCraft lines up the art. Check the edges afterwards, and move the layer if needed. The part under a card is not printed.',
     steps: {
-      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality. If the tool rejects the art of the card, choose Original scenery.',
+      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality. If the tool rejects the art of the card, choose Card as reference or Original scenery.',
       photo:
         'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
       none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',

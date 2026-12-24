@@ -21,7 +21,7 @@ const getDirectionChoices = (messages: Messages) =>
   }));
 
 const getExtentChoices = (messages: Messages) =>
-  (['artwork', 'scenery', 'original'] as const).map((value) => ({
+  (['artwork', 'scenery', 'reference', 'original'] as const).map((value) => ({
     value,
     ...messages.artPrompt.extents[value],
   }));

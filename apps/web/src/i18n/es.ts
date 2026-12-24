@@ -356,6 +356,10 @@ export const es: Messages = {
         label: 'Solo el paisaje',
         description: 'Únicamente el lugar que rodea al personaje',
       },
+      reference: {
+        label: 'Carta como referencia',
+        description: 'Paisaje nuevo con el aspecto de la carta, sin incluirla',
+      },
       original: {
         label: 'Paisaje original',
         description: 'Un lugar nuevo, sin usar el arte de la carta',
@@ -385,9 +389,9 @@ export const es: Messages = {
       'No se pudo crear la imagen de la página. Revisa tu conexión e inténtalo de nuevo.',
     finished: 'Agregar la imagen terminada',
     finishedNote:
-      'BinderCraft encuentra la carta en ella y alinea el arte. Revisa los bordes después y mueve la capa si hace falta. La parte que queda debajo de una carta no se imprime.',
+      'Si la carta se ve en ella, BinderCraft alinea el arte. Revisa los bordes después y mueve la capa si hace falta. La parte que queda debajo de una carta no se imprime.',
     steps: {
-      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego agrégalo abajo y revisa su calidad de impresión. Si la herramienta rechaza el arte de la carta, elige Paisaje original.',
+      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego agrégalo abajo y revisa su calidad de impresión. Si la herramienta rechaza el arte de la carta, elige Carta como referencia o Paisaje original.',
       photo:
         'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
       none: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',

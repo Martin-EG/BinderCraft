@@ -1,6 +1,6 @@
 export type ArtDirection = 'creative' | 'enhanced' | 'faithful';
 export type CardExtent = 'artwork' | 'scenery';
-export type ArtExtent = CardExtent | 'original';
+export type ArtExtent = CardExtent | 'original' | 'reference';
 
 export interface ArtPromptSettings {
   readonly cardPocket: number | null;
