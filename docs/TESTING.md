@@ -96,13 +96,17 @@ underlying logical placement state.
 
 Screenshot tests live in `apps/web/e2e/visual`. They compare whole screens in light and
 dark, on desktop and mobile. Artwork layouts, the 3D view and printed inserts do not
-depend on the screen, so they are compared once. Browsers draw differently on each system, so the reference
-images come only from the Playwright Docker image that CI uses:
+depend on the screen, so they are compared once. Every Storybook story of a shared
+component is compared in light and dark. Browsers draw differently on each system, so
+the reference images come only from the Playwright Docker image that CI uses:
 
 - `pnpm test:visual` compares the screens and saves differences in
   `apps/web/test-results`.
 - `pnpm test:visual:update` replaces the reference images after an intended change.
   Review every changed image before committing it.
+- A new story fails until its reference images are created. When a story is renamed or
+  removed, delete its old images.
+- Add `--project=components` to run only the shared components.
 - Use content that looks the same in every run. Cards without a picture get a color
   from their random identifier, so use catalog cards.
 - When Playwright is updated, update the image version in the CI workflow and create the
