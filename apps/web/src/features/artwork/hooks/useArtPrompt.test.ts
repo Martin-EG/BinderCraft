@@ -59,6 +59,9 @@ it('offers a page picture for a card with an image', () => {
   });
   expect(result.current.text).toContain('Outpaint the attached picture');
 
+  act(() => result.current.change({ extent: 'scenery' }));
+  expect(result.current.text).toContain('Use the attached picture only as a reference');
+
   act(() => result.current.change({ cardPocket: null }));
   expect(result.current.picture).toBeNull();
 });

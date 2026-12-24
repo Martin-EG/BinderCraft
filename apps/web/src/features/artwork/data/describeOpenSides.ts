@@ -1,6 +1,7 @@
-import type { PromptArea, PromptLayout } from '../types/artPrompt';
+import type { OpenSide, PromptArea, PromptLayout } from '../types/artPrompt';
+import { getOpenSides } from './getOpenSides';
 
-const sides = {
+const sides: Record<OpenSide, string> = {
   top: 'Above it: show what is higher up in the same place. Begin with everything that its top edge cuts off.',
   right:
     'To the right of it: show what is farther right in the same place. Begin with everything that its right edge cuts off.',
@@ -11,14 +12,5 @@ const sides = {
 
 export const describeOpenSides = (
   card: PromptArea,
-  { height, width }: Pick<PromptLayout, 'height' | 'width'>,
-): readonly string[] => {
-  // Less space than this is only the margin around the page.
-  const margin = (card.right - card.left) / 4;
-  return [
-    ...(card.top > margin ? [sides.top] : []),
-    ...(width - card.right > margin ? [sides.right] : []),
-    ...(height - card.bottom > margin ? [sides.bottom] : []),
-    ...(card.left > margin ? [sides.left] : []),
-  ];
-};
+  picture: Pick<PromptLayout, 'height' | 'width'>,
+): readonly string[] => getOpenSides(card, picture).map((side) => sides[side]);

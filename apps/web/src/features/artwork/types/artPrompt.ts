@@ -1,5 +1,6 @@
 export type ArtDirection = 'creative' | 'enhanced' | 'faithful';
 export type ArtExtent = 'artwork' | 'scenery';
+export type OpenSide = 'bottom' | 'left' | 'right' | 'top';
 
 export interface ArtPromptSettings {
   readonly cardPocket: number | null;
