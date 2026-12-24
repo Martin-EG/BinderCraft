@@ -1,7 +1,7 @@
 import type { ArtPromptSettings, PagePicture } from '../types/artPrompt';
 import { createPromptSection } from './createPromptSection';
+import { describeCoveredPlaces } from './describeCoveredPlaces';
 import { describeOpenSides } from './describeOpenSides';
-import { describePromptArea } from './describePromptArea';
 import { getPaintedArea } from './getPaintedArea';
 
 const directions = {
@@ -12,31 +12,19 @@ const directions = {
     'Make the new areas richer and more elaborate. They still clearly belong to the same place.',
 };
 
-const extents = {
-  artwork: [
-    'If an edge cuts off a part of the character, such as a tail, wing or flame, finish only that part, starting exactly at that edge.',
-    'If the painted part has effects such as flames, smoke, water or energy, let them flow out across the canvas. Do not invent effects that it does not have.',
-  ],
-  scenery: [
-    'Paint only the place. If an edge cuts off a part of the character, end it at that edge and continue with the background behind it.',
-  ],
-};
-
 const getPercent = (part: number, whole: number): number =>
   Math.round((part / whole) * 100);
 
 export const createPagePicturePrompt = (
   picture: Omit<PagePicture, 'art' | 'url'>,
-  { direction, extent, scene }: Omit<ArtPromptSettings, 'cardPocket'>,
+  { direction, scene }: Pick<ArtPromptSettings, 'direction' | 'scene'>,
 ): string => {
-  const { card, height, otherCards, width } = picture;
+  const { card, height, width } = picture;
   const { bottom, left, right, top } = getPaintedArea(card);
   const share = getPercent((right - left) * (bottom - top), width * height);
   const place = `from ${getPercent(left, width)}% to ${getPercent(right, width)}% of the width and from ${getPercent(top, height)}% to ${getPercent(bottom, height)}% of the height`;
   const wishes = scene.trim();
-  const others = otherCards.filter(
-    (area) => area.right > 0 && area.bottom > 0 && area.left < width && area.top < height,
-  );
+  const covered = describeCoveredPlaces(picture);
 
   return [
     'Outpaint the attached picture. It is an unfinished painting: one rectangle is painted and the rest is still white canvas. Paint all of the white canvas, so that the rectangle becomes a small window in one much larger scene. All choices are made below, so do not ask questions. Create the picture now.',
@@ -49,7 +37,8 @@ export const createPagePicturePrompt = (
       'First look along each edge and find every object, surface, line and light that the edge cuts off.',
       ...describeOpenSides(card, picture),
       'Each of them crosses the edge at the same point, with the same size, angle, color and thickness. There is no visible seam, outline or change of light at the edge.',
-      ...extents[extent],
+      'If an edge cuts off a part of the character, such as a tail, wing or flame, finish only that part, starting exactly at that edge.',
+      'If the painted part has effects such as flames, smoke, water or energy, let them flow out across the canvas. Do not invent effects that it does not have.',
     ]),
     createPromptSection('Show new areas, not the same area again', [
       `The painted part is only ${share}% of the finished picture. The other ${100 - share}% shows areas that are not visible yet.`,
@@ -62,11 +51,11 @@ export const createPagePicturePrompt = (
       directions[direction],
     ]),
     ...(wishes ? [`Wishes for the scene\n${wishes}`] : []),
-    ...(others.length > 0
+    ...(covered.length > 0
       ? [
           createPromptSection(
             'Places that will be covered later. Continue the scene there without important details',
-            others.map((area) => `A place ${describePromptArea(area, picture)}.`),
+            covered,
           ),
         ]
       : []),

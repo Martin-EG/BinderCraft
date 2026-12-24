@@ -1,6 +1,6 @@
 # 0026: Continue the page picture
 
-- Status: accepted
+- Status: accepted, changed by 0031
 - Date: 2026-12-23
 - Changes: 0025
 

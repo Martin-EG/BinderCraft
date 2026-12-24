@@ -7,6 +7,7 @@ import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 
 import { createArtPrompt } from '../data/createArtPrompt';
 import { createPagePicturePrompt } from '../data/createPagePicturePrompt';
+import { createSceneryPrompt } from '../data/createSceneryPrompt';
 import { getPagePicture } from '../data/getPagePicture';
 import { getPromptLayout } from '../data/getPromptLayout';
 import type { ArtPromptSettings } from '../types/artPrompt';
@@ -35,9 +36,10 @@ export const useArtPrompt = (
 
   const getText = () => {
     if (!layout) return '';
-    return picture
-      ? createPagePicturePrompt(picture, settings)
-      : createArtPrompt(layout, settings);
+    if (!picture) return createArtPrompt(layout, settings);
+    return settings.extent === 'scenery'
+      ? createSceneryPrompt(picture, settings)
+      : createPagePicturePrompt(picture, settings);
   };
 
   return {

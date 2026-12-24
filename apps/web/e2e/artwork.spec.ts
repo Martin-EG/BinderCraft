@@ -285,6 +285,10 @@ test('creates a page picture with the card in place', async ({ page }) => {
   await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
     /Outpaint the attached picture/,
   );
+  await dialog.getByRole('radio', { name: /Only the scenery/ }).check();
+  await expect(dialog.getByRole('textbox', { name: 'Prompt' })).toHaveValue(
+    /Use the attached picture only as a reference/,
+  );
   const results = await new AxeBuilder({ page }).include('dialog').analyze();
   expect(results.violations).toEqual([]);
 

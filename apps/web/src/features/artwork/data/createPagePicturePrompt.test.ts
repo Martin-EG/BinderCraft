@@ -1,16 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ArtPromptSettings } from '../types/artPrompt';
 import { createPagePicturePrompt } from './createPagePicturePrompt';
 
 const card = { pocket: 4, left: 0, top: 1122, right: 750, bottom: 2172 };
 const picture = { card, height: 2172, otherCards: [], width: 1577 };
-const settings: ArtPromptSettings = {
-  cardPocket: 4,
-  direction: 'faithful',
-  extent: 'artwork',
-  scene: '',
-};
+const settings = { direction: 'faithful', scene: '' } as const;
 
 describe('createPagePicturePrompt', () => {
   it('asks to continue the picture beyond the open edges', () => {
@@ -24,6 +18,7 @@ describe('createPagePicturePrompt', () => {
     expect(prompt).toContain('- To the right of it:');
     expect(prompt).not.toContain('- Below it:');
     expect(prompt).not.toContain('- To the left of it:');
+    expect(prompt).toContain('finish only that part');
     expect(prompt).toContain('1577 × 2172 pixels, aspect ratio 0.73:1');
   });
 
@@ -40,15 +35,12 @@ describe('createPagePicturePrompt', () => {
     expect(prompt).not.toMatch(/\bcards?\b|binder|pocket|\{/i);
   });
 
-  it('changes with the extent, direction and scene', () => {
+  it('changes with the direction and scene', () => {
     const prompt = createPagePicturePrompt(picture, {
       direction: 'creative',
-      extent: 'scenery',
       scene: '  A misty lake ',
     });
 
-    expect(prompt).toContain('Paint only the place.');
-    expect(prompt).not.toContain('finish only that part');
     expect(prompt).toContain('richer and more elaborate');
     expect(prompt).toContain('Wishes for the scene\nA misty lake\n');
     expect(createPagePicturePrompt(picture, settings)).not.toContain('Wishes');
