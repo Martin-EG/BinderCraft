@@ -1,4 +1,4 @@
-import type { ArtPromptSettings, PromptArea, PromptLayout } from '../types/artPrompt';
+import type { CardPromptSettings, PromptArea, PromptLayout } from '../types/artPrompt';
 import { createPromptSection } from './createPromptSection';
 import { describeCardEdges } from './describeCardEdges';
 import { describePromptArea } from './describePromptArea';
@@ -30,7 +30,7 @@ const coveredPlace =
 export const createCardSections = (
   card: PromptArea,
   layout: PromptLayout,
-  { direction, extent }: Pick<ArtPromptSettings, 'direction' | 'extent'>,
+  { direction, extent }: Pick<CardPromptSettings, 'direction' | 'extent'>,
 ): readonly string[] => [
   createPromptSection('Step 1. Study the attached card', [
     'Look at its art style and technique, line work, texture and shading.',

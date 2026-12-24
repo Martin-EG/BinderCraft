@@ -356,7 +356,13 @@ export const es: Messages = {
         label: 'Solo el paisaje',
         description: 'Únicamente el lugar que rodea al personaje',
       },
+      original: {
+        label: 'Paisaje original',
+        description: 'Un lugar nuevo, sin usar el arte de la carta',
+      },
     },
+    originalNote:
+      'Describe el lugar, los colores y la luz en Escena. No adjuntes la carta ni escribas nombres de personajes. El arte nuevo combinará con el ambiente de la carta, pero no continuará sus líneas.',
     direction: 'Estilo',
     directions: {
       faithful: { label: 'Fiel', description: 'Se parece mucho a la carta' },
@@ -381,7 +387,7 @@ export const es: Messages = {
     finishedNote:
       'BinderCraft encuentra la carta en ella y alinea el arte. Revisa los bordes después y mueve la capa si hace falta. La parte que queda debajo de una carta no se imprime.',
     steps: {
-      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego agrégalo abajo y revisa su calidad de impresión.',
+      page: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta solo la imagen de la página. Los resultados varían: crea varios en chats nuevos y quédate con el mejor. Luego agrégalo abajo y revisa su calidad de impresión. Si la herramienta rechaza el arte de la carta, elige Paisaje original.',
       photo:
         'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes y adjunta una imagen derecha y nítida de toda la carta. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',
       none: 'Están en inglés porque la mayoría de las herramientas lo entienden mejor. Pégalas en tu herramienta de imágenes. Luego usa Agregar una imagen para traer aquí el resultado y revisar su calidad de impresión.',

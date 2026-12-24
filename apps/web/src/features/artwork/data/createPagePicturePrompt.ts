@@ -1,4 +1,4 @@
-import type { ArtPromptSettings, PagePicture } from '../types/artPrompt';
+import type { CardPromptSettings, PagePicture } from '../types/artPrompt';
 import { createPromptSection } from './createPromptSection';
 import { describeOpenSides } from './describeOpenSides';
 import { describePromptArea } from './describePromptArea';
@@ -27,7 +27,7 @@ const getPercent = (part: number, whole: number): number =>
 
 export const createPagePicturePrompt = (
   picture: Omit<PagePicture, 'art' | 'url'>,
-  { direction, extent, scene }: Omit<ArtPromptSettings, 'cardPocket'>,
+  { direction, extent, scene }: Omit<CardPromptSettings, 'cardPocket'>,
 ): string => {
   const { card, height, otherCards, width } = picture;
   const { bottom, left, right, top } = getPaintedArea(card);

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ArtPromptSettings } from '../types/artPrompt';
+import type { CardPromptSettings } from '../types/artPrompt';
 import { createPagePicturePrompt } from './createPagePicturePrompt';
 
 const card = { pocket: 4, left: 0, top: 1122, right: 750, bottom: 2172 };
 const picture = { card, height: 2172, otherCards: [], width: 1577 };
-const settings: ArtPromptSettings = {
+const settings: CardPromptSettings = {
   cardPocket: 4,
   direction: 'faithful',
   extent: 'artwork',

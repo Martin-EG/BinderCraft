@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ArtPromptSettings, PromptLayout } from '../types/artPrompt';
+import type { CardPromptSettings, PromptLayout } from '../types/artPrompt';
 import { createArtPrompt } from './createArtPrompt';
 
 const layout: PromptLayout = {
@@ -12,7 +12,7 @@ const layout: PromptLayout = {
   ],
   inserts: [{ pocket: 1, left: 0, top: 0, right: 750, bottom: 1050 }],
 };
-const settings: ArtPromptSettings = {
+const settings: CardPromptSettings = {
   cardPocket: 3,
   direction: 'faithful',
   extent: 'artwork',

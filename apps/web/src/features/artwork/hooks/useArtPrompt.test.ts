@@ -59,6 +59,10 @@ it('offers a page picture for a card with an image', () => {
   });
   expect(result.current.text).toContain('Outpaint the attached picture');
 
-  act(() => result.current.change({ cardPocket: null }));
+  act(() => result.current.change({ extent: 'original' }));
+  expect(result.current.picture).toBeNull();
+  expect(result.current.text).toContain('Create one original landscape');
+
+  act(() => result.current.change({ cardPocket: null, extent: 'artwork' }));
   expect(result.current.picture).toBeNull();
 });

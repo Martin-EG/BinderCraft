@@ -344,7 +344,13 @@ export const en = {
         label: 'Only the scenery',
         description: 'Just the place around the character',
       },
+      original: {
+        label: 'Original scenery',
+        description: 'A new place, without using the art of the card',
+      },
     },
+    originalNote:
+      'Describe the place, colors and light under Scene. Do not attach the card and leave out names of characters. The new art will match the mood of the card, but its lines will not continue.',
     direction: 'Style',
     directions: {
       faithful: { label: 'Faithful', description: 'Matches the card closely' },
@@ -369,7 +375,7 @@ export const en = {
     finishedNote:
       'BinderCraft finds the card in it and lines up the art. Check the edges afterwards, and move the layer if needed. The part under a card is not printed.',
     steps: {
-      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality.',
+      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality. If the tool rejects the art of the card, choose Original scenery.',
       photo:
         'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
       none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',

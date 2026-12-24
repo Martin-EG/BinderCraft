@@ -1,4 +1,4 @@
-import type { ArtPromptSettings, PromptLayout } from '../types/artPrompt';
+import type { CardPromptSettings, PromptLayout } from '../types/artPrompt';
 import { createCardSections } from './createCardSections';
 import { createPromptSection } from './createPromptSection';
 import { describePromptArea } from './describePromptArea';
@@ -8,7 +8,7 @@ const PROMPT_VERSION = 'extended-art-4';
 
 export const createArtPrompt = (
   layout: PromptLayout,
-  settings: ArtPromptSettings,
+  settings: CardPromptSettings,
 ): string => {
   const { cardPocket, extent, scene } = settings;
   const { cards, height, inserts, width } = layout;

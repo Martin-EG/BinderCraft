@@ -37,6 +37,25 @@ describe('ArtPromptFields', () => {
     expect(onChange).toHaveBeenLastCalledWith({ scene: 'A' });
   });
 
+  it('asks for a description instead of a style for original scenery', async () => {
+    const onChange = vi.fn();
+    const { rerender } = renderWithDesign(
+      <ArtPromptFields cards={cards} onChange={onChange} settings={settings} />,
+    );
+    await userEvent.click(screen.getByRole('radio', { name: /Original scenery/ }));
+    expect(onChange).toHaveBeenLastCalledWith({ extent: 'original' });
+
+    rerender(
+      <ArtPromptFields
+        cards={cards}
+        onChange={onChange}
+        settings={{ ...settings, extent: 'original' }}
+      />,
+    );
+    expect(screen.queryByRole('radio', { name: /Creative/ })).toBeNull();
+    expect(screen.getByText(/Do not attach the card/)).toBeVisible();
+  });
+
   it('explains what is needed without cards', () => {
     renderWithDesign(
       <ArtPromptFields

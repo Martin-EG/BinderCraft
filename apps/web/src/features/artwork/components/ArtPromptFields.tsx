@@ -21,7 +21,7 @@ const getDirectionChoices = (messages: Messages) =>
   }));
 
 const getExtentChoices = (messages: Messages) =>
-  (['artwork', 'scenery'] as const).map((value) => ({
+  (['artwork', 'scenery', 'original'] as const).map((value) => ({
     value,
     ...messages.artPrompt.extents[value],
   }));
@@ -52,6 +52,17 @@ export const ArtPromptFields = ({
     ) : (
       <PanelNote>{messages.artPrompt.needsCard}</PanelNote>
     );
+  const extentDetails =
+    extent === 'original' ? (
+      <PanelNote>{messages.artPrompt.originalNote}</PanelNote>
+    ) : (
+      <ChoiceGroup
+        choices={getDirectionChoices(messages)}
+        legend={messages.artPrompt.direction}
+        onChange={(value) => onChange({ direction: value })}
+        value={direction}
+      />
+    );
   const cardChoices =
     cardPocket === null ? null : (
       <>
@@ -61,12 +72,7 @@ export const ArtPromptFields = ({
           onChange={(value) => onChange({ extent: value })}
           value={extent}
         />
-        <ChoiceGroup
-          choices={getDirectionChoices(messages)}
-          legend={messages.artPrompt.direction}
-          onChange={(value) => onChange({ direction: value })}
-          value={direction}
-        />
+        {extentDetails}
       </>
     );
 
