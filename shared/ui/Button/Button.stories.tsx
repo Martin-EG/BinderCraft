@@ -18,3 +18,7 @@ export const Quiet: Story = { args: { variant: 'quiet' } };
 export const Compact: Story = { args: { size: 'compact' } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Loading: Story = { args: { isLoading: true } };
+export const LoadingSecondary: Story = {
+  args: { isLoading: true, variant: 'secondary' },
+};
+export const LoadingCompact: Story = { args: { isLoading: true, size: 'compact' } };

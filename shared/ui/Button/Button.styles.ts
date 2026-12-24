@@ -70,11 +70,34 @@ export const buttonStyles = css<ButtonStyleProps>`
 
   &:disabled {
     cursor: not-allowed;
+  }
+
+  &:disabled:not([aria-busy='true']) {
     opacity: 0.5;
+  }
+
+  &[aria-busy='true'] {
+    position: relative;
+    cursor: progress;
   }
 
   ${({ $size }) => sizeStyles[$size]}
   ${({ $variant }) => variantStyles[$variant]}
+`;
+
+// The hidden label keeps the width and the accessible name of the button.
+export const BusyLabel = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  opacity: 0;
+`;
+
+export const BusySpinner = styled.span`
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 `;
 
 export const StyledButton = styled.button<ButtonStyleProps>`
