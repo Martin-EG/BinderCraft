@@ -23,12 +23,11 @@ change could move a button or break a color in the dark theme and still pass CI.
   reserved card in the same design.
 - A test fails when more than 50 pixels change, with a color threshold of 0.05. Changing
   the secondary text color of the light theme by 18 levels fails its six images.
+- Every story of the shared components is compared in light and dark. The test reads the
+  list from Storybook, so a new story cannot be left out. Components are small, so no
+  changed pixel is allowed, with a color threshold of 0.01.
 - The tests are separate from the end-to-end tests, which run in any browser.
 - Reference images are stored in the repository, so a pull request shows how a screen
-  changes. They take less than 2 MB.
+  changes. They take less than 3 MB.
 - The 4 × 3 layout is removed from the requirements, including the planned
   `premium-12` template, which was never built.
-
-## Known gaps
-
-- The shared components have no screenshots yet.
