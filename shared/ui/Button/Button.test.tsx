@@ -39,9 +39,20 @@ describe('Button', () => {
     },
   );
 
-  it('announces loading', () => {
-    renderWithDesign(<Button isLoading>Save</Button>);
+  it('announces loading and keeps its name', async () => {
+    const { container } = renderWithDesign(<Button isLoading>Save</Button>);
 
-    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true');
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(await getAxeViolations(container)).toEqual([]);
+  });
+
+  it('shows a spinner instead of the label only while it loads', () => {
+    const { rerender } = renderWithDesign(<Button isLoading>Save</Button>);
+    expect(screen.getByText('Save')).toHaveStyle({ opacity: '0' });
+    expect(screen.getByRole('button').querySelector('[aria-hidden]')).toBeInTheDocument();
+
+    rerender(<Button>Save</Button>);
+    expect(screen.getByRole('button').querySelector('[aria-hidden]')).toBeNull();
   });
 });
