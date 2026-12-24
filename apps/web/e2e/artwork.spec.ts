@@ -238,7 +238,11 @@ test('places different images on one page', async ({ page }) => {
   await expect(artworks).toHaveCount(2);
 });
 
-test('creates a prompt that surrounds a card', async ({ page }) => {
+test('creates a prompt that surrounds a card', async ({ context, page }) => {
+  await context.grantPermissions(['clipboard-read']);
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => new Promise(() => {});
+  });
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Prompt');
   await page.getByRole('button', { name: 'Create binder' }).click();
@@ -260,6 +264,9 @@ test('creates a prompt that surrounds a card', async ({ page }) => {
   const file = await pending;
   const text = await readFile(await file.path(), 'utf8');
   expect(text).toBe(await dialog.getByRole('textbox', { name: 'Prompt' }).inputValue());
+  await dialog.getByRole('button', { name: 'Copy prompt' }).click();
+  await expect(dialog.getByText('Prompt copied')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
   expect(text).toContain('A misty lake');
   expect(text).toContain('The real card will sit inside the image');
   expect(text).toContain('[4] [THE CARD] [6]');
