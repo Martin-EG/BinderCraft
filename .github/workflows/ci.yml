@@ -47,7 +47,9 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: e2e-failures
-          path: apps/web/test-results
+          path: |
+            apps/web/test-results/**/trace.zip
+            apps/web/test-results/**/error-context.md
           if-no-files-found: ignore
 
   visual:
