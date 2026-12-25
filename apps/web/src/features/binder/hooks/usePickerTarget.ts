@@ -1,3 +1,4 @@
+import type { PocketAddress } from '@bindercraft/domain';
 import { getFaceGeometry, isSameAddress, listPocketPositions } from '@bindercraft/domain';
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
@@ -13,6 +14,7 @@ export const usePickerTarget = () => {
   const { getArtworks } = useBinderArtwork(binder.id);
   const chosen = useWorkspaceStore((state) => state.pickerAddress);
   const isOpen = useWorkspaceStore((state) => state.isPickerOpen);
+  const wantsReplacement = useWorkspaceStore((state) => state.isReplacing);
   const close = useWorkspaceStore((state) => state.closePicker);
   const openAt = useWorkspaceStore((state) => state.openPicker);
 
@@ -33,13 +35,23 @@ export const usePickerTarget = () => {
       },
     );
   });
-  const target = isOpen ? findTargetPocket(pockets, chosen) : null;
+  const isReplacing =
+    isOpen &&
+    wantsReplacement &&
+    pockets.some(
+      ({ address, hasCard }) =>
+        hasCard && chosen !== null && isSameAddress(address, chosen),
+    );
+  const nextTarget = isReplacing ? chosen : findTargetPocket(pockets, chosen);
+  const target = isOpen ? nextTarget : null;
 
   return {
     close,
     isFull: isOpen && target === null,
     isOpen,
+    isReplacing,
     open: () => openAt(null),
+    replace: (address: PocketAddress) => openAt(address, { isReplacing: true }),
     target,
   };
 };

@@ -6,9 +6,9 @@ import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder
 import { useMessages } from '@i18n/useMessages';
 
 import { usePickerTarget } from '../../hooks/usePickerTarget';
+import type { PagePanel } from '../../types/pagePanel';
 import { OpenCardsButton } from './OpenCardsButton';
 import { Actions, Bar } from './PageBar.styles';
-import type { PagePanel } from './PagePanels';
 import { PagePanels } from './PagePanels';
 import { TurnButton } from './TurnButton';
 
@@ -18,6 +18,7 @@ export const PageBar = () => {
   const { index, isSinglePage, total } = usePageNavigation();
   const { close, isOpen: isPickerOpen } = usePickerTarget();
   const [panel, setPanel] = useState<PagePanel | null>(null);
+  if (isPickerOpen && panel) setPanel(null);
   const describePosition = isSinglePage
     ? messages.workspace.page
     : messages.workspace.spread;
@@ -48,7 +49,7 @@ export const PageBar = () => {
           </Button>
         </Actions>
       </Bar>
-      <PagePanels onClose={() => setPanel(null)} panel={isPickerOpen ? null : panel} />
+      <PagePanels onClose={() => setPanel(null)} panel={panel} />
     </>
   );
 };

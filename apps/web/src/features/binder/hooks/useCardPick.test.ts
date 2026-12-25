@@ -14,8 +14,10 @@ const getCards = () =>
     ({ cardId, position }) => `${cardId} ${position.row}-${position.column}`,
   );
 const renderPick = () =>
-  renderFeatureHook(() => ({ pick: useCardPick(), target: usePickerTarget().target }))
-    .result;
+  renderFeatureHook(() => {
+    const { replace, target } = usePickerTarget();
+    return { pick: useCardPick(), replace, target };
+  }).result;
 
 beforeEach(() => {
   localStorage.clear();
@@ -30,6 +32,23 @@ describe('useCardPick', () => {
 
     expect(getStore().selection).toEqual({ kind: 'card', cardId: 'a' });
     expect(getCards()).toEqual([]);
+  });
+
+  it('replaces a card once and undoes it in one step', () => {
+    getStore().open(buildBinder([{ front: [[0, 0, 'a']] }]));
+    const picker = renderPick();
+    act(() =>
+      picker.current.replace({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    act(() => picker.current.pick('b'));
+    expect(getCards()).toEqual(['b 0-0']);
+    expect(getStore().isPickerOpen).toBe(false);
+
+    act(() => getStore().undo());
+    expect(getCards()).toEqual(['a 0-0']);
   });
 
   it('fills one pocket after another and goes back with undo', () => {

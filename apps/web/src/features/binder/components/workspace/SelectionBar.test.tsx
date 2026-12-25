@@ -61,6 +61,21 @@ describe('SelectionBar', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
+  it('asks for the card that replaces a placed one', async () => {
+    mockScreenWidth(1280);
+    renderFeature(<SelectionBar />);
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Replace card' }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Pocket 1: choose a card');
+    expect(screen.queryByRole('button', { name: 'Remove card' })).toBeNull();
+  });
+
   it('removes a placed card', async () => {
     renderFeature(<SelectionBar />);
     act(() =>

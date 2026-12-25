@@ -127,6 +127,17 @@ describe('workspaceStore', () => {
     expect(getState().isPickerOpen).toBe(false);
   });
 
+  it('stops replacing when another pocket is chosen or the picker closes', () => {
+    getState().openPicker(pocketA, { isReplacing: true });
+    expect(getState()).toMatchObject({ isReplacing: true, pickerAddress: pocketA });
+    getState().activatePocket(pocketB);
+    expect(getState()).toMatchObject({ isReplacing: false, pickerAddress: pocketB });
+
+    getState().openPicker(pocketA, { isReplacing: true });
+    getState().closePicker();
+    expect(getState().isReplacing).toBe(false);
+  });
+
   it('keeps the view when the binder is loaded again', () => {
     getState().setView('spatial');
     getState().open(getPresent());
