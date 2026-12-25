@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { closeCards, openCards } from './support/cardSheet';
+import { placeCard } from './support/placeCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) =>
@@ -42,6 +44,7 @@ test('adds, crops, places, edits and deletes a card photo', async ({ page }) => 
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Photos');
   await page.getByRole('radio', { name: /Compact 4/ }).check();
   await button(page, 'Create binder').click();
+  await openCards(page);
   await button(page, 'Add a card').click();
   await page.getByRole('textbox', { name: 'Card name' }).fill('Snapshot');
   await page.getByLabel('Photo (optional)').setInputFiles({
@@ -55,32 +58,37 @@ test('adds, crops, places, edits and deletes a card photo', async ({ page }) => 
   expect(violations).toEqual([]);
   await button(page, 'Save').click();
 
-  await button(page, 'Snapshot Pokémon').click();
-  await button(page, 'Pocket 1, empty').click();
+  await expect(button(page, 'Snapshot Pokémon')).toBeVisible();
+  await placeCard(page, /^Snapshot Pokémon/, 1);
   await expect.poll(async () => isGreen(await readCorner(page))).toBe(true);
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 
   await page.reload();
   await expect.poll(async () => isGreen(await readCorner(page))).toBe(true);
+  await openCards(page);
   await button(page, 'Edit card: Snapshot').click();
   await expect(page.getByRole('slider', { name: 'Zoom' })).toHaveValue('180');
   await page.getByRole('slider', { name: 'Zoom' }).fill('100');
   await button(page, 'Save').click();
   await expect.poll(async () => isGreen(await readCorner(page))).toBe(false);
 
+  await openCards(page);
   await button(page, 'Edit card: Snapshot').click();
   await button(page, 'Delete card').click();
   await button(page, 'Delete').click();
   await expect(page.getByRole('alert').filter({ hasText: 'in a binder' })).toBeVisible();
   await button(page, 'Cancel').click();
 
+  await closeCards(page);
   await button(page, 'Pocket 1, Snapshot').click();
   await button(page, 'Remove card').click();
+  await openCards(page);
   await button(page, 'Edit card: Snapshot').click();
   await button(page, 'Delete card').click();
   await button(page, 'Delete').click();
   await expect(button(page, 'Edit card: Snapshot')).toHaveCount(0);
 
+  await closeCards(page);
   await button(page, 'Undo').click();
   await expect(button(page, 'Pocket 1, Snapshot')).toBeVisible();
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();

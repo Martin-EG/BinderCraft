@@ -1,42 +1,46 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
+import { buildBinder } from '@bindercraft/domain/testing';
+import { mockScreenWidth } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { SpreadNavigator } from './SpreadNavigator';
 
+const getStore = () => useWorkspaceStore.getState();
+
+beforeEach(() => getStore().close());
+afterEach(() => vi.restoreAllMocks());
+
 describe('SpreadNavigator', () => {
-  it('stops at both covers', async () => {
-    useWorkspaceStore.getState().open(buildBinder([{}]));
+  it('announces the visible spread', () => {
+    getStore().open(buildBinder([{}]));
     renderFeature(<SpreadNavigator />);
-    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(screen.getByText('Spread 2 of 2')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
     expect(screen.getByText('Spread 1 of 2')).toBeVisible();
+
+    act(() => getStore().goToSpread(1));
+    expect(screen.getByText('Spread 2 of 2')).toBeVisible();
   });
 
-  it('only turns pages when read-only', () => {
-    useWorkspaceStore.getState().open(buildBinder(), { isReadOnly: true });
+  it('offers no changes when read-only', () => {
+    mockScreenWidth(900);
+    getStore().open(buildBinder(), { isReadOnly: true });
     renderFeature(<SpreadNavigator />);
 
-    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
-    expect(screen.queryByRole('button', { name: 'Add leaf' })).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('adds leaves up to capacity', async () => {
-    const leaves = Array.from({ length: testTemplate.maxLeaves - 1 }, () => ({}));
-    useWorkspaceStore.getState().open(buildBinder(leaves));
-    renderFeature(<SpreadNavigator />);
-    await userEvent.click(screen.getByRole('button', { name: 'Add leaf' }));
+  it('opens the cards only when they are not beside the binder', async () => {
+    getStore().open(buildBinder());
+    const { unmount } = renderFeature(<SpreadNavigator />);
+    expect(screen.queryByRole('button', { name: 'Cards' })).toBeNull();
+    unmount();
 
-    expect(screen.getByRole('button', { name: 'Add leaf' })).toBeDisabled();
-    expect(screen.getByText('This layout is at full capacity.')).toBeVisible();
+    mockScreenWidth(900);
+    renderFeature(<SpreadNavigator />);
+    await userEvent.click(screen.getByRole('button', { name: 'Cards' }));
+    expect(getStore().isPickerOpen).toBe(true);
   });
 });

@@ -7,13 +7,19 @@ import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSel
 import { useMessages } from '@i18n/useMessages';
 
 import { filterCards } from '../../data/filterCards';
+import { useCardPick } from '../../hooks/useCardPick';
 import { CardDialog } from './CardDialog';
-import { CardList, CardRow } from './CardPicker.styles';
+import { CardList, CardResults, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
 
-export const OwnCards = () => {
+interface OwnCardsProps {
+  readonly isCompact?: boolean;
+}
+
+export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
   const messages = useMessages();
   const { data: cards, isError, isPending } = useCards();
+  const pickCard = useCardPick();
   const { clear, select, selectedCardId } = usePlacementSelection();
   const [query, setQuery] = useState('');
   const [openedCard, setOpenedCard] = useState<Card | 'new' | null>(null);
@@ -36,43 +42,45 @@ export const OwnCards = () => {
   return (
     <>
       <TextField
+        isLabelHidden={isCompact}
         label={messages.cards.search}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={messages.cards.searchPlaceholder}
         type="search"
         value={query}
       />
-      {errorNotice}
-      {loadingNotice}
-      {emptyNotice}
-      <CardList>
-        {visibleCards.map((card) => {
-          const isSelected = card.id === selectedCardId;
-          const pick = () => select({ kind: 'card', cardId: card.id });
-          return (
-            <CardRow key={card.id}>
-              <CardPickerItem
-                card={card}
-                isSelected={isSelected}
-                onDragEnd={clear}
-                onDragStart={pick}
-                onToggle={isSelected ? clear : pick}
-              />
-              <Button
-                aria-label={messages.cards.edit(card.name)}
-                onClick={() => setOpenedCard(card)}
-                size="compact"
-                variant="quiet"
-              >
-                <Icon name="pencil" />
-              </Button>
-            </CardRow>
-          );
-        })}
-      </CardList>
-      <Button onClick={() => setOpenedCard('new')} variant="secondary">
-        {messages.cards.add}
-      </Button>
+      <CardResults>
+        {errorNotice}
+        {loadingNotice}
+        {emptyNotice}
+        <CardList>
+          {visibleCards.map((card) => {
+            const isSelected = card.id === selectedCardId;
+            return (
+              <CardRow key={card.id}>
+                <CardPickerItem
+                  card={card}
+                  isSelected={isSelected}
+                  onDragEnd={clear}
+                  onDragStart={() => select({ kind: 'card', cardId: card.id })}
+                  onToggle={isSelected ? clear : () => pickCard(card.id)}
+                />
+                <Button
+                  aria-label={messages.cards.edit(card.name)}
+                  onClick={() => setOpenedCard(card)}
+                  size="compact"
+                  variant="quiet"
+                >
+                  <Icon name="pencil" />
+                </Button>
+              </CardRow>
+            );
+          })}
+        </CardList>
+        <Button onClick={() => setOpenedCard('new')} variant="secondary">
+          {messages.cards.add}
+        </Button>
+      </CardResults>
       {cardDialog}
     </>
   );

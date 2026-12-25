@@ -1,23 +1,17 @@
-import { useState } from 'react';
+import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+import type { BinderView } from '@features/workspace/types/workspace';
 
 import { isWebGlAvailable } from '../data/isWebGlAvailable';
-import type { BinderView } from '../types/viewer';
 
 export const useBinderView = () => {
-  const [view, setView] = useState<BinderView>('flat');
-  const [hasFailed, setHasFailed] = useState(false);
+  const view = useWorkspaceStore((state) => state.view);
+  const hasFailed = useWorkspaceStore((state) => state.hasViewFailed);
+  const setView = useWorkspaceStore((state) => state.setView);
 
-  const reportFailure = () => {
-    setView('flat');
-    setHasFailed(true);
-  };
+  const reportFailure = () => setView('flat', true);
   const changeView = (nextView: BinderView) => {
-    if (nextView === 'spatial' && !isWebGlAvailable()) {
-      reportFailure();
-      return;
-    }
-    setHasFailed(false);
-    setView(nextView);
+    if (nextView === 'spatial' && !isWebGlAvailable()) reportFailure();
+    else setView(nextView);
   };
 
   return { changeView, hasFailed, reportFailure, view };

@@ -15,6 +15,7 @@ import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSel
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
+import { usePickerTarget } from '../../hooks/usePickerTarget';
 import { FaceSurface } from './PageFaceView.styles';
 import { Pocket } from './Pocket';
 import { ReadOnlyPocket } from './ReadOnlyPocket';
@@ -31,6 +32,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
   const artworks = getArtworks(face.id);
   const geometry = getFaceGeometry(template.geometry, face.side);
   const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
+  const { target } = usePickerTarget();
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
   const fit = { aperture: geometry.aperture, protector: template.leaf.protector };
@@ -64,6 +66,7 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
       <Pocket
         {...content}
         isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
+        isTarget={target !== null && isSameAddress(target, address)}
         key={key}
         onActivate={() => activatePocket(address)}
         onDragEnd={clear}

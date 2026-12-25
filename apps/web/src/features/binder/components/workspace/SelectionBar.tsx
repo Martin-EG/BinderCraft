@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { useIsBelow } from '@bindercraft/shared/design';
 import { Button } from '@bindercraft/shared/ui';
 import { useCardName } from '@features/cards/hooks/useCardName';
 import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
@@ -7,6 +8,8 @@ import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder
 import { useMessages } from '@i18n/useMessages';
 
 import { describeAddress } from '../../data/describeAddress';
+import { usePickerTarget } from '../../hooks/usePickerTarget';
+import { useTargetLabel } from '../../hooks/useTargetLabel';
 import { CardDetailsDialog } from './CardDetailsDialog';
 import { Bar } from './SelectionBar.styles';
 
@@ -19,6 +22,10 @@ export const SelectionBar = () => {
   const [isShowingDetails, setIsShowingDetails] = useState(false);
   const activeCardId = placedCardId ?? selectedCardId;
   const isActive = activeCardId !== null;
+  const { close } = usePickerTarget();
+  const targetLabel = useTargetLabel();
+  const hasSheet = useIsBelow('desktop');
+  const isChoosing = !isActive && !hasSheet && targetLabel !== null;
 
   const getInstruction = (cardId: string): string => {
     const cardName = getCardName(cardId);
@@ -27,7 +34,8 @@ export const SelectionBar = () => {
       : messages.workspace.cardSelected(cardName);
   };
 
-  const instruction = isActive ? getInstruction(activeCardId) : null;
+  const choice = isChoosing ? targetLabel : null;
+  const instruction = isActive ? getInstruction(activeCardId) : choice;
   const removeButton = placedCardId ? (
     <Button onClick={removeSelected} size="compact" variant="secondary">
       {messages.workspace.removeCard}
@@ -43,11 +51,14 @@ export const SelectionBar = () => {
         {messages.cardDetails.open}
       </Button>
       {removeButton}
-      <Button onClick={clear} size="compact" variant="quiet">
-        {messages.common.cancel}
-      </Button>
     </>
   ) : null;
+  const cancelButton =
+    isActive || isChoosing ? (
+      <Button onClick={isActive ? clear : close} size="compact" variant="quiet">
+        {messages.common.cancel}
+      </Button>
+    ) : null;
   const details =
     isActive && isShowingDetails ? (
       <CardDetailsDialog
@@ -60,9 +71,10 @@ export const SelectionBar = () => {
     ) : null;
 
   return (
-    <Bar $isActive={isActive}>
+    <Bar $isActive={isActive || isChoosing}>
       <p role="status">{instruction}</p>
       {cardButtons}
+      {cancelButton}
       {details}
     </Bar>
   );

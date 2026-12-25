@@ -1,8 +1,7 @@
 import { ChoiceGroup } from '@bindercraft/shared/ui';
+import type { BinderView } from '@features/workspace/types/workspace';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
-
-import type { BinderView } from '../types/viewer';
 
 interface ViewSwitchProps {
   readonly onChange: (view: BinderView) => void;

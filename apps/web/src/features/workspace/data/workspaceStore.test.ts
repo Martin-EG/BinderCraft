@@ -91,11 +91,59 @@ describe('workspaceStore', () => {
     expect(getPresent()).toBe(binder);
   });
 
+  it('keeps the front and back of a leaf apart when it turns single pages', () => {
+    getState().goToPage(1);
+    expect(getState()).toMatchObject({ side: 'left', spreadIndex: 1 });
+    getState().goToPage(2);
+    expect(getState()).toMatchObject({ side: 'right', spreadIndex: 1 });
+    getState().goToPage(99);
+    expect(getState()).toMatchObject({ side: 'left', spreadIndex: 2 });
+  });
+
+  it('enters a spread by its nearest page', () => {
+    getState().goToSpread(1);
+    expect(getState().side).toBe('left');
+    getState().goToPage(3);
+    getState().goToSpread(1);
+    expect(getState().side).toBe('right');
+  });
+
+  it('opens the picker for an empty pocket and closes it for another task', () => {
+    getState().activatePocket(pocketB);
+    expect(getState()).toMatchObject({ isPickerOpen: true, pickerAddress: pocketB });
+
+    getState().select(null);
+    expect(getState().isPickerOpen).toBe(true);
+    getState().activatePocket(pocketA);
+    expect(getState()).toMatchObject({
+      isPickerOpen: false,
+      pickerAddress: null,
+      selection: { kind: 'pocket', address: pocketA },
+    });
+
+    getState().openPicker(null);
+    expect(getState()).toMatchObject({ isPickerOpen: true, selection: null });
+    getState().closePicker();
+    expect(getState().isPickerOpen).toBe(false);
+  });
+
+  it('keeps the view when the binder is loaded again', () => {
+    getState().setView('spatial');
+    getState().open(getPresent());
+    expect(getState()).toMatchObject({ hasViewFailed: false, view: 'spatial' });
+
+    getState().setView('flat', true);
+    expect(getState().hasViewFailed).toBe(true);
+    getState().close();
+    expect(getState()).toMatchObject({ hasViewFailed: false, view: 'flat' });
+  });
+
   it('ignores edits without a session', () => {
     getState().close();
     getState().activatePocket(pocketA);
     getState().confirmConflict();
     getState().goToSpread(1);
+    getState().goToPage(1);
     getState().undo();
 
     expect(getState()).toMatchObject({ session: null, spreadIndex: 0 });

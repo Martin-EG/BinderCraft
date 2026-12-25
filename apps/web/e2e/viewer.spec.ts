@@ -4,6 +4,8 @@ import { expect } from '@playwright/test';
 
 import { addCard } from './support/addCard';
 import { openScene } from './support/openScene';
+import { chooseView } from './support/pageOptions';
+import { placeCard } from './support/placeCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -15,8 +17,7 @@ const createBinder = async (page: Page, layout = /Compact 4/) => {
   await button(page, 'Create binder').click();
   await addCard(page, 'Tidewhisk');
   await addCard(page, 'Mossfang');
-  await button(page, /^Mossfang/).click();
-  await button(page, 'Pocket 1, empty').click();
+  await placeCard(page, /^Mossfang/, 1);
 };
 
 const getPoint = async (page: Page, x: number, y: number) => {
@@ -46,15 +47,17 @@ test('shares cards and navigation between both views', async ({ page }) => {
   await page.mouse.up();
   await expect(page.getByText('Spread 2 of')).toBeVisible();
 
-  await page.getByRole('radio', { name: 'Flat' }).check();
+  await chooseView(page, 'Flat');
   await expect(page.getByRole('group', { name: 'Leaf 1 · back' })).toBeVisible();
   await button(page, 'Previous').click();
   await expect(button(page, 'Pocket 1, empty')).toBeVisible();
 });
 
 test('jumps between spreads with thumbnails and keeps the selection', async ({
+  isMobile,
   page,
 }) => {
+  test.skip(isMobile, 'A phone jumps between single pages');
   await createBinder(page);
   await button(page, 'Pocket 1, Mossfang').click();
   await button(page, 'Go to spread 9: no cards').click();
@@ -82,7 +85,7 @@ test('drops a card on a 3D pocket', async ({ isMobile, page }) => {
   await button(page, /^Tidewhisk/).dragTo(scene, {
     targetPosition: { x: box.width * 0.62, y: box.height * 0.7 },
   });
-  await page.getByRole('radio', { name: 'Flat' }).check();
+  await chooseView(page, 'Flat');
 
   await expect(button(page, 'Pocket 3, Tidewhisk')).toBeVisible();
 });
@@ -110,7 +113,7 @@ test('shows card details and drags the card to another pocket', async ({ page })
   await page.mouse.move(end.x, end.y, { steps: 8 });
   await page.mouse.up();
   await expect(page.getByText('Spread 1 of')).toBeVisible();
-  await page.getByRole('radio', { name: 'Flat' }).check();
+  await chooseView(page, 'Flat');
   await expect(button(page, 'Pocket 3, Mossfang')).toBeVisible();
   await expect(button(page, 'Pocket 1, empty')).toBeVisible();
 });
@@ -187,7 +190,7 @@ test('works without WebGL', async ({ page }) => {
     } as typeof getContext;
   });
   await createBinder(page);
-  await page.getByRole('radio', { name: '3D' }).click();
+  await chooseView(page, '3D');
 
   await expect(page.getByText('The 3D view is not available')).toBeVisible();
   await expect(button(page, 'Pocket 1, Mossfang')).toBeVisible();

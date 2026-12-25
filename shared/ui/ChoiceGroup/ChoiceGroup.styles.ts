@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 
+import { visuallyHidden } from '../../design/css/visuallyHidden.styles';
+
 export const Fieldset = styled.fieldset`
   min-width: 0;
   margin: 0;
@@ -11,10 +13,11 @@ export const Fieldset = styled.fieldset`
   }
 `;
 
-export const Legend = styled.legend`
+export const Legend = styled.legend<{ readonly $isHidden: boolean }>`
   margin-bottom: ${({ theme }) => theme.spacing.xs};
   padding: 0;
   font-weight: ${({ theme }) => theme.typography.weight.medium};
+  ${({ $isHidden }) => ($isHidden ? visuallyHidden : null)}
 `;
 
 export const Choices = styled.div`

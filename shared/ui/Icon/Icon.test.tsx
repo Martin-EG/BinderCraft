@@ -6,11 +6,18 @@ import { Icon } from './Icon';
 describe('Icon', () => {
   it.each([
     'chevronDown',
+    'chevronLeft',
+    'chevronRight',
+    'chevronUp',
+    'close',
     'eye',
     'eyeOff',
+    'filter',
     'image',
     'lock',
+    'more',
     'pencil',
+    'plus',
     'rotate',
     'text',
     'unlock',

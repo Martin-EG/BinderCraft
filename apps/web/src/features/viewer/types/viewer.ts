@@ -8,8 +8,6 @@ import type {
   SizeMm,
 } from '@bindercraft/geometry';
 
-export type BinderView = 'flat' | 'spatial';
-
 export interface BinderMotion {
   closure: number;
   dragPosition: number | null;

@@ -9,6 +9,7 @@ export interface Choice<Value extends string> {
 
 export interface ChoiceGroupProps<Value extends string> {
   readonly legend: string;
+  readonly isLegendHidden?: boolean;
   readonly choices: readonly Choice<Value>[];
   readonly value: Value;
   readonly onChange: (value: Value) => void;

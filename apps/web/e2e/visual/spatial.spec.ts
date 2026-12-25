@@ -1,10 +1,10 @@
 import { expect } from '@playwright/test';
 
 import { openScene } from '../support/openScene';
+import { placeCatalogCard } from '../support/placeCatalogCard';
 import { test } from '../support/test';
 import { coverFace } from './coverFace';
 import { createBinder } from './createBinder';
-import { placeCatalogCard } from './placeCatalogCard';
 
 const size = { columns: 2, rows: 2 };
 
@@ -35,7 +35,7 @@ test('bends a page and shows its back', async ({ page }) => {
 
 test('shows protectors in a toploader binder', async ({ page }) => {
   await createBinder(page, 'Toploader 4');
-  await placeCatalogCard(page);
+  await placeCatalogCard(page, 1);
   await coverFace(page, size);
 
   await expect(await openScene(page)).toHaveScreenshot('toploader.png');

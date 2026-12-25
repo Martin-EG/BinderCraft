@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const Navigator = styled.nav`
+export const Navigator = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;

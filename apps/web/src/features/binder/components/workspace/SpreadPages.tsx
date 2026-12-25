@@ -1,33 +1,31 @@
 import { LazyBinderViewer } from '@features/viewer/components/LazyBinderViewer';
-import type { BinderView } from '@features/viewer/types/viewer';
-import { useSpread } from '@features/workspace/hooks/useSpread';
+import { useBinderView } from '@features/viewer/hooks/useBinderView';
+import { usePageNavigation } from '@features/workspace/hooks/usePageNavigation';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
+import { usePickerTarget } from '../../hooks/usePickerTarget';
 import { PageFaceView } from './PageFaceView';
+import { PageSwiper } from './PageSwiper';
 import { InsideCover, OpenBinder } from './SpreadView.styles';
 
-interface SpreadPagesProps {
-  readonly onFailure: () => void;
-  readonly view: BinderView;
-}
-
-export const SpreadPages = ({ onFailure, view }: SpreadPagesProps) => {
+export const SpreadPages = () => {
   const messages = useMessages();
   const { binder } = useWorkspaceBinder();
-  const { left, right } = useSpread();
-  if (view === 'spatial') return <LazyBinderViewer onFailure={onFailure} />;
+  const { reportFailure, view } = useBinderView();
+  const { isSinglePage, pages } = usePageNavigation();
+  const { target } = usePickerTarget();
+  if (view === 'spatial') {
+    return <LazyBinderViewer onFailure={reportFailure} target={target} />;
+  }
 
-  const pages = [
-    { ...left, key: 'left' },
-    { ...right, key: 'right' },
-  ];
-  const pageElements = pages.map(({ face, key, leafIndex }) =>
+  const spreadElements = pages.map(({ face, leafIndex }) =>
     face ? (
-      <PageFaceView face={face} key={key} leafNumber={leafIndex + 1} />
+      <PageFaceView face={face} key={face.side} leafNumber={leafIndex + 1} />
     ) : (
-      <InsideCover key={key}>{messages.workspace.insideCover}</InsideCover>
+      <InsideCover key="cover">{messages.workspace.insideCover}</InsideCover>
     ),
   );
-  return <OpenBinder $color={binder.coverColor}>{pageElements}</OpenBinder>;
+  const content = isSinglePage ? <PageSwiper /> : spreadElements;
+  return <OpenBinder $color={binder.coverColor}>{content}</OpenBinder>;
 };

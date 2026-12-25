@@ -1,12 +1,15 @@
 import styled from 'styled-components';
 
+import { visuallyHidden } from '../../design/css/visuallyHidden.styles';
+
 export const Field = styled.div`
   display: grid;
   gap: ${({ theme }) => theme.spacing.xxs};
 `;
 
-export const Label = styled.label`
+export const Label = styled.label<{ readonly $isHidden?: boolean }>`
   font-weight: ${({ theme }) => theme.typography.weight.medium};
+  ${({ $isHidden }) => ($isHidden ? visuallyHidden : null)}
 `;
 
 export const Input = styled.input`

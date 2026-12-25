@@ -18,6 +18,12 @@ describe('TextField', () => {
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
+  it('keeps the name of a hidden label', () => {
+    renderWithDesign(<TextField isLabelHidden label="Name" />);
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toBeVisible();
+  });
+
   it('announces and associates errors', () => {
     renderWithDesign(<TextField error="Enter a name" label="Name" />);
 

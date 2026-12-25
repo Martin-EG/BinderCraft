@@ -13,4 +13,8 @@ export const sizes = {
   tile: '16rem',
   page: '80rem',
   cardList: '34rem',
+  bottomBar: '3.75rem',
+  sheet: '60dvh',
+  sheetExpanded: '92dvh',
+  sheetList: '8rem',
 } as const;

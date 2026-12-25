@@ -1,24 +1,26 @@
 import { create } from 'zustand';
 
-import type { Binder } from '@bindercraft/domain';
 import { applyBinderCommand, getPlacement, getTemplate } from '@bindercraft/domain';
 import { historyReducer } from '@bindercraft/shared/history';
 import { createId } from '@bindercraft/shared/identity';
 
 import type { BinderHistory, WorkspaceState } from '../types/workspace';
+import { clampPosition } from './clampPosition';
 import { resolvePocketActivation } from './resolvePocketActivation';
+import { toPagePosition } from './toPagePosition';
+
+const closedPicker = { isPickerOpen: false, pickerAddress: null } as const;
 
 const closedState = {
+  ...closedPicker,
   session: null,
   saveStatus: 'saved',
   selection: null,
   conflict: null,
   spreadIndex: 0,
+  side: 'right',
   isReadOnly: false,
 } as const;
-
-const clampSpread = (index: number, binder: Binder): number =>
-  Math.max(0, Math.min(index, binder.leaves.length));
 
 const applyHistory = (
   state: WorkspaceState,
@@ -30,12 +32,14 @@ const applyHistory = (
     session: { ...state.session, history },
     selection: null,
     conflict: null,
-    spreadIndex: clampSpread(state.spreadIndex, history.present),
+    ...clampPosition(state, history.present),
   };
 };
 
 export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   ...closedState,
+  view: 'flat',
+  hasViewFailed: false,
   open: (binder, { isReadOnly = false } = {}) =>
     set({
       ...closedState,
@@ -47,7 +51,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
         failedBinder: null,
       },
     }),
-  close: () => set(closedState),
+  close: () => set({ ...closedState, view: 'flat', hasViewFailed: false }),
   execute: (command) =>
     set((state) =>
       applyHistory(state, (history) => {
@@ -65,7 +69,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
     set((state) =>
       applyHistory(state, (history) => historyReducer(history, { type: 'redo' })),
     ),
-  select: (selection) => set({ selection }),
+  select: (selection) => set(selection ? { selection, ...closedPicker } : { selection }),
   activatePocket: (address) => {
     const { execute, isReadOnly, selection, session } = get();
     if (!session) return;
@@ -80,7 +84,8 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
       address,
       createId,
     );
-    if (activation.type === 'select') set({ selection: activation.source });
+    if (activation.type === 'select') get().select(activation.source);
+    if (activation.type === 'target') get().openPicker(address);
     if (activation.type === 'clear') set({ selection: null });
     if (activation.type === 'conflict') set({ conflict: activation.conflict });
     if (activation.type === 'execute') execute(activation.command);
@@ -91,7 +96,20 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   },
   cancelConflict: () => set({ conflict: null }),
   goToSpread: (index) =>
+    set(({ session, side, spreadIndex }) => {
+      if (!session) return {};
+      const enteredSide = index > spreadIndex ? 'left' : 'right';
+      return clampPosition(
+        { side: index === spreadIndex ? side : enteredSide, spreadIndex: index },
+        session.history.present,
+      );
+    }),
+  goToPage: (index) =>
     set(({ session }) =>
-      session ? { spreadIndex: clampSpread(index, session.history.present) } : {},
+      session ? clampPosition(toPagePosition(index), session.history.present) : {},
     ),
+  setView: (view, hasViewFailed = false) => set({ hasViewFailed, view }),
+  openPicker: (pickerAddress) =>
+    set({ isPickerOpen: true, pickerAddress, selection: null }),
+  closePicker: () => set(closedPicker),
 }));

@@ -5,6 +5,7 @@ import type { RelativeRect } from '@bindercraft/geometry';
 import { useMessages } from '@i18n/useMessages';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
+import { useScrollToTarget } from '../../hooks/useScrollToTarget';
 import type { PocketFit } from '../../types/pocketFit';
 import { PocketButton } from './Pocket.styles';
 import { PocketContent } from './PocketContent';
@@ -15,6 +16,7 @@ interface PocketProps {
   readonly fit: PocketFit;
   readonly isLoading?: boolean;
   readonly isSelected: boolean;
+  readonly isTarget?: boolean;
   readonly number: number;
   readonly onActivate: () => void;
   readonly onDragEnd: () => void;
@@ -28,6 +30,7 @@ export const Pocket = ({
   fit,
   isLoading = false,
   isSelected,
+  isTarget = false,
   number,
   onActivate,
   onDragEnd,
@@ -35,6 +38,7 @@ export const Pocket = ({
   rect,
 }: PocketProps) => {
   const messages = useMessages();
+  const button = useScrollToTarget<HTMLButtonElement>(isTarget);
   const [isDropTarget, setIsDropTarget] = useState(false);
   const label = getPocketLabel(messages, {
     cardName: card?.name ?? null,
@@ -45,9 +49,10 @@ export const Pocket = ({
   return (
     <PocketButton
       $isDropTarget={isDropTarget}
+      $isTarget={isTarget}
       $rect={rect}
       aria-label={label}
-      aria-pressed={isSelected}
+      aria-pressed={isSelected || isTarget}
       draggable={card !== null}
       onClick={onActivate}
       onDragEnd={onDragEnd}
@@ -65,6 +70,7 @@ export const Pocket = ({
         setIsDropTarget(false);
         onActivate();
       }}
+      ref={button}
       type="button"
     >
       <PocketContent

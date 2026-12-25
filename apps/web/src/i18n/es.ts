@@ -178,6 +178,12 @@ export const es: Messages = {
     previous: 'Anterior',
     next: 'Siguiente',
     spread: (current, total) => `Pliego ${current} de ${total}`,
+    page: (current, total) => `Página ${current} de ${total}`,
+    allPages: 'Todas las páginas',
+    pageOptions: 'Opciones de la página',
+    pageFull: 'Esta página no tiene bolsillos vacíos.',
+    continueNext: 'Continuar en la siguiente página',
+    chooseCard: (pocket) => `Bolsillo ${pocket}: elige una carta`,
     thumbnails: 'Miniaturas de las páginas',
     goToSpread: (spread, cards, hasArtwork) => {
       const amount = cards ? count(cards, 'carta', 'cartas') : 'sin cartas';
@@ -486,6 +492,7 @@ export const es: Messages = {
     set: 'Colección',
     allSets: 'Todas las colecciones',
     language: 'Idioma de la carta',
+    filters: 'Colección e idioma',
     hint: 'Escribe al menos 2 letras o elige una colección.',
     searching: 'Buscando…',
     count: (amount) => count(amount, 'versión', 'versiones'),
@@ -502,6 +509,8 @@ export const es: Messages = {
   cards: {
     title: 'Cartas',
     from: 'Mostrar',
+    expand: 'Mostrar más cartas',
+    collapse: 'Mostrar menos cartas',
     own: 'Mis cartas',
     search: 'Buscar cartas',
     searchPlaceholder: 'Nombre, colección o número',

@@ -6,6 +6,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
 
 import { addCard } from './support/addCard';
+import { openArt } from './support/pageOptions';
+import { placeCard } from './support/placeCard';
+import { placeCatalogCard } from './support/placeCatalogCard';
 import { test } from './support/test';
 
 const createCheckerboard = async (
@@ -77,7 +80,7 @@ const openArtwork = async (page: Page) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Artwork');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByLabel('Add an image').setInputFiles({
     name: 'checkerboard.png',
     mimeType: 'image/png',
@@ -170,7 +173,7 @@ test('saves, reopens, duplicates and removes a design', async ({ page }) => {
   await page.getByRole('button', { name: /Duplicate/ }).click();
   await page.getByRole('link', { name: /Artwork copy/ }).click();
   await expect(pocket).toBeVisible();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByRole('button', { name: 'Remove design' }).click();
   await page.getByRole('button', { exact: true, name: 'Delete' }).click();
   await expect(page.getByRole('button', { name: 'Pocket 1, empty' })).toBeVisible();
@@ -231,7 +234,7 @@ test('places different images on one page', async ({ page }) => {
     .evaluateAll((elements: HTMLImageElement[]) => elements.map(({ src }) => src));
   expect(new Set(images).size).toBe(2);
 
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByRole('button', { exact: true, name: 'Artwork 2' }).click();
   await page.getByRole('button', { name: 'Remove design' }).click();
   await page.getByRole('button', { exact: true, name: 'Delete' }).click();
@@ -247,9 +250,8 @@ test('creates a prompt that surrounds a card', async ({ context, page }) => {
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Prompt');
   await page.getByRole('button', { name: 'Create binder' }).click();
   await addCard(page, 'Mossfang');
-  await page.getByRole('button', { name: /^Mossfang/ }).click();
-  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await placeCard(page, /^Mossfang/, 5);
+  await openArt(page);
   await page.getByRole('button', { name: 'Create a prompt' }).click();
   const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
   await expect(dialog.getByText('The art will cover 2 pockets.')).toBeVisible();
@@ -280,12 +282,8 @@ test('creates a page picture with the card in place', async ({ page }) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Page picture');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
-  await page.getByRole('searchbox').fill('sparkit 4/102');
-  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
-  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await placeCatalogCard(page, 5);
+  await openArt(page);
   await page.getByRole('button', { name: 'Create a prompt' }).click();
   const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
   await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
@@ -330,12 +328,8 @@ test('places the result of a page picture beside its card', async ({ page }) => 
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Beside');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
-  await page.getByRole('searchbox').fill('sparkit 4/102');
-  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
-  await page.getByRole('button', { name: 'Pocket 3, empty' }).click();
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await placeCatalogCard(page, 3);
+  await openArt(page);
   await page.getByRole('button', { name: 'Create a prompt' }).click();
   const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
   await expect(dialog.getByText('The art will cover 2 pockets.')).toBeVisible();
@@ -372,12 +366,8 @@ test('lines up a finished picture that drifted', async ({ page }) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Drift');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
-  await page.getByRole('searchbox').fill('sparkit 4/102');
-  await page.getByRole('button', { name: /Old set · 4\/102/ }).click();
-  await page.getByRole('button', { name: 'Pocket 5, empty' }).click();
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await placeCatalogCard(page, 5);
+  await openArt(page);
   await page.getByRole('button', { name: 'Create a prompt' }).click();
   const dialog = page.getByRole('dialog', { name: 'Extended art prompt' });
   await dialog.getByRole('button', { name: 'Use all empty pockets' }).click();
@@ -409,7 +399,7 @@ test('accepts an image dropped on the field', async ({ isMobile, page }, testInf
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Drop');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   const path = testInfo.outputPath('dropped.png');
   await writeFile(path, await createCheckerboard(page));
   const prompt = page.getByText('Drag an image here');
@@ -481,7 +471,7 @@ test('combines text and a background color', async ({ page }) => {
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Text');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByRole('radio', { name: /Keep all artwork/ }).check();
   await page.getByRole('button', { name: 'Add text' }).click();
   await page.getByRole('textbox', { name: 'Text' }).fill('HHHH\nHH');
@@ -513,7 +503,7 @@ test('cuts an image to the same shape on screen and in print', async ({ page }) 
   await page.goto('/binders/new');
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Shapes');
   await page.getByRole('button', { name: 'Create binder' }).click();
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByRole('radio', { name: /Keep all artwork/ }).check();
   await page.getByLabel('Add an image').setInputFiles({
     name: 'red.png',

@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 
+import type { PocketAddress } from '@bindercraft/domain';
 import { getFaceSize, getSpineWidth, mmToWorldUnits } from '@bindercraft/geometry';
 import { PlacedCard } from '@features/cards/components/PlacedCard';
 import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
@@ -19,12 +20,13 @@ import { ViewerControls } from './ViewerControls';
 
 interface BinderViewerProps {
   readonly onFailure: () => void;
+  readonly target?: PocketAddress | null;
 }
 
 const CAMERA = { far: 60, fov: 35, near: 0.1 };
 const PIXEL_RATIO: [number, number] = [1, 2];
 
-export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
+export const BinderViewer = ({ onFailure, target = null }: BinderViewerProps) => {
   const messages = useMessages();
   const { binder, template } = useWorkspaceBinder();
   const { index } = useSpread();
@@ -56,7 +58,9 @@ export const BinderViewer = ({ onFailure }: BinderViewerProps) => {
     height: mmToWorldUnits(coverSize.height),
     width: mmToWorldUnits(coverSize.width * 2 + spineWidth),
   };
-  const highlights = [selectedAddress, dropTarget].filter((address) => address !== null);
+  const highlights = [selectedAddress, dropTarget, target].filter(
+    (address) => address !== null,
+  );
   const draggedCard =
     isDraggingCard && placedCardId ? (
       <DraggedCard aria-hidden>

@@ -1,8 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { chooseView } from './pageOptions';
+
 export const openScene = async (page: Page): Promise<Locator> => {
-  await page.getByRole('radio', { name: '3D' }).check();
+  await chooseView(page, '3D');
   const scene = page.getByRole('img', { name: /3D view/ });
   // An unstarted canvas keeps its default width.
   await expect(scene.locator('canvas')).not.toHaveJSProperty('clientWidth', 300);

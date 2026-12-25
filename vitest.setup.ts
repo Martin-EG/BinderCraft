@@ -52,6 +52,7 @@ Object.defineProperty(document, 'fonts', { value: { load: async () => [] } });
 HTMLDialogElement.prototype.showModal ??= function showModal() {
   this.open = true;
 };
+Element.prototype.scrollIntoView ??= () => undefined;
 HTMLDialogElement.prototype.close ??= function close() {
   this.open = false;
 };

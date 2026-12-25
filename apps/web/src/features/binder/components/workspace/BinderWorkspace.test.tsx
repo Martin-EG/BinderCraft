@@ -1,9 +1,9 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { getAxeViolations } from '@bindercraft/shared/testing';
+import { getAxeViolations, mockScreenWidth } from '@bindercraft/shared/testing';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
@@ -18,6 +18,8 @@ beforeEach(async () => {
   await saveSampleCards();
   await binderRepository.save({ ...buildBinder(), revision: 0 });
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 describe('BinderWorkspace', () => {
   it('places, moves, removes and restores a card', async () => {
@@ -42,6 +44,17 @@ describe('BinderWorkspace', () => {
         { cardId: 'sample-1', position: { row: 1, column: 1 } },
       ]);
     });
+  });
+
+  it('places cards from the sheet on a phone', async () => {
+    mockScreenWidth(390);
+    renderFeature(<BinderWorkspace binderId="binder" />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Pocket 3, empty' }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Mossfang/ }));
+    await click(/^Tidewhisk/);
+
+    expect(screen.getByRole('button', { name: 'Pocket 3, Mossfang' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Pocket 4, Tidewhisk' })).toBeVisible();
   });
 
   it('confirms before replacing a card', async () => {
