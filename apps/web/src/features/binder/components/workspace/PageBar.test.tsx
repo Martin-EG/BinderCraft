@@ -49,6 +49,21 @@ describe('PageBar', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('leaves a panel closed after a pocket opened the cards', async () => {
+    renderFeature(<PageBar />);
+    await click('Page options');
+    act(() =>
+      getStore().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    act(() => getStore().closePicker());
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('adds no cards when read-only', () => {
     getStore().open(buildBinder(), { isReadOnly: true });
     renderFeature(<PageBar />);

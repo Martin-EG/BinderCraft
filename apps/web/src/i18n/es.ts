@@ -201,6 +201,7 @@ export const es: Messages = {
     cardSelected: (card) => `${card} seleccionada. Elige un bolsillo.`,
     pocketSelected: (card) => `${card} seleccionada. Elige un bolsillo para moverla.`,
     removeCard: 'Quitar carta',
+    replaceCard: 'Reemplazar carta',
     replaceTitle: '¿Reemplazar esta carta?',
     replaceDescription: (next, current) =>
       `${next} ocupará el bolsillo donde está ${current}.`,

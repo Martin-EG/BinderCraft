@@ -4,7 +4,7 @@ import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 import { usePickerTarget } from './usePickerTarget';
 
 export const useCardPick = () => {
-  const { target } = usePickerTarget();
+  const { close, isReplacing, target } = usePickerTarget();
   const execute = useWorkspaceStore((state) => state.execute);
   const openPicker = useWorkspaceStore((state) => state.openPicker);
   const select = useWorkspaceStore((state) => state.select);
@@ -19,8 +19,9 @@ export const useCardPick = () => {
       address: target,
       cardId,
       placementId: createId(),
-      replace: false,
+      replace: isReplacing,
     });
-    openPicker(target);
+    if (isReplacing) close();
+    else openPicker(target);
   };
 };

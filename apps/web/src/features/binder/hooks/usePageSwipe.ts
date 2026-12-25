@@ -23,6 +23,10 @@ export const usePageSwipe = () => {
       gesture.current?.abort();
       track.style.removeProperty('--swipe');
       delete track.dataset.swiping;
+      // A touch swipe sends no click, so the next activation must not be ignored.
+      setTimeout(() => {
+        hasSwiped.current = false;
+      });
     };
     const resolve = (event: globalThis.PointerEvent) =>
       resolveSwipe({

@@ -54,6 +54,17 @@ describe('usePageSwipe', () => {
     expect(getSide()).toBe('right');
   });
 
+  it('accepts the next activation when a swipe sends no click', async () => {
+    const { pocket } = renderTrack();
+    fireEvent.pointerDown(pocket, point(300));
+    fireEvent.pointerMove(window, point(200));
+    fireEvent.pointerUp(window, point(200));
+    await new Promise((resolve) => setTimeout(resolve));
+    fireEvent.click(pocket);
+
+    expect(onChoose).toHaveBeenCalledOnce();
+  });
+
   it('keeps taps as taps', () => {
     const { pocket } = renderTrack();
     fireEvent.pointerDown(pocket, point(300));

@@ -48,6 +48,10 @@ export interface WorkspaceSession {
   readonly failedBinder: Binder | null;
 }
 
+export interface PickerOptions {
+  readonly isReplacing?: boolean;
+}
+
 export interface OpenOptions {
   readonly isReadOnly?: boolean;
 }
@@ -63,6 +67,7 @@ export interface WorkspaceState {
   readonly hasViewFailed: boolean;
   readonly isPickerOpen: boolean;
   readonly pickerAddress: PocketAddress | null;
+  readonly isReplacing: boolean;
   readonly isReadOnly: boolean;
   readonly open: (binder: Binder, options?: OpenOptions) => void;
   readonly close: () => void;
@@ -76,6 +81,6 @@ export interface WorkspaceState {
   readonly goToSpread: (index: number) => void;
   readonly goToPage: (index: number) => void;
   readonly setView: (view: BinderView, hasFailed?: boolean) => void;
-  readonly openPicker: (address: PocketAddress | null) => void;
+  readonly openPicker: (address: PocketAddress | null, options?: PickerOptions) => void;
   readonly closePicker: () => void;
 }

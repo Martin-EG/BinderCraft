@@ -190,6 +190,7 @@ export const en = {
     cardSelected: (card: string) => `${card} selected. Choose a pocket.`,
     pocketSelected: (card: string) => `${card} selected. Choose a pocket to move it.`,
     removeCard: 'Remove card',
+    replaceCard: 'Replace card',
     replaceTitle: 'Replace this card?',
     replaceDescription: (next: string, current: string) =>
       `${next} will take the pocket that holds ${current}.`,

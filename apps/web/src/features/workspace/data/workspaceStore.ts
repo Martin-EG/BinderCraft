@@ -9,7 +9,11 @@ import { clampPosition } from './clampPosition';
 import { resolvePocketActivation } from './resolvePocketActivation';
 import { toPagePosition } from './toPagePosition';
 
-const closedPicker = { isPickerOpen: false, pickerAddress: null } as const;
+const closedPicker = {
+  isPickerOpen: false,
+  isReplacing: false,
+  pickerAddress: null,
+} as const;
 
 const closedState = {
   ...closedPicker,
@@ -109,7 +113,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
       session ? clampPosition(toPagePosition(index), session.history.present) : {},
     ),
   setView: (view, hasViewFailed = false) => set({ hasViewFailed, view }),
-  openPicker: (pickerAddress) =>
-    set({ isPickerOpen: true, pickerAddress, selection: null }),
+  openPicker: (pickerAddress, { isReplacing = false } = {}) =>
+    set({ isPickerOpen: true, isReplacing, pickerAddress, selection: null }),
   closePicker: () => set(closedPicker),
 }));

@@ -53,6 +53,20 @@ describe('usePickerTarget', () => {
     expect(result.current).toMatchObject({ isFull: true, target: null });
   });
 
+  it('targets a filled pocket only while its card is replaced there', () => {
+    getStore().open(buildBinder([{ front: [[0, 0, 'a']] }, {}]));
+    const { result } = renderFeatureHook(() => usePickerTarget());
+    const filled = createAddress('leaf-0-front', 0, 0);
+    act(() => result.current.replace(filled));
+    expect(result.current).toMatchObject({ isReplacing: true, target: filled });
+
+    act(() => getStore().goToPage(1));
+    expect(result.current).toMatchObject({
+      isReplacing: false,
+      target: createAddress('leaf-0-back', 0, 0),
+    });
+  });
+
   it('continues on the other visible page of a wide screen', () => {
     mockScreenWidth(1280);
     const back = [[1, 1, 'a']] as const;

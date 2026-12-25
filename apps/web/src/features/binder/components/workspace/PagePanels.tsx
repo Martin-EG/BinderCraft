@@ -4,12 +4,11 @@ import { useBinderView } from '@features/viewer/hooks/useBinderView';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
+import type { PagePanel } from '../../types/pagePanel';
 import { AddLeafButton } from './AddLeafButton';
 import { Options } from './PageBar.styles';
 import { PageToolbars } from './PageToolbars';
 import { SpreadThumbnails } from './SpreadThumbnails';
-
-export type PagePanel = 'options' | 'pages';
 
 interface PagePanelsProps {
   readonly onClose: () => void;

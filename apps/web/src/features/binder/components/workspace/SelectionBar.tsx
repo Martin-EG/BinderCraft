@@ -22,7 +22,7 @@ export const SelectionBar = () => {
   const [isShowingDetails, setIsShowingDetails] = useState(false);
   const activeCardId = placedCardId ?? selectedCardId;
   const isActive = activeCardId !== null;
-  const { close } = usePickerTarget();
+  const { close, replace } = usePickerTarget();
   const targetLabel = useTargetLabel();
   const hasSheet = useIsBelow('desktop');
   const isChoosing = !isActive && !hasSheet && targetLabel !== null;
@@ -36,10 +36,15 @@ export const SelectionBar = () => {
 
   const choice = isChoosing ? targetLabel : null;
   const instruction = isActive ? getInstruction(activeCardId) : choice;
-  const removeButton = placedCardId ? (
-    <Button onClick={removeSelected} size="compact" variant="secondary">
-      {messages.workspace.removeCard}
-    </Button>
+  const placedButtons = selectedAddress ? (
+    <>
+      <Button onClick={() => replace(selectedAddress)} size="compact" variant="secondary">
+        {messages.workspace.replaceCard}
+      </Button>
+      <Button onClick={removeSelected} size="compact" variant="secondary">
+        {messages.workspace.removeCard}
+      </Button>
+    </>
   ) : null;
   const cardButtons = isActive ? (
     <>
@@ -50,7 +55,7 @@ export const SelectionBar = () => {
       >
         {messages.cardDetails.open}
       </Button>
-      {removeButton}
+      {placedButtons}
     </>
   ) : null;
   const cancelButton =

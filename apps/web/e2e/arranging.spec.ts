@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 import { addCard } from './support/addCard';
+import { placeCard } from './support/placeCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -50,6 +51,21 @@ test('fills pockets one after another from one chosen pocket', async ({ page }) 
 
   await button(page, 'Undo').click();
   await expect(page.getByText('Pocket 9: choose a card')).toBeVisible();
+});
+
+test('replaces a placed card from its pocket', async ({ page }) => {
+  await createBinder(page);
+  await addCard(page, 'Tidewhisk');
+  await placeCard(page, /^Mossfang/, 2);
+  await button(page, 'Pocket 2, Mossfang').click();
+  await button(page, 'Replace card').click();
+  await expect(page.getByText('Pocket 2: choose a card')).toBeVisible();
+  await button(page, /^Tidewhisk/).click();
+
+  await expect(button(page, 'Pocket 2, Tidewhisk')).toBeVisible();
+  await expect(page.getByText('Pocket 2: choose a card')).toBeHidden();
+  await button(page, 'Undo').click();
+  await expect(button(page, 'Pocket 2, Mossfang')).toBeVisible();
 });
 
 test('keeps the chosen pocket above the card sheet', async ({ isMobile, page }) => {
