@@ -40,6 +40,7 @@ it('needs pockets before it offers a prompt', async () => {
   expect(screen.getByText('The art will cover 2 pockets.')).toBeVisible();
   expect(screen.getByRole('textbox', { name: 'Prompt' })).toHaveValue('Paint');
   expect(screen.queryByRole('button', { name: 'Download page picture' })).toBeNull();
+  expect(screen.queryByText(/refuses because of copyright/)).toBeNull();
 
   const picture = {
     art: { height: 7, left: 0, top: 0, width: 5 },
@@ -58,6 +59,19 @@ it('needs pockets before it offers a prompt', async () => {
   );
   expect(screen.getByRole('button', { name: 'Download page picture' })).toBeVisible();
   expect(screen.getByText(/attach only the page picture/)).toBeVisible();
+  expect(screen.getByText(/refuses because of copyright/)).toBeVisible();
+  rerender(
+    <ArtPromptDialog
+      {...props}
+      prompt={{
+        ...prompt,
+        picture,
+        settings: { ...settings, extent: 'scenery' },
+        text: 'Paint',
+      }}
+    />,
+  );
+  expect(screen.queryByText(/refuses because of copyright/)).toBeNull();
   const file = createImageFile();
   await userEvent.upload(screen.getByLabelText(/Add the finished picture/), file);
   expect(onAddImage).toHaveBeenCalledWith(file, picture);
