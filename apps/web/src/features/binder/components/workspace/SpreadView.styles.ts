@@ -21,6 +21,12 @@ export const OpenBinder = styled.div<{ readonly $color: CoverColor }>`
   }
 `;
 
+export const TurnArea = styled.div`
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: ${({ theme }) => theme.spacing.sm};
+`;
+
 export const LeafToolbars = styled.div`
   display: grid;
   gap: ${({ theme }) => theme.spacing.sm};
@@ -31,12 +37,8 @@ export const LeafToolbars = styled.div`
 `;
 
 export const InsideCover = styled.div`
-  display: none;
+  display: grid;
   place-items: center;
   color: ${({ theme }) => theme.colors.binder.pocketNumber};
   font-size: ${({ theme }) => theme.typography.size.caption};
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    display: grid;
-  }
 `;

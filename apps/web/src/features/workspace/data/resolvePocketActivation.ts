@@ -14,7 +14,7 @@ export const resolvePocketActivation = (
   if (!source) {
     return target
       ? { type: 'select', source: { kind: 'pocket', address } }
-      : { type: 'ignore' };
+      : { type: 'target' };
   }
 
   if (source.kind === 'card') {

@@ -13,4 +13,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Invalid: Story = { args: { error: 'Enter a name' } };
+export const HiddenLabel: Story = { args: { isLabelHidden: true } };
 export const Disabled: Story = { args: { disabled: true } };

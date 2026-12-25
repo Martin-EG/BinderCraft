@@ -13,6 +13,7 @@ import type { Choice, ChoiceGroupProps } from './ChoiceGroup.types';
 export const ChoiceGroup = <Value extends string>({
   choices,
   disabled = false,
+  isLegendHidden = false,
   legend,
   onChange,
   value,
@@ -42,7 +43,7 @@ export const ChoiceGroup = <Value extends string>({
 
   return (
     <Fieldset disabled={disabled}>
-      <Legend>{legend}</Legend>
+      <Legend $isHidden={isLegendHidden}>{legend}</Legend>
       <Choices>{choices.map(renderChoice)}</Choices>
     </Fieldset>
   );

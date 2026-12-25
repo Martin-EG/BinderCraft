@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 import { addCard } from './support/addCard';
+import { placeCard as placeCardByName } from './support/placeCard';
 import { test } from './support/test';
 
 const createBinder = async (page: Page) => {
@@ -19,8 +20,7 @@ const createBinder = async (page: Page) => {
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 
 const placeCard = async (page: Page, card: string, pocket: number) => {
-  await button(page, new RegExp(`^${card}`)).click();
-  await button(page, `Pocket ${pocket}, empty`).click();
+  await placeCardByName(page, new RegExp(`^${card}`), pocket);
   await expect(button(page, `Pocket ${pocket}, ${card}`)).toBeVisible();
 };
 

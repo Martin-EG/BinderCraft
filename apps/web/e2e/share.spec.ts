@@ -6,6 +6,8 @@ import { addCard } from './support/addCard';
 import { supabaseUrl } from './support/config';
 import { createPicture } from './support/createPicture';
 import { openAsVisitor } from './support/openAsVisitor';
+import { chooseView, openArt } from './support/pageOptions';
+import { placeCard } from './support/placeCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string) =>
@@ -17,11 +19,10 @@ const createSharedBinder = async (page: Page): Promise<void> => {
   await page.getByRole('radio', { name: /Compact 4/ }).check();
   await button(page, 'Create binder').click();
   await addCard(page, 'Mossfang');
-  await page.getByRole('button', { name: /^Mossfang/ }).click();
-  await button(page, 'Pocket 1, empty').click();
+  await placeCard(page, /^Mossfang/, 1);
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await openArt(page);
   await page.getByLabel('Add an image').setInputFiles({
     name: 'art.png',
     mimeType: 'image/png',
@@ -77,7 +78,7 @@ test('shares a binder, then turns the link off and replaces it', async ({
   await expect(details).toBeHidden();
   await expect(button(visitor, 'Pocket 1, Mossfang')).toBeFocused();
 
-  await visitor.getByRole('radio', { name: '3D' }).check();
+  await chooseView(visitor, '3D');
   await expect(
     visitor.getByRole('img', { name: /3D view of Trade night/ }),
   ).toBeVisible();

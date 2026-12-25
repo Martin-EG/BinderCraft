@@ -2,18 +2,19 @@ import { expect } from '@playwright/test';
 import { unzipSync } from 'fflate';
 import { readFile } from 'node:fs/promises';
 
+import { openArt } from '../support/pageOptions';
+import { placeCatalogCard } from '../support/placeCatalogCard';
 import { test } from '../support/test';
 import { createBinder } from './createBinder';
 import { createCornerBoard } from './createCornerBoard';
 import { includeEmptyPockets } from './includeEmptyPockets';
-import { placeCatalogCard } from './placeCatalogCard';
 
 test.skip(({ isMobile }) => isMobile, 'Prints are the same on every screen');
 
 test('prints masks, transforms and text around a reserved card', async ({ page }) => {
   await createBinder(page, 'Compact 4');
-  await placeCatalogCard(page);
-  await page.getByRole('link', { name: 'Design art' }).click();
+  await placeCatalogCard(page, 1);
+  await openArt(page);
   await includeEmptyPockets(page);
   await page.getByLabel('Add an image').setInputFiles({
     name: 'art.png',

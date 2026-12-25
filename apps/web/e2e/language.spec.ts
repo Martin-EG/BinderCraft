@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { isPhone } from './support/isPhone';
 import { mockCatalog } from './support/mockCatalog';
 import { createAccount, password } from './support/test';
 
@@ -21,6 +22,8 @@ test('follows the browser language on every screen', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Bolsillo 1, vacío' })).toBeVisible();
   await expect(page.getByText('Guardado', { exact: true })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  if (isPhone(page))
+    await page.getByRole('button', { name: 'Opciones de la página' }).click();
   await page.getByRole('link', { name: 'Diseñar arte' }).first().click();
   await expect(page.getByRole('heading', { name: 'Arte entre bolsillos' })).toBeVisible();
 });

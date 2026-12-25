@@ -36,6 +36,12 @@ const pocketFrame = css<PocketFrameProps>`
   }
 `;
 
+// The card sheet covers the lower part of the screen.
+const targetStyles = css`
+  scroll-margin-block: ${({ theme }) =>
+    `${theme.spacing.md} calc(${theme.sizes.sheet} + ${theme.spacing.md})`};
+`;
+
 export const PocketFrame = styled.div<PocketFrameProps>`
   ${pocketFrame}
   display: grid;
@@ -43,7 +49,7 @@ export const PocketFrame = styled.div<PocketFrameProps>`
 `;
 
 export const PocketButton = styled.button<
-  PocketFrameProps & { readonly $isDropTarget: boolean }
+  PocketFrameProps & { readonly $isDropTarget: boolean; readonly $isTarget: boolean }
 >`
   ${pocketFrame}
   cursor: pointer;
@@ -55,6 +61,8 @@ export const PocketButton = styled.button<
       ${({ theme }) => theme.colors.binder.selection};
     outline-offset: 0;
   }
+
+  ${({ $isTarget }) => ($isTarget ? targetStyles : null)}
 
   ${({ $isDropTarget, theme }) =>
     $isDropTarget ? { background: theme.colors.binder.selection } : null}

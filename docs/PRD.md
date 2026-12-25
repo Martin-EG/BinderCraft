@@ -189,6 +189,8 @@ Do not build on the legacy Pokémon TCG API without a migration strategy. Its ow
 - Show a flat face or two-face spread with numbered pockets, physical gaps, card fronts and artwork thumbnails.
 - Drag a searched card onto a slot, drag existing content between slots, and choose what should happen if the target is occupied.
 - Provide a keyboard and mobile-friendly select-card-then-select-pocket interaction, plus move/swap actions.
+- Provide a select-pocket-then-select-card interaction that continues with the next empty pocket, so that a page is filled without leaving the card list. Never choose a pocket with artwork automatically.
+- On phones, show one face at a time in the order of the real binder, turn it with a swipe or a button, and show the card list in a sheet over the page.
 - Support navigation, page thumbnails, zoom and fit-to-view.
 - Undo/redo arrangement and studio commands within the current editing session. Persist committed state, not a requirement to maintain infinite undo history.
 - Display artwork groups so moving a single panel cannot silently break the intended alignment. Moving an entire group validates destinations; breaking the group requires confirmation.

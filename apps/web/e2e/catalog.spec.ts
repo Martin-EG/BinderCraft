@@ -2,7 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { openCards } from './support/cardSheet';
 import { stopCatalog } from './support/mockCatalog';
+import { placeCard } from './support/placeCard';
+import { placeCatalogCard } from './support/placeCatalogCard';
 import { test } from './support/test';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
@@ -12,7 +15,8 @@ const openCatalog = async (page: Page) => {
   await page.getByRole('textbox', { name: 'Binder name' }).fill('Catalog');
   await page.getByRole('radio', { name: /Compact 4/ }).check();
   await button(page, 'Create binder').click();
-  await page.getByRole('radio', { name: 'Pokémon catalog' }).check();
+  await openCards(page);
+  await page.getByRole('radio', { name: 'Pokémon catalog' }).click();
 };
 
 const isImageLoaded = (page: Page, pocket: string) =>
@@ -22,11 +26,8 @@ const isImageLoaded = (page: Page, pocket: string) =>
 
 test('places a catalog card that survives a catalog outage', async ({ page }) => {
   await openCatalog(page);
-  await page.getByRole('searchbox').fill('sparkit 4/102');
-  await button(page, /Old set · 4\/102/).click();
-  await button(page, 'Pocket 1, empty').click();
-  await button(page, /Old set · 4\/102/).click();
-  await button(page, 'Pocket 2, empty').click();
+  await placeCatalogCard(page, 1);
+  await placeCard(page, /Old set · 4\/102/, 2);
   await expect.poll(() => isImageLoaded(page, 'Pocket 2, Sparkit')).toBe(true);
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -36,6 +37,7 @@ test('places a catalog card that survives a catalog outage', async ({ page }) =>
   await page.reload();
   await expect(button(page, 'Pocket 1, Sparkit')).toContainText('Sparkit');
   await expect(button(page, 'Pocket 2, Sparkit')).toBeVisible();
+  await openCards(page);
   await expect(button(page, /^Sparkit.*4\/102/)).toHaveCount(1);
 });
 

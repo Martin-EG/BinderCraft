@@ -7,6 +7,22 @@ import { renderWithDesign } from '@bindercraft/shared/testing';
 import { catalogSets } from '../testing/catalogFixture';
 import { CatalogFilterFields } from './CatalogFilterFields';
 
+it('keeps the set and language behind a button when space is short', async () => {
+  renderWithDesign(
+    <CatalogFilterFields
+      filters={{ language: 'en', query: '', setId: '' }}
+      isCompact
+      onChange={vi.fn()}
+      sets={catalogSets}
+    />,
+  );
+  expect(screen.getByRole('searchbox', { name: 'Search the catalog' })).toBeVisible();
+  expect(screen.queryByRole('combobox')).toBeNull();
+
+  await userEvent.click(screen.getByRole('button', { name: 'Set and language' }));
+  expect(screen.getByRole('combobox', { name: 'Set' })).toBeVisible();
+});
+
 it('changes one filter at a time and clears the set with the language', async () => {
   const onChange = vi.fn();
   const filters = { language: 'en', query: 'spark', setId: 'old' } as const;

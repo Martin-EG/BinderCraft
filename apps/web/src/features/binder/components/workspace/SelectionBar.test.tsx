@@ -1,8 +1,9 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
+import { mockScreenWidth } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
@@ -12,6 +13,8 @@ beforeEach(() => {
   localStorage.clear();
   useWorkspaceStore.getState().open(buildBinder([{ front: [[0, 0, 'sample-1']] }]));
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 describe('SelectionBar', () => {
   it('announces a picked card and cancels it', async () => {
@@ -41,6 +44,21 @@ describe('SelectionBar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove card' })).toBeVisible();
+  });
+
+  it('asks for a card for the chosen pocket beside the card list', async () => {
+    mockScreenWidth(1280);
+    renderFeature(<SelectionBar />);
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 1, column: 0 },
+      }),
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Pocket 3: choose a card');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('removes a placed card', async () => {

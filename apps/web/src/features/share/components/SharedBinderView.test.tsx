@@ -13,13 +13,16 @@ it('shows pages, cards and artwork without editing tools', async () => {
   expect(screen.getByRole('heading', { name: 'Test binder' })).toBeVisible();
   expect(await screen.findByRole('button', { name: 'Pocket 3, Snapshot' })).toBeVisible();
   expect(await screen.findByRole('img', { name: 'Pocket 1, artwork' })).toBeVisible();
-  expect(screen.getAllByRole('button').map(({ textContent }) => textContent)).toEqual([
-    '',
+  const buttonNames = screen
+    .getAllByRole('button')
+    .map((button) => button.getAttribute('aria-label'));
+  expect(buttonNames).toEqual([
     'Previous',
+    'Pocket 3, Snapshot',
     'Next',
-    '1',
-    '2',
-    '3',
+    expect.stringContaining('Go to spread 1'),
+    expect.stringContaining('Go to spread 2'),
+    expect.stringContaining('Go to spread 3'),
   ]);
   expect(screen.queryByRole('link')).toBeNull();
 

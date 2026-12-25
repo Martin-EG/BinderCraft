@@ -1,5 +1,7 @@
 import { getSpreads } from '@bindercraft/domain';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
+import { toPageIndex } from '@features/workspace/data/toPageIndex';
+import { useGoToPage } from '@features/workspace/hooks/useGoToPage';
 import { useSpread } from '@features/workspace/hooks/useSpread';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
@@ -14,10 +16,15 @@ import {
   ThumbnailSpread,
 } from './SpreadThumbnails.styles';
 
-export const SpreadThumbnails = () => {
+interface SpreadThumbnailsProps {
+  readonly onSelect?: () => void;
+}
+
+export const SpreadThumbnails = ({ onSelect }: SpreadThumbnailsProps) => {
   const messages = useMessages();
   const { binder } = useWorkspaceBinder();
-  const { goToSpread, index: currentIndex } = useSpread();
+  const { index: currentIndex } = useSpread();
+  const goToPage = useGoToPage();
   const { getArtworks } = useBinderArtwork(binder.id);
   const strip = useCenteredItem<HTMLOListElement>(currentIndex);
 
@@ -31,7 +38,10 @@ export const SpreadThumbnails = () => {
         <ThumbnailButton
           aria-current={index === currentIndex}
           aria-label={describeSpread(messages, spread, index + 1, hasArtwork)}
-          onClick={() => goToSpread(index)}
+          onClick={() => {
+            goToPage(toPageIndex({ side: left ? 'left' : 'right', spreadIndex: index }));
+            onSelect?.();
+          }}
           type="button"
         >
           <ThumbnailSpread $color={binder.coverColor} aria-hidden>

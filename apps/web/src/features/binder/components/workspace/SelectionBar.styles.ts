@@ -11,11 +11,16 @@ const activeStyles = css`
 
 export const Bar = styled.div<{ readonly $isActive: boolean }>`
   position: sticky;
-  bottom: ${({ theme }) => theme.spacing.md};
+  bottom: calc(${({ theme }) => `${theme.sizes.bottomBar} + ${theme.spacing.xs}`});
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.xs};
   justify-self: center;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    bottom: ${({ theme }) => theme.spacing.md};
+  }
+
   ${({ $isActive }) => ($isActive ? activeStyles : null)}
 `;

@@ -1,5 +1,8 @@
 export { useColorMode } from './colorMode/useColorMode';
 export { DesignProvider } from './DesignProvider';
+export { useIsBelow } from './media/useIsBelow';
+export { useMediaQuery } from './media/useMediaQuery';
+export { visuallyHidden } from './css/visuallyHidden.styles';
 export { theme } from './theme';
 export { darkColors, lightColors, typography } from './tokens';
 export type { SemanticColors } from './tokens';

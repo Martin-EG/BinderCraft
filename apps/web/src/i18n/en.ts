@@ -167,6 +167,12 @@ export const en = {
     previous: 'Previous',
     next: 'Next',
     spread: (current: number, total: number) => `Spread ${current} of ${total}`,
+    page: (current: number, total: number) => `Page ${current} of ${total}`,
+    allPages: 'All pages',
+    pageOptions: 'Page options',
+    pageFull: 'This page has no empty pockets.',
+    continueNext: 'Continue on the next page',
+    chooseCard: (pocket: number) => `Pocket ${pocket}: choose a card`,
     thumbnails: 'Page thumbnails',
     goToSpread: (spread: number, cards: number, hasArtwork: boolean) => {
       const count = cards === 1 ? '1 card' : `${cards || 'no'} cards`;
@@ -469,6 +475,7 @@ export const en = {
     set: 'Set',
     allSets: 'All sets',
     language: 'Card language',
+    filters: 'Set and language',
     hint: 'Enter at least 2 letters or choose a set.',
     searching: 'Searching…',
     count: (count: number) => (count === 1 ? '1 printing' : `${count} printings`),
@@ -483,6 +490,8 @@ export const en = {
   cards: {
     title: 'Cards',
     from: 'Show',
+    expand: 'Show more cards',
+    collapse: 'Show fewer cards',
     own: 'My cards',
     search: 'Search cards',
     searchPlaceholder: 'Name, set or number',

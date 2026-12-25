@@ -6,26 +6,31 @@ import { isSameCatalogCard } from '@features/catalog/data/isSameCatalogCard';
 import type { CatalogPrinting } from '@features/catalog/types/catalog';
 import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 
+import { useCardPick } from './useCardPick';
+
 export const useCatalogPick = () => {
   const { data: cards = [] } = useCards();
   const { cards: pickedCards, add } = usePickedCardStore();
   const findCard = useCardLookup();
+  const pickCard = useCardPick();
   const { clear, select, selectedCardId } = usePlacementSelection();
   const selectedCatalog = selectedCardId ? findCard(selectedCardId)?.catalog : undefined;
 
-  const pick = (printing: CatalogPrinting) => {
+  const getCardId = (printing: CatalogPrinting): string => {
     const known = [...pickedCards, ...cards].find(({ catalog }) =>
       isSameCatalogCard(catalog, printing.catalog),
     );
     const card = known ?? { ...printing, id: createId() };
     if (!known) add(card);
-    select({ kind: 'card', cardId: card.id });
+    return card.id;
   };
 
   return {
     clear,
     isPicked: ({ catalog }: CatalogPrinting) =>
       isSameCatalogCard(selectedCatalog, catalog),
-    pick,
+    pick: (printing: CatalogPrinting) => pickCard(getCardId(printing)),
+    select: (printing: CatalogPrinting) =>
+      select({ kind: 'card', cardId: getCardId(printing) }),
   };
 };

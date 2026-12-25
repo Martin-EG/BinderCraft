@@ -8,12 +8,16 @@ import type { CatalogFilters } from '@features/catalog/types/catalog';
 import { useMessages } from '@i18n/useMessages';
 
 import { useCatalogPick } from '../../hooks/useCatalogPick';
-import { CardList, SourceNote } from './CardPicker.styles';
+import { CardList, CardResults, SourceNote } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
 
 const PAGE_SIZE = 60;
 
-export const CatalogCards = () => {
+interface CatalogCardsProps {
+  readonly isCompact?: boolean;
+}
+
+export const CatalogCards = ({ isCompact = false }: CatalogCardsProps) => {
   const messages = useMessages();
   const [filters, setFilters] = useState<CatalogFilters>({
     language: 'en',
@@ -23,7 +27,7 @@ export const CatalogCards = () => {
   const [limit, setLimit] = useState(PAGE_SIZE);
   const { canSearch, hasError, isSearching, printings, retry, sets } =
     useCatalogSearch(filters);
-  const { clear, isPicked, pick } = useCatalogPick();
+  const { clear, isPicked, pick, select } = useCatalogPick();
 
   const changeFilters = (changed: CatalogFilters) => {
     setFilters(changed);
@@ -31,15 +35,14 @@ export const CatalogCards = () => {
   };
   const printingItems = printings.slice(0, limit).map((printing) => {
     const isSelected = isPicked(printing);
-    const select = () => pick(printing);
     return (
       <li key={printing.catalog.cardId}>
         <CardPickerItem
           card={printing}
           isSelected={isSelected}
           onDragEnd={clear}
-          onDragStart={select}
-          onToggle={isSelected ? clear : select}
+          onDragStart={() => select(printing)}
+          onToggle={isSelected ? clear : () => pick(printing)}
         />
       </li>
     );
@@ -54,22 +57,29 @@ export const CatalogCards = () => {
 
   return (
     <>
-      <CatalogFilterFields filters={filters} onChange={changeFilters} sets={sets} />
-      <CatalogStatus
-        canSearch={canSearch}
-        count={printings.length}
-        hasError={hasError}
-        isSearching={isSearching}
-        onRetry={retry}
+      <CatalogFilterFields
+        filters={filters}
+        isCompact={isCompact}
+        onChange={changeFilters}
+        sets={sets}
       />
-      {list}
-      {moreButton}
-      <SourceNote>
-        <a href="https://tcgdex.dev" rel="noreferrer" target="_blank">
-          {messages.catalog.source}
-        </a>{' '}
-        {messages.catalog.disclaimer}
-      </SourceNote>
+      <CardResults>
+        <CatalogStatus
+          canSearch={canSearch}
+          count={printings.length}
+          hasError={hasError}
+          isSearching={isSearching}
+          onRetry={retry}
+        />
+        {list}
+        {moreButton}
+        <SourceNote>
+          <a href="https://tcgdex.dev" rel="noreferrer" target="_blank">
+            {messages.catalog.source}
+          </a>{' '}
+          {messages.catalog.disclaimer}
+        </SourceNote>
+      </CardResults>
     </>
   );
 };

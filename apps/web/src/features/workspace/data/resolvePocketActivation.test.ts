@@ -24,12 +24,12 @@ const activate = (source: PlacementSource | null, address: typeof pocketA) =>
   resolvePocketActivation(binder, source, address, () => 'new');
 
 describe('resolvePocketActivation', () => {
-  it('selects occupied pockets and ignores empty ones without a source', () => {
+  it('selects occupied pockets and targets empty ones without a source', () => {
     expect(activate(null, pocketA)).toEqual({
       type: 'select',
       source: { kind: 'pocket', address: pocketA },
     });
-    expect(activate(null, empty)).toEqual({ type: 'ignore' });
+    expect(activate(null, empty)).toEqual({ type: 'target' });
   });
 
   it('places into an empty pocket and asks before replacing', () => {

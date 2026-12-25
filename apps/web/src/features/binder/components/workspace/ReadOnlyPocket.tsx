@@ -48,6 +48,7 @@ export const ReadOnlyPocket = ({
     return (
       <PocketButton
         $isDropTarget={false}
+        $isTarget={false}
         $rect={rect}
         aria-haspopup="dialog"
         aria-label={label}

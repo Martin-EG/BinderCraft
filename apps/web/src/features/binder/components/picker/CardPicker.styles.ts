@@ -1,7 +1,8 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export const Picker = styled.aside`
+export const CardResults = styled.div`
   display: grid;
+  align-content: start;
   gap: ${({ theme }) => theme.spacing.md};
   min-width: 0;
 `;
@@ -18,6 +19,33 @@ export const CardList = styled.ul`
   padding: ${({ theme }) => theme.spacing.xxs};
   overflow-y: auto;
   list-style: none;
+`;
+
+const compactStyles = css`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+  min-height: 0;
+
+  ${CardResults} {
+    flex: 1;
+    min-height: ${({ theme }) => theme.sizes.sheetList};
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  ${CardList} {
+    max-height: none;
+    overflow: visible;
+  }
+`;
+
+export const Picker = styled.aside<{ readonly $isCompact: boolean }>`
+  display: grid;
+  gap: ${({ theme }) => theme.spacing.md};
+  min-width: 0;
+  ${({ $isCompact }) => ($isCompact ? compactStyles : null)}
 `;
 
 export const SourceNote = styled.p`

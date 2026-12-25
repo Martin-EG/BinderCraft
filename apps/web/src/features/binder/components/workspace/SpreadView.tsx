@@ -2,41 +2,24 @@ import { Notice } from '@bindercraft/shared/ui';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { ViewSwitch } from '@features/viewer/components/ViewSwitch';
 import { useBinderView } from '@features/viewer/hooks/useBinderView';
-import { useSpread } from '@features/workspace/hooks/useSpread';
+import { usePageNavigation } from '@features/workspace/hooks/usePageNavigation';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
-import { LeafToolbar } from './LeafToolbar';
+import { PageBar } from './PageBar';
+import { PageToolbars } from './PageToolbars';
 import { SpreadNavigator } from './SpreadNavigator';
 import { SpreadPages } from './SpreadPages';
 import { SpreadThumbnails } from './SpreadThumbnails';
-import { LeafToolbars, Stage } from './SpreadView.styles';
+import { Stage, TurnArea } from './SpreadView.styles';
+import { TurnButton } from './TurnButton';
 
 export const SpreadView = () => {
   const messages = useMessages();
-  const { binder, isReadOnly } = useWorkspaceBinder();
-  const { left, right } = useSpread();
+  const { binder } = useWorkspaceBinder();
   const { hasError } = useBinderArtwork(binder.id);
-  const { changeView, hasFailed, reportFailure, view } = useBinderView();
-  const pages = [
-    { ...left, key: 'left' },
-    { ...right, key: 'right' },
-  ];
-
-  const toolbarElements = pages.map(({ face, key, leafIndex }) =>
-    face ? (
-      <LeafToolbar
-        artworkHref={`/binders/${binder.id}/art/${face.id}`}
-        key={key}
-        leafIndex={leafIndex}
-        side={face.side}
-      />
-    ) : (
-      <div key={key} />
-    ),
-  );
-
-  const toolbars = isReadOnly ? null : <LeafToolbars>{toolbarElements}</LeafToolbars>;
+  const { changeView, hasFailed, view } = useBinderView();
+  const { isPhone } = usePageNavigation();
 
   const artworkError = hasError ? (
     <Notice role="alert">{messages.artwork.loadError}</Notice>
@@ -46,15 +29,30 @@ export const SpreadView = () => {
     <Notice role="alert">{messages.viewer.unavailable}</Notice>
   ) : null;
 
+  const content = isPhone ? (
+    <>
+      <SpreadPages />
+      <PageBar />
+    </>
+  ) : (
+    <>
+      <TurnArea>
+        <TurnButton direction="back" isFloating />
+        <SpreadPages />
+        <TurnButton direction="forward" isFloating />
+      </TurnArea>
+      <SpreadNavigator />
+      <ViewSwitch onChange={changeView} view={view} />
+      <PageToolbars />
+      <SpreadThumbnails />
+    </>
+  );
+
   return (
     <Stage aria-label={binder.name}>
       {artworkError}
       {viewNotice}
-      <SpreadPages onFailure={reportFailure} view={view} />
-      <ViewSwitch onChange={changeView} view={view} />
-      {toolbars}
-      <SpreadNavigator />
-      <SpreadThumbnails />
+      {content}
     </Stage>
   );
 };
