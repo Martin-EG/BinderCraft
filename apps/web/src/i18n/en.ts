@@ -369,11 +369,13 @@ export const en = {
     finishedNote:
       'If the card is visible in it, BinderCraft uses it to line up the art. Check the edges afterwards, and move the layer if needed. The part under a card is not printed.',
     steps: {
-      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. If the tool refuses because of copyright, choose Only the scenery and use the new prompt in a new chat. Then add it below and check its print quality.',
+      page: 'Paste the prompt in your image tool and attach only the page picture. Results vary, so create a few in new chats and keep the best. Then add it below and check its print quality.',
       photo:
         'Paste the prompt in your image tool and attach a straight, clear picture of the whole card. Then use Add an image to bring the result here and check its print quality.',
       none: 'Paste the prompt in your image tool. Then use Add an image to bring the result here and check its print quality.',
     },
+    refused:
+      'If the tool refuses because of copyright, choose Only the scenery and use the new prompt in a new chat.',
     privacy:
       'BinderCraft does not send anything. The tool you choose receives what you paste and attach.',
   },

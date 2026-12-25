@@ -43,6 +43,11 @@ export const ArtPromptDialog = ({
   ) : null;
   const result = text ? <ArtPromptResult attachment={attachment} text={text} /> : null;
 
+  const refusedNote =
+    picture && settings.extent === 'artwork' ? (
+      <PanelNote>{messages.artPrompt.refused}</PanelNote>
+    ) : null;
+
   return (
     <Dialog onClose={onClose} title={messages.artPrompt.dialogTitle}>
       <Panel>
@@ -53,6 +58,7 @@ export const ArtPromptDialog = ({
         <ArtPromptFields cards={cards} onChange={change} settings={settings} />
         {pictureField}
         {result}
+        {refusedNote}
         {finishedField}
         <Button onClick={onClose} variant="secondary">
           {messages.common.close}
