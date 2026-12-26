@@ -20,7 +20,9 @@ import { useMessages } from '@i18n/useMessages';
 import { isBinderNameValid } from '../../data/isBinderNameValid';
 import { useCreateBinder } from '../../hooks/useCreateBinder';
 import { TemplatePreview } from '../common/TemplatePreview';
-import { ColorSwatch, CreateForm } from './CreateBinderForm.styles';
+import { CoverColorField } from '../cover/CoverColorField';
+import { CoverFace } from '../cover/CoverFace';
+import { CreateForm, FormCover } from './CreateBinderForm.styles';
 
 const getTemplateChoices = (messages: Messages) =>
   binderTemplates.map(({ geometry, key }) => ({
@@ -28,20 +30,6 @@ const getTemplateChoices = (messages: Messages) =>
     label: messages.create.templates[key],
     description: messages.create.pockets(geometry.columns, geometry.rows),
     visual: <TemplatePreview geometry={geometry} />,
-  }));
-
-const coverColors: readonly CoverColor[] = [
-  'cobalt',
-  'crimson',
-  'forest',
-  'graphite',
-  'violet',
-];
-const getCoverChoices = (messages: Messages) =>
-  coverColors.map((color) => ({
-    value: color,
-    label: messages.create.colors[color],
-    visual: <ColorSwatch $color={color} />,
   }));
 
 export const CreateBinderForm = () => {
@@ -86,12 +74,20 @@ export const CreateBinderForm = () => {
           onChange={setTemplateKey}
           value={templateKey}
         />
-        <ChoiceGroup
-          choices={getCoverChoices(messages)}
-          legend={messages.create.cover}
-          onChange={setCoverColor}
-          value={coverColor}
-        />
+        <FormCover>
+          <CoverFace
+            binder={{
+              coverCardId: null,
+              coverColor,
+              hasCoverTitle: true,
+              leaves: [],
+              name: name.trim() || messages.create.name,
+              templateKey,
+              templateVersion: 1,
+            }}
+          />
+          <CoverColorField onChange={setCoverColor} value={coverColor} />
+        </FormCover>
         {saveError}
         <Button isLoading={isPending} type="submit">
           {messages.library.create}

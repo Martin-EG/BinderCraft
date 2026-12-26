@@ -22,7 +22,9 @@ export const buildBinder = (leaves: readonly FaceContent[] = [{}, {}]): Binder =
     name: 'Test binder',
     templateKey: testTemplate.key,
     templateVersion: testTemplate.version,
+    coverCardId: null,
     coverColor: 'cobalt',
+    hasCoverTitle: true,
     revision: 1,
     leaves: leaves.map(({ back, front }, index) => ({
       id: `leaf-${index}`,

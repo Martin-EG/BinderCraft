@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { Binder } from '@bindercraft/domain';
+import { coverColors } from '@bindercraft/domain';
 
 const pocketIndex = z.number().int().nonnegative();
 
@@ -27,7 +28,9 @@ export const binderSchema: z.ZodType<Binder> = z.object({
     'toploader-9',
   ]),
   templateVersion: z.number().int().positive(),
-  coverColor: z.enum(['cobalt', 'crimson', 'forest', 'graphite', 'violet']),
+  coverCardId: z.string().min(1).nullable().default(null),
+  coverColor: z.enum(coverColors),
+  hasCoverTitle: z.boolean().default(true),
   revision: z.number().int().nonnegative(),
   leaves: z
     .array(

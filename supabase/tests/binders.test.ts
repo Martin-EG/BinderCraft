@@ -5,6 +5,7 @@ import type { Binder, BinderCommand } from '@bindercraft/domain';
 import {
   applyBinderCommand,
   binderTemplates,
+  coverColors,
   createBinder,
   createLeaf,
 } from '@bindercraft/domain';
@@ -279,5 +280,76 @@ describe('ownership', () => {
 
     expect(await count('binders')).toBe(0);
     expect(await count('user_cards')).toBe(0);
+  });
+});
+
+describe('covers', () => {
+  const readCover = async (binderId: string) => {
+    const { rows } = await database.admin.query<{
+      card: string | null;
+      color: string;
+      title: boolean;
+    }>(
+      `select cover_card_id as card, cover_color as color, has_cover_title as title
+       from public.binders where id = $1`,
+      [binderId],
+    );
+    return rows[0];
+  };
+
+  it.each(coverColors)('accepts the %s cover', async (coverColor) => {
+    expect(await save({ ...buildBinder(), coverColor })).toBe(1);
+  });
+
+  it('stores the featured card and the title choice', async () => {
+    const cardId = await addCard();
+    const binder = {
+      ...placeCard(buildBinder(), cardId),
+      coverCardId: cardId,
+      hasCoverTitle: false,
+    };
+    await save(binder);
+    expect(await readCover(binder.id)).toMatchObject({ card: cardId, title: false });
+
+    await save({ ...binder, coverCardId: null, hasCoverTitle: true, revision: 1 });
+    expect(await readCover(binder.id)).toMatchObject({ card: null, title: true });
+  });
+
+  it('features sample cards', async () => {
+    const binder = { ...placeCard(buildBinder(), 'sample-1'), coverCardId: 'sample-1' };
+    await save(binder);
+
+    expect(await readCover(binder.id)).toMatchObject({ card: 'sample-1' });
+  });
+
+  it('drops a featured card that is not in the binder', async () => {
+    const cardId = await addCard();
+    const binder = { ...placeCard(buildBinder(), cardId), coverCardId: cardId };
+    await save(binder);
+    await save({ ...placeCard(binder, 'sample-1'), revision: 1 });
+    expect(await readCover(binder.id)).toMatchObject({ card: null });
+
+    const other = { ...buildBinder(), coverCardId: await addCard(stranger) };
+    await save(other);
+    expect(await readCover(other.id)).toMatchObject({ card: null });
+  });
+
+  it('keeps the cover when an older tab saves without it', async () => {
+    const cardId = await addCard();
+    const binder = {
+      ...placeCard(buildBinder(), cardId),
+      coverCardId: cardId,
+      hasCoverTitle: false,
+    };
+    await save(binder);
+    await save({
+      ...binder,
+      coverCardId: undefined,
+      hasCoverTitle: undefined,
+      name: 'Renamed',
+      revision: 1,
+    } as unknown as Binder);
+
+    expect(await readCover(binder.id)).toMatchObject({ card: cardId, title: false });
   });
 });

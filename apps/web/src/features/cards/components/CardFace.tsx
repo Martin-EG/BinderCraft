@@ -6,9 +6,10 @@ import { CardImage } from './CardImage';
 
 interface CardFaceProps {
   readonly card: Pick<Card, 'catalog' | 'id' | 'name' | 'photo'>;
+  readonly size?: 'large' | 'small';
 }
 
-export const CardFace = ({ card }: CardFaceProps) => {
+export const CardFace = ({ card, size = 'large' }: CardFaceProps) => {
   const drawnCard = (
     <CardSurface $tone={getCardTone(card.id)}>
       <span>{card.name}</span>
@@ -18,7 +19,7 @@ export const CardFace = ({ card }: CardFaceProps) => {
 
   return (
     <CardFrame>
-      <CardImage card={card} fallback={drawnCard} size="large" />
+      <CardImage card={card} fallback={drawnCard} size={size} />
     </CardFrame>
   );
 };

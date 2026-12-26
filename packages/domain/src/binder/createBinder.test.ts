@@ -19,6 +19,8 @@ describe('createBinder', () => {
       name: 'Favorites',
       templateKey: 'compact-4',
       templateVersion: 1,
+      coverCardId: null,
+      hasCoverTitle: true,
       revision: 0,
     });
     expect(binder.leaves).toHaveLength(3);

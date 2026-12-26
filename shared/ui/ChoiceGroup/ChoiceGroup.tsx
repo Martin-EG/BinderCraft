@@ -4,6 +4,7 @@ import {
   ChoiceCard,
   ChoiceDescription,
   ChoiceInput,
+  ChoiceLabel,
   Choices,
   Fieldset,
   Legend,
@@ -11,6 +12,7 @@ import {
 import type { Choice, ChoiceGroupProps } from './ChoiceGroup.types';
 
 export const ChoiceGroup = <Value extends string>({
+  areLabelsHidden = false,
   choices,
   disabled = false,
   isLegendHidden = false,
@@ -26,7 +28,7 @@ export const ChoiceGroup = <Value extends string>({
     ) : null;
 
     return (
-      <ChoiceCard key={choice.value}>
+      <ChoiceCard key={choice.value} title={areLabelsHidden ? choice.label : undefined}>
         <ChoiceInput
           checked={choice.value === value}
           name={groupName}
@@ -35,7 +37,7 @@ export const ChoiceGroup = <Value extends string>({
           value={choice.value}
         />
         {choice.visual}
-        <span>{choice.label}</span>
+        <ChoiceLabel $isHidden={areLabelsHidden}>{choice.label}</ChoiceLabel>
         {descriptionElement}
       </ChoiceCard>
     );

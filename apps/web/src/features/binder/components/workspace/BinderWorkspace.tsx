@@ -11,6 +11,7 @@ import { useWorkspaceSession } from '../../hooks/useWorkspaceSession';
 import { CardPicker } from '../picker/CardPicker';
 import { CardSheet } from '../picker/CardSheet';
 import { WorkspaceLayout } from './BinderWorkspace.styles';
+import { CoverButton } from './CoverButton';
 import { PlacementConflictDialog } from './PlacementConflictDialog';
 import { SelectionBar } from './SelectionBar';
 import { SpreadView } from './SpreadView';
@@ -54,11 +55,17 @@ export const BinderWorkspace = ({ binderId, headerActions }: BinderWorkspaceProp
   }
 
   const sideCards = hasSheet ? null : <CardPicker />;
+  const actions = (
+    <>
+      <CoverButton />
+      {headerActions}
+    </>
+  );
   const sheetCards = hasSheet ? <CardSheet /> : null;
 
   return (
     <Page>
-      <WorkspaceHeader actions={headerActions} onReload={reload} />
+      <WorkspaceHeader actions={actions} onReload={reload} />
       <WorkspaceLayout>
         <SpreadView />
         {sideCards}

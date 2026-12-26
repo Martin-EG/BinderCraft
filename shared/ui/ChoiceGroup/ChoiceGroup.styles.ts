@@ -28,6 +28,7 @@ export const Choices = styled.div`
 
 export const ChoiceCard = styled.label`
   position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   align-content: end;
@@ -56,10 +57,15 @@ export const ChoiceCard = styled.label`
 
 export const ChoiceInput = styled.input`
   position: absolute;
+  z-index: 1;
   inset: 0;
   margin: 0;
   opacity: 0;
   cursor: inherit;
+`;
+
+export const ChoiceLabel = styled.span<{ readonly $isHidden: boolean }>`
+  ${({ $isHidden }) => ($isHidden ? visuallyHidden : null)}
 `;
 
 export const ChoiceDescription = styled.span`

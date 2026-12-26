@@ -7,6 +7,7 @@ export const sizes = {
   swatch: '2rem',
   thumbnail: '4rem',
   cardPreview: '11rem',
+  coverPreview: '8rem',
   dialog: '28rem',
   form: '44rem',
   sidebar: '19rem',

@@ -25,6 +25,10 @@ describe('applyBinderCommand', () => {
       { type: 'movePlacement', from, to, swap: false },
       { type: 'moveLeaf', leafId: 'leaf-0', toIndex: 1 },
       { type: 'removeLeaf', leafId: 'leaf-1', discardContent: false },
+      {
+        type: 'setCover',
+        cover: { coverCardId: 'a', coverColor: 'teal', hasCoverTitle: false },
+      },
     ];
     const updated = commands.reduce<Binder>(
       (binder, command) => applyBinderCommand(binder, testTemplate, command),
@@ -33,6 +37,7 @@ describe('applyBinderCommand', () => {
 
     expect(updated.leaves.map(({ id }) => id)).toEqual(['leaf-0', 'new-1']);
     expect(getPlacement(updated, to)?.cardId).toBe('a');
+    expect(updated).toMatchObject({ coverCardId: 'a', coverColor: 'teal' });
     expect(
       getPlacement(
         applyBinderCommand(updated, testTemplate, {

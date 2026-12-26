@@ -1,11 +1,15 @@
+export { coverColors } from './binder/coverColors';
 export { createBinder } from './binder/createBinder';
 export { createLeaf } from './binder/createLeaf';
 export { duplicateBinder } from './binder/duplicateBinder';
+export { getCoverCardId } from './binder/getCoverCardId';
 export { getPlacement } from './binder/getPlacement';
 export { getSpreads } from './binder/getSpreads';
 export { hasLeafContent } from './binder/hasLeafContent';
+export { listCardIds } from './binder/listCardIds';
 export { normalizeBinderName } from './binder/normalizeBinderName';
 export { applyBinderCommand } from './commands/applyBinderCommand';
+export { setCover } from './commands/setCover';
 export { DomainError } from './errors/DomainError';
 export { getFaceGeometry } from './pockets/getFaceGeometry';
 export { getPocketNumber } from './pockets/getPocketNumber';

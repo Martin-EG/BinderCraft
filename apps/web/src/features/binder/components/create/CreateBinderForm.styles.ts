@@ -1,7 +1,5 @@
 import styled from 'styled-components';
 
-import type { CoverColor } from '@bindercraft/domain';
-
 export const CreateForm = styled.form`
   display: grid;
   gap: ${({ theme }) => theme.spacing.xl};
@@ -13,9 +11,18 @@ export const CreateForm = styled.form`
   }
 `;
 
-export const ColorSwatch = styled.span<{ readonly $color: CoverColor }>`
-  width: ${({ theme }) => theme.sizes.swatch};
-  height: ${({ theme }) => theme.sizes.swatch};
-  border-radius: ${({ theme }) => theme.radius.round};
-  background: ${({ $color, theme }) => theme.colors.cover[$color]};
+export const FormCover = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing.lg};
+
+  > span {
+    flex: none;
+    align-self: flex-start;
+    width: ${({ theme }) => theme.sizes.cardPreview};
+  }
+
+  > fieldset {
+    flex: 1 1 ${({ theme }) => theme.sizes.tile};
+  }
 `;

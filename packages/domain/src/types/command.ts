@@ -1,4 +1,4 @@
-import type { BinderLeaf, PocketAddress } from './binder';
+import type { BinderLeaf, CoverDesign, PocketAddress } from './binder';
 
 export interface PlaceCardCommand {
   readonly type: 'placeCard';
@@ -37,10 +37,16 @@ export interface RemoveLeafCommand {
   readonly discardContent: boolean;
 }
 
+export interface SetCoverCommand {
+  readonly type: 'setCover';
+  readonly cover: CoverDesign;
+}
+
 export type BinderCommand =
   | PlaceCardCommand
   | MovePlacementCommand
   | RemovePlacementCommand
   | AddLeafCommand
   | MoveLeafCommand
-  | RemoveLeafCommand;
+  | RemoveLeafCommand
+  | SetCoverCommand;

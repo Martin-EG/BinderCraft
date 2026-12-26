@@ -85,7 +85,7 @@ This is a feature snapshot of the cited public pages, not an exhaustive audit or
 | Landing | Explain the binder-to-print workflow and show a demonstration |
 | Dashboard | Recent binders, create binder, resume designs, credit balance |
 | My Binders | Browse, rename, duplicate, archive or delete binders |
-| Create Binder | Choose template, name, cover color and preview physical layout |
+| Create Binder | Choose template, name, cover color and preview the cover and physical layout |
 | Binder Workspace | 2D arrangement, 3D browsing, page navigation, card picker, studio entry |
 | Card Picker | Search catalog, see edition/number/language, choose uploaded cards |
 | Creative Studio | Layer editing, pocket selection, print preview and exports |
@@ -99,7 +99,7 @@ A separate inventory screen becomes appropriate when ownership tracking is intro
 ### 4.1 Binder creation and arrangement flow
 
 1. Create a binder and select a preset.
-2. Enter a name and permitted visual options (such as cover color within the template).
+2. Enter a name and permitted visual options (such as cover color, title and featured card within the template).
 3. Open the first page face in 2D or 3D mode.
 4. Search for a catalog card or upload a custom photo.
 5. Select a pocket or drag a card into it.
@@ -505,7 +505,7 @@ Use application modules in a modular monolith until independent deployment is ju
 | UserCard | id, userId, catalogCardId?, photoAssetId?, displayName, optional game and metadata; personal card reference independent of placement |
 | BinderTemplateVersion | id, templateKey, version, geometry, capacity, profile references, verification status |
 | PrintProfileVersion | id, dimensions in mm, clearance, bleed choices, verification metadata |
-| Binder | id, userId, templateVersionId, name, coverColor, revision, archivedAt |
+| Binder | id, userId, templateVersionId, name, coverColor, coverCardId?, hasCoverTitle, revision, archivedAt |
 | BinderLeaf | id, binderId, sortOrder |
 | PageFace | id, leafId, side (front/back), revision |
 | PocketPlacement | id, pageFaceId, row, column, type, userCardId? or artworkPanelId? |

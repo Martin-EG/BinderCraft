@@ -22,7 +22,9 @@ export const createBinder = (input: CreateBinderInput, createId: CreateId): Bind
     name: normalizeBinderName(name),
     templateKey: template.key,
     templateVersion: template.version,
+    coverCardId: null,
     coverColor,
+    hasCoverTitle: true,
     revision: 0,
     leaves: Array.from({ length: leafCount }, () => createLeaf(createId)),
   };

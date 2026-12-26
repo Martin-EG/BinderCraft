@@ -16,7 +16,7 @@ import { LocalImportNotice } from './LocalImportNotice';
 export const BinderLibrary = () => {
   const messages = useMessages();
   const { active, archived, hasArchiveError, isError, isLoading } = useLibraryBinders();
-  const { duplicate, hasError, lastArchived, remove, rename, setArchived } =
+  const { changeCover, duplicate, hasError, lastArchived, remove, rename, setArchived } =
     useLibraryActions();
   const createLink = (
     <NavigationLink href="/binders/new">{messages.library.create}</NavigationLink>
@@ -32,6 +32,7 @@ export const BinderLibrary = () => {
           binder={binder}
           isArchived={isArchived}
           onArchive={() => setArchived({ binder, isArchived: !isArchived })}
+          onCoverChange={(cover) => changeCover({ binder, cover })}
           onDelete={() => remove(binder.id)}
           onDuplicate={() =>
             duplicate({ binder, name: messages.library.copyName(binder.name) })

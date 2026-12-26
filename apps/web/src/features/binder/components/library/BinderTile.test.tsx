@@ -3,18 +3,20 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { getAxeViolations, renderWithDesign } from '@bindercraft/shared/testing';
+import { getAxeViolations } from '@bindercraft/shared/testing';
+import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { BinderTile } from './BinderTile';
 
 const setup = (isArchived = false) => {
   const handlers = {
     onArchive: vi.fn(),
+    onCoverChange: vi.fn(),
     onDelete: vi.fn(),
     onDuplicate: vi.fn(),
     onRename: vi.fn(),
   };
-  const view = renderWithDesign(
+  const view = renderFeature(
     <BinderTile
       binder={buildBinder([{ front: [[0, 0, 'a']] }])}
       isArchived={isArchived}
@@ -43,6 +45,16 @@ describe('BinderTile', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(onRename).toHaveBeenCalledExactlyOnceWith('Test binder two');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('changes the cover through a dialog', async () => {
+    const { onCoverChange } = setup();
+    await userEvent.click(screen.getByRole('button', { name: /Customize cover/ }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Rose' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(onCoverChange.mock.lastCall?.[0]).toMatchObject({ coverColor: 'rose' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 

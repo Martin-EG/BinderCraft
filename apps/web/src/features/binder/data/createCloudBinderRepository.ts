@@ -12,7 +12,9 @@ const BINDER_COLUMNS = `
   id, name, revision,
   templateKey:template_key,
   templateVersion:template_version,
+  coverCardId:cover_card_id,
   coverColor:cover_color,
+  hasCoverTitle:has_cover_title,
   leaves:binder_leaves (
     id,
     sortOrder:sort_order,

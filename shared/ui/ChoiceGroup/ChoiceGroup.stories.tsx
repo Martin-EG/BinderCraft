@@ -26,4 +26,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const HiddenLegend: Story = { args: { isLegendHidden: true } };
+export const HiddenLabels: Story = {
+  args: {
+    areLabelsHidden: true,
+    choices: [
+      { value: 'small', label: 'Small', visual: <span aria-hidden>S</span> },
+      { value: 'large', label: 'Large', visual: <span aria-hidden>L</span> },
+    ],
+  },
+};
 export const Disabled: Story = { args: { disabled: true } };
