@@ -4,7 +4,23 @@ import type { TemplateKey } from './template';
 
 export type CreateId = () => string;
 
-export type CoverColor = 'cobalt' | 'crimson' | 'forest' | 'graphite' | 'violet';
+export type CoverColor =
+  | 'cobalt'
+  | 'crimson'
+  | 'forest'
+  | 'gold'
+  | 'graphite'
+  | 'ivory'
+  | 'onyx'
+  | 'rose'
+  | 'teal'
+  | 'violet';
+
+export interface CoverDesign {
+  readonly coverCardId: string | null;
+  readonly coverColor: CoverColor;
+  readonly hasCoverTitle: boolean;
+}
 
 export type FaceSide = 'front' | 'back';
 
@@ -27,12 +43,11 @@ export interface BinderLeaf {
   readonly back: PageFace;
 }
 
-export interface Binder {
+export interface Binder extends CoverDesign {
   readonly id: string;
   readonly name: string;
   readonly templateKey: TemplateKey;
   readonly templateVersion: number;
-  readonly coverColor: CoverColor;
   readonly revision: number;
   readonly leaves: readonly BinderLeaf[];
 }

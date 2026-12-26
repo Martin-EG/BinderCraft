@@ -33,7 +33,7 @@ export const BinderScene = ({ highlights, isOpen, motion }: BinderSceneProps) =>
   const isReduced = useReducedMotion();
   const root = useRef<Group>(null);
   const [anchor, setAnchor] = useState(spreadIndex);
-  const { coverColor, leaves } = binder;
+  const { leaves } = binder;
   const { geometry } = template;
   const faceSize = useMemo(() => getFaceSize(geometry), [geometry]);
   const coverSize = getCoverSize(faceSize);
@@ -83,7 +83,7 @@ export const BinderScene = ({ highlights, isOpen, motion }: BinderSceneProps) =>
     <group scale={mmToWorldUnits(1)}>
       <group name="binder" ref={root}>
         <BinderCover
-          color={coverColor}
+          binder={binder}
           motion={motion}
           size={coverSize}
           spineWidth={spineWidth}

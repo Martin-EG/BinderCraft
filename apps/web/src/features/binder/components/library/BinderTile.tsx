@@ -1,19 +1,20 @@
 import { useState } from 'react';
 
-import type { Binder } from '@bindercraft/domain';
-import { getTemplate } from '@bindercraft/domain';
+import type { Binder, CoverDesign } from '@bindercraft/domain';
 import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
 
 import { countPlacements } from '../../data/countPlacements';
-import { TemplatePreview } from '../common/TemplatePreview';
-import { Cover, Tile, TileActions, TileName, TileSummary } from './BinderTile.styles';
+import { CoverDialog } from '../cover/CoverDialog';
+import { CoverFace } from '../cover/CoverFace';
+import { CoverLink, Tile, TileActions, TileName, TileSummary } from './BinderTile.styles';
 import { RenameBinderDialog } from './RenameBinderDialog';
 
 interface BinderTileProps {
   readonly binder: Binder;
   readonly isArchived: boolean;
   readonly onArchive: () => void;
+  readonly onCoverChange: (cover: CoverDesign) => void;
   readonly onDelete: () => void;
   readonly onDuplicate: () => void;
   readonly onRename: (name: string) => void;
@@ -23,16 +24,19 @@ export const BinderTile = ({
   binder,
   isArchived,
   onArchive,
+  onCoverChange,
   onDelete,
   onDuplicate,
   onRename,
 }: BinderTileProps) => {
   const messages = useMessages();
-  const [openDialog, setOpenDialog] = useState<'rename' | 'delete' | null>(null);
-  const template = getTemplate(binder.templateKey, binder.templateVersion);
+  const [openDialog, setOpenDialog] = useState<'cover' | 'delete' | 'rename' | null>(
+    null,
+  );
   const closeDialog = () => setOpenDialog(null);
 
   const actions = [
+    { label: messages.cover.title, run: () => setOpenDialog('cover') },
     { label: messages.library.rename, run: () => setOpenDialog('rename') },
     { label: messages.library.duplicate, run: onDuplicate },
     {
@@ -41,6 +45,18 @@ export const BinderTile = ({
     },
     { label: messages.common.delete, run: () => setOpenDialog('delete') },
   ];
+
+  const coverDialog =
+    openDialog === 'cover' ? (
+      <CoverDialog
+        binder={binder}
+        onCancel={closeDialog}
+        onSave={(cover) => {
+          closeDialog();
+          onCoverChange(cover);
+        }}
+      />
+    ) : null;
 
   const renameDialog =
     openDialog === 'rename' ? (
@@ -72,13 +88,12 @@ export const BinderTile = ({
 
   return (
     <Tile>
-      <Cover
-        $color={binder.coverColor}
+      <CoverLink
         aria-label={messages.library.open(binder.name)}
         href={`/binders/${binder.id}`}
       >
-        <TemplatePreview geometry={template.geometry} />
-      </Cover>
+        <CoverFace binder={binder} />
+      </CoverLink>
       <div>
         <TileName>{binder.name}</TileName>
         <TileSummary>
@@ -102,6 +117,7 @@ export const BinderTile = ({
           </Button>
         ))}
       </TileActions>
+      {coverDialog}
       {renameDialog}
       {deleteDialog}
     </Tile>

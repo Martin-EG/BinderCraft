@@ -8,6 +8,7 @@ const SELECT_BINDERS = `
   select coalesce(json_agg(json_build_object(
     'id', id, 'name', name, 'revision', revision, 'templateKey', template_key,
     'templateVersion', template_version, 'coverColor', cover_color,
+    'coverCardId', cover_card_id, 'hasCoverTitle', has_cover_title,
     'leaves', (
       select json_agg(json_build_object(
         'id', binder_leaves.id, 'sortOrder', sort_order,

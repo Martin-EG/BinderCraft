@@ -18,8 +18,26 @@ const coverColors = {
   cobalt: palette.cobalt600,
   crimson: palette.crimson600,
   forest: palette.forest500,
+  gold: palette.gold400,
   graphite: palette.graphite500,
+  ivory: palette.ivory200,
+  onyx: palette.onyx950,
+  rose: palette.rose500,
+  teal: palette.teal600,
   violet: palette.violet500,
+};
+
+const coverTextColors = {
+  cobalt: palette.white,
+  crimson: palette.white,
+  forest: palette.white,
+  gold: palette.ink950,
+  graphite: palette.white,
+  ivory: palette.ink950,
+  onyx: palette.white,
+  rose: palette.white,
+  teal: palette.white,
+  violet: palette.white,
 };
 
 const artworkColors = {
@@ -70,6 +88,7 @@ export const lightColors = {
   artwork: artworkColors,
   binder: binderColors,
   cover: coverColors,
+  coverText: coverTextColors,
   card: cardColors,
 };
 
@@ -113,5 +132,6 @@ export const darkColors: SemanticColors = {
   artwork: artworkColors,
   binder: binderColors,
   cover: coverColors,
+  coverText: coverTextColors,
   card: cardColors,
 };

@@ -11,7 +11,12 @@ if (!template) throw new Error('Expected a template');
 
 interface SharedRow {
   readonly shared: {
-    readonly binder: { readonly name: string; readonly leaves: readonly unknown[] };
+    readonly binder: {
+      readonly coverCardId: string | null;
+      readonly hasCoverTitle: boolean;
+      readonly name: string;
+      readonly leaves: readonly unknown[];
+    };
     readonly cards: readonly { readonly name: string }[];
     readonly designs: readonly { readonly assetId: string }[];
     readonly previews: readonly { readonly assetId: string; readonly path: string }[];
@@ -131,6 +136,8 @@ beforeEach(async () => {
   };
   binder = {
     ...created,
+    coverCardId: cardId,
+    hasCoverTitle: false,
     leaves: [{ ...first, front: { ...first.front, placements: [placement] } }, second],
   };
   await saveBinder(binder);
@@ -143,7 +150,11 @@ describe('share links', () => {
     const shared = await view(token);
 
     expect(token).toMatch(/^[0-9a-f]{64}$/);
-    expect(shared?.binder.name).toBe('Shared');
+    expect(shared?.binder).toMatchObject({
+      coverCardId: binder.coverCardId,
+      hasCoverTitle: false,
+      name: 'Shared',
+    });
     expect(shared?.binder.leaves).toHaveLength(2);
     expect(shared?.cards.map(({ name }) => name)).toEqual(['Placed']);
     expect(shared?.designs.map(({ assetId }) => assetId)).toEqual([artId]);

@@ -8,9 +8,10 @@ import { CardFrame } from './CardFace.styles';
 
 interface PlacedCardProps {
   readonly cardId: string;
+  readonly size?: 'large' | 'small';
 }
 
-export const PlacedCard = ({ cardId }: PlacedCardProps) => {
+export const PlacedCard = ({ cardId, size = 'large' }: PlacedCardProps) => {
   const messages = useMessages();
   const card = useCardLookup()(cardId);
   const { isPending } = useCards();
@@ -21,5 +22,10 @@ export const PlacedCard = ({ cardId }: PlacedCardProps) => {
       </CardFrame>
     );
   }
-  return <CardFace card={card ?? { id: cardId, name: messages.workspace.unknownCard }} />;
+  return (
+    <CardFace
+      card={card ?? { id: cardId, name: messages.workspace.unknownCard }}
+      size={size}
+    />
+  );
 };

@@ -7,7 +7,8 @@ describe.each([
   ['light', lightColors],
   ['dark', darkColors],
 ])('%s theme contrast', (_, colors) => {
-  const { artwork, binder, border, card, interactive, status, surface, text } = colors;
+  const { artwork, binder, border, card, cover, coverText, interactive } = colors;
+  const { status, surface, text } = colors;
 
   it.each([
     ['primary text', text.primary, surface.canvas],
@@ -24,6 +25,11 @@ describe.each([
     ...Object.entries(card).map(([name, color]) => [
       `${name} card`,
       binder.cardText,
+      color,
+    ]),
+    ...Object.entries(cover).map(([name, color]) => [
+      `${name} cover title`,
+      coverText[name as keyof typeof coverText],
       color,
     ]),
   ])('%s meets 4.5:1', (_name, foreground = '', background = '') => {

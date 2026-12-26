@@ -1,16 +1,8 @@
-import { useMemo } from 'react';
-
 import type { RectMm } from '@bindercraft/geometry';
 import { CARD_THICKNESS_MM, centerRect } from '@bindercraft/geometry';
 import { cardSize } from '@features/cards/data/cardSize';
-import { getCardTone } from '@features/cards/data/getCardTone';
-import { useCardImageUrls } from '@features/cards/hooks/useCardImageUrls';
-import { useCardLookup } from '@features/cards/hooks/useCardLookup';
-import { useCardName } from '@features/cards/hooks/useCardName';
 
-import { drawCard } from '../data/drawCard';
-import { useArtworkTexture } from '../hooks/useArtworkTexture';
-import { useCanvasTexture } from '../hooks/useCanvasTexture';
+import { useCardTexture } from '../hooks/useCardTexture';
 import { useLeafFace } from '../hooks/useLeafFace';
 import { useSceneColors } from '../hooks/useSceneColors';
 import { BentMesh } from './BentMesh';
@@ -25,15 +17,7 @@ const EDGE_MATERIALS = [0, 1, 2, 3, 5];
 export const CardMesh = ({ cardId, pocket }: CardMeshProps) => {
   const { depths } = useLeafFace();
   const colors = useSceneColors();
-  const name = useCardName()(cardId);
-  const { urls: imageUrls } = useCardImageUrls(useCardLookup()(cardId));
-  const canvas = useMemo(
-    () => drawCard(name, getCardTone(cardId), colors),
-    [cardId, colors, name],
-  );
-  const drawnTexture = useCanvasTexture(canvas);
-  const imageTexture = useArtworkTexture(imageUrls?.large ?? null);
-  const texture = imageTexture ?? drawnTexture;
+  const texture = useCardTexture(cardId);
   const edgeElements = EDGE_MATERIALS.map((index) => (
     <meshStandardMaterial
       attach={`material-${index}`}

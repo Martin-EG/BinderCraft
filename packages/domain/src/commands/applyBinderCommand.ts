@@ -7,6 +7,7 @@ import { movePlacement } from './movePlacement';
 import { placeCard } from './placeCard';
 import { removeLeaf } from './removeLeaf';
 import { removePlacement } from './removePlacement';
+import { setCover } from './setCover';
 
 export const applyBinderCommand = (
   binder: Binder,
@@ -26,5 +27,7 @@ export const applyBinderCommand = (
       return moveLeaf(binder, command.leafId, command.toIndex);
     case 'removeLeaf':
       return removeLeaf(binder, command);
+    case 'setCover':
+      return setCover(binder, command.cover);
   }
 };

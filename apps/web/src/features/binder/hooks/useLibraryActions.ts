@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import type { Binder } from '@bindercraft/domain';
-import { normalizeBinderName } from '@bindercraft/domain';
+import type { Binder, CoverDesign } from '@bindercraft/domain';
+import { normalizeBinderName, setCover } from '@bindercraft/domain';
 
 import { binderArchive } from '../data/binderArchive';
 import { binderRepository } from '../data/binderRepository';
@@ -12,6 +12,11 @@ import { binderKeys } from './binderKeys';
 interface NamedBinder {
   readonly binder: Binder;
   readonly name: string;
+}
+
+interface CoverChange {
+  readonly binder: Binder;
+  readonly cover: CoverDesign;
 }
 
 interface ArchiveChange {
@@ -28,6 +33,11 @@ export const useLibraryActions = () => {
       binderArchive.setArchived(binder.id, isArchived),
     onSettled,
   });
+  const changeCover = useMutation({
+    mutationFn: ({ binder, cover }: CoverChange) =>
+      binderRepository.save(setCover(binder, cover)),
+    onSettled,
+  });
   const duplicate = useMutation({
     mutationFn: ({ binder, name }: NamedBinder) =>
       duplicateBinderWithArtwork(binder, name),
@@ -41,8 +51,11 @@ export const useLibraryActions = () => {
   });
 
   return {
+    changeCover: changeCover.mutate,
     duplicate: duplicate.mutate,
-    hasError: archive.isError || duplicate.isError || remove.isError || rename.isError,
+    hasError: [archive, changeCover, duplicate, remove, rename].some(
+      ({ isError }) => isError,
+    ),
     lastArchived: archive.isSuccess ? archive.variables : null,
     remove: remove.mutate,
     rename: rename.mutate,

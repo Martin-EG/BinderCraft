@@ -26,6 +26,21 @@ describe('ChoiceGroup', () => {
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
+  it('keeps the name of a choice that shows only its visual', () => {
+    renderWithDesign(
+      <ChoiceGroup
+        areLabelsHidden
+        choices={choices}
+        legend="Size"
+        onChange={vi.fn()}
+        value="small"
+      />,
+    );
+
+    expect(screen.getByRole('radio', { name: 'Large' })).toBeEnabled();
+    expect(screen.getByTitle('Large')).toBeVisible();
+  });
+
   it('disables every choice', () => {
     renderWithDesign(
       <ChoiceGroup

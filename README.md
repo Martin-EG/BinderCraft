@@ -14,6 +14,8 @@ each pocket.
 
 - **Arrange cards.** Pick a layout with 4, 6 or 9 pockets, or one for toploaders. Place,
   move and swap cards, reorder leaves, and undo any step.
+- **Make it yours.** Choose a cover color, show the name and put one of your cards on the
+  cover.
 - **Find cards.** Search Pokémon cards in English, Spanish and Japanese through
   [TCGdex](https://tcgdex.dev), or add any card with your own photo.
 - **Turn the pages.** Open the binder in 3D, drag pages and move cards between pockets.

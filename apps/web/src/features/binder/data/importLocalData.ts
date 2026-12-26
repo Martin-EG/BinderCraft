@@ -22,6 +22,7 @@ export const listPendingBinders = async (storage: Storage): Promise<Binder[]> =>
 };
 
 const replaceCardIds = (binder: Binder, cardIds: ImportHistory): Binder => {
+  const { coverCardId } = binder;
   const replaceInFace = (face: PageFace): PageFace => ({
     ...face,
     placements: face.placements.map((placement) => ({
@@ -34,7 +35,11 @@ const replaceCardIds = (binder: Binder, cardIds: ImportHistory): Binder => {
     front: replaceInFace(front),
     back: replaceInFace(back),
   });
-  return { ...binder, leaves: binder.leaves.map(replaceInLeaf) };
+  return {
+    ...binder,
+    coverCardId: coverCardId && (cardIds[coverCardId] ?? coverCardId),
+    leaves: binder.leaves.map(replaceInLeaf),
+  };
 };
 
 export const importLocalData = async (

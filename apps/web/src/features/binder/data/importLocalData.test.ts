@@ -28,7 +28,12 @@ beforeEach(async () => {
     [0, 0, card.id],
     [0, 1, 'sample-1'],
   ] as const;
-  await localBinders.save({ ...buildBinder([{ front }]), id: 'first', revision: 0 });
+  await localBinders.save({
+    ...buildBinder([{ front }]),
+    coverCardId: card.id,
+    id: 'first',
+    revision: 0,
+  });
   await localBinders.save({ ...buildBinder(), id: 'second', revision: 0 });
 });
 
@@ -42,6 +47,7 @@ describe('importLocalData', () => {
     expect(savedCard?.id).not.toBe(card.id);
     expect(copy).toMatchObject({ name: 'Test binder', revision: 0 });
     expect(copy?.id).not.toBe('first');
+    expect(copy?.coverCardId).toBe(savedCard?.id);
     expect(copy?.leaves[0]?.front.placements.map(({ cardId }) => cardId)).toEqual([
       savedCard?.id,
       'sample-1',

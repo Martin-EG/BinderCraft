@@ -27,6 +27,22 @@ describe('useLibraryActions', () => {
     await waitFor(async () => expect(await listNames()).toEqual(['Zeta']));
   });
 
+  it('changes the cover', async () => {
+    const binder = await binderRepository.save({ ...buildBinder(), revision: 0 });
+    const cover = {
+      coverCardId: null,
+      coverColor: 'onyx',
+      hasCoverTitle: false,
+    } as const;
+    const { result } = renderFeatureHook(() => useLibraryActions());
+
+    act(() => result.current.changeCover({ binder, cover }));
+
+    await waitFor(async () =>
+      expect(await binderRepository.get(binder.id)).toMatchObject(cover),
+    );
+  });
+
   it('archives and restores a binder', async () => {
     const binder = buildBinder();
     const { result } = renderFeatureHook(() => useLibraryActions());
