@@ -6,6 +6,7 @@ import { useMessages } from '@i18n/useMessages';
 
 import { getPocketLabel } from '../../data/getPocketLabel';
 import { useScrollToTarget } from '../../hooks/useScrollToTarget';
+import { useTargetFocus } from '../../hooks/useTargetFocus';
 import type { PocketFit } from '../../types/pocketFit';
 import { PocketButton } from './Pocket.styles';
 import { PocketContent } from './PocketContent';
@@ -39,6 +40,7 @@ export const Pocket = ({
 }: PocketProps) => {
   const messages = useMessages();
   const button = useScrollToTarget<HTMLButtonElement>(isTarget);
+  useTargetFocus(button, isTarget);
   const [isDropTarget, setIsDropTarget] = useState(false);
   const label = getPocketLabel(messages, {
     cardName: card?.name ?? null,
