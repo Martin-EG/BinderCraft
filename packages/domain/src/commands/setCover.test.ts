@@ -9,3 +9,10 @@ it('changes only the cover', () => {
 
   expect(setCover(binder, cover)).toEqual({ ...binder, ...cover });
 });
+
+it('returns the same binder for an unchanged cover', () => {
+  const binder = buildBinder();
+  const { coverCardId, coverColor, hasCoverTitle } = binder;
+
+  expect(setCover(binder, { coverCardId, coverColor, hasCoverTitle })).toBe(binder);
+});
