@@ -67,6 +67,17 @@ describe('usePickerTarget', () => {
     });
   });
 
+  it.each([390, 1280])('returns to the card it replaces at %i pixels', (width) => {
+    mockScreenWidth(width);
+    getStore().open(buildBinder([{ front: [[0, 0, 'a']] }, {}]));
+    getStore().goToPage(2);
+    const { result } = renderFeatureHook(() => usePickerTarget());
+    const filled = createAddress('leaf-0-front', 0, 0);
+    act(() => result.current.replace(filled));
+
+    expect(result.current).toMatchObject({ isReplacing: true, target: filled });
+  });
+
   it('continues on the other visible page of a wide screen', () => {
     mockScreenWidth(1280);
     const back = [[1, 1, 'a']] as const;

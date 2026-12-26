@@ -14,8 +14,8 @@ pocket. The page buttons were below the binder on every screen.
 - A pocket can be chosen before its card. After a card is placed, the next empty pocket
   is chosen, so filling a page takes one tap for each card. Choosing the card first still
   works beside the binder, and in the sheet when the page has no pocket to fill.
-- A placed card has a Replace action. It asks for one card, places it in the same pocket
-  as a single undo step, and closes the list.
+- A placed card has a Replace action. It returns to the page of that card, asks for one
+  card, places it in the same pocket as a single undo step, and closes the list.
 - The chosen pocket is calculated from the last one used and the visible pages. Undo and
   page turns need no other rule to stay correct.
 - A pocket with artwork is never chosen automatically, because the card would cover it.

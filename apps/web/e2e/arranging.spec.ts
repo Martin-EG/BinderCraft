@@ -53,16 +53,19 @@ test('fills pockets one after another from one chosen pocket', async ({ page }) 
   await expect(page.getByText('Pocket 9: choose a card')).toBeVisible();
 });
 
-test('replaces a placed card from its pocket', async ({ page }) => {
+test('replaces a placed card after a page turn', async ({ isMobile, page }) => {
   await createBinder(page);
   await addCard(page, 'Tidewhisk');
   await placeCard(page, /^Mossfang/, 2);
   await button(page, 'Pocket 2, Mossfang').click();
+  await button(page, 'Next').click();
+  await expect(button(page, 'Pocket 2, Mossfang')).toHaveCount(0);
   await button(page, 'Replace card').click();
   await expect(page.getByText('Pocket 2: choose a card')).toBeVisible();
   await button(page, /^Tidewhisk/).click();
 
   await expect(button(page, 'Pocket 2, Tidewhisk')).toBeVisible();
+  if (isMobile) await expect(button(page, 'Pocket 2, Tidewhisk')).toBeFocused();
   await expect(page.getByText('Pocket 2: choose a card')).toBeHidden();
   await button(page, 'Undo').click();
   await expect(button(page, 'Pocket 2, Mossfang')).toBeVisible();
