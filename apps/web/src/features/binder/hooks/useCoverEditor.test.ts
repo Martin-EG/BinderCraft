@@ -22,3 +22,19 @@ it('saves the cover as one undoable step and closes', () => {
   act(() => useWorkspaceStore.getState().undo());
   expect(getBinder()).toMatchObject({ coverColor: 'cobalt', hasCoverTitle: true });
 });
+
+it('keeps the history when nothing changed', () => {
+  const { execute, open, undo } = useWorkspaceStore.getState();
+  open(buildBinder());
+  execute({ type: 'moveLeaf', leafId: 'leaf-0', toIndex: 1 });
+  undo();
+  const session = useWorkspaceStore.getState().session;
+  const { result } = renderHook(() => useCoverEditor());
+
+  act(() =>
+    result.current.save({ coverCardId: null, coverColor: 'cobalt', hasCoverTitle: true }),
+  );
+
+  expect(useWorkspaceStore.getState().session?.history).toEqual(session?.history);
+  expect(session?.history.future).toHaveLength(1);
+});

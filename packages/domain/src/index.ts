@@ -16,6 +16,7 @@ export { getPocketNumber } from './pockets/getPocketNumber';
 export { isSameAddress } from './pockets/isSameAddress';
 export { listPocketPositions } from './pockets/listPocketPositions';
 export { binderTemplates } from './templates/binderTemplates';
+export { getNewestTemplate } from './templates/getNewestTemplate';
 export { getTemplate } from './templates/getTemplate';
 export type * from './types/binder';
 export type * from './types/card';

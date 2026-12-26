@@ -5,7 +5,7 @@ import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
-import { binderTemplates } from '@bindercraft/domain';
+import { binderTemplates, getNewestTemplate } from '@bindercraft/domain';
 import {
   Button,
   ChoiceGroup,
@@ -83,7 +83,7 @@ export const CreateBinderForm = () => {
               leaves: [],
               name: name.trim() || messages.create.name,
               templateKey,
-              templateVersion: 1,
+              templateVersion: getNewestTemplate(templateKey).version,
             }}
           />
           <CoverColorField onChange={setCoverColor} value={coverColor} />
