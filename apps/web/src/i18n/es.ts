@@ -276,6 +276,8 @@ export const es: Messages = {
       'Cópialo ahora. Por seguridad, este enlace no se volverá a mostrar después de cerrar.',
     on: 'El enlace está activado.',
     off: 'El enlace está desactivado. Nadie puede abrirlo.',
+    blocked:
+      'Este enlace se bloqueó después de un reporte. Nadie puede abrirlo y no puedes crear otro para esta carpeta.',
     turnOff: 'Desactivar enlace',
     turnOn: 'Activar enlace',
     replace: 'Reemplazar enlace',
@@ -288,6 +290,25 @@ export const es: Messages = {
     unavailableTitle: 'Este enlace no funciona',
     unavailableDescription:
       'Puede estar incompleto o quizá su dueño lo desactivó. Pídele un enlace nuevo.',
+  },
+  report: {
+    action: 'Reportar carpeta',
+    title: 'Reportar esta carpeta',
+    reason: '¿Qué está mal?',
+    reasonMissing: 'Elige un motivo.',
+    reasons: {
+      rights: 'Usa mi obra sin permiso',
+      inappropriate: 'Muestra contenido ofensivo o ilegal',
+      personal: 'Muestra información personal',
+      other: 'Otra cosa',
+    },
+    details: 'Más detalles (opcional)',
+    rightsDetails: 'Indica qué obra es tuya y cómo contactarte',
+    privacy:
+      'Guardamos tu reporte con este enlace para revisarlo. El dueño de la carpeta no lo ve.',
+    send: 'Enviar reporte',
+    sent: 'Gracias. Tu reporte se envió y será revisado.',
+    error: 'Tu reporte no se envió. Revisa tu conexión e inténtalo de nuevo.',
   },
   cardDetails: {
     open: 'Detalles de la carta',

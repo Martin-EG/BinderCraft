@@ -41,6 +41,13 @@ describe('ShareControls', () => {
     expect(onCreate).toHaveBeenCalledOnce();
   });
 
+  it('explains a blocked link and offers no choices', () => {
+    renderControls('blocked');
+
+    expect(screen.getByRole('status')).toHaveTextContent('blocked after a report');
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
   it('turns a link on again', async () => {
     const { onChangeActive } = renderControls('off');
     expect(screen.getByRole('status')).toHaveTextContent('Nobody can open it');

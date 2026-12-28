@@ -19,7 +19,7 @@ export const SharedBinderScreen = () => {
       </Page>
     );
   }
-  if (shared) return <SharedBinderView key={token} shared={shared} />;
+  if (shared) return <SharedBinderView key={token} shared={shared} token={token} />;
 
   const isUnavailable = shared === null;
   return (

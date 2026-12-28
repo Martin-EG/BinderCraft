@@ -1,7 +1,7 @@
 import type { Binder, Card } from '@bindercraft/domain';
 import type { FaceDesign } from '@features/artwork/types/design';
 
-export type ShareStatus = 'none' | 'on' | 'off';
+export type ShareStatus = 'blocked' | 'none' | 'off' | 'on';
 
 export interface ShareRepository {
   readonly createToken: (binderId: string) => Promise<string>;

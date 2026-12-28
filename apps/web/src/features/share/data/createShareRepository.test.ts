@@ -21,8 +21,9 @@ describe('createShareRepository', () => {
 
   it.each([
     [[], 'none'],
-    [[{ isActive: true }], 'on'],
-    [[{ isActive: false }], 'off'],
+    [[{ blockedAt: null, isActive: true }], 'on'],
+    [[{ blockedAt: null, isActive: false }], 'off'],
+    [[{ blockedAt: '2026-12-28T00:00:00Z', isActive: true }], 'blocked'],
   ])('reads %o as %s', async (rows, status) => {
     const { readRequest, repository } = setup(200, rows);
 

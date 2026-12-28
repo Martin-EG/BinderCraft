@@ -109,6 +109,12 @@ export const createAuthService = (database: TestDatabase): AuthService => {
       switch (url.pathname) {
         case '/test/accounts':
           return { status: 201, body: toUser(await addAccount(body, true)) };
+        case '/test/blocked-links': {
+          const sql = `select moderation.block_binder(binder_id)
+            from moderation.open_reports where link = $1`;
+          const { rows } = await database.admin.query(sql, [body.link]);
+          return { status: rows.length > 0 ? 200 : 404, body: null };
+        }
         case '/auth/v1/signup':
           return signUp(body);
         case '/auth/v1/token':

@@ -90,7 +90,30 @@ select id, 1000000000 from auth.users where email = 'you@example.com'
 on conflict (user_id) do update set storage_bytes = excluded.storage_bytes;
 ```
 
-## 5. Check the site
+## 5. Review reports
+
+Visitors can report a shared binder. Nobody is notified, so look regularly in the SQL
+editor:
+
+```sql
+select * from moderation.open_reports;
+```
+
+Add the `link` to the address of the site to see the reported binder. Then use its
+`binder_id` for one decision:
+
+```sql
+select moderation.block_binder('00000000-0000-0000-0000-000000000000');
+```
+
+```sql
+select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
+```
+
+`moderation.unblock_binder` allows a blocked link again. See
+`docs/adr/0038-binder-reports.md`.
+
+## 6. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -101,7 +124,7 @@ on conflict (user_id) do update set storage_bytes = excluded.storage_bytes;
 ## Before a public launch
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
-- Add abuse reporting and takedown for shared binders. See `docs/adr/0015-share-links.md`.
+- Decide who reviews reports of shared binders and how often.
 - Publish terms and a privacy notice.
 - Limit repeated requests from one address to `/api/shared-binder` at the host. The
   database only limits how often each link is opened.

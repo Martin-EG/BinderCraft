@@ -65,7 +65,9 @@ const SELECT_DESIGNS = `
   ) order by created_at), '[]') as result from face_designs where binder_id = $1`;
 
 const SELECT_SHARES = `
-  select coalesce(json_agg(json_build_object('isActive', is_active)), '[]') as result
+  select coalesce(json_agg(json_build_object(
+    'isActive', is_active, 'blockedAt', blocked_at
+  )), '[]') as result
   from binder_shares where binder_id = $1`;
 
 const UPDATE_SHARE = `
@@ -159,6 +161,11 @@ export const createRestService = (database: TestDatabase): RestHandler => {
         case 'POST /rpc/get_shared_binder': {
           const sql = 'select get_shared_binder($1) as result';
           return { status: 200, body: await run(userId, sql, [body.token]) };
+        }
+        case 'POST /rpc/report_shared_binder': {
+          const sql = 'select report_shared_binder($1, $2, $3) as result';
+          const values = [body.token, body.reason, body.details];
+          return { status: 200, body: await run(userId, sql, values) };
         }
         case 'GET /face_designs': {
           const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');

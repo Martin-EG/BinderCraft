@@ -37,5 +37,5 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
 - Preview links contain the internal account identifier of the owner.
 - Preview links that were already created work until their ten minutes end.
 - Archived binders stay shared until the owner turns the link off.
-- Abuse reporting and takedown are still required before a public launch.
+- Abuse reporting and takedown are described in `0038-binder-reports.md`.
 - Links work for other people only when the app is hosted.

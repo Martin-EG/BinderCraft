@@ -19,6 +19,7 @@ export const ShareControls = ({
 }: ShareControlsProps) => {
   const messages = useMessages();
 
+  if (status === 'blocked') return <p role="status">{messages.share.blocked}</p>;
   if (status === 'none') {
     return (
       <ShareActions>

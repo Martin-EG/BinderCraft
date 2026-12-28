@@ -4,7 +4,9 @@ import { z } from 'zod';
 import type { ShareRepository } from '../types/share';
 import { shareTokenSchema } from './shareTokenSchema';
 
-const statusRowsSchema = z.array(z.object({ isActive: z.boolean() }));
+const statusRowsSchema = z.array(
+  z.object({ blockedAt: z.string().nullable(), isActive: z.boolean() }),
+);
 
 export const createShareRepository = (
   getClient: () => SupabaseClient,
@@ -19,11 +21,12 @@ export const createShareRepository = (
   getStatus: async (binderId) => {
     const { data, error } = await getClient()
       .from('binder_shares')
-      .select('isActive:is_active')
+      .select('blockedAt:blocked_at, isActive:is_active')
       .eq('binder_id', binderId);
     if (error) throw error;
     const [share] = statusRowsSchema.parse(data);
     if (!share) return 'none';
+    if (share.blockedAt) return 'blocked';
     return share.isActive ? 'on' : 'off';
   },
   setActive: async (binderId, isActive) => {
