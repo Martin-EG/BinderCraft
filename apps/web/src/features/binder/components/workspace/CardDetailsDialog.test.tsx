@@ -35,7 +35,7 @@ describe('CardDetailsDialog', () => {
     usePickedCardStore.getState().add({ ...pickedCard, id: 'priced' });
     renderFeature(<CardDetailsDialog cardId="priced" onClose={vi.fn()} place={null} />);
 
-    expect(await screen.findByText('$12.00')).toBeVisible();
+    expect(await screen.findByText('$12.00 (TCGplayer)')).toBeVisible();
     expect(screen.getByText('Price')).toBeVisible();
   });
 

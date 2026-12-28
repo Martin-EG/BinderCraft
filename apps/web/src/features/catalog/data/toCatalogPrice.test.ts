@@ -18,17 +18,25 @@ describe('toCatalogPrice', () => {
     });
 
     expect(toCatalogPrice(pricing)?.amount).toBeCloseTo(0.325);
-    expect(toCatalogPrice(pricing)?.currency).toBe('USD');
+    expect(toCatalogPrice(pricing)).toMatchObject({
+      currency: 'USD',
+      source: 'tcgplayer',
+    });
   });
 
   it('has no price when the card is not priced', () => {
     expect(toCatalogPrice(parse(undefined))).toBeNull();
     expect(toCatalogPrice(parse({ tcgplayer: { unit: 'USD' } }))).toBeNull();
+    expect(toCatalogPrice(parse({ cardmarket: { avg: null } }))).toBeNull();
   });
 
-  it('ignores cards that are sold only on Cardmarket', () => {
+  it('falls back to the Cardmarket average in euros', () => {
     const pricing = parse({ cardmarket: { avg: 74.9, unit: 'EUR' }, tcgplayer: null });
 
-    expect(toCatalogPrice(pricing)).toBeNull();
+    expect(toCatalogPrice(pricing)).toEqual({
+      amount: 74.9,
+      currency: 'EUR',
+      source: 'cardmarket',
+    });
   });
 });

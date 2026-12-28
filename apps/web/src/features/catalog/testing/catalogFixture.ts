@@ -19,7 +19,7 @@ const createCard = (setId: string, number: string, name: string): CatalogCard =>
 });
 
 export const catalogPrices: Readonly<Record<string, CatalogPrice>> = {
-  'old-4': { amount: 12, currency: 'USD' },
+  'old-4': { amount: 12, currency: 'USD', source: 'tcgplayer' },
 };
 
 export const catalogCards: readonly CatalogCard[] = [

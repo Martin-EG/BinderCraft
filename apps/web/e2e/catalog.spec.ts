@@ -49,7 +49,7 @@ test('shows the live price of a catalog card', async ({ page }) => {
   await button(page, 'Card details').click();
   const details = page.getByRole('dialog', { name: 'Sparkit' });
   await expect(details.getByText('Price')).toBeVisible();
-  await expect(details.getByText('$12.00')).toBeVisible();
+  await expect(details.getByText('$12.00 (TCGplayer)')).toBeVisible();
 });
 
 test('explains a catalog outage and recovers', async ({ page }) => {
