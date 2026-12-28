@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
+import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { pickedCard } from '@features/cards/testing/pickedCard';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { CardDetailsDialog } from './CardDetailsDialog';
@@ -27,6 +29,20 @@ describe('CardDetailsDialog', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('shows the live catalog price of a catalog card', async () => {
+    usePickedCardStore.getState().add({ ...pickedCard, id: 'priced' });
+    renderFeature(<CardDetailsDialog cardId="priced" onClose={vi.fn()} place={null} />);
+
+    expect(await screen.findByText('$12.00')).toBeVisible();
+    expect(screen.getByText('Price')).toBeVisible();
+  });
+
+  it('shows no price for a card without a catalog reference', () => {
+    renderFeature(<CardDetailsDialog cardId="sample-1" onClose={vi.fn()} place={null} />);
+
+    expect(screen.queryByText('Price')).not.toBeInTheDocument();
   });
 
   it('opens for a card that is no longer available', async () => {

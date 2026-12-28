@@ -50,6 +50,22 @@ describe('createCatalogProvider', () => {
     ]);
   });
 
+  it('reads the price of one card', async () => {
+    const { provider, request } = setup({
+      'en/cards/swsh3-136': {
+        pricing: { tcgplayer: { normal: { marketPrice: 0.24 }, unit: 'USD' } },
+      },
+      'en/cards/swsh3-1': {},
+    });
+
+    expect(await provider.getPrice('en', 'swsh3-136')).toEqual({
+      amount: 0.24,
+      currency: 'USD',
+    });
+    expect(await provider.getPrice('en', 'swsh3-1')).toBeNull();
+    expect(request.mock.lastCall?.[1]).toMatchObject({ referrerPolicy: 'no-referrer' });
+  });
+
   it('rejects outages and unexpected data', async () => {
     const { provider } = setup({ 'en/cards?name=bad': [{ id: 1 }] });
 

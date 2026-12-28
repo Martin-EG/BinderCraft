@@ -15,6 +15,9 @@ const sets = [
 ];
 const responses: Readonly<Record<string, unknown>> = {
   '/v2/en/cards': cards,
+  '/v2/en/cards/old-4': {
+    pricing: { tcgplayer: { normal: { marketPrice: 12 }, unit: 'USD' } },
+  },
   '/v2/en/series/tcgp': { sets: [] },
   '/v2/en/sets': sets,
 };

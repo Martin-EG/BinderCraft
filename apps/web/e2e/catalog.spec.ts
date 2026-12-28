@@ -41,6 +41,17 @@ test('places a catalog card that survives a catalog outage', async ({ page }) =>
   await expect(button(page, /^Sparkit.*4\/102/)).toHaveCount(1);
 });
 
+test('shows the live price of a catalog card', async ({ page }) => {
+  await openCatalog(page);
+  await placeCatalogCard(page, 1);
+
+  await button(page, 'Pocket 1, Sparkit').click();
+  await button(page, 'Card details').click();
+  const details = page.getByRole('dialog', { name: 'Sparkit' });
+  await expect(details.getByText('Price')).toBeVisible();
+  await expect(details.getByText('$12.00')).toBeVisible();
+});
+
 test('explains a catalog outage and recovers', async ({ page }) => {
   await stopCatalog(page);
   await openCatalog(page);
