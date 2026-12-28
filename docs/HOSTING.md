@@ -69,6 +69,8 @@ insert into public.invitations default values returning code;
 insert into public.inviters (user_id) select id from auth.users where email = 'you@example.com';
 ```
 
+Use the second statement again if the only account that can invite is deleted.
+
 ## 4. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.

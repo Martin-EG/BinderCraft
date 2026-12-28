@@ -12,5 +12,13 @@ describe('SignInPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeVisible();
     expect(screen.getByRole('alert')).toHaveTextContent('link expired');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('confirms a deleted account', async () => {
+    const searchParams = Promise.resolve({ account: 'deleted' });
+    renderFeature(await SignInPage({ searchParams }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Your account was deleted.');
   });
 });

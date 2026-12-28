@@ -15,6 +15,7 @@ export const createMemoryArtworkStorage = (storage: Storage): ArtworkStorage => 
     getPreviewUrls: async (ids) =>
       Object.fromEntries(ids.map((id) => [id, `https://files/${id}`])),
     remove: async (ids) => write(read().filter((id) => !ids.includes(id))),
+    removeAll: async () => write([]),
     upload: (id) => add(id),
     uploadPreview: (id) => add(id),
   };

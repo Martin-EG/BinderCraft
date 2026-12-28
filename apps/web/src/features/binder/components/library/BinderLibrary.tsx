@@ -75,6 +75,9 @@ export const BinderLibrary = () => {
         <PageTitle>{messages.library.title}</PageTitle>
         <HeadingActions>
           <InvitationsLink />
+          <NavigationLink href="/account" variant="quiet">
+            {messages.account.title}
+          </NavigationLink>
           {headingAction}
         </HeadingActions>
       </PageHeading>

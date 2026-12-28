@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { ArtworkStorage } from '../types/storage';
 import { removeMetadata } from './metadata/removeMetadata';
+import { removeAllAssets } from './removeAllAssets';
 
 const BUCKET = 'artwork';
 const PREVIEW_URL_SECONDS = 3600;
@@ -9,11 +10,15 @@ const PREVIEW_URL_SECONDS = 3600;
 export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkStorage => {
   const getBucket = () => getClient().storage.from(BUCKET);
 
-  const getPaths = async (assetId: string) => {
+  const getUserId = async () => {
     const { data, error } = await getClient().auth.getSession();
     if (error) throw error;
     if (!data.session) throw new Error('Authentication required');
-    const folder = `${data.session.user.id}/${assetId}`;
+    return data.session.user.id;
+  };
+
+  const getPaths = async (assetId: string) => {
+    const folder = `${await getUserId()}/${assetId}`;
     return { original: `${folder}/original`, preview: `${folder}/preview` };
   };
 
@@ -64,6 +69,7 @@ export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkSt
       );
       if (error) throw error;
     },
+    removeAll: async () => removeAllAssets(getBucket(), await getUserId()),
     upload: async (assetId, files) => {
       const paths = await getPaths(assetId);
       const original = await removeMetadata(files.original);

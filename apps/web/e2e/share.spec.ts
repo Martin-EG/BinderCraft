@@ -2,37 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { addCard } from './support/addCard';
 import { supabaseUrl } from './support/config';
-import { createPicture } from './support/createPicture';
+import { createSharedBinder } from './support/createSharedBinder';
 import { openAsVisitor } from './support/openAsVisitor';
-import { chooseView, openArt } from './support/pageOptions';
-import { placeCard } from './support/placeCard';
+import { chooseView } from './support/pageOptions';
 import { test } from './support/test';
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name, exact: true });
-
-const createSharedBinder = async (page: Page): Promise<void> => {
-  await page.goto('/binders/new');
-  await page.getByRole('textbox', { name: 'Binder name' }).fill('Trade night');
-  await page.getByRole('radio', { name: /Compact 4/ }).check();
-  await button(page, 'Create binder').click();
-  await addCard(page, 'Mossfang');
-  await placeCard(page, /^Mossfang/, 1);
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-
-  await openArt(page);
-  await page.getByLabel('Add an image').setInputFiles({
-    name: 'art.png',
-    mimeType: 'image/png',
-    buffer: await createPicture(page),
-  });
-  await button(page, 'Save design').click();
-  await expect(button(page, 'Remove design')).toBeVisible();
-  await page.getByRole('link', { name: 'Back to binder' }).click();
-  await button(page, 'Share').click();
-};
 
 const readLink = (page: Page) =>
   page.getByRole('textbox', { name: 'Link', exact: true }).inputValue();

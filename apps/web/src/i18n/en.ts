@@ -16,6 +16,24 @@ export const en = {
     notFoundDescription: 'The address may be incomplete, or the page no longer exists.',
     retry: 'Try again',
   },
+  account: {
+    title: 'Account',
+    signedInAs: (email: string) => `Signed in as ${email}`,
+    deleteTitle: 'Delete your account',
+    deleteDescription:
+      'This deletes your binders, cards, photos, designs, share links and invitation codes. It cannot be undone.',
+    keepFirst:
+      'Download the designs you want to keep first. Binders saved only in this browser stay in it.',
+    delete: 'Delete account',
+    confirmTitle: 'Delete your account?',
+    confirmDescription:
+      'Everything in your account will be deleted for good. Enter your password to confirm.',
+    confirm: 'Delete my account',
+    passwordWrong: 'The password is not correct.',
+    deleteError:
+      'Your account was not deleted. Some images may already be gone. Check your connection and try again.',
+    deleted: 'Your account was deleted.',
+  },
   invitations: {
     link: 'Invite people',
     title: 'Invite people',

@@ -117,6 +117,9 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const sql = 'select save_binder($1::jsonb) as result';
           return { status: 200, body: await run(userId, sql, [document]) };
         }
+        case 'POST /rpc/delete_account':
+          await run(userId, 'select delete_account()');
+          return { status: 204 };
         case 'GET /inviters':
           return { status: 200, body: await run(userId, SELECT_INVITERS) };
         case 'GET /invitations':

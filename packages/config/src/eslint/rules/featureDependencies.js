@@ -3,6 +3,7 @@ import { createImportVisitor, toPosixPath } from './createImportVisitor.js';
 const FEATURE = /\/features\/([^/]+)\//;
 
 const ALLOWED_FEATURES = {
+  account: ['auth', 'common', 'images'],
   artwork: ['auth', 'cards', 'common', 'images'],
   auth: ['common'],
   binder: [

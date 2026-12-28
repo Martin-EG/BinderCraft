@@ -18,6 +18,7 @@ const setup = (error: Error | null = null, userId: string | null = 'user') => {
       data: new Blob(['art'], { type: 'image/png' }),
       error,
     })),
+    list: vi.fn(async () => ({ data: [], error })),
     remove: vi.fn(async () => ({ data: [], error })),
     upload: vi.fn<(path: string, file: Blob) => Promise<unknown>>(async () => ({
       data: {},
@@ -88,6 +89,13 @@ describe('createArtworkStorage', () => {
     expect(await storage.downloadOriginal('asset')).toMatchObject({ type: 'image/png' });
   });
 
+  it('looks for all files only in the account folder', async () => {
+    const { bucket, storage } = setup();
+    await storage.removeAll();
+
+    expect(bucket.list).toHaveBeenCalledExactlyOnceWith('user', expect.anything());
+  });
+
   it('handles previews without an original', async () => {
     const { bucket, storage } = setup();
     await storage.copyPreview('asset', 'copy');
@@ -122,6 +130,7 @@ describe('createArtworkStorage', () => {
       () => storage.copy('asset', 'copy'),
       () => storage.copyPreview('asset', 'copy'),
       () => storage.remove(['asset']),
+      () => storage.removeAll(),
       () => storage.downloadOriginal('asset'),
       () => storage.getPreviewUrls(['asset']),
     ];

@@ -5,7 +5,13 @@ interface SignInPageProps {
 }
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
-  const { error, next } = await searchParams;
+  const { account, error, next } = await searchParams;
   const nextPath = typeof next === 'string' ? next : undefined;
-  return <SignInScreen hasLinkError={error === 'link'} nextPath={nextPath} />;
+  return (
+    <SignInScreen
+      hasLinkError={error === 'link'}
+      isAccountDeleted={account === 'deleted'}
+      nextPath={nextPath}
+    />
+  );
 }

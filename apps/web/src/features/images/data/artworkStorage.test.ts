@@ -12,6 +12,7 @@ describe('artworkStorage', () => {
       'downloadOriginal',
       'getPreviewUrls',
       'remove',
+      'removeAll',
       'upload',
       'uploadPreview',
     ]);

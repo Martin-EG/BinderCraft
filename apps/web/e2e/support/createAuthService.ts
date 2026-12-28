@@ -75,7 +75,12 @@ export const createAuthService = (database: TestDatabase): AuthService => {
     };
   };
 
-  const grantSession = ({ body, url }: ApiRequest): ApiResponse => {
+  const isDeleted = async ({ id }: Account): Promise<boolean> => {
+    const sql = 'select id from auth.users where id = $1';
+    return (await database.admin.query(sql, [id])).rows.length === 0;
+  };
+
+  const grantSession = async ({ body, url }: ApiRequest): Promise<ApiResponse> => {
     const grantType = url.searchParams.get('grant_type');
     if (grantType === 'refresh_token') {
       return openSession(sessions.get(String(body.refresh_token)));
@@ -86,7 +91,7 @@ export const createAuthService = (database: TestDatabase): AuthService => {
       return openSession(account);
     }
     const account = accounts.get(String(body.email));
-    if (!account || account.password !== body.password)
+    if (!account || account.password !== body.password || (await isDeleted(account)))
       return fail('invalid_credentials');
     return account.isConfirmed ? openSession(account) : fail('email_not_confirmed');
   };

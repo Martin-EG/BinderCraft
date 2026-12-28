@@ -10,6 +10,7 @@ import { AuthScreen } from './AuthScreen';
 
 interface SignInScreenProps {
   readonly hasLinkError?: boolean;
+  readonly isAccountDeleted?: boolean;
   readonly nextPath?: string | undefined;
 }
 
@@ -18,11 +19,18 @@ const getLinks = (messages: Messages) => [
   { href: '/forgot-password', label: messages.auth.forgotLink },
 ];
 
-export const SignInScreen = ({ hasLinkError = false, nextPath }: SignInScreenProps) => {
+export const SignInScreen = ({
+  hasLinkError = false,
+  isAccountDeleted = false,
+  nextPath,
+}: SignInScreenProps) => {
   const messages = useMessages();
   const { errorCode, isPending, isSuccess, run } = useSignIn(nextPath);
   const linkNotice = hasLinkError ? (
     <Notice role="alert">{messages.auth.linkError}</Notice>
+  ) : null;
+  const deletedNotice = isAccountDeleted ? (
+    <p role="status">{messages.account.deleted}</p>
   ) : null;
 
   return (
@@ -31,6 +39,7 @@ export const SignInScreen = ({ hasLinkError = false, nextPath }: SignInScreenPro
       links={getLinks(messages)}
       title={messages.auth.signInTitle}
     >
+      {deletedNotice}
       {linkNotice}
       <AuthForm
         errorCode={errorCode}

@@ -89,6 +89,16 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
       removed.forEach((removedName) => files.delete(removedName));
       return toJson(removed.map((removedName) => ({ name: removedName })));
     }
+    if (path === 'list/artwork') {
+      const { limit, prefix } = readBody();
+      const names = await query(
+        userId,
+        `select distinct (storage.foldername(name))[2] as name from storage.objects
+         where (storage.foldername(name))[1] = $1 limit $2`,
+        [prefix, limit],
+      );
+      return toJson(names.map((folder) => ({ id: null, name: folder })));
+    }
     if (path === 'copy') {
       const { destinationKey, sourceKey } = readBody();
       const [readable] = await listReadable(userId, [sourceKey]);

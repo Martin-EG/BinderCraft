@@ -24,6 +24,24 @@ export const es: Messages = {
     notFoundDescription: 'La dirección puede estar incompleta o la página ya no existe.',
     retry: 'Intentar de nuevo',
   },
+  account: {
+    title: 'Cuenta',
+    signedInAs: (email) => `Sesión iniciada como ${email}`,
+    deleteTitle: 'Elimina tu cuenta',
+    deleteDescription:
+      'Se eliminan tus carpetas, cartas, fotos, diseños, enlaces compartidos y códigos de invitación. No se puede deshacer.',
+    keepFirst:
+      'Descarga antes los diseños que quieras conservar. Las carpetas guardadas solo en este navegador se quedan en él.',
+    delete: 'Eliminar cuenta',
+    confirmTitle: '¿Eliminar tu cuenta?',
+    confirmDescription:
+      'Todo lo que hay en tu cuenta se eliminará para siempre. Escribe tu contraseña para confirmar.',
+    confirm: 'Eliminar mi cuenta',
+    passwordWrong: 'La contraseña no es correcta.',
+    deleteError:
+      'Tu cuenta no se eliminó. Es posible que algunas imágenes ya no estén. Revisa tu conexión e inténtalo de nuevo.',
+    deleted: 'Tu cuenta se eliminó.',
+  },
   invitations: {
     link: 'Invitar personas',
     title: 'Invitar personas',
