@@ -23,6 +23,7 @@ export interface RemovePlacementCommand {
 export interface AddLeafCommand {
   readonly type: 'addLeaf';
   readonly leaf: BinderLeaf;
+  readonly toIndex?: number;
 }
 
 export interface MoveLeafCommand {

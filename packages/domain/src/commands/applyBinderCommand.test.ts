@@ -14,7 +14,7 @@ const to = { faceId: 'leaf-0-front', position: { row: 0, column: 1 } };
 describe('applyBinderCommand', () => {
   it('replays a sequence of commands', () => {
     const commands: BinderCommand[] = [
-      { type: 'addLeaf', leaf: createLeaf(createIdSequence('new')) },
+      { type: 'addLeaf', leaf: createLeaf(createIdSequence('new')), toIndex: 0 },
       {
         type: 'placeCard',
         address: from,
@@ -35,7 +35,7 @@ describe('applyBinderCommand', () => {
       buildBinder(),
     );
 
-    expect(updated.leaves.map(({ id }) => id)).toEqual(['leaf-0', 'new-1']);
+    expect(updated.leaves.map(({ id }) => id)).toEqual(['new-1', 'leaf-0']);
     expect(getPlacement(updated, to)?.cardId).toBe('a');
     expect(updated).toMatchObject({ coverCardId: 'a', coverColor: 'teal' });
     expect(

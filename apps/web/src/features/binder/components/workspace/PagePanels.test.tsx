@@ -38,6 +38,13 @@ describe('PagePanels', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
+  it('closes after duplicating a leaf', async () => {
+    renderFeature(<PagePanels onClose={onClose} panel="options" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Duplicate: leaf 1' }));
+
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
   it('only changes the view when read-only', () => {
     useWorkspaceStore.getState().open(buildBinder(), { isReadOnly: true });
     renderFeature(<PagePanels onClose={onClose} panel="options" />);
