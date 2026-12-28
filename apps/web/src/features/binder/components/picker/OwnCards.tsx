@@ -38,6 +38,7 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
       onClose={() => setOpenedCard(null)}
     />
   ) : null;
+  const onAddCard = () => setOpenedCard('new');
 
   return (
     <>
@@ -49,6 +50,9 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
         type="search"
         value={query}
       />
+      <Button onClick={onAddCard} variant="secondary">
+        {messages.cards.add}
+      </Button>
       <CardResults>
         {errorNotice}
         {loadingNotice}
@@ -77,9 +81,6 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
             );
           })}
         </CardList>
-        <Button onClick={() => setOpenedCard('new')} variant="secondary">
-          {messages.cards.add}
-        </Button>
       </CardResults>
       {cardDialog}
     </>

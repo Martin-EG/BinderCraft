@@ -546,8 +546,8 @@ export const es: Messages = {
     own: 'Mis cartas',
     search: 'Buscar cartas',
     searchPlaceholder: 'Nombre, colección o número',
-    noResults: 'Ninguna carta coincide. Agrégala abajo.',
-    none: 'Aún no tienes cartas. Agrega una abajo o elige una del catálogo Pokémon.',
+    noResults: 'Ninguna carta coincide. Agrégala arriba.',
+    none: 'Aún no tienes cartas. Agrega una arriba o elige una del catálogo Pokémon.',
     error:
       'No se pudieron cargar las cartas. Actualiza la página para intentarlo de nuevo.',
     add: 'Agregar una carta',

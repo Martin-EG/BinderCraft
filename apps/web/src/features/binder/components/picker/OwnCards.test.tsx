@@ -40,7 +40,7 @@ describe('OwnCards', () => {
     renderFeature(<OwnCards />);
     await screen.findByRole('button', { name: /^Mossfang/ });
     await userEvent.type(screen.getByRole('searchbox'), 'Nova');
-    expect(await screen.findByText('No cards match. Add it below.')).toBeVisible();
+    expect(await screen.findByText('No cards match. Add it above.')).toBeVisible();
 
     await userEvent.click(screen.getByRole('button', { name: 'Add a card' }));
     await userEvent.type(screen.getByRole('textbox', { name: 'Card name' }), 'Nova');
@@ -48,6 +48,17 @@ describe('OwnCards', () => {
 
     expect(await screen.findByRole('button', { name: /^Nova/ })).toBeVisible();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('offers to add a card before the list', async () => {
+    await saveSampleCards();
+    renderFeature(<OwnCards />);
+    const card = await screen.findByRole('button', { name: /^Mossfang/ });
+    const addButton = screen.getByRole('button', { name: 'Add a card' });
+
+    expect(addButton.compareDocumentPosition(card)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it('offers no built-in cards', async () => {
