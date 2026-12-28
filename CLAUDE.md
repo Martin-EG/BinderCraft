@@ -48,6 +48,19 @@ Read these documents before making changes:
 7. Do not weaken tests, lint rules or type checks to make a change pass.
 8. Preserve unrelated user changes and avoid destructive operations.
 
+## Git workflow contract
+
+- Push every change or feature through a new branch and open a pull request.
+  Never commit or push directly to `main`.
+- Name branches `{scope}/{short-description-of-changes}`, in lowercase words
+  joined by hyphens: `feature/add-card-pricing`.
+- Write every commit message as `scope(area): Short description`:
+  `fix(binders): Fix layout of binder view`.
+- Use one of these scopes for both branches and commits: `feature`, `fix`,
+  `chore` or `docs`.
+- Use the part of the product or repository that changes as the commit area,
+  such as `binders`, `studio` or `ci`.
+
 ## High-risk areas
 
 Give additional care and explicit tests to:
