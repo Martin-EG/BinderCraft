@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { ArtworkStorage } from '../types/storage';
+import { removeMetadata } from './metadata/removeMetadata';
 
 const BUCKET = 'artwork';
 const PREVIEW_URL_SECONDS = 3600;
@@ -65,8 +66,9 @@ export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkSt
     },
     upload: async (assetId, files) => {
       const paths = await getPaths(assetId);
+      const original = await removeMetadata(files.original);
       const results = await Promise.all([
-        getBucket().upload(paths.original, files.original),
+        getBucket().upload(paths.original, original),
         getBucket().upload(paths.preview, files.preview),
       ]);
       results.forEach(({ error }) => {

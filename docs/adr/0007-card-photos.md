@@ -25,7 +25,7 @@ need their own photos, and must be able to correct and delete them.
 ## Known gaps
 
 - A photo cannot be rotated and its perspective cannot be corrected.
-- The original keeps its metadata, which can include a location. Only the owner can
-  read it. Any future sharing must use the cropped copy.
+- Originals stored before ADR 0034 keep their metadata, which can include a location.
+  Only the owner can read them. Any future sharing must use the cropped copy.
 - If two tabs edit the same card, the last save wins.
 - Failed saves can leave unused private files.

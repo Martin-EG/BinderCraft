@@ -33,6 +33,5 @@ A design could be exported but not reopened or seen inside its binder.
   stay private. A scheduled cleanup job is needed before launch.
 - There is no storage quota for each account.
 - The browser back button does not warn about unsaved design changes.
-- Originals keep their embedded metadata, such as location. Remove it before any
-  sharing feature exposes originals.
+- Originals stored before ADR 0034 keep their embedded metadata, such as location.
 - There is no design history. Layers are described in ADR 0009, 0010 and 0014.
