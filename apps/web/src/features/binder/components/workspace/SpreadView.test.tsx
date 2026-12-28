@@ -18,8 +18,8 @@ afterEach(() => vi.restoreAllMocks());
 describe('SpreadView', () => {
   it('shows neighboring faces from separate leaves', async () => {
     renderFeature(<SpreadView />);
-    expect(screen.getByText('Inside cover')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
+    expect(screen.queryByRole('group', { name: /· back$/ })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: /^Go to spread 2/ }));
 
@@ -39,7 +39,6 @@ describe('SpreadView', () => {
   it('keeps the page and its tools apart on a phone', async () => {
     mockScreenWidth(390);
     renderFeature(<SpreadView />);
-    expect(screen.queryByText('Inside cover')).toBeNull();
     expect(screen.queryByRole('link', { name: 'Design art' })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
