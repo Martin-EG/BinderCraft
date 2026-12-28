@@ -6,7 +6,7 @@ import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder
 import { usePickerTarget } from '../../hooks/usePickerTarget';
 import { PageFaceView } from './PageFaceView';
 import { PageSwiper } from './PageSwiper';
-import { OpenBinder } from './SpreadView.styles';
+import { InsideCover, OpenBinder } from './SpreadView.styles';
 
 export const SpreadPages = () => {
   const { binder } = useWorkspaceBinder();
@@ -21,7 +21,7 @@ export const SpreadPages = () => {
     face ? (
       <PageFaceView face={face} key={face.side} leafNumber={leafIndex + 1} />
     ) : (
-      <div key="cover" />
+      <InsideCover key="cover" />
     ),
   );
   const content = isSinglePage ? <PageSwiper /> : spreadElements;

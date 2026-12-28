@@ -4,6 +4,7 @@ const publicPaths = [
   '/forgot-password',
   '/auth/callback',
   '/share',
+  '/api/report-shared-binder',
   '/api/shared-binder',
 ];
 

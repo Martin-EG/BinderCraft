@@ -36,6 +36,7 @@ test('deletes an account with its files and shared links', async ({ browser, pag
   await expect(page.getByText('Your account was deleted.')).toBeVisible();
   expect((await page.request.get(fileUrl)).status()).toBe(404);
 
+  await page.waitForLoadState();
   await page.getByLabel('Email').fill(email ?? '');
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();

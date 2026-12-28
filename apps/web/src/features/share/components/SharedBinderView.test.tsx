@@ -4,11 +4,11 @@ import { expect, it } from 'vitest';
 
 import { renderFeature } from '@features/common/testing/renderFeature';
 
-import { testShared } from '../testing/sharedFixture';
+import { testShared, testToken } from '../testing/sharedFixture';
 import { SharedBinderView } from './SharedBinderView';
 
 it('shows pages, cards and artwork without editing tools', async () => {
-  renderFeature(<SharedBinderView shared={testShared} />);
+  renderFeature(<SharedBinderView shared={testShared} token={testToken} />);
 
   expect(screen.getByRole('heading', { name: 'Test binder' })).toBeVisible();
   expect(await screen.findByRole('button', { name: 'Pocket 3, Snapshot' })).toBeVisible();
@@ -23,7 +23,9 @@ it('shows pages, cards and artwork without editing tools', async () => {
     expect.stringContaining('Go to spread 1'),
     expect.stringContaining('Go to spread 2'),
     expect.stringContaining('Go to spread 3'),
+    null,
   ]);
+  expect(screen.getByRole('button', { name: 'Report binder' })).toBeVisible();
   expect(screen.queryByRole('link')).toBeNull();
 
   await userEvent.click(screen.getByRole('button', { name: 'Pocket 3, Snapshot' }));

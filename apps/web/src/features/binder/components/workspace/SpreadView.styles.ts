@@ -35,3 +35,10 @@ export const LeafToolbars = styled.div`
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
+
+export const InsideCover = styled.div`
+  display: grid;
+  place-items: center;
+  color: ${({ theme }) => theme.colors.binder.pocketNumber};
+  font-size: ${({ theme }) => theme.typography.size.caption};
+`;

@@ -266,6 +266,8 @@ export const en = {
     shownOnce: 'Copy it now. For safety, this link is not shown again after you close.',
     on: 'The link is on.',
     off: 'The link is off. Nobody can open it.',
+    blocked:
+      'This link was blocked after a report. Nobody can open it, and you cannot create a new one for this binder.',
     turnOff: 'Turn off link',
     turnOn: 'Turn on link',
     replace: 'Replace link',
@@ -277,6 +279,25 @@ export const en = {
     unavailableTitle: 'This link does not work',
     unavailableDescription:
       'It may be incomplete, or the owner may have turned it off. Ask them for a new link.',
+  },
+  report: {
+    action: 'Report binder',
+    title: 'Report this binder',
+    reason: 'What is wrong?',
+    reasonMissing: 'Choose a reason.',
+    reasons: {
+      rights: 'It uses my work without permission',
+      inappropriate: 'It shows offensive or illegal content',
+      personal: 'It shows personal information',
+      other: 'Something else',
+    },
+    details: 'More details (optional)',
+    rightsDetails: 'Say which work is yours and how to reach you',
+    privacy:
+      'We store your report with this link to review it. The owner of the binder does not see it.',
+    send: 'Send report',
+    sent: 'Thank you. Your report was sent and will be reviewed.',
+    error: 'Your report was not sent. Check your connection and try again.',
   },
   cardDetails: {
     open: 'Card details',

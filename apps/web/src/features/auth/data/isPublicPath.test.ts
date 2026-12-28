@@ -9,6 +9,7 @@ describe('isPublicPath', () => {
     '/forgot-password',
     '/auth/callback',
     '/share',
+    '/api/report-shared-binder',
     '/api/shared-binder',
   ])('opens %s to visitors', (pathname) => expect(isPublicPath(pathname)).toBe(true));
 

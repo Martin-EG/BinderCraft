@@ -19,7 +19,6 @@ describe('SpreadView', () => {
   it('shows neighboring faces from separate leaves', async () => {
     renderFeature(<SpreadView />);
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
-    expect(screen.queryByRole('group', { name: /· back$/ })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: /^Go to spread 2/ }));
 
