@@ -14,17 +14,19 @@ export const cardPricingSchema = z.object({
 
 type Pricing = z.infer<typeof cardPricingSchema>['pricing'];
 
-const toLowestMarketPrice = (tcgplayer: Record<string, unknown>): number | null => {
+const toAverageMarketPrice = (tcgplayer: Record<string, unknown>): number | null => {
   const prices = Object.values(tcgplayer).flatMap((value) => {
     const variant = variantSchema.safeParse(value);
     return variant.success && variant.data.marketPrice != null
       ? [variant.data.marketPrice]
       : [];
   });
-  return prices.length > 0 ? Math.min(...prices) : null;
+  return prices.length > 0
+    ? prices.reduce((total, price) => total + price, 0) / prices.length
+    : null;
 };
 
 export const toCatalogPrice = (pricing: Pricing): CatalogPrice | null => {
-  const market = pricing?.tcgplayer ? toLowestMarketPrice(pricing.tcgplayer) : null;
+  const market = pricing?.tcgplayer ? toAverageMarketPrice(pricing.tcgplayer) : null;
   return market === null ? null : { amount: market, currency: 'USD' };
 };
