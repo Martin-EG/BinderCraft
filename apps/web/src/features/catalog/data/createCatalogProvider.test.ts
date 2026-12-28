@@ -67,6 +67,15 @@ describe('createCatalogProvider', () => {
     expect(request).toHaveBeenCalledTimes(2);
   });
 
+  it('reads English images by card identifier', async () => {
+    const { provider } = setup({ 'en/cards?id=eq%3Aswsh3-136%7Cx-1': [furret] });
+
+    expect(await provider.getEnglishImages(['swsh3-136', 'x-1'])).toEqual({
+      'swsh3-136': image,
+    });
+    await expect(provider.getEnglishImages(['offline-1'])).rejects.toThrow('503');
+  });
+
   it('keeps Spanish cards when the English images are not available', async () => {
     const { provider } = setup({
       'es/sets/swsh3': { cards: [{ ...furret, image: undefined }] },

@@ -5,6 +5,12 @@ import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
 
 export const pickedCard: Card = { ...catalogPrinting, id: 'picked' };
 
+export const imagelessCard: Card = {
+  ...pickedCard,
+  id: 'imageless',
+  catalog: { ...catalogPrinting.catalog, imageUrl: null, language: 'es' },
+};
+
 export const buildPickedBinder = (): Binder => {
   const binder = buildBinder();
   const [leaf] = binder.leaves;

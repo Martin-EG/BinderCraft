@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { CatalogCard, CatalogProvider } from '../types/catalog';
 import { fillMissingImages } from './fillMissingImages';
 import { listNumberSpellings } from './listNumberSpellings';
+import { loadImageUrls } from './loadImageUrls';
 import { cardPricingSchema, toCatalogPrice } from './toCatalogPrice';
 
 const API_URL = 'https://api.tcgdex.net/v2';
@@ -66,6 +67,9 @@ export const createCatalogProvider = (
     return cards.map(toCatalogCard);
   };
 
+  const getEnglishImages: CatalogProvider['getEnglishImages'] = (cardIds) =>
+    loadImageUrls(cardIds, listEnglishCards);
+
   const listOwnCards: CatalogProvider['listCards'] = async (
     language,
     { name, number, setId },
@@ -89,6 +93,7 @@ export const createCatalogProvider = (
   };
 
   return {
+    getEnglishImages,
     getPrice: async (language, cardId) => {
       const path = `${language}/cards/${encodeURIComponent(cardId)}`;
       const { pricing } = await read(path, cardPricingSchema);
@@ -96,7 +101,7 @@ export const createCatalogProvider = (
     },
     listCards: async (language, filter) => {
       const cards = await listOwnCards(language, filter);
-      return language === 'es' ? fillMissingImages(cards, listEnglishCards) : cards;
+      return language === 'es' ? fillMissingImages(cards, getEnglishImages) : cards;
     },
     listSets: async (language) => {
       const [sets, digital] = await Promise.all([
