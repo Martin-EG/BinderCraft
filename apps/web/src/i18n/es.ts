@@ -296,6 +296,8 @@ export const es: Messages = {
     number: 'Número',
     place: 'Lugar',
     price: 'Precio',
+    image: 'Imagen',
+    englishImage: 'En inglés',
   },
   viewer: {
     view: 'Vista',
@@ -565,6 +567,7 @@ export const es: Messages = {
     retry: 'Intentar de nuevo',
     showMore: 'Mostrar más',
     noImage: 'Sin imagen',
+    englishImage: 'Imagen en inglés',
     source: 'Datos e imágenes de cartas: TCGdex.',
     disclaimer: 'Sin relación con Nintendo ni The Pokémon Company.',
   },

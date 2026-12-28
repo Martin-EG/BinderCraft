@@ -285,6 +285,8 @@ export const en = {
     number: 'Number',
     place: 'Place',
     price: 'Price',
+    image: 'Image',
+    englishImage: 'In English',
   },
   viewer: {
     view: 'View',
@@ -544,6 +546,7 @@ export const en = {
     retry: 'Try again',
     showMore: 'Show more',
     noImage: 'No image',
+    englishImage: 'Image in English',
     source: 'Card data and images: TCGdex.',
     disclaimer: 'Not affiliated with Nintendo or The Pokémon Company.',
   },

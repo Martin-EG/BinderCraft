@@ -5,6 +5,7 @@ import { PlacedCard } from '@features/cards/components/PlacedCard';
 import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 import { useCardName } from '@features/cards/hooks/useCardName';
 import { useCardPrice } from '@features/cards/hooks/useCardPrice';
+import { hasEnglishImage } from '@features/catalog/data/hasEnglishImage';
 import { useMessages } from '@i18n/useMessages';
 
 import { Details, Facts, Picture } from './CardDetailsDialog.styles';
@@ -21,12 +22,14 @@ export const CardDetailsDialog = ({ cardId, onClose, place }: CardDetailsDialogP
   const card = findCard(cardId);
   const name = useCardName()(cardId);
   const price = useCardPrice(cardId);
+  const imageNote = hasEnglishImage(card) ? messages.cardDetails.englishImage : null;
   const facts = [
     { label: messages.cardDetails.game, value: card?.game },
     { label: messages.cardDetails.setName, value: card?.setName },
     { label: messages.cardDetails.number, value: card?.collectorNumber },
     { label: messages.cardDetails.place, value: place },
     { label: messages.cardDetails.price, value: price },
+    { label: messages.cardDetails.image, value: imageNote },
   ];
   const factElements = facts
     .filter(({ value }) => Boolean(value))

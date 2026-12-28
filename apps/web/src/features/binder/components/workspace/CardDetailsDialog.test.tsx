@@ -39,6 +39,19 @@ describe('CardDetailsDialog', () => {
     expect(screen.getByText('Price')).toBeVisible();
   });
 
+  it('says that a Spanish card shows an English image', () => {
+    const { catalog } = pickedCard;
+    usePickedCardStore.getState().add({
+      ...pickedCard,
+      id: 'spanish',
+      catalog: catalog && { ...catalog, language: 'es' },
+    });
+    renderFeature(<CardDetailsDialog cardId="spanish" onClose={vi.fn()} place={null} />);
+
+    expect(screen.getByText('Image')).toBeVisible();
+    expect(screen.getByText('In English')).toBeVisible();
+  });
+
   it('shows no price for a card without a catalog reference', () => {
     renderFeature(<CardDetailsDialog cardId="sample-1" onClose={vi.fn()} place={null} />);
 

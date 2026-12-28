@@ -27,6 +27,9 @@ for an evaluation of TCGdex before connecting it.
   it fall back to the Cardmarket average, in euros. The source is named next to the
   price, and the row is hidden when there is neither or the request fails.
 - When an image or the provider fails, the drawn card with its name is used.
+- A Spanish card without an image uses the image of the English card with the same
+  identifier. The card list and the card details say that the image is in English. The
+  search waits at most 3 seconds for these images and works without them.
 - Catalog images are not printed or sent to other services.
 
 ## Evaluation
@@ -53,4 +56,5 @@ Card images need a rights review before a public or commercial launch.
 
 - There is no service guarantee or published request limit.
 - Rarity, card type and foil variants are not shown.
+- Cards saved without an image do not receive one that the catalog gets later.
 - Stored names do not change when the provider corrects them.
