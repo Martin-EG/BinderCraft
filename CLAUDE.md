@@ -61,6 +61,21 @@ Read these documents before making changes:
 - Use the part of the product or repository that changes as the commit area,
   such as `binders`, `studio` or `ci`.
 
+### Pull request follow-up
+
+These rules apply to Claude and any other agent that opens or updates a pull
+request:
+
+- Keep watching the pull request until it is merged or closed. Use the tool's
+  own monitor, such as Auto-fix in the Claude app, when one is available.
+- Fix failing checks, merge conflicts and valid review comments without waiting
+  to be asked, then push the fix to the same branch.
+- Fix the cause of a failure and follow the working method above.
+- Resolve conflicts by merging `main` into the branch. Never force-push.
+- Ask the user when a fix needs a product decision or goes beyond the scope of
+  the pull request.
+- Leave the merge to the user.
+
 ## High-risk areas
 
 Give additional care and explicit tests to:
