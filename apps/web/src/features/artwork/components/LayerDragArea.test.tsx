@@ -83,6 +83,22 @@ describe('LayerDragArea', () => {
     expect(onToggle).toHaveBeenCalledOnce();
   });
 
+  it('reaches through a layer that is hidden in this pocket', () => {
+    const elsewhere = [{ column: 1, row: 0 }];
+    const target = setup([
+      createEditedLayer({ id: 'base' }),
+      createEditedLayer({ id: 'top', pockets: elsewhere }),
+    ]);
+    fireEvent.pointerDown(target, { ...pressed, ...start });
+    fireEvent.pointerMove(target, {
+      ...pressed,
+      clientX: start.clientX + 20,
+      clientY: start.clientY,
+    });
+
+    expect(select).toHaveBeenCalledExactlyOnceWith('base');
+  });
+
   it('snaps to the center and shows a guide while dragging', () => {
     const target = setup([createEditedLayer({ x: 60 })]);
     fireEvent.pointerDown(target, { ...pressed, ...start });

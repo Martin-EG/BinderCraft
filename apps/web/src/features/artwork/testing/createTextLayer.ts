@@ -12,6 +12,7 @@ export const createTextLayer = (overrides: Partial<TextLayer> = {}): TextLayer =
   isVisible: true,
   name: '',
   opacity: 100,
+  pockets: null,
   rotation: 0,
   scale: 100,
   x: 50,

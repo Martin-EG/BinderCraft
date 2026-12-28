@@ -53,5 +53,4 @@ Card images need a rights review before a public or commercial launch.
 
 - There is no service guarantee or published request limit.
 - Rarity, card type and foil variants are not shown.
-- Search does not find a card by number alone without a set.
 - Stored names do not change when the provider corrects them.

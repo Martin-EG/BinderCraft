@@ -21,17 +21,28 @@ describe('createCatalogProvider', () => {
       'en/cards?name=mr.+mime+%26': [furret, { ...furret, image: undefined }],
     });
 
-    expect(await provider.listCards('en', { name: 'mr. mime &', setId: '' })).toEqual([
+    expect(
+      await provider.listCards('en', { name: 'mr. mime &', number: null, setId: '' }),
+    ).toEqual([
       { id: 'swsh3-136', imageUrl: image, name: 'Furret', number: '136', setId: 'swsh3' },
       { id: 'swsh3-136', imageUrl: null, name: 'Furret', number: '136', setId: 'swsh3' },
     ]);
     expect(request.mock.lastCall?.[1]).toMatchObject({ referrerPolicy: 'no-referrer' });
   });
 
+  it('finds cards by number alone', async () => {
+    const { provider } = setup({ 'en/cards?localId=eq%3A136%7C0136': [furret] });
+
+    expect(
+      await provider.listCards('en', { name: '', number: '136', setId: '' }),
+    ).toMatchObject([{ id: 'swsh3-136' }]);
+  });
+
   it('filters the cards of one set by name', async () => {
     const other = { ...furret, id: 'swsh3-1', localId: '1', name: 'Butterfree V' };
     const { provider } = setup({ 'en/sets/swsh3': { cards: [other, furret] } });
-    const list = (name: string) => provider.listCards('en', { name, setId: 'swsh3' });
+    const list = (name: string) =>
+      provider.listCards('en', { name, number: null, setId: 'swsh3' });
 
     expect(await list('')).toHaveLength(2);
     expect(await list('FURR')).toMatchObject([{ id: 'swsh3-136' }]);
@@ -70,9 +81,11 @@ describe('createCatalogProvider', () => {
   it('rejects outages and unexpected data', async () => {
     const { provider } = setup({ 'en/cards?name=bad': [{ id: 1 }] });
 
-    await expect(provider.listCards('en', { name: 'x', setId: '' })).rejects.toThrow(
-      '503',
-    );
-    await expect(provider.listCards('en', { name: 'bad', setId: '' })).rejects.toThrow();
+    await expect(
+      provider.listCards('en', { name: 'x', number: null, setId: '' }),
+    ).rejects.toThrow('503');
+    await expect(
+      provider.listCards('en', { name: 'bad', number: null, setId: '' }),
+    ).rejects.toThrow();
   });
 });

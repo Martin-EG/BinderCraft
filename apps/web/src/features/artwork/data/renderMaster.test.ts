@@ -28,6 +28,7 @@ const createLayer = (
   ...NO_MASK,
   image: { source },
   kind: 'image' as const,
+  pockets: null,
   opacity: 100,
   rotation: 0,
   scale: 100,
@@ -80,6 +81,17 @@ describe('renderMaster', () => {
     expect(Math.abs(second - 128)).toBeLessThanOrEqual(1);
     expect(third).toBe(0);
     expect(readPixel(master, 1400)).toEqual(blue);
+  });
+
+  it('prints a layer only in its chosen pockets', () => {
+    const top = createLayer(createSplitCanvas(1500, 1050, ['rgb(0, 255, 0)']));
+    const masked = { ...top, pockets: [{ row: 0, column: 1 }] };
+    const master = renderMaster([base, masked, { ...base, scale: 10, x: 90 }], plan);
+
+    expect(readPixel(master, 100)).toEqual(red);
+    expect(readPixel(master, 749)).toEqual(red);
+    expect(readPixel(master, 1000)).toEqual([0, 255, 0, 255]);
+    expect(readPixel(master, 1300)).toEqual(red);
   });
 
   it('prints empty and transparent areas on white', () => {

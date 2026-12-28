@@ -9,6 +9,7 @@ export type IconName =
   | 'filter'
   | 'image'
   | 'lock'
+  | 'minus'
   | 'more'
   | 'pencil'
   | 'plus'

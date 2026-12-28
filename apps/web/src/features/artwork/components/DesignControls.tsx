@@ -5,6 +5,7 @@ import { ArtPromptPanel } from './ArtPromptPanel';
 import { GapField } from './GapField';
 import { LayerSettingsPanel } from './LayerSettingsPanel';
 import { LayersPanel } from './LayersPanel';
+import { PocketMaskField } from './PocketMaskField';
 
 interface DesignControlsProps {
   readonly face: PageFace;
@@ -12,10 +13,18 @@ interface DesignControlsProps {
 }
 
 export const DesignControls = ({ face, studio }: DesignControlsProps) => {
-  const { addImage, gapMode, imageError, plan, setGapMode, stack } = studio;
+  const { addImage, gapMode, geometry, imageError, plan, setGapMode, stack } = studio;
+  const { selected } = stack;
   const settings =
-    stack.selected && plan ? (
-      <LayerSettingsPanel artboard={plan.masterMm} layer={stack.selected} stack={stack} />
+    selected && plan ? (
+      <LayerSettingsPanel artboard={plan.masterMm} layer={selected} stack={stack}>
+        <PocketMaskField
+          geometry={geometry}
+          layer={selected}
+          onChange={(changes) => stack.change(selected.id, changes)}
+          plan={plan}
+        />
+      </LayerSettingsPanel>
     ) : null;
 
   return (

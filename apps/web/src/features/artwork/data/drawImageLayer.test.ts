@@ -21,6 +21,7 @@ const draw = (mask: Partial<MaskSettings>) => {
     image: { source: createSplitCanvas(200, 100, ['red', 'blue']) },
     kind: 'image',
     opacity: 100,
+    pockets: null,
     rotation: 0,
     scale: 100,
     x: 50,

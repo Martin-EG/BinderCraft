@@ -7,6 +7,7 @@ import { createId } from '@bindercraft/shared/identity';
 import { findLayerAt } from '../data/findLayerAt';
 import { getArtboardPoint } from '../data/getArtboardPoint';
 import { getSnapLines } from '../data/getSnapLines';
+import { isShownInPocket } from '../data/isShownInPocket';
 import { moveLayer } from '../data/moveLayer';
 import { snapLayer } from '../data/snapLayer';
 import { toPointerPoint } from '../data/toPointerPoint';
@@ -48,7 +49,11 @@ export const useLayerDrag = ({ geometry, plan, stack }: LayerDragInput) => {
     if (!plan) return;
     const start = toPointerPoint(event, event.currentTarget, geometry);
     const point = getArtboardPoint(start, geometry, plan);
-    const layer = point && findLayerAt(stack.layers, point, plan.masterMm);
+    if (!point) return;
+    const shown = stack.layers.filter((candidate) =>
+      isShownInPocket(candidate, point.position),
+    );
+    const layer = findLayerAt(shown, point, plan.masterMm);
     if (!layer) return;
     drag.current = {
       group: createId(),

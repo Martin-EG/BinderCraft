@@ -39,7 +39,11 @@ export interface CardQuery {
 export interface CatalogProvider {
   readonly listCards: (
     language: CatalogLanguage,
-    filter: { readonly name: string; readonly setId: string },
+    filter: {
+      readonly name: string;
+      readonly number: string | null;
+      readonly setId: string;
+    },
   ) => Promise<CatalogCard[]>;
   readonly getPrice: (
     language: CatalogLanguage,

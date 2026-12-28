@@ -31,6 +31,7 @@ export const testLayer: DesignImageLayer = {
   scale: 100,
   rotation: 0,
   opacity: 100,
+  pockets: null,
   isVisible: true,
   isLocked: false,
 };

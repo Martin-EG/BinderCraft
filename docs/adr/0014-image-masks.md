@@ -25,7 +25,8 @@ ART-10 ask for masks.
 
 ## Known gaps
 
-- Text and background colors have no mask, and there are no freeform or pocket masks.
+- Text and background colors have no shape, and there are no freeform masks. ADR 0035
+  describes pocket masks.
 - The image inside a shape is moved with sliders, not by dragging.
 - A pointer in an empty corner of the box still grabs the layer.
 - "Fill the area" keeps the shape, so it may not cover the whole artboard.

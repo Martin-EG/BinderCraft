@@ -21,6 +21,7 @@ const createInput = (overrides: Partial<SaveDesignInput> = {}): SaveDesignInput 
   plan: {
     masterMm: { height: 100, width: 150 },
     masterPixels: { height: 200, width: 300 },
+    windows: [],
   },
   saved: null,
   ...overrides,

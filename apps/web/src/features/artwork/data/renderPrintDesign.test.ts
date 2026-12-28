@@ -16,6 +16,7 @@ const setup = (width: number) => {
       image: { source },
       kind: 'image' as const,
       opacity: 100,
+      pockets: null,
       rotation: 0,
       scale: 100,
       x: 50,

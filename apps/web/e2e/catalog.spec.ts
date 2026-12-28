@@ -41,6 +41,14 @@ test('places a catalog card that survives a catalog outage', async ({ page }) =>
   await expect(button(page, /^Sparkit.*4\/102/)).toHaveCount(1);
 });
 
+test('finds a card by its number alone', async ({ page }) => {
+  await openCatalog(page);
+  await page.getByRole('searchbox').fill('4/102');
+
+  await expect(page.getByText('1 printing', { exact: true })).toBeVisible();
+  await expect(button(page, /^Sparkit.*4\/102/)).toBeVisible();
+});
+
 test('shows the live price of a catalog card', async ({ page }) => {
   await openCatalog(page);
   await placeCatalogCard(page, 1);

@@ -17,6 +17,7 @@ export const toEditedLayer = (
   maskZoom: layer.maskZoom,
   name: layer.name,
   opacity: layer.opacity,
+  pockets: layer.pockets,
   rotation: layer.rotation,
   scale: layer.scale,
   x: layer.x,

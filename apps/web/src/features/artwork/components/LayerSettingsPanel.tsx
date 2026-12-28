@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { SizeMm } from '@bindercraft/geometry';
 import { Button } from '@bindercraft/shared/ui';
 import { useMessages } from '@i18n/useMessages';
@@ -13,6 +15,7 @@ import { Panel, PanelNote } from './Panel.styles';
 
 interface LayerSettingsPanelProps {
   readonly artboard: SizeMm;
+  readonly children?: ReactNode;
   readonly layer: EditedLayer;
   readonly stack: Pick<
     ReturnType<typeof useLayers>,
@@ -24,6 +27,7 @@ const FILL_SETTINGS = { rotation: 0, scale: 100, x: 50, y: 50 };
 
 export const LayerSettingsPanel = ({
   artboard,
+  children,
   layer,
   stack,
 }: LayerSettingsPanelProps) => {
@@ -70,6 +74,7 @@ export const LayerSettingsPanel = ({
       {lockedNote}
       <LayerStyleFields layer={layer} onChange={(changes) => stack.change(id, changes)} />
       {maskFields}
+      {children}
       <LayerFields
         artboard={artboard}
         layer={layer}

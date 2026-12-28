@@ -31,7 +31,7 @@ export const createPrintDesign = ({
     gapMode,
     images: [{ ...settings, ...size }],
     openLayers: async () => ({
-      layers: [{ ...settings, image: { source }, kind: 'image' }],
+      layers: [{ ...settings, pockets: null, image: { source }, kind: 'image' }],
       release: () => undefined,
     }),
     plan,

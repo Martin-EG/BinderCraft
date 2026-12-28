@@ -9,6 +9,7 @@ const createState = (id: string) => ({
   isVisible: true,
   name: '',
   opacity: 100,
+  pockets: null,
   rotation: 0,
   scale: 100,
   x: 50,

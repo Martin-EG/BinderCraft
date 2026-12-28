@@ -1,6 +1,6 @@
 import type { ArtworkImage } from '@features/images/types/image';
 
-import type { MaskSettings } from './mask';
+import type { MaskSettings, PocketMask } from './mask';
 
 export interface LayerSettings {
   readonly opacity: number;
@@ -10,7 +10,7 @@ export interface LayerSettings {
   readonly y: number;
 }
 
-export interface LayerState extends LayerSettings {
+export interface LayerState extends LayerSettings, PocketMask {
   readonly id: string;
   readonly isLocked: boolean;
   readonly isVisible: boolean;
@@ -58,7 +58,7 @@ export interface EditedImageLayer extends LayerState, MaskSettings {
   readonly kind: 'image';
 }
 
-export interface RenderedImageLayer extends LayerSettings, MaskSettings {
+export interface RenderedImageLayer extends LayerSettings, MaskSettings, PocketMask {
   readonly image: { readonly source: ImageBitmap | HTMLCanvasElement };
   readonly kind: 'image';
 }

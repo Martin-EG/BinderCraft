@@ -30,6 +30,16 @@ describe('useCatalogSearch', () => {
     await waitFor(() => expect(result.current.printings).toHaveLength(2));
   });
 
+  it('finds printings by number alone', async () => {
+    const { result } = setup({ query: '4/102' });
+    await waitFor(() =>
+      expect(result.current.printings).toMatchObject([{ name: 'Sparkit' }]),
+    );
+
+    const spelled = setup({ query: '4' });
+    await waitFor(() => expect(spelled.result.current.printings).toHaveLength(2));
+  });
+
   it('waits for a useful name', async () => {
     const list = vi.spyOn(catalogProvider, 'listCards');
     const { result } = setup({ query: 's 4' });

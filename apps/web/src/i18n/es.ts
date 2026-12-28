@@ -335,6 +335,8 @@ export const es: Messages = {
     maskX: 'Imagen a la izquierda o derecha',
     maskY: 'Imagen arriba o abajo',
     maskZoom: 'Zoom de la imagen',
+    pockets: 'Mostrar en',
+    pocket: (pocket) => `Bolsillo ${pocket}`,
     copyName: (name) => `${name} copia`,
     show: 'Mostrar',
     hide: 'Ocultar',
@@ -412,6 +414,18 @@ export const es: Messages = {
       'Si la herramienta se niega por derechos de autor, elige Solo el paisaje y usa las nuevas instrucciones en un chat nuevo.',
     privacy:
       'BinderCraft no envía nada. La herramienta que elijas recibe lo que pegues y adjuntes.',
+  },
+  stage: {
+    controls: 'Vista de la página',
+    fit: 'Ajustar al arte',
+    wholePage: 'Página completa',
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    zoom: (percent) => `${percent} %`,
+    moveLeft: 'Mover a la izquierda',
+    moveRight: 'Mover a la derecha',
+    moveUp: 'Mover arriba',
+    moveDown: 'Mover abajo',
   },
   artwork: {
     open: 'Diseñar arte',
@@ -506,12 +520,12 @@ export const es: Messages = {
   catalog: {
     title: 'Catálogo Pokémon',
     search: 'Buscar en el catálogo',
-    searchPlaceholder: 'Nombre y número',
+    searchPlaceholder: 'Nombre o número',
     set: 'Colección',
     allSets: 'Todas las colecciones',
     language: 'Idioma de la carta',
     filters: 'Colección e idioma',
-    hint: 'Escribe al menos 2 letras o elige una colección.',
+    hint: 'Escribe al menos 2 letras o un número de carta, o elige una colección.',
     searching: 'Buscando…',
     count: (amount) => count(amount, 'versión', 'versiones'),
     noResults:

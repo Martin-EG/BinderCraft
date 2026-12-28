@@ -14,6 +14,7 @@ export const createEditedLayer = (
   isVisible: true,
   name: 'art.png',
   opacity: 100,
+  pockets: null,
   rotation: 0,
   scale: 100,
   x: 50,

@@ -22,6 +22,7 @@ export const toSingleLayer = (
     kind: 'image',
     name: '',
     opacity: 100,
+    pockets: null,
     rotation: 0,
     scale: framing.zoom,
     width,

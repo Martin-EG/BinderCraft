@@ -32,6 +32,18 @@ describe('isDesignChanged', () => {
     expect(isDesignChanged(saved, changed, testDesign)).toBe(true);
   });
 
+  it('compares the pockets of a layer by value', () => {
+    const pocket = { column: 0, row: 0 };
+    const masked = { ...layer, pockets: [pocket] };
+    const stored = { design: testDesign, layers: [masked] };
+    const isChanged = (pockets: typeof masked.pockets) =>
+      isDesignChanged(stored, [{ ...masked, pockets }], testDesign);
+
+    expect(isChanged([{ ...pocket }])).toBe(false);
+    expect(isChanged([{ column: 1, row: 0 }])).toBe(true);
+    expect(isDesignChanged(stored, [layer], testDesign)).toBe(true);
+  });
+
   it('detects a changed layout', () => {
     expect(isDesignChanged(saved, layers, { ...testDesign, gapMode: 'continuous' })).toBe(
       true,

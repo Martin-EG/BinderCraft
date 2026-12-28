@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { CatalogCard, CatalogProvider } from '../types/catalog';
+import { listNumberSpellings } from './listNumberSpellings';
 import { cardPricingSchema, toCatalogPrice } from './toCatalogPrice';
 
 const API_URL = 'https://api.tcgdex.net/v2';
@@ -61,7 +62,7 @@ export const createCatalogProvider = (
       const { pricing } = await read(path, cardPricingSchema);
       return toCatalogPrice(pricing);
     },
-    listCards: async (language, { name, setId }) => {
+    listCards: async (language, { name, number, setId }) => {
       if (setId) {
         const path = `${language}/sets/${encodeURIComponent(setId)}`;
         const { cards } = await read(path, setCardsSchema);
@@ -70,7 +71,12 @@ export const createCatalogProvider = (
           .map(toCatalogCard)
           .filter((card) => card.name.toLocaleLowerCase().includes(text));
       }
-      const parameters = new URLSearchParams({ name });
+      // The catalog finds a plain number only in a list of several spellings.
+      const parameters = new URLSearchParams(
+        number === null
+          ? { name }
+          : { localId: `eq:${listNumberSpellings(number).join('|')}` },
+      );
       const cards = await read(`${language}/cards?${parameters}`, cardListSchema);
       return cards.map(toCatalogCard);
     },

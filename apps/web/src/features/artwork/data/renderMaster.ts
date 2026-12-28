@@ -1,11 +1,12 @@
 import type { CropPlan } from '@bindercraft/geometry';
 
 import type { RenderedLayer } from '../types/layer';
+import { clipToPockets } from './clipToPockets';
 import { drawLayer } from './drawLayer';
 
 export const renderMaster = (
   layers: readonly RenderedLayer[],
-  { masterMm, masterPixels }: Pick<CropPlan, 'masterMm' | 'masterPixels'>,
+  { masterMm, masterPixels, windows }: CropPlan,
 ): HTMLCanvasElement => {
   const canvas = document.createElement('canvas');
   canvas.width = masterPixels.width;
@@ -15,6 +16,11 @@ export const renderMaster = (
   context.fillStyle = 'white';
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.imageSmoothingQuality = 'high';
-  layers.forEach((layer) => drawLayer(context, layer, masterMm));
+  layers.forEach((layer) => {
+    context.save();
+    clipToPockets(context, layer, windows);
+    drawLayer(context, layer, masterMm);
+    context.restore();
+  });
   return canvas;
 };

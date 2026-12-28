@@ -13,6 +13,11 @@ const stateSchema = z.object({
   opacity: z.number(),
   isVisible: z.boolean(),
   isLocked: z.boolean(),
+  // Layers saved before pocket masks do not have this setting.
+  pockets: z
+    .array(z.object({ row: z.number(), column: z.number() }))
+    .nullable()
+    .default(null),
 });
 
 export const layerSchema = z.discriminatedUnion('kind', [

@@ -27,5 +27,6 @@ export const ChevronRight: Story = { args: { name: 'chevronRight' } };
 export const ChevronUp: Story = { args: { name: 'chevronUp' } };
 export const Close: Story = { args: { name: 'close' } };
 export const Filter: Story = { args: { name: 'filter' } };
+export const Minus: Story = { args: { name: 'minus' } };
 export const More: Story = { args: { name: 'more' } };
 export const Plus: Story = { args: { name: 'plus' } };

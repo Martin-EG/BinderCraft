@@ -26,6 +26,7 @@ const createImageLayer = (
   kind: 'image',
   name: image.file.name.slice(0, MAX_LAYER_NAME_LENGTH),
   opacity: 100,
+  pockets: null,
   rotation: 0,
   scale,
   x: 50,

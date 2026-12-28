@@ -17,7 +17,7 @@ export interface SaveDesignInput {
   readonly faceId: string;
   readonly layers: readonly EditedLayer[];
   readonly layout: DesignLayout;
-  readonly plan: Pick<CropPlan, 'masterMm' | 'masterPixels'>;
+  readonly plan: CropPlan;
   readonly saved: SavedDesign | null;
 }
 

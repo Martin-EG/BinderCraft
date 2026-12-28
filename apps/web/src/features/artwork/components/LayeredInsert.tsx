@@ -1,6 +1,7 @@
 import type { CropWindow, SizeMm } from '@bindercraft/geometry';
 import { InsertFrame } from '@features/common/components/InsertFrame';
 
+import { isShownInPocket } from '../data/isShownInPocket';
 import type { EditedLayer } from '../types/layer';
 import { Paper } from './InsertPreview.styles';
 import { PlacedLayer } from './PlacedLayer';
@@ -14,12 +15,14 @@ interface LayeredInsertProps {
 
 export const LayeredInsert = ({
   aperture,
-  cropWindow: { originMm, trim },
+  cropWindow: { originMm, position, trim },
   layers,
   masterMm,
 }: LayeredInsertProps) => {
   const insert = { ...originMm, ...trim };
-  const visible = layers.filter(({ isVisible }) => isVisible);
+  const visible = layers.filter(
+    (layer) => layer.isVisible && isShownInPocket(layer, position),
+  );
 
   return (
     <InsertFrame aperture={aperture} trim={trim}>

@@ -47,6 +47,7 @@ describe('drawLayer', () => {
       image: { source: createSplitCanvas(200, 100, ['red']) },
       kind: 'image',
       opacity: 100,
+      pockets: null,
       rotation: 0,
       scale: 50,
       x: 25,

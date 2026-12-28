@@ -15,6 +15,7 @@ describe('Icon', () => {
     'filter',
     'image',
     'lock',
+    'minus',
     'more',
     'pencil',
     'plus',

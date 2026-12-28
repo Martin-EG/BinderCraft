@@ -146,6 +146,15 @@ describe('design layers', () => {
     await expect(save(buildDesign(layers))).resolves.toBeDefined();
   });
 
+  it.each([
+    ['no pocket list', null],
+    ['one pocket', [{ row: 0, column: 0 }]],
+  ])('accepts layers of every kind with %s', async (_, pockets) => {
+    const layers = [buildLayer, buildText, buildFill].map((build) => build({ pockets }));
+
+    await expect(save(buildDesign(layers))).resolves.toBeDefined();
+  });
+
   it.each(textFonts)('accepts the font %s', async (font) => {
     await expect(save(buildDesign([buildText({ font })]))).resolves.toBeDefined();
   });
@@ -175,6 +184,14 @@ describe('design layers', () => {
     ['text without a color', () => [buildText({ color: undefined })]],
     ['an unsafe color', () => [buildFill({ color: 'url(x)' })]],
     ['a color with a line break', () => [buildFill({ color: '#ff00aa\n' })]],
+    ['an empty pocket list', () => [buildLayer({ pockets: [] })]],
+    ['pockets that are not a list', () => [buildFill({ pockets: 'all' })]],
+    [
+      'a pocket outside the page',
+      () => [buildText({ pockets: [{ row: 9, column: 0 }] })],
+    ],
+    ['a pocket without a column', () => [buildLayer({ pockets: [{ row: 0 }] })]],
+    ['a pocket that is a number', () => [buildLayer({ pockets: [1] })]],
     ['a long name', () => [buildLayer({ name: 'a'.repeat(121) })]],
   ])('rejects %s', async (_, buildLayers) => {
     await expect(save(buildDesign(buildLayers()))).rejects.toThrow('Invalid layers');

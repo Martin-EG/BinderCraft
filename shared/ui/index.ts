@@ -1,4 +1,5 @@
 export * from './Button';
+export * from './CheckGroup';
 export * from './ChoiceGroup';
 export * from './ColorField';
 export * from './ConfirmDialog';

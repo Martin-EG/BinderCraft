@@ -30,6 +30,7 @@ describe('getArtboardPoint', () => {
       expect(plan.windows).toHaveLength(2);
       plan.windows.forEach(({ originMm, position, trim }) => {
         const point = getArtboardPoint(getCenter(position.column), geometry, plan);
+        expect(point?.position).toEqual(position);
         expect(point?.x).toBeCloseTo(originMm.x + trim.width / 2);
         expect(point?.y).toBeCloseTo(trim.height / 2);
       });

@@ -7,13 +7,17 @@ const serializeLayout = ({ gapMode, region }: DesignLayout): string =>
     region.map(({ column, row }) => `${row}-${column}`).toSorted(),
   ]);
 
+const isSameValue = (first: unknown, second: unknown): boolean =>
+  first === second ||
+  (Array.isArray(first) && JSON.stringify(first) === JSON.stringify(second));
+
 const isSameLayer = (first: EditedLayer, second: EditedLayer | undefined): boolean => {
   if (first === second) return true;
   const values = new Map<string, unknown>(Object.entries(second ?? {}));
   const entries = Object.entries(first);
   return (
     entries.length === values.size &&
-    entries.every(([key, value]) => values.get(key) === value)
+    entries.every(([key, value]) => isSameValue(value, values.get(key)))
   );
 };
 

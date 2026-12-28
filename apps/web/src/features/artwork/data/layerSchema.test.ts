@@ -25,3 +25,12 @@ it('opens images saved before masks', () => {
   expect(layerSchema.parse(older)).toEqual({ ...older, ...NO_MASK });
   expect(layerSchema.safeParse({ ...testLayer, mask: 'cloud' }).success).toBe(false);
 });
+
+it('reads the pockets of a layer and opens layers saved without them', () => {
+  const pockets = [{ column: 1, row: 0 }];
+  const older = { ...createTextLayer(), pockets: undefined };
+
+  expect(layerSchema.parse({ ...testLayer, pockets })).toEqual({ ...testLayer, pockets });
+  expect(layerSchema.parse(older)).toEqual(createTextLayer());
+  expect(layerSchema.safeParse({ ...testLayer, pockets: [1] }).success).toBe(false);
+});

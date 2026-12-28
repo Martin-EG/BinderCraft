@@ -15,6 +15,7 @@ import { EditorHeading } from './EditorHeading';
 import { ExportPanel } from './ExportPanel';
 import { LayerDragArea } from './LayerDragArea';
 import { LeaveDialog } from './LeaveDialog';
+import { ZoomStage } from './ZoomStage';
 
 interface ArtworkEditorProps {
   readonly artworks: readonly FaceArtwork[];
@@ -87,25 +88,27 @@ export const ArtworkEditor = ({
       />
       <EditorLayout>
         <PreviewStage>
-          <LayerDragArea
-            geometry={geometry}
-            plan={plan}
-            selected={stack.selected}
-            stack={stack}
-          >
-            <ArtworkFace
-              artworks={artworks}
-              designId={designId}
-              face={face}
+          <ZoomStage geometry={geometry} plan={plan}>
+            <LayerDragArea
               geometry={geometry}
-              layers={layers}
-              leafNumber={leafNumber}
-              onOpen={openDesign}
-              onToggle={studio.togglePocket}
               plan={plan}
-              region={region}
-            />
-          </LayerDragArea>
+              selected={stack.selected}
+              stack={stack}
+            >
+              <ArtworkFace
+                artworks={artworks}
+                designId={designId}
+                face={face}
+                geometry={geometry}
+                layers={layers}
+                leafNumber={leafNumber}
+                onOpen={openDesign}
+                onToggle={studio.togglePocket}
+                plan={plan}
+                region={region}
+              />
+            </LayerDragArea>
+          </ZoomStage>
         </PreviewStage>
         <Controls>
           {switcher}

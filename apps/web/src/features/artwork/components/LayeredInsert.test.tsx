@@ -19,6 +19,7 @@ it('shows visible layers in order with the same placement that is printed', () =
       layers={[
         createEditedLayer(),
         createEditedLayer({ id: 'hidden', isVisible: false }),
+        createEditedLayer({ id: 'elsewhere', pockets: [{ row: 0, column: 0 }] }),
         createEditedLayer({ id: 'top', opacity: 40, rotation: 90, scale: 50 }),
       ]}
       masterMm={{ width: 150, height: 100 }}

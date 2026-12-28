@@ -16,7 +16,8 @@ export const useCatalogSearch = ({ language, query, setId }: CatalogFilters) => 
   const { name, number, total } = parseCardQuery(settledQuery);
   // One Japanese character can already be a meaningful name.
   const minLength = language === 'ja' ? 1 : MIN_NAME_LENGTH;
-  const canSearch = setId !== '' || name.length >= minLength;
+  const onlyNumber = setId === '' && name === '' ? number : null;
+  const canSearch = setId !== '' || name.length >= minLength || onlyNumber !== null;
   const sets = useQuery({
     queryKey: catalogKeys.sets(language),
     queryFn: () => catalogProvider.listSets(language),
@@ -24,8 +25,9 @@ export const useCatalogSearch = ({ language, query, setId }: CatalogFilters) => 
     staleTime: 24 * HOUR,
   });
   const cards = useQuery({
-    queryKey: catalogKeys.cards(language, name, setId),
-    queryFn: () => catalogProvider.listCards(language, { name, setId }),
+    queryKey: catalogKeys.cards(language, name, setId, onlyNumber),
+    queryFn: () =>
+      catalogProvider.listCards(language, { name, number: onlyNumber, setId }),
     enabled: canSearch,
     staleTime: HOUR,
   });
