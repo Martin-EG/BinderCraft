@@ -61,6 +61,7 @@ describe('createCatalogProvider', () => {
     expect(await provider.getPrice('en', 'swsh3-136')).toEqual({
       amount: 0.24,
       currency: 'USD',
+      source: 'tcgplayer',
     });
     expect(await provider.getPrice('en', 'swsh3-1')).toBeNull();
     expect(request.mock.lastCall?.[1]).toMatchObject({ referrerPolicy: 'no-referrer' });

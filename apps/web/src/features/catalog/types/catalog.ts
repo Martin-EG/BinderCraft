@@ -16,7 +16,8 @@ export interface CatalogCard {
 
 export interface CatalogPrice {
   readonly amount: number;
-  readonly currency: 'USD';
+  readonly currency: 'EUR' | 'USD';
+  readonly source: 'cardmarket' | 'tcgplayer';
 }
 
 export interface CatalogPrinting extends Omit<Card, 'catalog' | 'id'> {

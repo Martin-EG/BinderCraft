@@ -7,6 +7,7 @@ const variantSchema = z.object({ marketPrice: z.number().nullish() });
 export const cardPricingSchema = z.object({
   pricing: z
     .object({
+      cardmarket: z.object({ avg: z.number().nullish() }).nullish(),
       tcgplayer: z.record(z.string(), z.unknown()).nullish(),
     })
     .nullish(),
@@ -28,5 +29,9 @@ const toAverageMarketPrice = (tcgplayer: Record<string, unknown>): number | null
 
 export const toCatalogPrice = (pricing: Pricing): CatalogPrice | null => {
   const market = pricing?.tcgplayer ? toAverageMarketPrice(pricing.tcgplayer) : null;
-  return market === null ? null : { amount: market, currency: 'USD' };
+  if (market !== null) return { amount: market, currency: 'USD', source: 'tcgplayer' };
+  const average = pricing?.cardmarket?.avg;
+  return average == null
+    ? null
+    : { amount: average, currency: 'EUR', source: 'cardmarket' };
 };

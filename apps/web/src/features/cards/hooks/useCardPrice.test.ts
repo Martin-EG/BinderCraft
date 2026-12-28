@@ -19,7 +19,7 @@ describe('useCardPrice', () => {
     const { result } = renderFeatureHook(() => useCardPrice(pickedCard.id));
 
     expect(result.current).toBeNull();
-    await waitFor(() => expect(result.current).toBe('$12.00'));
+    await waitFor(() => expect(result.current).toBe('$12.00 (TCGplayer)'));
   });
 
   it('has no price for cards without a catalog reference or a listed price', async () => {

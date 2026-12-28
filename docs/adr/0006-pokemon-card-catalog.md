@@ -23,9 +23,9 @@ for an evaluation of TCGdex before connecting it.
 - `user_cards` keeps the name, set, number and image address. Images are loaded from
   TCGdex and are never copied. The database accepts only that image host.
 - Prices are read live from TCGdex when card details open and are never stored. The
-  average TCGplayer market price of the variants, in dollars, is shown. The row is
-  hidden when there is none, which includes cards sold only on Cardmarket, or the
-  request fails.
+  average TCGplayer market price of the variants, in dollars, is shown. Cards without
+  it fall back to the Cardmarket average, in euros. The source is named next to the
+  price, and the row is hidden when there is neither or the request fails.
 - When an image or the provider fails, the drawn card with its name is used.
 - Catalog images are not printed or sent to other services.
 
