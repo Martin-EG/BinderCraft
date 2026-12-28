@@ -14,6 +14,11 @@ export interface CatalogCard {
   readonly setId: string;
 }
 
+export interface CatalogPrice {
+  readonly amount: number;
+  readonly currency: 'USD';
+}
+
 export interface CatalogPrinting extends Omit<Card, 'catalog' | 'id'> {
   readonly catalog: CatalogReference;
 }
@@ -35,5 +40,9 @@ export interface CatalogProvider {
     language: CatalogLanguage,
     filter: { readonly name: string; readonly setId: string },
   ) => Promise<CatalogCard[]>;
+  readonly getPrice: (
+    language: CatalogLanguage,
+    cardId: string,
+  ) => Promise<CatalogPrice | null>;
   readonly listSets: (language: CatalogLanguage) => Promise<CatalogSet[]>;
 }

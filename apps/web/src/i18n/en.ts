@@ -254,6 +254,7 @@ export const en = {
     setName: 'Set',
     number: 'Number',
     place: 'Place',
+    price: 'Price',
   },
   viewer: {
     view: 'View',

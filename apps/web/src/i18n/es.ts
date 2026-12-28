@@ -265,6 +265,7 @@ export const es: Messages = {
     setName: 'Colección',
     number: 'Número',
     place: 'Lugar',
+    price: 'Precio',
   },
   viewer: {
     view: 'Vista',

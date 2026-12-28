@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { CatalogCard, CatalogProvider } from '../types/catalog';
+import { cardPricingSchema, toCatalogPrice } from './toCatalogPrice';
 
 const API_URL = 'https://api.tcgdex.net/v2';
 // Pocket cards are digital and cannot be placed in a physical binder.
@@ -13,6 +14,7 @@ const cardListSchema = z.array(
     image: z.string().optional(),
     localId: z.string(),
     name: z.string(),
+    price: z.number().optional(),
   }),
 );
 const setListSchema = z.array(
@@ -54,6 +56,11 @@ export const createCatalogProvider = (
   };
 
   return {
+    getPrice: async (language, cardId) => {
+      const path = `${language}/cards/${encodeURIComponent(cardId)}`;
+      const { pricing } = await read(path, cardPricingSchema);
+      return toCatalogPrice(pricing);
+    },
     listCards: async (language, { name, setId }) => {
       if (setId) {
         const path = `${language}/sets/${encodeURIComponent(setId)}`;

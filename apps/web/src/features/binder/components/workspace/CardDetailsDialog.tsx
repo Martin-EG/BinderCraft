@@ -4,6 +4,7 @@ import { Button, Dialog, DialogActions } from '@bindercraft/shared/ui';
 import { PlacedCard } from '@features/cards/components/PlacedCard';
 import { useCardLookup } from '@features/cards/hooks/useCardLookup';
 import { useCardName } from '@features/cards/hooks/useCardName';
+import { useCardPrice } from '@features/cards/hooks/useCardPrice';
 import { useMessages } from '@i18n/useMessages';
 
 import { Details, Facts, Picture } from './CardDetailsDialog.styles';
@@ -16,13 +17,16 @@ interface CardDetailsDialogProps {
 
 export const CardDetailsDialog = ({ cardId, onClose, place }: CardDetailsDialogProps) => {
   const messages = useMessages();
-  const card = useCardLookup()(cardId);
+  const findCard = useCardLookup();
+  const card = findCard(cardId);
   const name = useCardName()(cardId);
+  const price = useCardPrice(cardId);
   const facts = [
     { label: messages.cardDetails.game, value: card?.game },
     { label: messages.cardDetails.setName, value: card?.setName },
     { label: messages.cardDetails.number, value: card?.collectorNumber },
     { label: messages.cardDetails.place, value: place },
+    { label: messages.cardDetails.price, value: price },
   ];
   const factElements = facts
     .filter(({ value }) => Boolean(value))

@@ -1,4 +1,9 @@
-import type { CatalogCard, CatalogPrinting, CatalogSet } from '../types/catalog';
+import type {
+  CatalogCard,
+  CatalogPrice,
+  CatalogPrinting,
+  CatalogSet,
+} from '../types/catalog';
 
 export const catalogSets: readonly CatalogSet[] = [
   { cardTotal: 165, id: 'new', name: 'New set' },
@@ -12,6 +17,10 @@ const createCard = (setId: string, number: string, name: string): CatalogCard =>
   number,
   setId,
 });
+
+export const catalogPrices: Readonly<Record<string, CatalogPrice>> = {
+  'old-4': { amount: 12, currency: 'USD' },
+};
 
 export const catalogCards: readonly CatalogCard[] = [
   createCard('old', '4', 'Sparkit'),

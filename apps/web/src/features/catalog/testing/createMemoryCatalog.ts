@@ -1,7 +1,8 @@
 import type { CatalogProvider } from '../types/catalog';
-import { catalogCards, catalogSets } from './catalogFixture';
+import { catalogCards, catalogPrices, catalogSets } from './catalogFixture';
 
 export const createMemoryCatalog = (): CatalogProvider => ({
+  getPrice: async (_, cardId) => catalogPrices[cardId] ?? null,
   listCards: async (_, { name, setId }) =>
     catalogCards.filter(
       (card) =>
