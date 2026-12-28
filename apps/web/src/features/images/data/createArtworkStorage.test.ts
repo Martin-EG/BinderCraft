@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, it, vi } from 'vitest';
 
+import { createExif, createPngChunk } from '../testing/metadataFixtures';
 import { createArtworkStorage } from './createArtworkStorage';
 
 const setup = (error: Error | null = null, userId: string | null = 'user') => {
@@ -18,7 +19,10 @@ const setup = (error: Error | null = null, userId: string | null = 'user') => {
       error,
     })),
     remove: vi.fn(async () => ({ data: [], error })),
-    upload: vi.fn(async () => ({ data: {}, error })),
+    upload: vi.fn<(path: string, file: Blob) => Promise<unknown>>(async () => ({
+      data: {},
+      error,
+    })),
   };
   const from = vi.fn(() => bucket);
   const session = userId ? { user: { id: userId } } : null;
@@ -29,7 +33,14 @@ const setup = (error: Error | null = null, userId: string | null = 'user') => {
   return { bucket, from, storage: createArtworkStorage(() => client) };
 };
 
-const files = { original: new Blob(['original']), preview: new Blob(['preview']) };
+const PNG_START = [...[137, 80, 78, 71, 13, 10, 26, 10], ...createPngChunk('IHDR', [1])];
+const files = {
+  original: new Blob(
+    [new Uint8Array([...PNG_START, ...createPngChunk('eXIf', createExif(1))])],
+    { type: 'image/png' },
+  ),
+  preview: new Blob(['preview']),
+};
 
 describe('createArtworkStorage', () => {
   it('uploads both files inside the account folder', async () => {
@@ -38,9 +49,27 @@ describe('createArtworkStorage', () => {
 
     expect(from).toHaveBeenCalledWith('artwork');
     expect(bucket.upload.mock.calls).toEqual([
-      ['user/asset/original', files.original],
+      ['user/asset/original', expect.any(Blob)],
       ['user/asset/preview', files.preview],
     ]);
+  });
+
+  it('uploads the original without its hidden data', async () => {
+    const { bucket, storage } = setup();
+    await storage.upload('asset', files);
+    const original = bucket.upload.mock.calls[0]?.[1];
+    const bytes = new Uint8Array((await original?.arrayBuffer()) ?? []);
+
+    expect([...bytes]).toEqual(PNG_START);
+    expect(original?.type).toBe('image/png');
+  });
+
+  it('uploads nothing when hidden data cannot be removed', async () => {
+    const { bucket, storage } = setup();
+    const original = new Blob(['unknown']);
+
+    await expect(storage.upload('asset', { ...files, original })).rejects.toThrow('type');
+    expect(bucket.upload).not.toHaveBeenCalled();
   });
 
   it('copies, downloads and removes complete assets', async () => {

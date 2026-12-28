@@ -525,7 +525,8 @@ export const en = {
     edit: (name: string) => `Edit card: ${name}`,
     editTitle: 'Edit card',
     photo: 'Photo (optional)',
-    photoPrivacy: 'Photos are saved privately in your account.',
+    photoPrivacy:
+      'Photos are saved privately in your account, without the place where they were taken.',
     photoCrop: 'Adjust the photo until the card fills the frame.',
     photoPreview: 'Cropped card photo',
     photoLoading: 'Loading photo…',

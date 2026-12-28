@@ -547,7 +547,8 @@ export const es: Messages = {
     edit: (name) => `Editar carta: ${name}`,
     editTitle: 'Editar carta',
     photo: 'Foto (opcional)',
-    photoPrivacy: 'Las fotos se guardan de forma privada en tu cuenta.',
+    photoPrivacy:
+      'Las fotos se guardan de forma privada en tu cuenta, sin el lugar donde se tomaron.',
     photoCrop: 'Ajusta la foto hasta que la carta llene el marco.',
     photoPreview: 'Foto recortada de la carta',
     photoLoading: 'Cargando foto…',
