@@ -3,6 +3,7 @@
 import type { Binder } from '@bindercraft/domain';
 import { EmptyState, Notice, Page, PageHeading, PageTitle } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/common/components/NavigationLink';
+import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import { InvitationsLink } from '@features/invitations/components/InvitationsLink';
 import { useMessages } from '@i18n/useMessages';
 
@@ -16,7 +17,7 @@ import { LocalImportNotice } from './LocalImportNotice';
 export const BinderLibrary = () => {
   const messages = useMessages();
   const { active, archived, hasArchiveError, isError, isLoading } = useLibraryBinders();
-  const { changeCover, duplicate, hasError, lastArchived, remove, rename, setArchived } =
+  const { changeCover, duplicate, error, lastArchived, remove, rename, setArchived } =
     useLibraryActions();
   const createLink = (
     <NavigationLink href="/binders/new">{messages.library.create}</NavigationLink>
@@ -58,9 +59,9 @@ export const BinderLibrary = () => {
   };
 
   const headingAction = hasActive || hasArchived ? createLink : null;
-  const actionError = hasError ? (
-    <Notice role="alert">{messages.library.actionError}</Notice>
-  ) : null;
+  const actionError = (
+    <SaveErrorNotice error={error} fallback={messages.library.actionError} />
+  );
   const archiveError =
     hasArchiveError && !isError ? (
       <Notice role="alert">{messages.library.archiveError}</Notice>

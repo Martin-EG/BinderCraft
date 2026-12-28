@@ -45,8 +45,9 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
   const add = async (userId: string | null, name: string, file: Blob) => {
     await query(
       userId,
-      `insert into storage.objects (bucket_id, name) values ('artwork', $1)`,
-      [name],
+      `insert into storage.objects (bucket_id, name, metadata)
+       values ('artwork', $1, jsonb_build_object('size', $2::int))`,
+      [name, file.size],
     );
     files.set(name, file);
     return toJson({ Key: `artwork/${name}` });
@@ -125,7 +126,9 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     try {
       return await handle(request, userId);
     } catch (error) {
-      return toJson({ message: String(error) }, 400);
+      const isRefused = String(error).includes('row-level security');
+      const statusCode = isRefused ? '403' : '400';
+      return toJson({ message: String(error), statusCode }, 400);
     }
   };
 };

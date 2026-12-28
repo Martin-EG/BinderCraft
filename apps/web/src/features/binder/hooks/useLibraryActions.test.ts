@@ -63,6 +63,6 @@ describe('useLibraryActions', () => {
 
     act(() => result.current.rename({ binder: buildBinder(), name: 'Missing' }));
 
-    await waitFor(() => expect(result.current.hasError).toBe(true));
+    await waitFor(() => expect(result.current.error).not.toBeNull());
   });
 });

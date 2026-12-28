@@ -49,7 +49,7 @@ describe('useDesignSaving', () => {
     vi.spyOn(designRepository, 'save').mockRejectedValue(new Error('Offline'));
     const offline = setup();
     act(() => offline.result.current.save());
-    await waitFor(() => expect(offline.result.current.hasSaveError).toBe(true));
+    await waitFor(() => expect(offline.result.current.saveError).not.toBeNull());
     expect(offline.result.current).toMatchObject({ canSave: true, hasConflict: false });
   });
 

@@ -42,6 +42,11 @@ export const createAuthService = (database: TestDatabase): AuthService => {
     if (body.isInviter) {
       await database.admin.query('insert into inviters values ($1)', [id]);
     }
+    if (body.storageBytes !== undefined) {
+      const sql =
+        'insert into limits.allowances (user_id, storage_bytes) values ($1, $2)';
+      await database.admin.query(sql, [id, body.storageBytes]);
+    }
     const account = { email, id, isConfirmed, password: String(body.password) };
     accounts.set(email, account);
     return account;

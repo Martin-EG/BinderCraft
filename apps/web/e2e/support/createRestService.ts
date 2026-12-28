@@ -83,8 +83,9 @@ const SELECT_INVITATIONS = `
 
 const toErrorResponse = (error: unknown): ApiResponse => {
   const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
-  const statuses: Readonly<Record<string, number>> = { '42501': 403, PT409: 409 };
-  return { status: statuses[code] ?? 400, body: { code, message: String(error) } };
+  const customStatus = /^PT(\d{3})$/.exec(code)?.[1];
+  const status = code === '42501' ? 403 : Number(customStatus ?? 400);
+  return { status, body: { code, message: String(error) } };
 };
 
 export const createRestService = (database: TestDatabase): RestHandler => {
@@ -120,6 +121,10 @@ export const createRestService = (database: TestDatabase): RestHandler => {
         case 'POST /rpc/delete_account':
           await run(userId, 'select delete_account()');
           return { status: 204 };
+        case 'POST /rpc/get_account_usage': {
+          const sql = 'select get_account_usage() as result';
+          return { status: 200, body: await run(userId, sql) };
+        }
         case 'GET /inviters':
           return { status: 200, body: await run(userId, SELECT_INVITERS) };
         case 'GET /invitations':

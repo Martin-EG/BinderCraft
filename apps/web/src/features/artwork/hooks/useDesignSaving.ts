@@ -57,12 +57,12 @@ export const useDesignSaving = ({
     canSave: isChanged && plan !== null && layers.length > 0,
     hasConflict: saving.error instanceof RevisionConflictError,
     hasRemoveError: removal.isError,
-    hasSaveError: saving.isError,
     isChanged,
     isRemoving: removal.isPending,
     isSaved: saved !== null,
     isSaving: saving.isPending,
     remove: removal.mutateAsync,
     save: () => saving.mutate(),
+    saveError: saving.error,
   };
 };

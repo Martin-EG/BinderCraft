@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 
+import { getLimitCode } from '@features/common/data/getLimitCode';
 import { createVisitorClient } from '@features/share/data/createVisitorClient';
 import { readSharedBinder } from '@features/share/data/readSharedBinder';
 import { shareTokenSchema } from '@features/share/data/shareTokenSchema';
@@ -16,7 +17,7 @@ export const POST = async (request: Request): Promise<NextResponse> => {
   try {
     const shared = await readSharedBinder(createVisitorClient(data.token), data.token);
     return reply(shared, shared ? 200 : 404);
-  } catch {
-    return reply(null, 502);
+  } catch (error) {
+    return reply(null, getLimitCode(error) ? 429 : 502);
   }
 };

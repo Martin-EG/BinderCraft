@@ -13,7 +13,7 @@ export const useLocalImport = () => {
     queryFn: () => listPendingBinders(window.localStorage),
     retry: false,
   });
-  const { isError, isPending, mutate } = useMutation({
+  const { error, isPending, mutate } = useMutation({
     mutationFn: () =>
       importLocalData(window.localStorage, {
         binders: binderRepository,
@@ -25,7 +25,7 @@ export const useLocalImport = () => {
 
   return {
     count: pendingBinders.length,
-    hasError: isError,
+    error,
     importBinders: () => mutate(),
     isImporting: isPending,
   };

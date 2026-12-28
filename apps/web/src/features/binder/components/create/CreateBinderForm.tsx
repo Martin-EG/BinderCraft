@@ -6,14 +6,8 @@ import { useState } from 'react';
 
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
 import { binderTemplates, getNewestTemplate } from '@bindercraft/domain';
-import {
-  Button,
-  ChoiceGroup,
-  Notice,
-  Page,
-  PageTitle,
-  TextField,
-} from '@bindercraft/shared/ui';
+import { Button, ChoiceGroup, Page, PageTitle, TextField } from '@bindercraft/shared/ui';
+import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
@@ -35,16 +29,16 @@ const getTemplateChoices = (messages: Messages) =>
 export const CreateBinderForm = () => {
   const messages = useMessages();
   const router = useRouter();
-  const { isError, isPending, mutate } = useCreateBinder();
+  const { error, isPending, mutate } = useCreateBinder();
   const [name, setName] = useState('');
   const [templateKey, setTemplateKey] = useState<TemplateKey>('standard-9');
   const [coverColor, setCoverColor] = useState<CoverColor>('cobalt');
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const isValid = isBinderNameValid(name);
   const nameError = hasSubmitted && !isValid ? messages.create.nameError : undefined;
-  const saveError = isError ? (
-    <Notice role="alert">{messages.library.actionError}</Notice>
-  ) : null;
+  const saveError = (
+    <SaveErrorNotice error={error} fallback={messages.library.actionError} />
+  );
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();

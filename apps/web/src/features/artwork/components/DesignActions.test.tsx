@@ -17,13 +17,13 @@ const setup = (
     canSave: false,
     hasConflict: false,
     hasRemoveError: false,
-    hasSaveError: false,
     isChanged: false,
     isRemoving: false,
     isSaved: true,
     isSaving: false,
     remove: vi.fn(async () => undefined),
     save: vi.fn(),
+    saveError: null,
     ...overrides,
   };
   const view = renderWithDesign(
@@ -54,8 +54,9 @@ describe('DesignActions', () => {
   });
 
   it.each([
-    [{ hasConflict: true, hasSaveError: true }, 'another tab'],
-    [{ hasSaveError: true }, 'was not saved'],
+    [{ hasConflict: true, saveError: new Error('Conflict') }, 'another tab'],
+    [{ saveError: new Error('Offline') }, 'was not saved'],
+    [{ saveError: Object.assign(new Error(), { code: 'PT413' }) }, 'account is full'],
     [{ hasRemoveError: true }, 'was not removed'],
   ])('explains %j', (overrides, text) => {
     setup(overrides);

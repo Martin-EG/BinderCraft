@@ -3,13 +3,8 @@ import { useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogForm,
-  Notice,
-} from '@bindercraft/shared/ui';
+import { Button, Dialog, DialogActions, DialogForm } from '@bindercraft/shared/ui';
+import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import type { Messages } from '@i18n/types/messages';
 import { useMessages } from '@i18n/useMessages';
 
@@ -46,7 +41,7 @@ const getDetails = ({
 
 export const CardDialog = ({ card, onClose }: CardDialogProps) => {
   const messages = useMessages();
-  const { isError, isPending, mutate } = useSaveCard();
+  const { error, isPending, mutate } = useSaveCard();
   const [id] = useState(() => card?.id ?? createId());
   const [details, setDetails] = useState(
     card ? getDetails(card) : getEmptyDetails(messages),
@@ -55,9 +50,7 @@ export const CardDialog = ({ card, onClose }: CardDialogProps) => {
   const photo = useCardPhoto(card?.photo);
   const isValid = details.name.trim().length > 0;
   const nameError = hasSubmitted && !isValid ? messages.cards.nameError : undefined;
-  const saveError = isError ? (
-    <Notice role="alert">{messages.cards.saveError}</Notice>
-  ) : null;
+  const saveError = <SaveErrorNotice error={error} fallback={messages.cards.saveError} />;
   const deleteAction = card ? <DeleteCard card={card} onDeleted={onClose} /> : null;
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {

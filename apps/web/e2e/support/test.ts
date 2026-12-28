@@ -6,11 +6,16 @@ import { mockCatalog } from './mockCatalog';
 
 export const password = 'test-password';
 
-export const createAccount = async ({ isInviter = false } = {}): Promise<string> => {
+interface AccountOptions {
+  readonly isInviter?: boolean;
+  readonly storageBytes?: number;
+}
+
+export const createAccount = async (options: AccountOptions = {}): Promise<string> => {
   const email = `${crypto.randomUUID()}@example.com`;
   await fetch(`${supabaseUrl}/test/accounts`, {
     method: 'POST',
-    body: JSON.stringify({ email, isInviter, password }),
+    body: JSON.stringify({ ...options, email, password }),
   });
   return email;
 };

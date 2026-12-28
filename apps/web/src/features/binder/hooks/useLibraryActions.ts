@@ -53,9 +53,9 @@ export const useLibraryActions = () => {
   return {
     changeCover: changeCover.mutate,
     duplicate: duplicate.mutate,
-    hasError: [archive, changeCover, duplicate, remove, rename].some(
-      ({ isError }) => isError,
-    ),
+    error:
+      [archive, changeCover, duplicate, remove, rename].find(({ isError }) => isError)
+        ?.error ?? null,
     lastArchived: archive.isSuccess ? archive.variables : null,
     remove: remove.mutate,
     rename: rename.mutate,

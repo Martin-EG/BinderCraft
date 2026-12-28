@@ -38,6 +38,12 @@ describe('shared binder route', () => {
     expect(readSharedBinder).toHaveBeenCalledOnce();
   });
 
+  it('reports a link that is opened too often', async () => {
+    vi.mocked(readSharedBinder).mockRejectedValue({ code: 'PT429' });
+
+    expect((await post(JSON.stringify({ token: testToken }))).status).toBe(429);
+  });
+
   it('reports service failures without details', async () => {
     vi.mocked(readSharedBinder).mockRejectedValue(new Error('Secret detail'));
     const response = await post(JSON.stringify({ token: testToken }));

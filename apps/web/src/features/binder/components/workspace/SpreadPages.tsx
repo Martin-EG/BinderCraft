@@ -23,7 +23,7 @@ export const SpreadPages = () => {
     face ? (
       <PageFaceView face={face} key={face.side} leafNumber={leafIndex + 1} />
     ) : (
-      <InsideCover key="cover">{messages.workspace.insideCover}</InsideCover>
+      <InsideCover key="cover"></InsideCover>
     ),
   );
   const content = isSinglePage ? <PageSwiper /> : spreadElements;

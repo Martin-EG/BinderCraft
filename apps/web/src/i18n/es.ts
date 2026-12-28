@@ -27,6 +27,13 @@ export const es: Messages = {
   account: {
     title: 'Cuenta',
     signedInAs: (email) => `Sesión iniciada como ${email}`,
+    usageTitle: 'Tu espacio',
+    usageError: 'No se pudo cargar tu uso. Actualiza la página.',
+    storage: 'Imágenes',
+    storageUsed: (used, limit) => `${used} de ${limit} MB`,
+    binders: 'Carpetas',
+    cards: 'Cartas',
+    itemsUsed: (used, limit) => `${used} de ${limit}`,
     deleteTitle: 'Elimina tu cuenta',
     deleteDescription:
       'Se eliminan tus carpetas, cartas, fotos, diseños, enlaces compartidos y códigos de invitación. No se puede deshacer.',
@@ -41,6 +48,12 @@ export const es: Messages = {
     deleteError:
       'Tu cuenta no se eliminó. Es posible que algunas imágenes ya no estén. Revisa tu conexión e inténtalo de nuevo.',
     deleted: 'Tu cuenta se eliminó.',
+  },
+  limits: {
+    items: 'Tu cuenta está llena. Elimina algo que ya no necesites e inténtalo de nuevo.',
+    requests: 'Demasiados cambios a la vez. Espera un minuto e inténtalo de nuevo.',
+    storage:
+      'Tu espacio para imágenes está lleno. Elimina diseños o fotos de cartas que ya no necesites e inténtalo de nuevo.',
   },
   invitations: {
     link: 'Invitar personas',
@@ -200,7 +213,6 @@ export const es: Messages = {
     retry: 'Intentar de nuevo',
     conflict: 'Cambió en otra pestaña',
     reload: 'Cargar la última versión',
-    insideCover: 'Interior de la portada',
     face: (leaf, side) => `Hoja ${leaf} · ${sides[side]}`,
     pocketPlace: (face, pocket) => `${face}, bolsillo ${pocket}`,
     pocketEmpty: (pocket) => `Bolsillo ${pocket}, vacío`,

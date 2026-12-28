@@ -19,6 +19,13 @@ export const en = {
   account: {
     title: 'Account',
     signedInAs: (email: string) => `Signed in as ${email}`,
+    usageTitle: 'Your space',
+    usageError: 'Your usage could not be loaded. Refresh the page.',
+    storage: 'Images',
+    storageUsed: (used: number, limit: number) => `${used} of ${limit} MB`,
+    binders: 'Binders',
+    cards: 'Cards',
+    itemsUsed: (used: number, limit: number) => `${used} of ${limit}`,
     deleteTitle: 'Delete your account',
     deleteDescription:
       'This deletes your binders, cards, photos, designs, share links and invitation codes. It cannot be undone.',
@@ -33,6 +40,12 @@ export const en = {
     deleteError:
       'Your account was not deleted. Some images may already be gone. Check your connection and try again.',
     deleted: 'Your account was deleted.',
+  },
+  limits: {
+    items: 'Your account is full. Delete something you no longer need, then try again.',
+    requests: 'Too many changes at once. Wait a minute and try again.',
+    storage:
+      'Your image space is full. Delete designs or card photos you no longer need, then try again.',
   },
   invitations: {
     link: 'Invite people',
@@ -189,7 +202,6 @@ export const en = {
     retry: 'Try again',
     conflict: 'Changed in another tab',
     reload: 'Load latest version',
-    insideCover: 'Inside cover',
     face: (leaf: number, side: 'front' | 'back') => `Leaf ${leaf} · ${side}`,
     pocketPlace: (face: string, pocket: number) => `${face}, pocket ${pocket}`,
     pocketEmpty: (pocket: number) => `Pocket ${pocket}, empty`,

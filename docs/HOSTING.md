@@ -71,7 +71,26 @@ insert into public.inviters (user_id) select id from auth.users where email = 'y
 
 Use the second statement again if the only account that can invite is deleted.
 
-## 4. Check the site
+## 4. Adjust the limits
+
+Each account has limits for images, binders, cards and requests. See
+`docs/adr/0037-account-limits.md`. Compare 250 MB for each account with the storage of
+your Supabase plan before you invite many people. Change the limit for everyone in the
+SQL editor:
+
+```sql
+update limits.allowances set storage_bytes = 100000000 where user_id is null;
+```
+
+Give one account its own limit. Values that are not listed use the original defaults:
+
+```sql
+insert into limits.allowances (user_id, storage_bytes)
+select id, 1000000000 from auth.users where email = 'you@example.com'
+on conflict (user_id) do update set storage_bytes = excluded.storage_bytes;
+```
+
+## 5. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -84,5 +103,6 @@ Use the second statement again if the only account that can invite is deleted.
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Add abuse reporting and takedown for shared binders. See `docs/adr/0015-share-links.md`.
 - Publish terms and a privacy notice.
-- Limit repeated requests to `/api/shared-binder` at the host.
+- Limit repeated requests from one address to `/api/shared-binder` at the host. The
+  database only limits how often each link is opened.
 - Set up error monitoring and database backups.

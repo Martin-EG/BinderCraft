@@ -1,4 +1,5 @@
-import { Button, Notice } from '@bindercraft/shared/ui';
+import { Button } from '@bindercraft/shared/ui';
+import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLocalImport } from '../../hooks/useLocalImport';
@@ -6,12 +7,12 @@ import { ImportPanel, ImportTitle } from './LocalImportNotice.styles';
 
 export const LocalImportNotice = () => {
   const messages = useMessages();
-  const { count, hasError, importBinders, isImporting } = useLocalImport();
+  const { count, error, importBinders, isImporting } = useLocalImport();
   if (count === 0) return null;
   const title = messages.localImport.title(count);
-  const errorNotice = hasError ? (
-    <Notice role="alert">{messages.localImport.error}</Notice>
-  ) : null;
+  const errorNotice = (
+    <SaveErrorNotice error={error} fallback={messages.localImport.error} />
+  );
 
   return (
     <ImportPanel aria-label={title}>

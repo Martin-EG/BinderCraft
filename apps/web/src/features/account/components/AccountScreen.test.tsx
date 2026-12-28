@@ -6,6 +6,7 @@ import { getAxeViolations } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { accountRepository } from '../data/accountRepository';
+import { testUsage } from '../testing/testUsage';
 import { AccountScreen } from './AccountScreen';
 
 afterEach(() => vi.restoreAllMocks());
@@ -13,6 +14,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('AccountScreen', () => {
   it('explains the deletion and asks before it starts', async () => {
     vi.spyOn(accountRepository, 'getEmail').mockResolvedValue('me@example.com');
+    vi.spyOn(accountRepository, 'getUsage').mockResolvedValue(testUsage);
     const { container } = renderFeature(<AccountScreen />);
 
     expect(await screen.findByText('Signed in as me@example.com')).toBeVisible();

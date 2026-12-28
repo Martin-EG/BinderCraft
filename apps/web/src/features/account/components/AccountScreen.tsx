@@ -8,6 +8,7 @@ import { useMessages } from '@i18n/useMessages';
 import { useAccountEmail } from '../hooks/useAccountEmail';
 import { AccountEmail, AccountSection } from './AccountScreen.styles';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
+import { UsageSummary } from './UsageSummary';
 
 export const AccountScreen = () => {
   const { account } = useMessages();
@@ -26,6 +27,7 @@ export const AccountScreen = () => {
         <PageTitle>{account.title}</PageTitle>
       </PageHeading>
       {signedInAs}
+      <UsageSummary />
       <AccountSection aria-labelledby="delete-account">
         <h2 id="delete-account">{account.deleteTitle}</h2>
         <p>{account.deleteDescription}</p>

@@ -2,6 +2,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { Button, ConfirmDialog, Notice } from '@bindercraft/shared/ui';
+import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import { useMessages } from '@i18n/useMessages';
 
 import type { useDesignSaving } from '../hooks/useDesignSaving';
@@ -27,7 +28,6 @@ export const DesignActions = ({ binderHref, saving }: DesignActionsProps) => {
 
   const getError = (): string | null => {
     if (saving.hasConflict) return messages.artwork.saveConflict;
-    if (saving.hasSaveError) return messages.artwork.saveError;
     return saving.hasRemoveError ? messages.artwork.removeError : null;
   };
 
@@ -42,7 +42,11 @@ export const DesignActions = ({ binderHref, saving }: DesignActionsProps) => {
   };
 
   const error = getError();
-  const errorNotice = error ? <Notice role="alert">{error}</Notice> : null;
+  const errorNotice = error ? (
+    <Notice role="alert">{error}</Notice>
+  ) : (
+    <SaveErrorNotice error={saving.saveError} fallback={messages.artwork.saveError} />
+  );
   const removeButton = saving.isSaved ? (
     <Button
       disabled={isBusy}
