@@ -5,7 +5,7 @@ import { isPhone } from './isPhone';
 
 const getSheet = (page: Page) => page.getByRole('dialog', { name: 'Page options' });
 
-const openPageOptions = async (page: Page): Promise<void> => {
+export const openPageOptions = async (page: Page): Promise<void> => {
   if (!isPhone(page) || (await getSheet(page).isVisible())) return;
   await closeCards(page);
   await page.getByRole('button', { name: 'Page options' }).click();

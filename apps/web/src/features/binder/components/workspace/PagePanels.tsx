@@ -28,7 +28,7 @@ export const PagePanels = ({ onClose, panel }: PagePanelsProps) => {
     ) : (
       <Options>
         <ViewSwitch onChange={changeView} view={view} />
-        <PageToolbars />
+        <PageToolbars onDuplicate={onClose} />
         {addButton}
       </Options>
     );

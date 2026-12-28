@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildBinder } from '@bindercraft/domain/testing';
+import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
@@ -43,6 +43,26 @@ describe('LeafToolbar', () => {
     await click('Move later: leaf 1');
 
     expect(getLeafIds()).toEqual(['leaf-1', 'leaf-0']);
+  });
+
+  it('duplicates a leaf until the binder is full', async () => {
+    const leaves = Array.from({ length: testTemplate.maxLeaves - 1 }, () => ({}));
+    useWorkspaceStore.getState().open(buildBinder(leaves));
+    const onDuplicate = vi.fn();
+    renderFeature(
+      <LeafToolbar
+        artworkHref="/art"
+        leafIndex={0}
+        onDuplicate={onDuplicate}
+        side="front"
+      />,
+    );
+    await click('Duplicate: leaf 1');
+
+    expect(getLeafIds()).toHaveLength(testTemplate.maxLeaves);
+    expect(getLeafIds()?.[2]).toBe('leaf-1');
+    expect(onDuplicate).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Duplicate: leaf 1' })).toBeDisabled();
   });
 
   it('moves a leaf earlier', async () => {

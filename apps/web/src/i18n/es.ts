@@ -237,6 +237,10 @@ export const es: Messages = {
     leafFull: 'Este diseño ya no admite más hojas.',
     earlier: 'Mover antes',
     later: 'Mover después',
+    duplicateLeaf: 'Duplicar',
+    copyingArtwork: 'Copiando el arte a la hoja nueva…',
+    copyArtworkError:
+      'Puede que a la hoja nueva le falte arte. Quítala y vuelve a duplicar la hoja.',
     removeLeaf: 'Quitar hoja',
     leafAction: (action, leaf) => `${action}: hoja ${leaf}`,
     removeLeafTitle: (leaf) => `¿Quitar la hoja ${leaf}?`,

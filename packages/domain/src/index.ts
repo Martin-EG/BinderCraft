@@ -2,6 +2,7 @@ export { coverColors } from './binder/coverColors';
 export { createBinder } from './binder/createBinder';
 export { createLeaf } from './binder/createLeaf';
 export { duplicateBinder } from './binder/duplicateBinder';
+export { duplicateLeaf } from './binder/duplicateLeaf';
 export { getCoverCardId } from './binder/getCoverCardId';
 export { getPlacement } from './binder/getPlacement';
 export { getSpreads } from './binder/getSpreads';
