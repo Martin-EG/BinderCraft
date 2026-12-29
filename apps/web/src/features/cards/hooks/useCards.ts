@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { addEnglishImages } from '../data/addEnglishImages';
+import { addEnglishImages } from '@features/catalog/data/addEnglishImages';
+import { useEnglishImages } from '@features/catalog/hooks/useEnglishImages';
+
 import { mergeSavedPicks } from '../data/mergeSavedPicks';
 import { usePickedCardStore } from '../data/pickedCardStore';
 import { cardKeys } from './cardKeys';
 import { useCardSource } from './useCardSource';
-import { useEnglishImages } from './useEnglishImages';
 
 export const useCards = () => {
   const { loadCards } = useCardSource();
@@ -22,9 +23,9 @@ export const useCards = () => {
     queryFn: loadCards,
     select: (stored) => mergeSavedPicks(stored, picked, savedIds),
   });
-  const imageUrls = useEnglishImages(cards);
+  const imageUrls = useEnglishImages(cards ?? []);
   const data = useMemo(
-    () => (cards && imageUrls ? addEnglishImages(cards, imageUrls) : cards),
+    () => cards && addEnglishImages(cards, imageUrls),
     [cards, imageUrls],
   );
 

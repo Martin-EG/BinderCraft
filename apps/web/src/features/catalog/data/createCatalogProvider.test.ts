@@ -48,51 +48,18 @@ describe('createCatalogProvider', () => {
     expect(await list('FURR')).toMatchObject([{ id: 'swsh3-136' }]);
   });
 
-  it('borrows English images for Spanish cards without one', async () => {
-    const spanish = 'https://assets.tcgdex.net/es/swsh/swsh3/1';
-    const { provider, request } = setup({
-      'es/cards?name=furret': [
-        { ...furret, image: undefined, name: 'Furret ES' },
-        { ...furret, id: 'swsh3-1', image: spanish, localId: '1' },
-      ],
-      'en/cards?id=eq%3Aswsh3-136': [furret],
-    });
-
-    expect(
-      await provider.listCards('es', { name: 'furret', number: null, setId: '' }),
-    ).toMatchObject([
-      { imageUrl: image, name: 'Furret ES' },
-      { id: 'swsh3-1', imageUrl: spanish },
-    ]);
-    expect(request).toHaveBeenCalledTimes(2);
-  });
-
   it('reads English images by card identifier', async () => {
-    const { provider } = setup({ 'en/cards?id=eq%3Aswsh3-136%7Cx-1': [furret] });
+    const { provider } = setup({
+      'en/cards?id=eq%3Aswsh3-136%7Cx-1': [
+        furret,
+        { ...furret, id: 'x-1', image: undefined },
+      ],
+    });
 
     expect(await provider.getEnglishImages(['swsh3-136', 'x-1'])).toEqual({
       'swsh3-136': image,
     });
     await expect(provider.getEnglishImages(['offline-1'])).rejects.toThrow('503');
-  });
-
-  it('keeps Spanish cards when the English images are not available', async () => {
-    const { provider } = setup({
-      'es/sets/swsh3': { cards: [{ ...furret, image: undefined }] },
-    });
-
-    expect(
-      await provider.listCards('es', { name: '', number: null, setId: 'swsh3' }),
-    ).toMatchObject([{ id: 'swsh3-136', imageUrl: null }]);
-  });
-
-  it('does not borrow images for Japanese cards', async () => {
-    const { provider, request } = setup({
-      'ja/cards?name=furret': [{ ...furret, image: undefined }],
-    });
-
-    await provider.listCards('ja', { name: 'furret', number: null, setId: '' });
-    expect(request).toHaveBeenCalledOnce();
   });
 
   it('lists physical sets from newest to oldest', async () => {

@@ -40,3 +40,8 @@ export const catalogPrinting: CatalogPrinting = {
   name: 'Sparkit',
   setName: 'Old set',
 };
+
+export const imagelessPrinting: CatalogPrinting = {
+  ...catalogPrinting,
+  catalog: { ...catalogPrinting.catalog, imageUrl: null, language: 'es' },
+};

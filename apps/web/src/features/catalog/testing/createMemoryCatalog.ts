@@ -1,12 +1,13 @@
 import { listNumberSpellings } from '../data/listNumberSpellings';
-import { loadImageUrls } from '../data/loadImageUrls';
 import type { CatalogProvider } from '../types/catalog';
 import { catalogCards, catalogPrices, catalogSets } from './catalogFixture';
 
 export const createMemoryCatalog = (): CatalogProvider => ({
-  getEnglishImages: (cardIds) =>
-    loadImageUrls(cardIds, async (ids) =>
-      catalogCards.filter(({ id }) => ids.includes(id)),
+  getEnglishImages: async (cardIds) =>
+    Object.fromEntries(
+      catalogCards.flatMap(({ id, imageUrl }) =>
+        imageUrl && cardIds.includes(id) ? [[id, imageUrl]] : [],
+      ),
     ),
   getPrice: async (_, cardId) => catalogPrices[cardId] ?? null,
   listCards: async (_, { name, number, setId }) =>

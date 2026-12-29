@@ -1,4 +1,5 @@
 import { act, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
@@ -48,6 +49,30 @@ describe('useCatalogSearch', () => {
     expect(result.current.canSearch).toBe(false);
     expect(list).not.toHaveBeenCalled();
     expect(setup({ language: 'ja', query: '火' }).result.current.canSearch).toBe(true);
+  });
+
+  it('recovers the English images after a brief failure', async () => {
+    const card = { id: 'old-4', imageUrl: null, name: 'Chispa', number: '4' };
+    vi.spyOn(catalogProvider, 'listCards').mockResolvedValue([{ ...card, setId: 'old' }]);
+    const load = vi
+      .spyOn(catalogProvider, 'getEnglishImages')
+      .mockRejectedValueOnce(new Error('Offline'));
+    const filters = { language: 'es', query: 'chispa', setId: '' } as const;
+    const { result } = renderFeatureHook(() => {
+      const [setId, setSetId] = useState('');
+      return { ...useCatalogSearch({ ...filters, setId }), setSetId };
+    });
+    await waitFor(() => expect(load).toHaveBeenCalledOnce());
+    expect(result.current.printings).toMatchObject([{ catalog: { imageUrl: null } }]);
+
+    act(() => result.current.setSetId('new'));
+    await waitFor(() => expect(result.current.printings).toHaveLength(1));
+    act(() => result.current.setSetId(''));
+    await waitFor(() =>
+      expect(result.current.printings).toMatchObject([
+        { catalog: { imageUrl: 'https://assets.tcgdex.net/en/old/4' } },
+      ]),
+    );
   });
 
   it('recovers from an outage', async () => {

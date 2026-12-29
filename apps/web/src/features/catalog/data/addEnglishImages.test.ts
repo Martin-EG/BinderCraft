@@ -1,17 +1,16 @@
 import { expect, it } from 'vitest';
 
-import { photoCard } from '../testing/photoCard';
-import { imagelessCard, pickedCard } from '../testing/pickedCard';
+import { catalogPrinting, imagelessPrinting } from '../testing/catalogFixture';
 import { addEnglishImages } from './addEnglishImages';
 
 it('adds images only to Spanish cards without one', () => {
-  const cards = [imagelessCard, pickedCard, photoCard];
+  const cards = [imagelessPrinting, catalogPrinting, {}];
   const [filled, ...others] = addEnglishImages(cards, { 'old-4': 'english' });
 
   expect(filled).toEqual({
-    ...imagelessCard,
-    catalog: { ...imagelessCard.catalog, imageUrl: 'english' },
+    ...imagelessPrinting,
+    catalog: { ...imagelessPrinting.catalog, imageUrl: 'english' },
   });
-  expect(others).toEqual([pickedCard, photoCard]);
+  expect(others).toEqual([catalogPrinting, {}]);
   expect(addEnglishImages(cards, {})).toEqual(cards);
 });

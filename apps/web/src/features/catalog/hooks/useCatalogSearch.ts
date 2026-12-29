@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { addEnglishImages } from '../data/addEnglishImages';
 import { catalogProvider } from '../data/catalogProvider';
 import { parseCardQuery } from '../data/parseCardQuery';
 import { toCatalogPrintings } from '../data/toCatalogPrintings';
 import type { CatalogFilters } from '../types/catalog';
 import { catalogKeys } from './catalogKeys';
 import { useDebouncedValue } from './useDebouncedValue';
+import { useEnglishImages } from './useEnglishImages';
 
 const HOUR = 60 * 60 * 1000;
 const SEARCH_DELAY = 300;
@@ -31,16 +33,18 @@ export const useCatalogSearch = ({ language, query, setId }: CatalogFilters) => 
     enabled: canSearch,
     staleTime: HOUR,
   });
+  const printings =
+    canSearch && sets.data && cards.data
+      ? toCatalogPrintings(cards.data, sets.data, { number, total }, language)
+      : [];
+  const imageUrls = useEnglishImages(printings);
   const hasError = sets.isError || (canSearch && cards.isError);
 
   return {
     canSearch,
     hasError,
     isSearching: canSearch && !hasError && (sets.isPending || cards.isPending),
-    printings:
-      canSearch && sets.data && cards.data
-        ? toCatalogPrintings(cards.data, sets.data, { number, total }, language)
-        : [],
+    printings: addEnglishImages(printings, imageUrls),
     retry: () => {
       if (sets.isError) void sets.refetch();
       if (cards.isError) void cards.refetch();

@@ -29,7 +29,7 @@ for an evaluation of TCGdex before connecting it.
 - When an image or the provider fails, the drawn card with its name is used.
 - A Spanish card without an image uses the image of the English card with the same
   identifier. The card list and the card details say that the image is in English. The
-  search waits at most 3 seconds for these images and works without them.
+  results appear first and the images follow. A failed request is retried on its own.
 - Saved Spanish cards without an image get the English one in the same way each time
   they are shown, also in shared binders. The stored card does not change.
 - Catalog images are not printed or sent to other services.
