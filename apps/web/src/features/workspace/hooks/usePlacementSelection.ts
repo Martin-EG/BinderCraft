@@ -1,5 +1,6 @@
 import { getPlacement } from '@bindercraft/domain';
 
+import { listSelectedAddresses } from '../data/listSelectedAddresses';
 import { useWorkspaceStore } from '../data/workspaceStore';
 import { useWorkspaceBinder } from './useWorkspaceBinder';
 
@@ -27,6 +28,7 @@ export const usePlacementSelection = () => {
     removeSelected,
     select,
     selectedAddress,
+    selectedAddresses: listSelectedAddresses(selection),
     selectedCardId,
   };
 };

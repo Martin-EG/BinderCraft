@@ -23,6 +23,8 @@ describe('applyBinderCommand', () => {
         replace: false,
       },
       { type: 'movePlacement', from, to, swap: false },
+      { type: 'movePlacements', moves: [{ from: to, to: from }], swap: false },
+      { type: 'movePlacements', moves: [{ from, to }], swap: false },
       { type: 'moveLeaf', leafId: 'leaf-0', toIndex: 1 },
       { type: 'removeLeaf', leafId: 'leaf-1', discardContent: false },
       {

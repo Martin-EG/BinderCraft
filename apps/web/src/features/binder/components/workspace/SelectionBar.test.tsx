@@ -76,6 +76,39 @@ describe('SelectionBar', () => {
     expect(screen.queryByRole('button', { name: 'Remove card' })).toBeNull();
   });
 
+  it('selects more cards of the page and keeps the focus', async () => {
+    useWorkspaceStore.getState().open(
+      buildBinder([
+        {
+          front: [
+            [0, 0, 'sample-1'],
+            [0, 1, 'sample-2'],
+          ],
+        },
+      ]),
+    );
+    renderWithCards(<SelectionBar />);
+    act(() =>
+      useWorkspaceStore.getState().activatePocket({
+        faceId: 'leaf-0-front',
+        position: { row: 0, column: 0 },
+      }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Select more' }));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      '1 card selected on Leaf 1 · front.',
+    );
+    expect(screen.queryByRole('button', { name: 'Remove card' })).toBeNull();
+
+    const selectPage = screen.getByRole('button', { name: 'Select page' });
+    expect(selectPage).toHaveFocus();
+    await userEvent.click(selectPage);
+    expect(screen.getByRole('status')).toHaveTextContent('2 cards selected');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
   it('removes a placed card', async () => {
     renderWithCards(<SelectionBar />);
     act(() =>

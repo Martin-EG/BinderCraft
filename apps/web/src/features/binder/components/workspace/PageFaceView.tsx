@@ -11,6 +11,7 @@ import { renderPlacedArtwork } from '@features/artwork/components/renderPlacedAr
 import { findArtworkAt } from '@features/artwork/data/findArtworkAt';
 import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { useCardName } from '@features/cards/hooks/useCardName';
+import { useGroupSelection } from '@features/workspace/hooks/useGroupSelection';
 import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
@@ -31,7 +32,8 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
   const { getArtworks, isLoading } = useBinderArtwork(binder.id);
   const artworks = getArtworks(face.id);
   const geometry = getFaceGeometry(template.geometry, face.side);
-  const { activatePocket, clear, select, selectedAddress } = usePlacementSelection();
+  const { activatePocket, clear, select, selectedAddresses } = usePlacementSelection();
+  const { isGroup } = useGroupSelection();
   const { target } = usePickerTarget();
   const getCardName = useCardName();
   const faceSize = getFaceSize(geometry);
@@ -65,7 +67,10 @@ export const PageFaceView = ({ face, leafNumber }: PageFaceViewProps) => {
     return (
       <Pocket
         {...content}
-        isSelected={selectedAddress !== null && isSameAddress(selectedAddress, address)}
+        canDrag={!isGroup}
+        isSelected={selectedAddresses.some((selected) =>
+          isSameAddress(selected, address),
+        )}
         isTarget={target !== null && isSameAddress(target, address)}
         key={key}
         onActivate={() => activatePocket(address)}

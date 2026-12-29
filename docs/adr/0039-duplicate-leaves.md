@@ -24,6 +24,6 @@ page meant placing every card and rebuilding its artwork.
 
 ## Known gaps
 
-- A single side cannot be duplicated, and several cards cannot be moved together.
+- A single side cannot be duplicated.
 - Undoing keeps the copied designs stored, like the designs of any removed leaf, so that
   redo can bring them back. They count toward the limits of the account.

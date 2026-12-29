@@ -13,7 +13,7 @@ each pocket.
 ## What you can do
 
 - **Arrange cards.** Pick a layout with 4, 6 or 9 pockets, or one for toploaders. Place,
-  move and swap cards, reorder leaves, and undo any step.
+  move and swap cards, one by one or several at once, reorder leaves, and undo any step.
 - **Make it yours.** Choose a cover color, show the name and put one of your cards on the
   cover.
 - **Find cards.** Search Pokémon cards in English, Spanish and Japanese through

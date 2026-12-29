@@ -8,10 +8,19 @@ export interface PlaceCardCommand {
   readonly replace: boolean;
 }
 
-export interface MovePlacementCommand {
-  readonly type: 'movePlacement';
+export interface PocketMove {
   readonly from: PocketAddress;
   readonly to: PocketAddress;
+}
+
+export interface MovePlacementCommand extends PocketMove {
+  readonly type: 'movePlacement';
+  readonly swap: boolean;
+}
+
+export interface MovePlacementsCommand {
+  readonly type: 'movePlacements';
+  readonly moves: readonly PocketMove[];
   readonly swap: boolean;
 }
 
@@ -46,6 +55,7 @@ export interface SetCoverCommand {
 export type BinderCommand =
   | PlaceCardCommand
   | MovePlacementCommand
+  | MovePlacementsCommand
   | RemovePlacementCommand
   | AddLeafCommand
   | MoveLeafCommand

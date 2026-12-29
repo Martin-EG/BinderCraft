@@ -249,6 +249,10 @@ export const es: Messages = {
       'Las cartas y el arte de su frente y su reverso saldrán de la carpeta. Puedes deshacerlo.',
     cardSelected: (card) => `${card} seleccionada. Elige un bolsillo.`,
     pocketSelected: (card) => `${card} seleccionada. Elige un bolsillo para moverla.`,
+    groupSelected: (count, face) =>
+      `${count} ${count === 1 ? 'carta seleccionada' : 'cartas seleccionadas'} en ${face}. Elige más ahí, o un bolsillo para moverlas.`,
+    selectMore: 'Seleccionar más',
+    selectPage: 'Seleccionar página',
     removeCard: 'Quitar carta',
     replaceCard: 'Reemplazar carta',
     replaceTitle: '¿Reemplazar esta carta?',
@@ -257,6 +261,12 @@ export const es: Messages = {
     replace: 'Reemplazar',
     swapTitle: '¿Intercambiar estas cartas?',
     swapDescription: (first, second) => `${first} y ${second} cambiarán de bolsillo.`,
+    swapGroupDescription: (moved, displaced) =>
+      `Vas a mover ${moved} ${moved === 1 ? 'carta' : 'cartas'}. ${
+        displaced === 1
+          ? '1 carta que ya está ahí ocupará un bolsillo que quede libre.'
+          : `${displaced} cartas que ya están ahí ocuparán los bolsillos que queden libres.`
+      }`,
     swap: 'Intercambiar',
   },
   share: {

@@ -1,4 +1,5 @@
 import type { Binder, BinderCommand, PageFace, PocketAddress } from '@bindercraft/domain';
+import type { PocketPosition } from '@bindercraft/geometry';
 import type { History } from '@bindercraft/shared/history';
 
 export type BinderView = 'flat' | 'spatial';
@@ -19,16 +20,32 @@ export interface BinderPage extends VisiblePage {
   readonly face: PageFace;
 }
 
+export interface GroupSource {
+  readonly kind: 'group';
+  readonly faceId: string;
+  readonly positions: readonly PocketPosition[];
+}
+
 export type PlacementSource =
+  | GroupSource
   | { readonly kind: 'card'; readonly cardId: string }
   | { readonly kind: 'pocket'; readonly address: PocketAddress };
 
-export interface PlacementConflict {
+interface CardConflict {
   readonly kind: 'replace' | 'swap';
   readonly incomingCardId: string;
   readonly currentCardId: string;
   readonly command: BinderCommand;
 }
+
+interface GroupConflict {
+  readonly kind: 'group';
+  readonly displacedCount: number;
+  readonly movedCount: number;
+  readonly command: BinderCommand;
+}
+
+export type PlacementConflict = CardConflict | GroupConflict;
 
 export type PocketActivation =
   | { readonly type: 'target' }

@@ -48,6 +48,15 @@ describe('Pocket', () => {
     expect(pocket).toHaveAttribute('draggable', 'true');
   });
 
+  it('stays in place while several cards are chosen', () => {
+    const { pocket } = renderPocket({
+      canDrag: false,
+      card: { id: 'sample-1', name: 'Mossfang' },
+    });
+
+    expect(pocket).toHaveAttribute('draggable', 'false');
+  });
+
   it('shows artwork without making it draggable', () => {
     const { pocket } = renderPocket({ artwork: <img alt="" src="blob:art" /> });
 
