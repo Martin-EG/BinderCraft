@@ -49,6 +49,14 @@ test('finds a card by its number alone', async ({ page }) => {
   await expect(button(page, /^Sparkit.*4\/102/)).toBeVisible();
 });
 
+test('finds a card by its name and set', async ({ page }) => {
+  await openCatalog(page);
+  await page.getByRole('searchbox').fill('sparkit old');
+
+  await expect(page.getByText('1 printing', { exact: true })).toBeVisible();
+  await expect(button(page, /^Sparkit.*Old set/)).toBeVisible();
+});
+
 test('shows the live price of a catalog card', async ({ page }) => {
   await openCatalog(page);
   await placeCatalogCard(page, 1);

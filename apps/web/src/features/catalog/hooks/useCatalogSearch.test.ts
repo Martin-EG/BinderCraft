@@ -41,6 +41,22 @@ describe('useCatalogSearch', () => {
     await waitFor(() => expect(spelled.result.current.printings).toHaveLength(2));
   });
 
+  it('finds printings by card and set name', async () => {
+    const list = vi.spyOn(catalogProvider, 'listCards');
+    const { result } = setup({ query: 'old sparkit' });
+
+    await waitFor(() =>
+      expect(result.current.printings).toMatchObject([
+        { name: 'Sparkit', setName: 'Old set' },
+      ]),
+    );
+    expect(list).toHaveBeenCalledExactlyOnceWith('en', {
+      name: 'sparkit',
+      number: null,
+      setId: '',
+    });
+  });
+
   it('waits for a useful name', async () => {
     const list = vi.spyOn(catalogProvider, 'listCards');
     const { result } = setup({ query: 's 4' });

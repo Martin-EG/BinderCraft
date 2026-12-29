@@ -2,7 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 
 import { addEnglishImages } from '../data/addEnglishImages';
 import { catalogProvider } from '../data/catalogProvider';
+import { filterPrintings } from '../data/filterPrintings';
 import { parseCardQuery } from '../data/parseCardQuery';
+import { pickCatalogName } from '../data/pickCatalogName';
 import { toCatalogPrintings } from '../data/toCatalogPrintings';
 import type { CatalogFilters } from '../types/catalog';
 import { catalogKeys } from './catalogKeys';
@@ -26,16 +28,27 @@ export const useCatalogSearch = ({ language, query, setId }: CatalogFilters) => 
     gcTime: 24 * HOUR,
     staleTime: 24 * HOUR,
   });
+  const pickedName = pickCatalogName(name, sets.data ?? []);
+  const catalogName = pickedName.length >= minLength ? pickedName : name;
+  // Only the set names tell which of several words belongs to the card.
+  const isNameReady = !name.includes(' ') || sets.data !== undefined;
   const cards = useQuery({
-    queryKey: catalogKeys.cards(language, name, setId, onlyNumber),
+    queryKey: catalogKeys.cards(language, catalogName, setId, onlyNumber),
     queryFn: () =>
-      catalogProvider.listCards(language, { name, number: onlyNumber, setId }),
-    enabled: canSearch,
+      catalogProvider.listCards(language, {
+        name: catalogName,
+        number: onlyNumber,
+        setId,
+      }),
+    enabled: canSearch && isNameReady,
     staleTime: HOUR,
   });
   const printings =
     canSearch && sets.data && cards.data
-      ? toCatalogPrintings(cards.data, sets.data, { number, total }, language)
+      ? filterPrintings(
+          toCatalogPrintings(cards.data, sets.data, { number, total }, language),
+          name,
+        )
       : [];
   const imageUrls = useEnglishImages(printings);
   const hasError = sets.isError || (canSearch && cards.isError);
