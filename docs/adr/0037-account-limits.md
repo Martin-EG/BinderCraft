@@ -28,6 +28,8 @@ its storage or slow it down for others.
   without a release, for everyone or for one account. `docs/HOSTING.md` shows how.
 - Reaching a limit never deletes anything. Existing binders, cards and designs stay
   readable, and records can still be changed.
+- Supabase returns at most 1,000 rows for each request, without an error. Cards are read
+  in pages until the list matches its total, so a full account sees all of them.
 - Every file counts as at least 10 KB, so many tiny files reach the limit too.
 - One save writes several times, so 600 writes are about 200 saves of a binder. Normal
   use stays far below that.
@@ -44,4 +46,6 @@ its storage or slow it down for others.
   can save a design again.
 - Someone with a link can use up its views for a minute and block other visitors.
 - Reading the own account and unknown links are not limited.
+- Designs are read in one request for each binder. A binder with more than 1,000 designs
+  would miss some of them.
 - Catalog searches go from the browser to TCGdex, which has its own limits.

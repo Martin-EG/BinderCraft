@@ -36,7 +36,25 @@ describe('createCloudCardRepository', () => {
     const { readRequest, repository } = setup(200, [cardRow]);
 
     expect(await repository.list()).toEqual([{ ...card, game: '' }]);
-    expect(readRequest().url.searchParams.get('order')).toBe('created_at.desc');
+    expect(readRequest().url.searchParams.get('order')).toBe('created_at.desc,id.asc');
+  });
+
+  it('lists every card when the server returns them in pages', async () => {
+    const { repository, request } = setup(200, []);
+    const rows = Array.from({ length: 5 }, (_, index) => ({
+      ...cardRow,
+      id: `card-${index}`,
+    }));
+    request.mockImplementation(async (url) => {
+      const offset = Number(new URL(String(url)).searchParams.get('offset'));
+      const headers = { 'Content-Range': `*/${rows.length}` };
+      return Response.json(rows.slice(offset, offset + 2), { headers });
+    });
+
+    expect((await repository.list()).map(({ id }) => id)).toEqual(
+      rows.map(({ id }) => id),
+    );
+    expect(request).toHaveBeenCalledTimes(3);
   });
 
   it('saves normalized values without sending an owner', async () => {

@@ -39,7 +39,10 @@ const SELECT_CARDS = `
     'catalogLanguage', catalog_language, 'catalogImageUrl', catalog_image_url,
     'game', game, 'photoAssetId', photo_asset_id, 'photoZoom', photo_zoom,
     'photoHorizontal', photo_horizontal, 'photoVertical', photo_vertical
-  ) order by created_at desc), '[]') as result from user_cards`;
+  ) order by created_at desc, id), '[]') as result
+  from (select * from user_cards order by created_at desc, id limit $1 offset $2) as page`;
+
+const COUNT_CARDS = 'select count(*)::integer as result from user_cards';
 
 const CARD_DETAILS = `name, set_name, collector_number, game, photo_asset_id, photo_zoom,
   photo_horizontal, photo_vertical`;
@@ -180,7 +183,14 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           return { status: 200, body: await run(userId, sql, [design]) };
         }
         case 'GET /user_cards':
-          return { status: 200, body: await run(userId, SELECT_CARDS) };
+          return {
+            status: 200,
+            body: await run(userId, SELECT_CARDS, [
+              url.searchParams.get('limit'),
+              url.searchParams.get('offset') ?? 0,
+            ]),
+            headers: { 'Content-Range': `*/${await run(userId, COUNT_CARDS)}` },
+          };
         case 'DELETE /user_cards':
           await run(userId, 'delete from user_cards where id = $1', [id]);
           return { status: 204 };

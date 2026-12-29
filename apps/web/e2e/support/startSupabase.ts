@@ -24,6 +24,7 @@ const startSupabase = async () => {
     outgoing.setHeader('Access-Control-Allow-Origin', '*');
     outgoing.setHeader('Access-Control-Allow-Headers', '*, Authorization');
     outgoing.setHeader('Access-Control-Allow-Methods', '*');
+    outgoing.setHeader('Access-Control-Expose-Headers', 'Content-Range');
     if (incoming.method === 'OPTIONS') {
       outgoing.writeHead(204).end();
       return;
@@ -48,10 +49,10 @@ const startSupabase = async () => {
       return;
     }
     const request = { ...target, body: bytes.length ? JSON.parse(String(bytes)) : {} };
-    const { body, status } = request.url.pathname.startsWith('/rest/')
+    const { body, headers, status } = request.url.pathname.startsWith('/rest/')
       ? await handleRest(request, auth.getUserId(request.token))
       : await auth.handle(request);
-    outgoing.writeHead(status, { 'Content-Type': 'application/json' });
+    outgoing.writeHead(status, { 'Content-Type': 'application/json', ...headers });
     outgoing.end(body === undefined ? undefined : JSON.stringify(body));
   });
   await new Promise<void>((resolve) => {
