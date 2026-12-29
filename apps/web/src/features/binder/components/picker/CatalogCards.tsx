@@ -8,10 +8,9 @@ import type { CatalogFilters } from '@features/catalog/types/catalog';
 import { useMessages } from '@i18n/useMessages';
 
 import { useCatalogPick } from '../../hooks/useCatalogPick';
+import { useListPages } from '../../hooks/useListPages';
 import { CardList, CardResults, SourceNote } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
-
-const PAGE_SIZE = 60;
 
 interface CatalogCardsProps {
   readonly isCompact?: boolean;
@@ -24,16 +23,17 @@ export const CatalogCards = ({ isCompact = false }: CatalogCardsProps) => {
     query: '',
     setId: '',
   });
-  const [limit, setLimit] = useState(PAGE_SIZE);
   const { canSearch, hasError, isSearching, printings, retry, sets } =
     useCatalogSearch(filters);
+  const { hasMore, listRef, showFirstPage, showMore, visibleEntries } =
+    useListPages(printings);
   const { clear, isPicked, pick, select } = useCatalogPick();
 
   const changeFilters = (changed: CatalogFilters) => {
     setFilters(changed);
-    setLimit(PAGE_SIZE);
+    showFirstPage();
   };
-  const printingItems = printings.slice(0, limit).map((printing) => {
+  const printingItems = visibleEntries.map((printing) => {
     const isSelected = isPicked(printing);
     return (
       <li key={printing.catalog.cardId}>
@@ -47,13 +47,13 @@ export const CatalogCards = ({ isCompact = false }: CatalogCardsProps) => {
       </li>
     );
   });
-  const list = printingItems.length > 0 ? <CardList>{printingItems}</CardList> : null;
-  const moreButton =
-    printings.length > limit ? (
-      <Button onClick={() => setLimit(limit + PAGE_SIZE)} variant="secondary">
-        {messages.catalog.showMore}
-      </Button>
-    ) : null;
+  const list =
+    printingItems.length > 0 ? <CardList ref={listRef}>{printingItems}</CardList> : null;
+  const moreButton = hasMore ? (
+    <Button onClick={showMore} variant="secondary">
+      {messages.common.showMore}
+    </Button>
+  ) : null;
 
   return (
     <>
