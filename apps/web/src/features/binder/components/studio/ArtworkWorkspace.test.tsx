@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { designRepository } from '@features/artwork/data/designRepository';
 import { artworkBinder } from '@features/artwork/testing/artworkFixture';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { binderRepository } from '../../data/binderRepository';
 import { ArtworkWorkspace } from './ArtworkWorkspace';
@@ -20,7 +20,7 @@ describe('ArtworkWorkspace', () => {
     ['leaf-0-front', /Leaf 1 · front/],
     ['leaf-0-back', /Leaf 1 · back/],
   ])('opens %s', async (faceId, subtitle) => {
-    renderFeature(<ArtworkWorkspace binderId="binder" faceId={faceId} />);
+    renderWithCards(<ArtworkWorkspace binderId="binder" faceId={faceId} />);
 
     expect(await screen.findByText(subtitle)).toBeVisible();
   });
@@ -29,7 +29,7 @@ describe('ArtworkWorkspace', () => {
     ['binder', 'removed', 'This page no longer exists', '/binders/binder'],
     ['missing', 'leaf-0-front', 'Binder not found', '/'],
   ])('recovers from %s / %s', async (binderId, faceId, title, href) => {
-    renderFeature(<ArtworkWorkspace binderId={binderId} faceId={faceId} />);
+    renderWithCards(<ArtworkWorkspace binderId={binderId} faceId={faceId} />);
 
     expect(await screen.findByRole('heading', { name: title })).toBeVisible();
     expect(screen.getByRole('link')).toHaveAttribute('href', href);
@@ -39,7 +39,7 @@ describe('ArtworkWorkspace', () => {
     const list = vi
       .spyOn(designRepository, 'list')
       .mockRejectedValue(new Error('Offline'));
-    renderFeature(<ArtworkWorkspace binderId="binder" faceId="leaf-0-front" />);
+    renderWithCards(<ArtworkWorkspace binderId="binder" faceId="leaf-0-front" />);
 
     expect(
       await screen.findByRole('heading', { name: 'This design could not be opened' }),

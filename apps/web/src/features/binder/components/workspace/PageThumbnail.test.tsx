@@ -6,7 +6,7 @@ import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { pickedCard } from '@features/cards/testing/pickedCard';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { PageThumbnail } from './PageThumbnail';
@@ -30,7 +30,7 @@ beforeEach(() => {
 describe('PageThumbnail', () => {
   it('shows small card images and artwork in their pockets', async () => {
     await designRepository.save({ ...testDesign, revision: 0 });
-    const { container } = renderFeature(<PageThumbnail face={face} />);
+    const { container } = renderWithCards(<PageThumbnail face={face} />);
     const page = container.querySelector('span');
 
     expect(page?.children).toHaveLength(4);
@@ -43,7 +43,7 @@ describe('PageThumbnail', () => {
   });
 
   it('leaves room for a cover without a page', () => {
-    const { container } = renderFeature(<PageThumbnail face={null} />);
+    const { container } = renderWithCards(<PageThumbnail face={null} />);
 
     expect(container.querySelector('span')).toBeEmptyDOMElement();
   });

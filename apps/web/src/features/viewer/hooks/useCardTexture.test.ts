@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { pickedCard } from '@features/cards/testing/pickedCard';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { renderWithCardsHook } from '@features/cards/testing/renderWithCards';
 
 import { useCardTexture } from './useCardTexture';
 
@@ -21,7 +21,7 @@ it('shows a drawn card until its picture loads', () => {
     finish = () => onLoad?.(picture);
     return picture;
   });
-  const { result } = renderFeatureHook(() => useCardTexture('picked'));
+  const { result } = renderWithCardsHook(() => useCardTexture('picked'));
   expect(result.current.image).toBeInstanceOf(HTMLCanvasElement);
 
   act(() => finish?.());

@@ -2,14 +2,14 @@ import { act, waitFor } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 
 import { useCards } from '@features/cards/hooks/useCards';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { renderWithCardsHook } from '@features/cards/testing/renderWithCards';
 
 import { useSaveCard } from './useSaveCard';
 
 beforeEach(() => localStorage.clear());
 
 it('refreshes the card list after saving', async () => {
-  const { result } = renderFeatureHook(() => ({
+  const { result } = renderWithCardsHook(() => ({
     cards: useCards(),
     save: useSaveCard(),
   }));

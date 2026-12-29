@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations, mockScreenWidth } from '@bindercraft/shared/testing';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
-import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { binderRepository } from '../../data/binderRepository';
 import { BinderWorkspace } from './BinderWorkspace';
@@ -23,7 +23,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('BinderWorkspace', () => {
   it('places, moves, removes and restores a card', async () => {
-    const { container } = renderFeature(<BinderWorkspace binderId="binder" />);
+    const { container } = renderWithCards(<BinderWorkspace binderId="binder" />);
     await userEvent.click(await screen.findByRole('button', { name: /^Mossfang/ }));
     await click('Pocket 1, empty');
     expect(screen.getByRole('button', { name: 'Pocket 1, Mossfang' })).toBeVisible();
@@ -48,7 +48,7 @@ describe('BinderWorkspace', () => {
 
   it('places cards from the sheet on a phone', async () => {
     mockScreenWidth(390);
-    renderFeature(<BinderWorkspace binderId="binder" />);
+    renderWithCards(<BinderWorkspace binderId="binder" />);
     await userEvent.click(await screen.findByRole('button', { name: 'Pocket 3, empty' }));
     await userEvent.click(await screen.findByRole('button', { name: /^Mossfang/ }));
     await click(/^Tidewhisk/);
@@ -58,7 +58,7 @@ describe('BinderWorkspace', () => {
   });
 
   it('confirms before replacing a card', async () => {
-    renderFeature(<BinderWorkspace binderId="binder" />);
+    renderWithCards(<BinderWorkspace binderId="binder" />);
     await userEvent.click(await screen.findByRole('button', { name: /^Mossfang/ }));
     await click('Pocket 1, empty');
     await click(/^Tidewhisk/);
@@ -75,7 +75,7 @@ describe('BinderWorkspace', () => {
     ['broken', 'This binder could not be opened'],
   ])('explains a %s binder', async (binderId, title) => {
     localStorage.setItem('cloud:bindercraft:binder:broken', '{');
-    renderFeature(<BinderWorkspace binderId={binderId} />);
+    renderWithCards(<BinderWorkspace binderId={binderId} />);
 
     expect(await screen.findByRole('heading', { name: title })).toBeVisible();
     expect(screen.getByRole('link', { name: 'My binders' })).toHaveAttribute('href', '/');

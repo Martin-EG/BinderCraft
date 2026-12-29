@@ -7,10 +7,14 @@ import { binderRepository } from '@features/binder/data/binderRepository';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { shareRepository } from '@features/share/data/shareRepository';
 
+import BinderLayout from './layout';
 import BinderPage from './page';
 
 const renderPage = async (binderId: string) =>
-  renderFeature(await BinderPage({ params: Promise.resolve({ binderId }) }));
+  renderFeature(
+    await BinderPage({ params: Promise.resolve({ binderId }) }),
+    BinderLayout,
+  );
 
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());

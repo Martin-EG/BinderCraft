@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { artworkFace } from '../testing/artworkFixture';
 import { testDesign } from '../testing/designFixture';
@@ -16,7 +16,7 @@ const region = [
 
 const setup = (row: number) => {
   const onOpen = vi.fn();
-  const view = renderFeature(
+  const view = renderWithCards(
     <TakenPocket
       artwork={{ design: { ...testDesign, region }, previewUrl: 'https://files/art' }}
       artworkNumber={2}

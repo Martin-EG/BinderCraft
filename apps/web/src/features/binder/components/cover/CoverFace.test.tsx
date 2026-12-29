@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { CoverFace } from './CoverFace';
 
@@ -13,7 +13,7 @@ const binder = {
 
 describe('CoverFace', () => {
   it('shows the featured card and the name', () => {
-    const { container } = renderFeature(<CoverFace binder={binder} />);
+    const { container } = renderWithCards(<CoverFace binder={binder} />);
 
     expect(screen.getByText('Mossfang')).toBeVisible();
     expect(screen.getByText('Test binder')).toBeVisible();
@@ -21,7 +21,7 @@ describe('CoverFace', () => {
   });
 
   it('hides the name and a card that left the binder', () => {
-    renderFeature(
+    renderWithCards(
       <CoverFace
         binder={{ ...binder, hasCoverTitle: false, leaves: buildBinder().leaves }}
       />,

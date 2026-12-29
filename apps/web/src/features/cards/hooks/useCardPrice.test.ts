@@ -2,10 +2,10 @@ import { act, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { usePickedCardStore } from '../data/pickedCardStore';
 import { pickedCard } from '../testing/pickedCard';
+import { renderWithCardsHook } from '../testing/renderWithCards';
 import { useCardPrice } from './useCardPrice';
 
 beforeEach(() => {
@@ -16,7 +16,7 @@ beforeEach(() => {
 describe('useCardPrice', () => {
   it('loads the catalog price of a card in its own currency', async () => {
     act(() => usePickedCardStore.getState().add(pickedCard));
-    const { result } = renderFeatureHook(() => useCardPrice(pickedCard.id));
+    const { result } = renderWithCardsHook(() => useCardPrice(pickedCard.id));
 
     expect(result.current).toBeNull();
     await waitFor(() => expect(result.current).toBe('$12.00 (TCGplayer)'));
@@ -30,8 +30,8 @@ describe('useCardPrice', () => {
         id: 'unpriced',
       }),
     );
-    const unpriced = renderFeatureHook(() => useCardPrice('unpriced'));
-    const sample = renderFeatureHook(() => useCardPrice('sample-1'));
+    const unpriced = renderWithCardsHook(() => useCardPrice('unpriced'));
+    const sample = renderWithCardsHook(() => useCardPrice('sample-1'));
 
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(unpriced.result.current).toBeNull();

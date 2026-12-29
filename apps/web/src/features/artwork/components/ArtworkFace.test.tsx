@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testTemplate } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { artworkFace } from '../testing/artworkFixture';
@@ -27,7 +27,7 @@ describe('ArtworkFace', () => {
   it('protects cards and previews artwork only in printed pockets', async () => {
     const onOpen = vi.fn();
     const onToggle = vi.fn();
-    const { container } = renderFeature(
+    const { container } = renderWithCards(
       <ArtworkFace
         artworks={[other]}
         designId="new"

@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { CoverButton } from './CoverButton';
 
 it('changes the cover of the open binder', async () => {
   useWorkspaceStore.getState().open(buildBinder());
-  renderFeature(<CoverButton />);
+  renderWithCards(<CoverButton />);
   await userEvent.click(screen.getByRole('button', { name: 'Cover' }));
   await userEvent.click(screen.getByRole('radio', { name: 'Ivory' }));
   await userEvent.click(screen.getByRole('button', { name: 'Save' }));

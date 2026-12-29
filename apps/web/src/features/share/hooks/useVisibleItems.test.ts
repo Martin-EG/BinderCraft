@@ -3,7 +3,7 @@ import { beforeEach, expect, it } from 'vitest';
 
 import { designRepository } from '@features/artwork/data/designRepository';
 import { cardRepository } from '@features/cards/data/cardRepository';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { renderWithCardsHook } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { testShared } from '../testing/sharedFixture';
@@ -18,7 +18,7 @@ it('counts what the open binder shows', async () => {
   await cardRepository.save(card);
   await designRepository.save({ ...design, revision: 0 });
   useWorkspaceStore.getState().open(testShared.binder);
-  const { result } = renderFeatureHook(() => useVisibleItems());
+  const { result } = renderWithCardsHook(() => useVisibleItems());
 
   await waitFor(() =>
     expect(result.current).toEqual({ artworks: 1, cards: 1, photos: 1 }),

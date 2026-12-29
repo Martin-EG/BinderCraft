@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { catalogProvider } from '@features/catalog/data/catalogProvider';
-import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { CatalogCards } from './CatalogCards';
@@ -31,7 +31,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('CatalogCards', () => {
   it('finds and toggles a printing', async () => {
-    const { container } = renderFeature(<CatalogCards />);
+    const { container } = renderWithCards(<CatalogCards />);
     await search('sparkit 4/102');
     const card = await screen.findByRole('button', { name: /Old set · 4\/102/ });
     expect(await getAxeViolations(container)).toEqual([]);
@@ -47,7 +47,7 @@ describe('CatalogCards', () => {
 
   it('shows long results in parts', async () => {
     vi.spyOn(catalogProvider, 'listCards').mockResolvedValue(buildCatalogCards(70));
-    renderFeature(<CatalogCards />);
+    renderWithCards(<CatalogCards />);
     await search('sparkit');
     expect(await screen.findByText('70 printings')).toBeVisible();
     expect(screen.getAllByRole('listitem')).toHaveLength(60);
@@ -60,7 +60,7 @@ describe('CatalogCards', () => {
 
   it('returns to the first part when the search changes', async () => {
     vi.spyOn(catalogProvider, 'listCards').mockResolvedValue(buildCatalogCards(70));
-    renderFeature(<CatalogCards />);
+    renderWithCards(<CatalogCards />);
     await search('spark');
     await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
     await search('it');

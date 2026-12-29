@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { useStudio } from '../hooks/useStudio';
 import { artworkBinder, artworkFace } from '../testing/artworkFixture';
@@ -29,7 +29,7 @@ const Studio = ({ region = testDesign.region }: Partial<DesignLayout>) => (
 
 describe('DesignControls', () => {
   it('shows settings for the selected layer', async () => {
-    renderFeature(<Studio />);
+    renderWithCards(<Studio />);
     expect(screen.getByRole('heading', { name: 'Settings for top.png' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'base.png' }));
     expect(screen.getByRole('heading', { name: 'Settings for base.png' })).toBeVisible();
@@ -40,7 +40,7 @@ describe('DesignControls', () => {
   });
 
   it('has no layer settings without pockets', () => {
-    renderFeature(<Studio region={[]} />);
+    renderWithCards(<Studio region={[]} />);
 
     expect(screen.getByRole('button', { name: 'top.png' })).toBeVisible();
     expect(screen.queryByRole('slider')).toBeNull();

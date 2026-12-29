@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { shareRepository } from '../data/shareRepository';
@@ -21,7 +21,7 @@ describe('ShareDialog', () => {
     vi.spyOn(shareRepository, 'createToken').mockResolvedValue(testToken);
     vi.spyOn(shareRepository, 'setActive').mockResolvedValue();
     const onClose = vi.fn();
-    renderFeature(<ShareDialog binderId="binder" onClose={onClose} />);
+    renderWithCards(<ShareDialog binderId="binder" onClose={onClose} />);
     expect(screen.getByText('Visitors can see:')).toBeVisible();
     expect(screen.queryByRole('textbox')).toBeNull();
 
@@ -41,7 +41,7 @@ describe('ShareDialog', () => {
   it('reports a failed change', async () => {
     vi.spyOn(shareRepository, 'getStatus').mockResolvedValue('on');
     vi.spyOn(shareRepository, 'setActive').mockRejectedValue(new Error('Offline'));
-    renderFeature(<ShareDialog binderId="binder" onClose={vi.fn()} />);
+    renderWithCards(<ShareDialog binderId="binder" onClose={vi.fn()} />);
     await click('Turn off link');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('was not saved');
@@ -50,7 +50,7 @@ describe('ShareDialog', () => {
 
   it('offers no controls when the status is unknown', async () => {
     vi.spyOn(shareRepository, 'getStatus').mockRejectedValue(new Error('Offline'));
-    renderFeature(<ShareDialog binderId="binder" onClose={vi.fn()} />);
+    renderWithCards(<ShareDialog binderId="binder" onClose={vi.fn()} />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');
     expect(screen.getAllByRole('button')).toHaveLength(1);

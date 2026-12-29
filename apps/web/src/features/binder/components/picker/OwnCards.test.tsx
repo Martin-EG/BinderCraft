@@ -6,9 +6,9 @@ import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { cardRepository } from '@features/cards/data/cardRepository';
 import { photoCard } from '@features/cards/testing/photoCard';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { saveNumberedCards } from '@features/cards/testing/saveNumberedCards';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
-import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 import { LocaleProvider } from '@i18n/LocaleProvider';
 
@@ -22,7 +22,7 @@ beforeEach(() => {
 describe('OwnCards', () => {
   it('filters and toggles a card', async () => {
     await saveSampleCards();
-    const { container } = renderFeature(<OwnCards />);
+    const { container } = renderWithCards(<OwnCards />);
     await screen.findByRole('button', { name: /^Mossfang/ });
     expect(await getAxeViolations(container)).toEqual([]);
 
@@ -39,7 +39,7 @@ describe('OwnCards', () => {
 
   it('adds a card that the search cannot find', async () => {
     await saveSampleCards();
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     await screen.findByRole('button', { name: /^Mossfang/ });
     await userEvent.type(screen.getByRole('searchbox'), 'Nova');
     expect(await screen.findByText('No cards match. Add it above.')).toBeVisible();
@@ -54,7 +54,7 @@ describe('OwnCards', () => {
 
   it('offers to add a card before the list', async () => {
     await saveSampleCards();
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     const card = await screen.findByRole('button', { name: /^Mossfang/ });
     const addButton = screen.getByRole('button', { name: 'Add a card' });
 
@@ -64,7 +64,7 @@ describe('OwnCards', () => {
   });
 
   it('offers no built-in cards', async () => {
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     expect(screen.getByText('Loading…')).toBeVisible();
 
     expect(await screen.findByText(/You have no cards yet/)).toBeVisible();
@@ -73,7 +73,7 @@ describe('OwnCards', () => {
 
   it('edits a card', async () => {
     await cardRepository.save(photoCard);
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     await userEvent.click(
       await screen.findByRole('button', { name: 'Edit card: Snapshot' }),
     );
@@ -89,7 +89,7 @@ describe('OwnCards', () => {
 
   it('shows a long collection in parts', async () => {
     await saveNumberedCards(130);
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     const moreButton = await screen.findByRole('button', { name: 'Show more' });
     expect(screen.getAllByRole('listitem')).toHaveLength(60);
 
@@ -105,7 +105,7 @@ describe('OwnCards', () => {
 
   it('searches the whole collection and returns to the first part', async () => {
     await saveNumberedCards(130);
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
     await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
     const searchbox = screen.getByRole('searchbox');
 
@@ -120,7 +120,7 @@ describe('OwnCards', () => {
 
   it('shows more cards in the compact sheet in Spanish', async () => {
     await saveNumberedCards(61);
-    renderFeature(
+    renderWithCards(
       <LocaleProvider initialLocale="es">
         <OwnCards isCompact />
       </LocaleProvider>,
@@ -132,7 +132,7 @@ describe('OwnCards', () => {
 
   it('reports damaged card storage', async () => {
     localStorage.setItem('cloud:bindercraft:cards', '{}');
-    renderFeature(<OwnCards />);
+    renderWithCards(<OwnCards />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');
   });

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { mockScreenWidth } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { SpreadPages } from './SpreadPages';
@@ -24,7 +24,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('SpreadPages', () => {
   it('shows one representation at a time', () => {
-    renderFeature(<SpreadPages />);
+    renderWithCards(<SpreadPages />);
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
 
     act(() => getStore().setView('spatial'));
@@ -34,12 +34,12 @@ describe('SpreadPages', () => {
 
   it('shows two pages on a wide screen and one on a phone', () => {
     getStore().goToSpread(1);
-    const { unmount } = renderFeature(<SpreadPages />);
+    const { unmount } = renderWithCards(<SpreadPages />);
     expect(getPageNames()).toEqual(['Leaf 1 · back', 'Leaf 2 · front']);
     unmount();
 
     mockScreenWidth(390);
-    renderFeature(<SpreadPages />);
+    renderWithCards(<SpreadPages />);
     expect(getPageNames()).toEqual(['Leaf 1 · back']);
   });
 });

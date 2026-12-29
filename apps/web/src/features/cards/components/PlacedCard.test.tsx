@@ -1,13 +1,12 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
-
+import { renderWithCards } from '../testing/renderWithCards';
 import { PlacedCard } from './PlacedCard';
 
 it('shows the stored card or a missing card', async () => {
   localStorage.clear();
-  const { container } = renderFeature(
+  const { container } = renderWithCards(
     <>
       <PlacedCard cardId="sample-1" />
       <PlacedCard cardId="missing" />

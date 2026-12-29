@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAxeViolations } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { createImageFile } from '@features/images/testing/createImageFile';
 import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
@@ -43,7 +43,9 @@ const editorProps = {
 
 describe('ArtworkEditor', () => {
   it('goes from an image to a downloaded print', async () => {
-    const { container } = renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
+    const { container } = renderWithCards(
+      <ArtworkEditor {...editorProps} artworks={[]} />,
+    );
     expect(screen.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
 
     await userEvent.upload(screen.getByLabelText('Add an image'), createImageFile());
@@ -63,7 +65,9 @@ describe('ArtworkEditor', () => {
   });
 
   it('combines several images in one design', async () => {
-    const { container } = renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
+    const { container } = renderWithCards(
+      <ArtworkEditor {...editorProps} artworks={[]} />,
+    );
     const field = screen.getByLabelText('Add an image');
     await userEvent.upload(field, createImageFile());
     await screen.findByRole('button', { name: 'Hide art.png' });
@@ -79,7 +83,7 @@ describe('ArtworkEditor', () => {
   });
 
   it('undoes changes and saves an image that was brought back', async () => {
-    renderFeature(<ArtworkEditor {...editorProps} artworks={[]} />);
+    renderWithCards(<ArtworkEditor {...editorProps} artworks={[]} />);
     await userEvent.upload(screen.getByLabelText('Add an image'), createImageFile());
     await screen.findByRole('button', { name: 'Hide art.png' });
     await userEvent.click(screen.getByRole('button', { name: 'Add text' }));
@@ -100,7 +104,7 @@ describe('ArtworkEditor', () => {
   });
 
   it('starts beside other artwork and protects unsaved work', async () => {
-    renderFeature(<ArtworkEditor {...editorProps} artworks={[other]} />);
+    renderWithCards(<ArtworkEditor {...editorProps} artworks={[other]} />);
     const taken = screen.getByRole('button', { name: 'Pocket 1, used by artwork 1' });
     expect(screen.getByRole('button', { name: 'Pocket 4, included' })).toBeVisible();
     await userEvent.click(taken);
@@ -119,7 +123,7 @@ describe('ArtworkEditor', () => {
     ['no free pocket', [...testDesign.region, { row: 1, column: 1 }], true],
   ])('handles %s', (_, region, isDisabled) => {
     const current = { ...other, design: { ...testDesign, region } };
-    renderFeature(<ArtworkEditor {...editorProps} artworks={[current]} />);
+    renderWithCards(<ArtworkEditor {...editorProps} artworks={[current]} />);
     const add = screen.getByRole('button', { name: 'Add artwork' });
 
     expect(add.hasAttribute('disabled')).toBe(isDisabled);

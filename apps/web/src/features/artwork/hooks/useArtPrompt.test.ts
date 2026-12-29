@@ -5,7 +5,7 @@ import { testTemplate } from '@bindercraft/domain/testing';
 import type { CropPlan } from '@bindercraft/geometry';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { pickedCard } from '@features/cards/testing/pickedCard';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { renderWithCardsHook } from '@features/cards/testing/renderWithCards';
 
 import { createArtworkPlan } from '../data/createArtworkPlan';
 import { artworkFace } from '../testing/artworkFixture';
@@ -19,7 +19,7 @@ afterEach(() => usePickedCardStore.setState({ cards: [] }));
 
 it('keeps choices while the pockets change', () => {
   let plan: CropPlan | null = createTestPlan();
-  const { rerender, result } = renderFeatureHook(() =>
+  const { rerender, result } = renderWithCardsHook(() =>
     useArtPrompt(artworkFace, { gapMode, geometry, plan }, 3),
   );
   expect(result.current.insertCount).toBe(2);
@@ -50,7 +50,7 @@ it('offers a page picture for a card with an image', () => {
     { row: 1, column: 1 },
   ];
   const plan = createArtworkPlan({ face, gapMode, geometry, region });
-  const { result } = renderFeatureHook(() =>
+  const { result } = renderWithCardsHook(() =>
     useArtPrompt(face, { gapMode, geometry, plan }, 3),
   );
   expect(result.current.picture).toMatchObject({

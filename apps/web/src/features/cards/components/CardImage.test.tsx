@@ -1,13 +1,12 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
-
 import { pickedCard } from '../testing/pickedCard';
+import { renderWithCards } from '../testing/renderWithCards';
 import { CardImage } from './CardImage';
 
 const setup = (card: typeof pickedCard | null = pickedCard) => {
-  const { container } = renderFeature(
+  const { container } = renderWithCards(
     <CardImage card={card} fallback="Fallback" size="small" />,
   );
   return container.querySelector('img');

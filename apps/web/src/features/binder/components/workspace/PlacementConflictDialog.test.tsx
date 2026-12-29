@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { PlacementConflictDialog } from './PlacementConflictDialog';
@@ -39,7 +39,7 @@ beforeEach(() => {
 
 describe('PlacementConflictDialog', () => {
   it('names both cards and swaps them', async () => {
-    renderFeature(<PlacementConflictDialog />);
+    renderWithCards(<PlacementConflictDialog />);
     expect(
       await screen.findByText('Mossfang and Tidewhisk will trade pockets.'),
     ).toBeVisible();
@@ -51,7 +51,7 @@ describe('PlacementConflictDialog', () => {
   });
 
   it('keeps both cards when canceled', async () => {
-    renderFeature(<PlacementConflictDialog />);
+    renderWithCards(<PlacementConflictDialog />);
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(getCardIds()).toEqual(['sample-1', 'sample-2']);
