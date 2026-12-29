@@ -2,11 +2,11 @@ import { waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { catalogProvider } from '@features/catalog/data/catalogProvider';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { cardRepository } from '../data/cardRepository';
 import { photoCard } from '../testing/photoCard';
 import { imagelessCard } from '../testing/pickedCard';
+import { renderWithCardsHook } from '../testing/renderWithCards';
 import { useCards } from './useCards';
 
 beforeEach(() => localStorage.clear());
@@ -15,14 +15,14 @@ afterEach(() => vi.restoreAllMocks());
 describe('useCards', () => {
   it('loads the available cards', async () => {
     await cardRepository.save(photoCard);
-    const { result } = renderFeatureHook(() => useCards());
+    const { result } = renderWithCardsHook(() => useCards());
 
     await waitFor(() => expect(result.current.data).toEqual([photoCard]));
   });
 
   it('shows English images on saved Spanish cards without one', async () => {
     await cardRepository.save(imagelessCard);
-    const { result } = renderFeatureHook(() => useCards());
+    const { result } = renderWithCardsHook(() => useCards());
 
     await waitFor(() =>
       expect(result.current.data?.[0]?.catalog).toMatchObject({
@@ -37,7 +37,7 @@ describe('useCards', () => {
       .spyOn(catalogProvider, 'getEnglishImages')
       .mockRejectedValue(new Error('Offline'));
     await cardRepository.save(imagelessCard);
-    const { result } = renderFeatureHook(() => useCards());
+    const { result } = renderWithCardsHook(() => useCards());
 
     await waitFor(() => expect(load).toHaveBeenCalled());
     expect(result.current).toMatchObject({

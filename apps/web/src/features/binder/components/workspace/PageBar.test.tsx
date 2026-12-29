@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations, mockScreenWidth } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { PageBar } from './PageBar';
@@ -21,7 +21,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('PageBar', () => {
   it('counts pages, and spreads in 3D', async () => {
-    const { container } = renderFeature(<PageBar />);
+    const { container } = renderWithCards(<PageBar />);
     expect(await getAxeViolations(container)).toEqual([]);
     await click('Next');
     expect(screen.getByRole('button', { name: 'Page 2 of 4' })).toBeVisible();
@@ -31,7 +31,7 @@ describe('PageBar', () => {
   });
 
   it('shows one panel at a time', async () => {
-    renderFeature(<PageBar />);
+    renderWithCards(<PageBar />);
     await click('Page options');
     expect(screen.getByRole('dialog', { name: 'Page options' })).toBeVisible();
 
@@ -50,7 +50,7 @@ describe('PageBar', () => {
   });
 
   it('leaves a panel closed after a pocket opened the cards', async () => {
-    renderFeature(<PageBar />);
+    renderWithCards(<PageBar />);
     await click('Page options');
     act(() =>
       getStore().activatePocket({
@@ -66,7 +66,7 @@ describe('PageBar', () => {
 
   it('adds no cards when read-only', () => {
     getStore().open(buildBinder(), { isReadOnly: true });
-    renderFeature(<PageBar />);
+    renderWithCards(<PageBar />);
 
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
     expect(screen.queryByRole('button', { name: 'Cards' })).toBeNull();

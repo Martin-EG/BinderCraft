@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { testFit } from '../../testing/pocketFit';
 import { PocketContent } from './PocketContent';
@@ -17,7 +17,7 @@ const content = {
 describe('PocketContent', () => {
   it('shows a card before artwork, and artwork before the number', () => {
     const artwork = <p>Artwork</p>;
-    const { rerender } = renderFeature(
+    const { rerender } = renderWithCards(
       <PocketContent {...content} artwork={artwork} cardId="sample-1" />,
     );
     expect(screen.getByText('Mossfang')).toBeVisible();
@@ -31,7 +31,7 @@ describe('PocketContent', () => {
   });
 
   it('shows a placeholder while artwork loads', () => {
-    const { container } = renderFeature(<PocketContent {...content} isLoading />);
+    const { container } = renderWithCards(<PocketContent {...content} isLoading />);
 
     expect(container.querySelector('[data-skeleton]')).toBeVisible();
   });

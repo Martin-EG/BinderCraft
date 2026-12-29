@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { mockScreenWidth } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { SpreadView } from './SpreadView';
@@ -17,7 +17,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('SpreadView', () => {
   it('shows neighboring faces from separate leaves', async () => {
-    renderFeature(<SpreadView />);
+    renderWithCards(<SpreadView />);
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
 
     await userEvent.click(screen.getByRole('button', { name: /^Go to spread 2/ }));
@@ -28,7 +28,7 @@ describe('SpreadView', () => {
 
   it('hides page tools when read-only', () => {
     useWorkspaceStore.getState().open(buildBinder(), { isReadOnly: true });
-    renderFeature(<SpreadView />);
+    renderWithCards(<SpreadView />);
 
     expect(screen.getByRole('group', { name: 'Leaf 1 · front' })).toBeVisible();
     expect(screen.queryByRole('link')).toBeNull();
@@ -37,7 +37,7 @@ describe('SpreadView', () => {
 
   it('keeps the page and its tools apart on a phone', async () => {
     mockScreenWidth(390);
-    renderFeature(<SpreadView />);
+    renderWithCards(<SpreadView />);
     expect(screen.queryByRole('link', { name: 'Design art' })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
@@ -47,7 +47,7 @@ describe('SpreadView', () => {
   });
 
   it('keeps the flat view when 3D is unavailable', async () => {
-    renderFeature(<SpreadView />);
+    renderWithCards(<SpreadView />);
     await userEvent.click(screen.getByRole('radio', { name: '3D' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent('3D view is not available');

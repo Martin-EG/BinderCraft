@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Card } from '@bindercraft/domain';
 import { pickedCard } from '@features/cards/testing/pickedCard';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { CardPickerItem } from './CardPickerItem';
 
@@ -13,7 +13,7 @@ const card = { id: 'a', name: 'Mossfang', setName: 'Forest', collectorNumber: '1
 describe('CardPickerItem', () => {
   it('shows printing details and emits selection and drag actions', async () => {
     const handlers = { onDragEnd: vi.fn(), onDragStart: vi.fn(), onToggle: vi.fn() };
-    renderFeature(<CardPickerItem card={card} isSelected={false} {...handlers} />);
+    renderWithCards(<CardPickerItem card={card} isSelected={false} {...handlers} />);
     const item = screen.getByRole('button', { name: /Mossfang/ });
     expect(item).toHaveTextContent('Forest · 1/9');
 
@@ -33,7 +33,7 @@ describe('CardPickerItem', () => {
       ...pickedCard,
       catalog: catalog && { ...catalog, imageUrl: null },
     };
-    const { container } = renderFeature(
+    const { container } = renderWithCards(
       <>
         <CardPickerItem card={pickedCard} isSelected {...handlers} />
         <CardPickerItem card={missing} isSelected {...handlers} />
@@ -51,7 +51,7 @@ describe('CardPickerItem', () => {
       ...pickedCard,
       catalog: catalog && { ...catalog, language: 'es' },
     };
-    renderFeature(<CardPickerItem card={spanish} isSelected {...handlers} />);
+    renderWithCards(<CardPickerItem card={spanish} isSelected {...handlers} />);
 
     expect(screen.getByRole('button')).toHaveTextContent('4/102 · Image in English');
   });

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { ArtworkSourceContext } from '@features/artwork/hooks/useArtworkSource';
+import { CardCollectionProvider } from '@features/cards/components/CardCollectionProvider';
 import { CardSourceContext } from '@features/cards/hooks/useCardSource';
 
 import { toArtworkSource } from '../data/toArtworkSource';
@@ -32,7 +33,9 @@ export const SharedSourceProvider = ({ children, shared }: SharedSourceProviderP
   return (
     <QueryClientProvider client={client}>
       <CardSourceContext value={cardSource}>
-        <ArtworkSourceContext value={artworkSource}>{children}</ArtworkSourceContext>
+        <ArtworkSourceContext value={artworkSource}>
+          <CardCollectionProvider>{children}</CardCollectionProvider>
+        </ArtworkSourceContext>
       </CardSourceContext>
     </QueryClientProvider>
   );

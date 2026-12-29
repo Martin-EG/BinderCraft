@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { useBinderGestures } from '../hooks/useBinderGestures';
@@ -29,14 +29,14 @@ beforeEach(() => useWorkspaceStore.getState().open(buildBinder()));
 
 describe('BinderViewer', () => {
   it('describes the scene and its accessible alternative', async () => {
-    const { container } = renderFeature(<BinderViewer onFailure={vi.fn()} />);
+    const { container } = renderWithCards(<BinderViewer onFailure={vi.fn()} />);
 
     expect(screen.getByRole('img')).toHaveAccessibleName(/3D view of Test binder.*flat/);
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
   it('opens the binder again when the spread changes', async () => {
-    renderFeature(<BinderViewer onFailure={vi.fn()} />);
+    renderWithCards(<BinderViewer onFailure={vi.fn()} />);
     await userEvent.click(screen.getByRole('button', { name: 'Close binder' }));
     expect(screen.getByRole('button', { name: 'Open binder' })).toBeVisible();
 
@@ -56,7 +56,7 @@ describe('BinderViewer', () => {
       },
       isDraggingCard: true,
     });
-    renderFeature(<BinderViewer onFailure={vi.fn()} />);
+    renderWithCards(<BinderViewer onFailure={vi.fn()} />);
     expect(screen.queryByText('Mossfang')).not.toBeInTheDocument();
 
     act(() =>

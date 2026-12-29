@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { artworkStorage } from '@features/images/data/artworkStorage';
 import { createSplitCanvas } from '@features/images/testing/createSplitCanvas';
 
@@ -18,7 +18,7 @@ const artworks = [
 ];
 
 const setup = () =>
-  renderFeature(
+  renderWithCards(
     <FaceEditor
       artworks={artworks}
       binder={artworkBinder}

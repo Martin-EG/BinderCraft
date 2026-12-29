@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { CoverDialog } from './CoverDialog';
 
@@ -12,7 +12,7 @@ const setup = (coverCardId: string | null = null) => {
   const onCancel = vi.fn();
   const onSave = vi.fn();
   const binder = { ...buildBinder([{ front: [[0, 0, 'sample-1']] }]), coverCardId };
-  const view = renderFeature(
+  const view = renderWithCards(
     <CoverDialog binder={binder} onCancel={onCancel} onSave={onSave} />,
   );
   return { ...view, onCancel, onSave };

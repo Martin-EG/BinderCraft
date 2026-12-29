@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { CoverCardField } from './CoverCardField';
 
@@ -16,7 +16,7 @@ const front = [
 describe('CoverCardField', () => {
   it('offers each placed card once and no card', async () => {
     const onChange = vi.fn();
-    renderFeature(
+    renderWithCards(
       <CoverCardField
         binder={buildBinder([{ front }])}
         onChange={onChange}
@@ -33,7 +33,7 @@ describe('CoverCardField', () => {
   });
 
   it('explains an empty binder', () => {
-    renderFeature(
+    renderWithCards(
       <CoverCardField binder={buildBinder()} onChange={vi.fn()} value={null} />,
     );
 

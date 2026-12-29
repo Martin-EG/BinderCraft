@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { BinderTile } from './BinderTile';
 
@@ -16,7 +16,7 @@ const setup = (isArchived = false) => {
     onDuplicate: vi.fn(),
     onRename: vi.fn(),
   };
-  const view = renderFeature(
+  const view = renderWithCards(
     <BinderTile
       binder={buildBinder([{ front: [[0, 0, 'a']] }])}
       isArchived={isArchived}

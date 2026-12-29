@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { mockScreenWidth } from '@bindercraft/shared/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { SelectionBar } from './SelectionBar';
@@ -18,7 +18,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('SelectionBar', () => {
   it('announces a picked card and cancels it', async () => {
-    renderFeature(<SelectionBar />);
+    renderWithCards(<SelectionBar />);
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
 
     act(() => useWorkspaceStore.getState().select({ kind: 'card', cardId: 'sample-2' }));
@@ -30,7 +30,7 @@ describe('SelectionBar', () => {
   });
 
   it('shows the details of a placed card and keeps it selected', async () => {
-    renderFeature(<SelectionBar />);
+    renderWithCards(<SelectionBar />);
     act(() =>
       useWorkspaceStore.getState().activatePocket({
         faceId: 'leaf-0-front',
@@ -48,7 +48,7 @@ describe('SelectionBar', () => {
 
   it('asks for a card for the chosen pocket beside the card list', async () => {
     mockScreenWidth(1280);
-    renderFeature(<SelectionBar />);
+    renderWithCards(<SelectionBar />);
     act(() =>
       useWorkspaceStore.getState().activatePocket({
         faceId: 'leaf-0-front',
@@ -63,7 +63,7 @@ describe('SelectionBar', () => {
 
   it('asks for the card that replaces a placed one', async () => {
     mockScreenWidth(1280);
-    renderFeature(<SelectionBar />);
+    renderWithCards(<SelectionBar />);
     act(() =>
       useWorkspaceStore.getState().activatePocket({
         faceId: 'leaf-0-front',
@@ -77,7 +77,7 @@ describe('SelectionBar', () => {
   });
 
   it('removes a placed card', async () => {
-    renderFeature(<SelectionBar />);
+    renderWithCards(<SelectionBar />);
     act(() =>
       useWorkspaceStore.getState().activatePocket({
         faceId: 'leaf-0-front',

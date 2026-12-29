@@ -3,10 +3,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { Mesh } from 'three';
 
+import { CardCollectionProvider } from '@features/cards/components/CardCollectionProvider';
+
 export const renderScene = async (children: ReactNode) => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const wrap = (content: ReactNode) => (
-    <QueryClientProvider client={client}>{content}</QueryClientProvider>
+    <QueryClientProvider client={client}>
+      <CardCollectionProvider>{content}</CardCollectionProvider>
+    </QueryClientProvider>
   );
   const renderer = await create(wrap(children));
   const findMeshes = (name: string): Mesh[] =>

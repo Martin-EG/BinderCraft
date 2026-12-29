@@ -6,8 +6,8 @@ import { cardRepository } from '@features/cards/data/cardRepository';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { useCards } from '@features/cards/hooks/useCards';
 import { pickedCard } from '@features/cards/testing/pickedCard';
+import { renderWithCardsHook } from '@features/cards/testing/renderWithCards';
 import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
-import { renderFeatureHook } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { useCatalogPick } from './useCatalogPick';
@@ -20,7 +20,7 @@ beforeEach(() => {
 
 describe('useCatalogPick', () => {
   it('reuses one card when the same printing is picked again', () => {
-    const { result } = renderFeatureHook(() => useCatalogPick());
+    const { result } = renderWithCardsHook(() => useCatalogPick());
     act(() => result.current.pick(catalogPrinting));
     expect(result.current.isPicked(catalogPrinting)).toBe(true);
 
@@ -32,7 +32,7 @@ describe('useCatalogPick', () => {
 
   it('reuses a card that the account already has', async () => {
     await cardRepository.save(pickedCard);
-    const { result } = renderFeatureHook(() => ({
+    const { result } = renderWithCardsHook(() => ({
       cards: useCards(),
       ...useCatalogPick(),
     }));

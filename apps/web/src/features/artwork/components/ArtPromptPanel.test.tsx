@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { createTestPlan } from '../testing/createTestPlan';
 import { ArtPromptPanel } from './ArtPromptPanel';
@@ -29,7 +29,7 @@ it('starts with the first card and keeps choices after closing', async () => {
     selectEmptyPockets: vi.fn(),
     stack: { isFull: false },
   } as const;
-  renderFeature(<ArtPromptPanel face={face} studio={studio} />);
+  renderWithCards(<ArtPromptPanel face={face} studio={studio} />);
   const open = screen.getByRole('button', { name: 'Create a prompt' });
   await userEvent.click(open);
   expect(screen.getByRole('combobox', { name: 'Card to extend' })).toHaveValue('3');

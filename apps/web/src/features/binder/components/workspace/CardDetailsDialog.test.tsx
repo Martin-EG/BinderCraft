@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { usePickedCardStore } from '@features/cards/data/pickedCardStore';
 import { pickedCard } from '@features/cards/testing/pickedCard';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { CardDetailsDialog } from './CardDetailsDialog';
 
@@ -14,7 +14,7 @@ beforeEach(() => localStorage.clear());
 describe('CardDetailsDialog', () => {
   it('lists what is known about the card and its place', async () => {
     const onClose = vi.fn();
-    const { container } = renderFeature(
+    const { container } = renderWithCards(
       <CardDetailsDialog cardId="sample-2" onClose={onClose} place="Leaf 1, pocket 3" />,
     );
 
@@ -33,7 +33,7 @@ describe('CardDetailsDialog', () => {
 
   it('shows the live catalog price of a catalog card', async () => {
     usePickedCardStore.getState().add({ ...pickedCard, id: 'priced' });
-    renderFeature(<CardDetailsDialog cardId="priced" onClose={vi.fn()} place={null} />);
+    renderWithCards(<CardDetailsDialog cardId="priced" onClose={vi.fn()} place={null} />);
 
     expect(await screen.findByText('$12.00 (TCGplayer)')).toBeVisible();
     expect(screen.getByText('Price')).toBeVisible();
@@ -46,20 +46,24 @@ describe('CardDetailsDialog', () => {
       id: 'spanish',
       catalog: catalog && { ...catalog, language: 'es' },
     });
-    renderFeature(<CardDetailsDialog cardId="spanish" onClose={vi.fn()} place={null} />);
+    renderWithCards(
+      <CardDetailsDialog cardId="spanish" onClose={vi.fn()} place={null} />,
+    );
 
     expect(screen.getByText('Image')).toBeVisible();
     expect(screen.getByText('In English')).toBeVisible();
   });
 
   it('shows no price for a card without a catalog reference', () => {
-    renderFeature(<CardDetailsDialog cardId="sample-1" onClose={vi.fn()} place={null} />);
+    renderWithCards(
+      <CardDetailsDialog cardId="sample-1" onClose={vi.fn()} place={null} />,
+    );
 
     expect(screen.queryByText('Price')).not.toBeInTheDocument();
   });
 
   it('opens for a card that is no longer available', async () => {
-    renderFeature(<CardDetailsDialog cardId="gone" onClose={vi.fn()} place={null} />);
+    renderWithCards(<CardDetailsDialog cardId="gone" onClose={vi.fn()} place={null} />);
 
     expect(await screen.findByRole('dialog', { name: 'Unknown card' })).toBeVisible();
     expect(screen.queryByRole('term')).not.toBeInTheDocument();

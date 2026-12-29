@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { designRepository } from '@features/artwork/data/designRepository';
@@ -6,6 +6,8 @@ import { useBinderArtwork } from '@features/artwork/hooks/useBinderArtwork';
 import { cardRepository } from '@features/cards/data/cardRepository';
 import { useCardImageUrls } from '@features/cards/hooks/useCardImageUrls';
 import { useCards } from '@features/cards/hooks/useCards';
+import { pickedCard } from '@features/cards/testing/pickedCard';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { artworkStorage } from '@features/images/data/artworkStorage';
 
@@ -48,6 +50,27 @@ describe('SharedSourceProvider', () => {
       </SharedSourceProvider>,
     );
     expect(await screen.findByText('Renamed')).toBeVisible();
+  });
+
+  it('hides the cards of a visitor whose collection is already loaded', async () => {
+    vi.spyOn(cardRepository, 'list').mockResolvedValue([
+      { ...pickedCard, name: 'Private card' },
+    ]);
+    renderWithCards(
+      <>
+        <CardNames />
+        <SharedSourceProvider shared={testShared}>
+          <section aria-label="Shared">
+            <CardNames />
+          </section>
+        </SharedSourceProvider>
+      </>,
+    );
+    expect(await screen.findByText('Private card')).toBeVisible();
+
+    const shared = screen.getByRole('region', { name: 'Shared' });
+    expect(await within(shared).findByText('Snapshot')).toBeVisible();
+    expect(within(shared).queryByText(/Private card/)).not.toBeInTheDocument();
   });
 
   it('never reads the account of the visitor', async () => {

@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 
 import { testFit } from '../../testing/pocketFit';
 import { Pocket } from './Pocket';
 
 const renderPocket = (overrides: Partial<ComponentProps<typeof Pocket>> = {}) => {
   const onActivate = vi.fn();
-  renderFeature(
+  renderWithCards(
     <Pocket
       card={null}
       isSelected={false}

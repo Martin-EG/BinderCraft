@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations, mockScreenWidth } from '@bindercraft/shared/testing';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
-import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { CardSheet } from './CardSheet';
@@ -23,7 +23,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('CardSheet', () => {
   it('fills pockets one after another without closing', async () => {
-    const { container } = renderFeature(<CardSheet />);
+    const { container } = renderWithCards(<CardSheet />);
     expect(screen.queryByRole('dialog')).toBeNull();
     act(() => getStore().openPicker(null));
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Pocket 1: choose a card');
@@ -39,7 +39,7 @@ describe('CardSheet', () => {
   });
 
   it('keeps the search after closing', async () => {
-    renderFeature(<CardSheet />);
+    renderWithCards(<CardSheet />);
     act(() => getStore().openPicker(null));
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search cards' }), 'tide');
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { designRepository } from '@features/artwork/data/designRepository';
 import { testDesign } from '@features/artwork/testing/designFixture';
-import { renderFeature } from '@features/common/testing/renderFeature';
+import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { PageFaceView } from './PageFaceView';
@@ -15,7 +15,7 @@ const face = binder.leaves[0]?.front ?? null;
 
 const renderFace = () => {
   if (!face) throw new Error('Expected a face');
-  return renderFeature(<PageFaceView face={face} leafNumber={1} />);
+  return renderWithCards(<PageFaceView face={face} leafNumber={1} />);
 };
 
 beforeEach(() => {
