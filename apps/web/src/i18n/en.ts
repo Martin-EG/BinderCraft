@@ -5,6 +5,7 @@ export const en = {
     delete: 'Delete',
     loading: 'Loading…',
     save: 'Save',
+    showMore: 'Show more',
   },
   shell: {
     brand: 'BinderCraft',
@@ -569,7 +570,6 @@ export const en = {
     noResults: 'No printings match. Check the name, number, set and language.',
     error: 'The catalog is not available now. Cards in your binders still work.',
     retry: 'Try again',
-    showMore: 'Show more',
     noImage: 'No image',
     englishImage: 'Image in English',
     source: 'Card data and images: TCGdex.',

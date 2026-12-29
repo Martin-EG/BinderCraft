@@ -8,6 +8,7 @@ import { useMessages } from '@i18n/useMessages';
 
 import { filterCards } from '../../data/filterCards';
 import { useCardPick } from '../../hooks/useCardPick';
+import { useListPages } from '../../hooks/useListPages';
 import { CardDialog } from './CardDialog';
 import { CardList, CardResults, CardRow } from './CardPicker.styles';
 import { CardPickerItem } from './CardPickerItem';
@@ -23,8 +24,10 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
   const { clear, select, selectedCardId } = usePlacementSelection();
   const [query, setQuery] = useState('');
   const [openedCard, setOpenedCard] = useState<Card | 'new' | null>(null);
-  const visibleCards = filterCards(cards ?? [], query);
-  const hasNoResults = cards !== undefined && visibleCards.length === 0;
+  const matchingCards = filterCards(cards ?? [], query);
+  const { hasMore, listRef, showFirstPage, showMore, visibleEntries } =
+    useListPages(matchingCards);
+  const hasNoResults = cards !== undefined && matchingCards.length === 0;
 
   const errorNotice = isError ? (
     <Notice role="alert">{messages.cards.error}</Notice>
@@ -38,6 +41,15 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
       onClose={() => setOpenedCard(null)}
     />
   ) : null;
+  const moreButton = hasMore ? (
+    <Button onClick={showMore} variant="secondary">
+      {messages.common.showMore}
+    </Button>
+  ) : null;
+  const changeQuery = (changed: string) => {
+    setQuery(changed);
+    showFirstPage();
+  };
   const onAddCard = () => setOpenedCard('new');
 
   return (
@@ -45,7 +57,7 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
       <TextField
         isLabelHidden={isCompact}
         label={messages.cards.search}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => changeQuery(event.target.value)}
         placeholder={messages.cards.searchPlaceholder}
         type="search"
         value={query}
@@ -57,8 +69,8 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
         {errorNotice}
         {loadingNotice}
         {emptyNotice}
-        <CardList>
-          {visibleCards.map((card) => {
+        <CardList ref={listRef}>
+          {visibleEntries.map((card) => {
             const isSelected = card.id === selectedCardId;
             return (
               <CardRow key={card.id}>
@@ -81,6 +93,7 @@ export const OwnCards = ({ isCompact = false }: OwnCardsProps) => {
             );
           })}
         </CardList>
+        {moreButton}
       </CardResults>
       {cardDialog}
     </>

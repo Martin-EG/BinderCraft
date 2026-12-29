@@ -13,6 +13,15 @@ import { CatalogCards } from './CatalogCards';
 
 const search = (query: string) => userEvent.type(screen.getByRole('searchbox'), query);
 
+const buildCatalogCards = (count: number) =>
+  Array.from({ length: count }, (_, index) => ({
+    id: `new-${index}`,
+    imageUrl: null,
+    name: 'Sparkit',
+    number: String(index),
+    setId: 'new',
+  }));
+
 beforeEach(() => {
   localStorage.clear();
   usePickedCardStore.setState({ cards: [], savedIds: [] });
@@ -37,14 +46,7 @@ describe('CatalogCards', () => {
   });
 
   it('shows long results in parts', async () => {
-    const cards = Array.from({ length: 70 }, (_, index) => ({
-      id: `new-${index}`,
-      imageUrl: null,
-      name: 'Sparkit',
-      number: String(index),
-      setId: 'new',
-    }));
-    vi.spyOn(catalogProvider, 'listCards').mockResolvedValue(cards);
+    vi.spyOn(catalogProvider, 'listCards').mockResolvedValue(buildCatalogCards(70));
     renderFeature(<CatalogCards />);
     await search('sparkit');
     expect(await screen.findByText('70 printings')).toBeVisible();
@@ -53,5 +55,17 @@ describe('CatalogCards', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Show more' }));
     expect(screen.getAllByRole('listitem')).toHaveLength(70);
     expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^Sparkit/ })[60]).toHaveFocus();
+  });
+
+  it('returns to the first part when the search changes', async () => {
+    vi.spyOn(catalogProvider, 'listCards').mockResolvedValue(buildCatalogCards(70));
+    renderFeature(<CatalogCards />);
+    await search('spark');
+    await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
+    await search('it');
+
+    expect(await screen.findByRole('button', { name: 'Show more' })).toBeVisible();
+    expect(screen.getAllByRole('listitem')).toHaveLength(60);
   });
 });

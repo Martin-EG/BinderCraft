@@ -6,9 +6,11 @@ import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { cardRepository } from '@features/cards/data/cardRepository';
 import { photoCard } from '@features/cards/testing/photoCard';
+import { saveNumberedCards } from '@features/cards/testing/saveNumberedCards';
 import { saveSampleCards } from '@features/cards/testing/saveSampleCards';
 import { renderFeature } from '@features/common/testing/renderFeature';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
+import { LocaleProvider } from '@i18n/LocaleProvider';
 
 import { OwnCards } from './OwnCards';
 
@@ -83,6 +85,49 @@ describe('OwnCards', () => {
     expect(
       await screen.findByRole('button', { name: 'Portrait Pokémon · 7' }),
     ).toBeVisible();
+  });
+
+  it('shows a long collection in parts', async () => {
+    await saveNumberedCards(130);
+    renderFeature(<OwnCards />);
+    const moreButton = await screen.findByRole('button', { name: 'Show more' });
+    expect(screen.getAllByRole('listitem')).toHaveLength(60);
+
+    await userEvent.click(moreButton);
+    expect(screen.getAllByRole('listitem')).toHaveLength(120);
+    expect(screen.getByRole('button', { name: 'Card 61 Test set · 61' })).toHaveFocus();
+
+    await userEvent.click(moreButton);
+    expect(screen.getAllByRole('listitem')).toHaveLength(130);
+    expect(screen.getByRole('button', { name: 'Card 121 Test set · 121' })).toHaveFocus();
+    expect(moreButton).not.toBeInTheDocument();
+  });
+
+  it('searches the whole collection and returns to the first part', async () => {
+    await saveNumberedCards(130);
+    renderFeature(<OwnCards />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
+    const searchbox = screen.getByRole('searchbox');
+
+    await userEvent.type(searchbox, '130');
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Card 130 Test set · 130' })).toBeVisible();
+
+    await userEvent.clear(searchbox);
+    expect(screen.getAllByRole('listitem')).toHaveLength(60);
+    expect(searchbox).toHaveFocus();
+  });
+
+  it('shows more cards in the compact sheet in Spanish', async () => {
+    await saveNumberedCards(61);
+    renderFeature(
+      <LocaleProvider initialLocale="es">
+        <OwnCards isCompact />
+      </LocaleProvider>,
+    );
+    await userEvent.click(await screen.findByRole('button', { name: 'Mostrar más' }));
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(61);
   });
 
   it('reports damaged card storage', async () => {

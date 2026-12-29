@@ -12,6 +12,7 @@ export const es: Messages = {
     delete: 'Eliminar',
     loading: 'Cargando…',
     save: 'Guardar',
+    showMore: 'Mostrar más',
   },
   shell: {
     brand: 'BinderCraft',
@@ -590,7 +591,6 @@ export const es: Messages = {
     error:
       'El catálogo no está disponible ahora. Las cartas de tus carpetas siguen funcionando.',
     retry: 'Intentar de nuevo',
-    showMore: 'Mostrar más',
     noImage: 'Sin imagen',
     englishImage: 'Imagen en inglés',
     source: 'Datos e imágenes de cartas: TCGdex.',
