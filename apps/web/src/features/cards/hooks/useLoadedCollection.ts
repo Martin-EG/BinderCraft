@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 
 import type { Card } from '@bindercraft/domain';
@@ -19,11 +19,16 @@ const NO_CARDS: readonly Card[] = [];
 const NO_URLS: Readonly<Record<string, string>> = {};
 
 export const useLoadedCollection = (): CardCollection => {
+  const queryClient = useQueryClient();
   const { loadCards, loadPhotoUrls } = useCardSource();
   const picked = usePickedCardStore((state) => state.cards);
   const savedIds = usePickedCardStore((state) => state.savedIds);
   const [isRequested, setIsRequested] = useState(false);
-  const requestCards = useCallback(() => setIsRequested(true), []);
+  const requestCards = useCallback(() => {
+    setIsRequested(true);
+    if (queryClient.getQueryState(cardKeys.all)?.status !== 'error') return;
+    void queryClient.refetchQueries({ queryKey: cardKeys.all }, { cancelRefetch: false });
+  }, [queryClient]);
 
   const {
     data: savedCards,

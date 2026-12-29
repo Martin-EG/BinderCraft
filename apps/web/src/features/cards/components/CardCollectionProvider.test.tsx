@@ -20,6 +20,8 @@ const saved = Array.from({ length: 12 }, (_, index) => ({
   name: `Card ${index}`,
 }));
 
+const plainCard = { id: 'plain', name: 'Recovered', setName: '', collectorNumber: '' };
+
 const renderCards = (count: number) =>
   renderWithCards(
     <>
@@ -71,6 +73,24 @@ describe('CardCollectionProvider', () => {
 
     view.rerender(<PlacedCard cardId="sample-1" />);
     await waitFor(() => expect(list).toHaveBeenCalledOnce());
+  });
+
+  it('loads again when a card appears after a failed load', async () => {
+    const list = vi.spyOn(cardRepository, 'list').mockRejectedValue(new Error('Offline'));
+    const view = renderCards(1);
+    expect(await screen.findByText('Unknown card')).toBeVisible();
+    expect(list).toHaveBeenCalledOnce();
+
+    view.rerender(<p>No cards</p>);
+    list.mockResolvedValue([plainCard]);
+    view.rerender(
+      <>
+        <PlacedCard cardId={plainCard.id} />
+        <PlacedCard cardId={plainCard.id} />
+      </>,
+    );
+    expect(await screen.findAllByText('Recovered')).toHaveLength(2);
+    expect(list).toHaveBeenCalledTimes(2);
   });
 
   it('shows a card picked after the collection was loaded', async () => {
