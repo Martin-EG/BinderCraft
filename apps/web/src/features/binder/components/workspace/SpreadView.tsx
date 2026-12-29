@@ -6,6 +6,7 @@ import { usePageNavigation } from '@features/workspace/hooks/usePageNavigation';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
 
+import { LeafCopyNotice } from './LeafCopyNotice';
 import { PageBar } from './PageBar';
 import { PageToolbars } from './PageToolbars';
 import { SpreadNavigator } from './SpreadNavigator';
@@ -52,6 +53,7 @@ export const SpreadView = () => {
     <Stage aria-label={binder.name}>
       {artworkError}
       {viewNotice}
+      <LeafCopyNotice />
       {content}
     </Stage>
   );

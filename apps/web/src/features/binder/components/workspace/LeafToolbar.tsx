@@ -5,18 +5,26 @@ import { Button, ConfirmDialog } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
+import { useDuplicateLeaf } from '../../hooks/useDuplicateLeaf';
 import { useLeafActions } from '../../hooks/useLeafActions';
 import { LeafLabel, Toolbar } from './LeafToolbar.styles';
 
 interface LeafToolbarProps {
   readonly artworkHref: string;
   readonly leafIndex: number;
+  readonly onDuplicate?: () => void;
   readonly side: FaceSide;
 }
 
-export const LeafToolbar = ({ artworkHref, leafIndex, side }: LeafToolbarProps) => {
+export const LeafToolbar = ({
+  artworkHref,
+  leafIndex,
+  onDuplicate,
+  side,
+}: LeafToolbarProps) => {
   const messages = useMessages();
-  const { hasContent, leafCount, moveLeaf, removeLeaf } = useLeafActions();
+  const duplicateLeaf = useDuplicateLeaf();
+  const { canAdd, hasContent, leafCount, moveLeaf, removeLeaf } = useLeafActions();
   const [isConfirming, setIsConfirming] = useState(false);
   const leafNumber = leafIndex + 1;
 
@@ -35,6 +43,14 @@ export const LeafToolbar = ({ artworkHref, leafIndex, side }: LeafToolbarProps) 
       label: messages.workspace.later,
       isDisabled: leafIndex === leafCount - 1,
       run: () => moveLeaf(leafIndex, 1),
+    },
+    {
+      label: messages.workspace.duplicateLeaf,
+      isDisabled: !canAdd,
+      run: () => {
+        duplicateLeaf(leafIndex);
+        onDuplicate?.();
+      },
     },
     {
       label: messages.workspace.removeLeaf,

@@ -22,7 +22,7 @@ export const applyBinderCommand = (
     case 'removePlacement':
       return removePlacement(binder, command.address);
     case 'addLeaf':
-      return addLeaf(binder, template, command.leaf);
+      return addLeaf(binder, template, command.leaf, command.toIndex);
     case 'moveLeaf':
       return moveLeaf(binder, command.leafId, command.toIndex);
     case 'removeLeaf':

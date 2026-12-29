@@ -226,6 +226,10 @@ export const en = {
     leafFull: 'This layout is at full capacity.',
     earlier: 'Move earlier',
     later: 'Move later',
+    duplicateLeaf: 'Duplicate',
+    copyingArtwork: 'Copying artwork to the new leaf…',
+    copyArtworkError:
+      'The new leaf may be missing artwork. Remove it and duplicate the leaf again.',
     removeLeaf: 'Remove leaf',
     leafAction: (action: string, leaf: number) => `${action}: leaf ${leaf}`,
     removeLeafTitle: (leaf: number) => `Remove leaf ${leaf}?`,

@@ -4,7 +4,11 @@ import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder
 import { LeafToolbar } from './LeafToolbar';
 import { LeafToolbars } from './SpreadView.styles';
 
-export const PageToolbars = () => {
+interface PageToolbarsProps {
+  readonly onDuplicate?: () => void;
+}
+
+export const PageToolbars = ({ onDuplicate }: PageToolbarsProps) => {
   const { binder, isReadOnly } = useWorkspaceBinder();
   const { pages } = usePageNavigation();
   if (isReadOnly) return null;
@@ -15,6 +19,7 @@ export const PageToolbars = () => {
         artworkHref={`/binders/${binder.id}/art/${face.id}`}
         key={face.side}
         leafIndex={leafIndex}
+        onDuplicate={onDuplicate}
         side={face.side}
       />
     ) : (
