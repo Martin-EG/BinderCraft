@@ -61,6 +61,23 @@ Read these documents before making changes:
 - Use the part of the product or repository that changes as the commit area,
   such as `binders`, `studio` or `ci`.
 
+### PR description
+
+Every pull request description uses these sections, in this order:
+
+1. **What** — a short summary of what the pull request is about.
+2. **Why** — the reason for the pull request.
+3. **What changed** — the files and logic that were added, changed or removed.
+4. **Testing** — how the change was verified as safe. Report only checks that
+   were run, with their results.
+5. **Test plan** — bullet points with the steps another person or agent can
+   follow to verify the change in a code review. Include it when the change
+   needs manual verification.
+6. **Screenshots** — images of the result, when the change is visual.
+
+Omit **Test plan** or **Screenshots** when they do not apply; the other sections
+are required. Update the description when later commits make it outdated.
+
 ### Pull request follow-up
 
 These rules apply to Claude and any other agent that opens or updates a pull
