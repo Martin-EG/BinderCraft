@@ -2,11 +2,14 @@ import { createClient } from '@supabase/supabase-js';
 import { vi } from 'vitest';
 
 export const createSupabaseStub = (status: number, body?: unknown) => {
+  const rowCount: Record<string, string> = Array.isArray(body)
+    ? { 'Content-Range': `*/${body.length}` }
+    : {};
   const request = vi.fn<typeof fetch>().mockImplementation(
     async () =>
       new Response(body === undefined ? null : JSON.stringify(body), {
         status,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...rowCount },
       }),
   );
   const client = createClient('http://localhost:1', 'public', {

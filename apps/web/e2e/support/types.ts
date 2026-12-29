@@ -8,6 +8,7 @@ export interface ApiRequest {
 
 export interface ApiResponse {
   readonly body?: unknown;
+  readonly headers?: Readonly<Record<string, string>>;
   readonly status: number;
 }
 

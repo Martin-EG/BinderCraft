@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { cardSchema } from '@bindercraft/contracts';
+import { listAllRows } from '@features/common/data/listAllRows';
 
 import type { CardRepository } from '../types/repository';
 import { CardInUseError } from './CardInUseError';
@@ -16,12 +17,15 @@ export const createCloudCardRepository = (
   getClient: () => SupabaseClient,
 ): CardRepository => ({
   list: async () => {
-    const { data, error } = await getClient()
-      .from('user_cards')
-      .select(CARD_COLUMNS)
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    return data.map(toCard);
+    const rows = await listAllRows((from, to) =>
+      getClient()
+        .from('user_cards')
+        .select(CARD_COLUMNS, { count: 'exact' })
+        .order('created_at', { ascending: false })
+        .order('id')
+        .range(from, to),
+    );
+    return rows.map(toCard);
   },
   remove: async (id) => {
     const { error } = await getClient().from('user_cards').delete().eq('id', id);
