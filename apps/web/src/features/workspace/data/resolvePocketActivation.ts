@@ -2,6 +2,7 @@ import type { Binder, CreateId, PocketAddress } from '@bindercraft/domain';
 import { getPlacement, isSameAddress } from '@bindercraft/domain';
 
 import type { PlacementSource, PocketActivation } from '../types/workspace';
+import { resolveGroupActivation } from './resolveGroupActivation';
 
 export const resolvePocketActivation = (
   binder: Binder,
@@ -16,6 +17,8 @@ export const resolvePocketActivation = (
       ? { type: 'select', source: { kind: 'pocket', address } }
       : { type: 'target' };
   }
+
+  if (source.kind === 'group') return resolveGroupActivation(binder, source, address);
 
   if (source.kind === 'card') {
     const command = {

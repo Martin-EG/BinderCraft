@@ -50,6 +50,18 @@ describe('PlacementConflictDialog', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('counts the cards when a group moves', async () => {
+    const { activatePocket, open, select } = useWorkspaceStore.getState();
+    open(buildBinder([{ front: [[0, 0, 'sample-1']], back: [[0, 0, 'sample-2']] }]));
+    select({ kind: 'group', faceId: 'leaf-0-back', positions: [{ row: 0, column: 0 }] });
+    activatePocket(createAddress(0));
+    renderWithCards(<PlacementConflictDialog />);
+
+    expect(screen.getByText(/You are moving 1 card/)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Swap' }));
+    expect(getCardIds()).toEqual(['sample-2']);
+  });
+
   it('keeps both cards when canceled', async () => {
     renderWithCards(<PlacementConflictDialog />);
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));

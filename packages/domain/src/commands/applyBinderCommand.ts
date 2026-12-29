@@ -4,6 +4,7 @@ import type { BinderTemplate } from '../types/template';
 import { addLeaf } from './addLeaf';
 import { moveLeaf } from './moveLeaf';
 import { movePlacement } from './movePlacement';
+import { movePlacements } from './movePlacements';
 import { placeCard } from './placeCard';
 import { removeLeaf } from './removeLeaf';
 import { removePlacement } from './removePlacement';
@@ -19,6 +20,8 @@ export const applyBinderCommand = (
       return placeCard(binder, template, command);
     case 'movePlacement':
       return movePlacement(binder, template, command);
+    case 'movePlacements':
+      return movePlacements(binder, template, command);
     case 'removePlacement':
       return removePlacement(binder, command.address);
     case 'addLeaf':

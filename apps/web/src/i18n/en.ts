@@ -238,6 +238,10 @@ export const en = {
       'Cards and artwork on its front and back will leave the binder. You can undo this.',
     cardSelected: (card: string) => `${card} selected. Choose a pocket.`,
     pocketSelected: (card: string) => `${card} selected. Choose a pocket to move it.`,
+    groupSelected: (count: number, face: string) =>
+      `${count} ${count === 1 ? 'card' : 'cards'} selected on ${face}. Choose more there, or a pocket to move them.`,
+    selectMore: 'Select more',
+    selectPage: 'Select page',
     removeCard: 'Remove card',
     replaceCard: 'Replace card',
     replaceTitle: 'Replace this card?',
@@ -247,6 +251,12 @@ export const en = {
     swapTitle: 'Swap these cards?',
     swapDescription: (first: string, second: string) =>
       `${first} and ${second} will trade pockets.`,
+    swapGroupDescription: (moved: number, displaced: number) =>
+      `You are moving ${moved} ${moved === 1 ? 'card' : 'cards'}. ${
+        displaced === 1
+          ? '1 card already there will take a pocket they leave free.'
+          : `${displaced} cards already there will take the pockets they leave free.`
+      }`,
     swap: 'Swap',
   },
   share: {

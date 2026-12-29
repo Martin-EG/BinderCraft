@@ -19,6 +19,7 @@ describe('usePlacementSelection', () => {
     expect(result.current).toMatchObject({
       placedCardId: 'a',
       selectedAddress: address,
+      selectedAddresses: [address],
       selectedCardId: null,
     });
 

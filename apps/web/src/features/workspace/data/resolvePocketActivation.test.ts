@@ -58,6 +58,19 @@ describe('resolvePocketActivation', () => {
     });
   });
 
+  it('hands a group over', () => {
+    const source = {
+      kind: 'group',
+      faceId: 'leaf-0-front',
+      positions: [pocketA.position, pocketB.position],
+    } as const;
+
+    expect(activate(source, empty)).toMatchObject({
+      type: 'execute',
+      command: { type: 'movePlacements' },
+    });
+  });
+
   it('clears a repeated or stale pocket selection', () => {
     expect(activate({ kind: 'pocket', address: pocketA }, pocketA)).toEqual({
       type: 'clear',

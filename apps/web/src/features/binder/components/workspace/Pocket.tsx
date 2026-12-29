@@ -13,6 +13,7 @@ import { PocketContent } from './PocketContent';
 
 interface PocketProps {
   readonly artwork?: ReactNode;
+  readonly canDrag?: boolean;
   readonly card: { readonly id: string; readonly name: string } | null;
   readonly fit: PocketFit;
   readonly isLoading?: boolean;
@@ -27,6 +28,7 @@ interface PocketProps {
 
 export const Pocket = ({
   artwork = null,
+  canDrag = true,
   card,
   fit,
   isLoading = false,
@@ -55,7 +57,7 @@ export const Pocket = ({
       $rect={rect}
       aria-label={label}
       aria-pressed={isSelected || isTarget}
-      draggable={card !== null}
+      draggable={canDrag && card !== null}
       onClick={onActivate}
       onDragEnd={onDragEnd}
       onDragLeave={() => setIsDropTarget(false)}

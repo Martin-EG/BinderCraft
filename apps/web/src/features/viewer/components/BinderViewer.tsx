@@ -30,7 +30,7 @@ export const BinderViewer = ({ onFailure, target = null }: BinderViewerProps) =>
   const messages = useMessages();
   const { binder, template } = useWorkspaceBinder();
   const { index } = useSpread();
-  const { placedCardId, selectedAddress } = usePlacementSelection();
+  const { placedCardId, selectedAddresses } = usePlacementSelection();
   const [isOpen, setIsOpen] = useState(true);
   const [isZoomed, setIsZoomed] = useState(false);
   const [lastIndex, setLastIndex] = useState(index);
@@ -58,7 +58,7 @@ export const BinderViewer = ({ onFailure, target = null }: BinderViewerProps) =>
     height: mmToWorldUnits(coverSize.height),
     width: mmToWorldUnits(coverSize.width * 2 + spineWidth),
   };
-  const highlights = [selectedAddress, dropTarget, target].filter(
+  const highlights = [...selectedAddresses, dropTarget, target].filter(
     (address) => address !== null,
   );
   const draggedCard =

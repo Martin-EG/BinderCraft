@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useIsBelow } from '@bindercraft/shared/design';
 import { Button } from '@bindercraft/shared/ui';
 import { useCardName } from '@features/cards/hooks/useCardName';
+import { useGroupSelection } from '@features/workspace/hooks/useGroupSelection';
 import { usePlacementSelection } from '@features/workspace/hooks/usePlacementSelection';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 import { useMessages } from '@i18n/useMessages';
@@ -18,24 +19,28 @@ export const SelectionBar = () => {
   const { binder } = useWorkspaceBinder();
   const { clear, placedCardId, removeSelected, selectedAddress, selectedCardId } =
     usePlacementSelection();
+  const { count, isGroup, page, selectPage, startGroup } = useGroupSelection();
   const getCardName = useCardName();
   const [isShowingDetails, setIsShowingDetails] = useState(false);
   const activeCardId = placedCardId ?? selectedCardId;
-  const isActive = activeCardId !== null;
+  const hasSelection = activeCardId !== null || isGroup;
   const { close, replace } = usePickerTarget();
   const targetLabel = useTargetLabel();
   const hasSheet = useIsBelow('desktop');
-  const isChoosing = !isActive && !hasSheet && targetLabel !== null;
+  const isChoosing = !hasSelection && !hasSheet && targetLabel !== null;
 
-  const getInstruction = (cardId: string): string => {
-    const cardName = getCardName(cardId);
+  const getInstruction = (): string | null => {
+    if (isGroup && page) {
+      const pageName = messages.workspace.face(page.leafIndex + 1, page.face.side);
+      return messages.workspace.groupSelected(count, pageName);
+    }
+    if (activeCardId === null) return isChoosing ? targetLabel : null;
+    const cardName = getCardName(activeCardId);
     return placedCardId
       ? messages.workspace.pocketSelected(cardName)
       : messages.workspace.cardSelected(cardName);
   };
 
-  const choice = isChoosing ? targetLabel : null;
-  const instruction = isActive ? getInstruction(activeCardId) : choice;
   const placedButtons = selectedAddress ? (
     <>
       <Button onClick={() => replace(selectedAddress)} size="compact" variant="secondary">
@@ -46,7 +51,7 @@ export const SelectionBar = () => {
       </Button>
     </>
   ) : null;
-  const cardButtons = isActive ? (
+  const cardButtons = activeCardId ? (
     <>
       <Button
         onClick={() => setIsShowingDetails(true)}
@@ -58,14 +63,24 @@ export const SelectionBar = () => {
       {placedButtons}
     </>
   ) : null;
+  // One element for both steps keeps the keyboard focus in place.
+  const groupButton = page ? (
+    <Button
+      onClick={isGroup ? selectPage : startGroup}
+      size="compact"
+      variant="secondary"
+    >
+      {isGroup ? messages.workspace.selectPage : messages.workspace.selectMore}
+    </Button>
+  ) : null;
   const cancelButton =
-    isActive || isChoosing ? (
-      <Button onClick={isActive ? clear : close} size="compact" variant="quiet">
+    hasSelection || isChoosing ? (
+      <Button onClick={hasSelection ? clear : close} size="compact" variant="quiet">
         {messages.common.cancel}
       </Button>
     ) : null;
   const details =
-    isActive && isShowingDetails ? (
+    activeCardId && isShowingDetails ? (
       <CardDetailsDialog
         cardId={activeCardId}
         onClose={() => setIsShowingDetails(false)}
@@ -76,9 +91,10 @@ export const SelectionBar = () => {
     ) : null;
 
   return (
-    <Bar $isActive={isActive || isChoosing}>
-      <p role="status">{instruction}</p>
+    <Bar $isActive={hasSelection || isChoosing}>
+      <p role="status">{getInstruction()}</p>
       {cardButtons}
+      {groupButton}
       {cancelButton}
       {details}
     </Bar>

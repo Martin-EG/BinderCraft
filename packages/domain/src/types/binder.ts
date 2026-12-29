@@ -57,6 +57,11 @@ export interface PocketAddress {
   readonly position: PocketPosition;
 }
 
+export interface PositionShift {
+  readonly from: PocketPosition;
+  readonly to: PocketPosition;
+}
+
 export interface Spread {
   readonly left: PageFace | null;
   readonly right: PageFace | null;
