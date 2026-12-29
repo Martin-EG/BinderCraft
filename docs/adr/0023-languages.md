@@ -15,12 +15,12 @@
   in the header stores the choice in a `locale` cookie, so the server renders the right
   language from the start. Switching does not reload the page or lose unsaved work.
 - The language of catalog cards stays a separate choice.
+- The page follows the browser. The account also keeps a language, only for its emails.
+  See `docs/adr/0041-account-emails.md`.
 - The names of downloaded files stay in English.
 - Extended art prompts stay in English, and the Spanish screen says so. The people who
   use them can still describe the scene in Spanish.
 
 ## Known gaps
 
-- Emails come from Supabase and use the templates set there, which are in English.
-- The language belongs to the browser, not to the account.
 - Names that people already saved, such as a layer called "Image", are not translated.

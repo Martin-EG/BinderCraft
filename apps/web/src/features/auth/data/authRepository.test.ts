@@ -6,11 +6,16 @@ import { createAuthRepository } from './authRepository';
 
 const credentials = { email: 'collector@example.com', password: 'long-password' };
 
-const invited = { ...credentials, invitationCode: 'a1b2-c3d4-e5f6' };
+const invited = {
+  ...credentials,
+  invitationCode: 'a1b2-c3d4-e5f6',
+  locale: 'es',
+} as const;
 
 const setup = (error: Error | null = null, isOpen = true) => {
   const respond = () => vi.fn(async () => ({ data: {}, error }));
   const auth = {
+    getSession: vi.fn(async () => ({ data: { session: {} as object | null }, error })),
     signInWithPassword: respond(),
     signUp: vi.fn(async () => ({ data: { session: null as object | null }, error })),
     signOut: respond(),
@@ -41,7 +46,7 @@ describe('authRepository', () => {
     expect(auth.signUp).toHaveBeenCalledExactlyOnceWith({
       ...credentials,
       options: {
-        data: { invitation_code: 'A1B2C3D4E5F6' },
+        data: { invitation_code: 'A1B2C3D4E5F6', locale: 'es' },
         emailRedirectTo: `${callback}?next=%2F`,
       },
     });
@@ -64,7 +69,9 @@ describe('authRepository', () => {
       code: 'invitation_invalid',
     });
     rpc.mockResolvedValue({ data: false, error: new Error('Offline') });
-    await expect(repository.signUp(credentials)).rejects.toThrow('Offline');
+    await expect(repository.signUp({ ...credentials, locale: 'en' })).rejects.toThrow(
+      'Offline',
+    );
 
     expect(auth.signUp).not.toHaveBeenCalled();
   });
@@ -78,10 +85,26 @@ describe('authRepository', () => {
     });
   });
 
+  it('saves the language on the account of a signed-in person', async () => {
+    const { auth, repository } = setup();
+    await repository.saveLocale('es');
+
+    expect(auth.updateUser).toHaveBeenCalledExactlyOnceWith({ data: { locale: 'es' } });
+  });
+
+  it('changes no account for a signed-out visitor', async () => {
+    const { auth, repository } = setup();
+    auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+    await repository.saveLocale('es');
+
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
   it('throws provider errors', async () => {
     const error = new AuthApiError('Invalid', 400, 'invalid_credentials');
 
     await expect(setup(error).repository.signIn(credentials)).rejects.toBe(error);
     await expect(setup(error).repository.signUp(invited)).rejects.toBe(error);
+    await expect(setup(error).repository.saveLocale('es')).rejects.toBe(error);
   });
 });

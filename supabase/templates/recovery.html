@@ -1,0 +1,20 @@
+{{ if eq .Data.locale "es" }}
+<h2>Restablece tu contraseña</h2>
+
+<p>
+  Recibimos una solicitud para restablecer tu contraseña. Abre el siguiente enlace para
+  elegir una nueva.
+</p>
+<p><a href="{{ .ConfirmationURL }}">Restablecer contraseña</a></p>
+
+<p>Si no lo solicitaste, puedes ignorar este correo.</p>
+{{ else }}
+<h2>Reset your password</h2>
+
+<p>
+  We received a request to reset your password. Follow the link below to choose a new one.
+</p>
+<p><a href="{{ .ConfirmationURL }}">Reset password</a></p>
+
+<p>If you didn't request this, you can safely ignore this email.</p>
+{{ end }}

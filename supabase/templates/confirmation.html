@@ -1,0 +1,14 @@
+{{ if eq .Data.locale "es" }}
+<h2>Confirma tu correo electrónico</h2>
+
+<p>
+  Abre el siguiente enlace para confirmar este correo electrónico y terminar de crear tu
+  cuenta.
+</p>
+<p><a href="{{ .ConfirmationURL }}">Confirmar correo electrónico</a></p>
+{{ else }}
+<h2>Confirm your email address</h2>
+
+<p>Follow the link below to confirm this email address and finish signing up.</p>
+<p><a href="{{ .ConfirmationURL }}">Confirm email address</a></p>
+{{ end }}

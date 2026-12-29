@@ -6,6 +6,7 @@ interface Account {
   readonly email: string;
   readonly id: string;
   isConfirmed: boolean;
+  metadata: Record<string, unknown>;
   password: string;
 }
 
@@ -13,13 +14,13 @@ const SESSION_SECONDS = 3600;
 const encode = (value: unknown): string =>
   Buffer.from(JSON.stringify(value)).toString('base64url');
 
-const toUser = ({ email, id }: Account) => ({
+const toUser = ({ email, id, metadata }: Account) => ({
   id,
   email,
   aud: 'authenticated',
   role: 'authenticated',
   app_metadata: {},
-  user_metadata: {},
+  user_metadata: metadata,
   created_at: new Date().toISOString(),
 });
 
@@ -47,7 +48,9 @@ export const createAuthService = (database: TestDatabase): AuthService => {
         'insert into limits.allowances (user_id, storage_bytes) values ($1, $2)';
       await database.admin.query(sql, [id, body.storageBytes]);
     }
-    const account = { email, id, isConfirmed, password: String(body.password) };
+    const metadata = { ...Object(body.data) };
+    const password = String(body.password);
+    const account = { email, id, isConfirmed, metadata, password };
     accounts.set(email, account);
     return account;
   };
@@ -126,7 +129,10 @@ export const createAuthService = (database: TestDatabase): AuthService => {
           return { status: 204 };
         case '/auth/v1/user':
           if (!account) return { status: 401, body: { code: 'bad_jwt', msg: 'bad_jwt' } };
-          if (method === 'PUT') account.password = String(body.password);
+          if (method === 'PUT') {
+            account.password = String(body.password ?? account.password);
+            account.metadata = { ...account.metadata, ...Object(body.data) };
+          }
           return { status: 200, body: toUser(account) };
         default:
           return { status: 404, body: { msg: url.pathname } };
