@@ -57,6 +57,13 @@ export const createCatalogProvider = (
   };
 
   return {
+    getEnglishImages: async (cardIds) => {
+      const parameters = new URLSearchParams({ id: `eq:${cardIds.join('|')}` });
+      const cards = await read(`en/cards?${parameters}`, cardListSchema);
+      return Object.fromEntries(
+        cards.flatMap(({ id, image }) => (image ? [[id, image]] : [])),
+      );
+    },
     getPrice: async (language, cardId) => {
       const path = `${language}/cards/${encodeURIComponent(cardId)}`;
       const { pricing } = await read(path, cardPricingSchema);

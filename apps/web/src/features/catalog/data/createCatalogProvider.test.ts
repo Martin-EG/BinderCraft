@@ -48,6 +48,20 @@ describe('createCatalogProvider', () => {
     expect(await list('FURR')).toMatchObject([{ id: 'swsh3-136' }]);
   });
 
+  it('reads English images by card identifier', async () => {
+    const { provider } = setup({
+      'en/cards?id=eq%3Aswsh3-136%7Cx-1': [
+        furret,
+        { ...furret, id: 'x-1', image: undefined },
+      ],
+    });
+
+    expect(await provider.getEnglishImages(['swsh3-136', 'x-1'])).toEqual({
+      'swsh3-136': image,
+    });
+    await expect(provider.getEnglishImages(['offline-1'])).rejects.toThrow('503');
+  });
+
   it('lists physical sets from newest to oldest', async () => {
     const createSet = (id: string) => ({ cardCount: { official: 9 }, id, name: id });
     const { provider } = setup({

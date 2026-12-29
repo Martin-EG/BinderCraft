@@ -1,9 +1,14 @@
 import type { Binder, Card } from '@bindercraft/domain';
 import { applyBinderCommand } from '@bindercraft/domain';
 import { buildBinder, testTemplate } from '@bindercraft/domain/testing';
-import { catalogPrinting } from '@features/catalog/testing/catalogFixture';
+import {
+  catalogPrinting,
+  imagelessPrinting,
+} from '@features/catalog/testing/catalogFixture';
 
 export const pickedCard: Card = { ...catalogPrinting, id: 'picked' };
+
+export const imagelessCard: Card = { ...imagelessPrinting, id: 'imageless' };
 
 export const buildPickedBinder = (): Binder => {
   const binder = buildBinder();

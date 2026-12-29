@@ -60,6 +60,30 @@ test('shows the live price of a catalog card', async ({ page }) => {
   await expect(details.getByText('$12.00 (TCGplayer)')).toBeVisible();
 });
 
+test('shows an English image on a Spanish card that was saved without one', async ({
+  page,
+}) => {
+  const englishImages = 'https://api.tcgdex.net/v2/en/cards?id=*';
+  await page.route(englishImages, (route) => route.abort());
+  await openCatalog(page);
+  const language = page.getByRole('combobox', { name: 'Card language' });
+  const filters = button(page, 'Set and language');
+  if (await filters.isVisible()) await filters.click();
+  await language.selectOption('es');
+  await page.getByRole('searchbox').fill('chispa');
+  await expect(button(page, /^Chispa.*No image/)).toBeVisible();
+  await placeCard(page, /Old set · 4\/102/, 1);
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+
+  await page.unroute(englishImages);
+  await page.reload();
+  await expect.poll(() => isImageLoaded(page, 'Pocket 1, Chispa')).toBe(true);
+  await button(page, 'Pocket 1, Chispa').click();
+  await button(page, 'Card details').click();
+  const details = page.getByRole('dialog', { name: 'Chispa' });
+  await expect(details.getByText('In English')).toBeVisible();
+});
+
 test('explains a catalog outage and recovers', async ({ page }) => {
   await stopCatalog(page);
   await openCatalog(page);

@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Card } from '@bindercraft/domain';
 import { pickedCard } from '@features/cards/testing/pickedCard';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
@@ -41,5 +42,17 @@ describe('CardPickerItem', () => {
 
     expect(container.querySelectorAll('img')).toHaveLength(1);
     expect(screen.getByText('Old set · 4/102 · No image')).toBeVisible();
+  });
+
+  it('says that a Spanish card shows an English image', () => {
+    const handlers = { onDragEnd: vi.fn(), onDragStart: vi.fn(), onToggle: vi.fn() };
+    const { catalog } = pickedCard;
+    const spanish: Card = {
+      ...pickedCard,
+      catalog: catalog && { ...catalog, language: 'es' },
+    };
+    renderFeature(<CardPickerItem card={spanish} isSelected {...handlers} />);
+
+    expect(screen.getByRole('button')).toHaveTextContent('4/102 · Image in English');
   });
 });

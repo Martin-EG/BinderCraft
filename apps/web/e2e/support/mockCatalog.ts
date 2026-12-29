@@ -20,6 +20,8 @@ const responses: Readonly<Record<string, unknown>> = {
   },
   '/v2/en/series/tcgp': { sets: [] },
   '/v2/en/sets': sets,
+  '/v2/es/cards': [{ id: 'old-4', localId: '4', name: 'Chispa' }],
+  '/v2/es/sets': sets,
 };
 const cardImage = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="825">
   <rect width="600" height="825" rx="30" fill="#c33"/></svg>`;

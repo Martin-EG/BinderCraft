@@ -27,6 +27,11 @@ for an evaluation of TCGdex before connecting it.
   it fall back to the Cardmarket average, in euros. The source is named next to the
   price, and the row is hidden when there is neither or the request fails.
 - When an image or the provider fails, the drawn card with its name is used.
+- A Spanish card without an image uses the image of the English card with the same
+  identifier. The card list and the card details say that the image is in English. The
+  results appear first and the images follow. A failed request is retried on its own.
+- Saved Spanish cards without an image get the English one in the same way each time
+  they are shown, also in shared binders. The stored card does not change.
 - Catalog images are not printed or sent to other services.
 
 ## Evaluation
@@ -53,4 +58,5 @@ Card images need a rights review before a public or commercial launch.
 
 - There is no service guarantee or published request limit.
 - Rarity, card type and foil variants are not shown.
+- Saved cards do not receive an image in their own language that the catalog gets later.
 - Stored names do not change when the provider corrects them.

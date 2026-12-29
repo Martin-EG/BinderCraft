@@ -1,5 +1,6 @@
 import type { Card } from '@bindercraft/domain';
 import { CardImage } from '@features/cards/components/CardImage';
+import { hasEnglishImage } from '@features/catalog/data/hasEnglishImage';
 import { useMessages } from '@i18n/useMessages';
 
 import {
@@ -27,7 +28,8 @@ export const CardPickerItem = ({
 }: CardPickerItemProps) => {
   const messages = useMessages();
   const isMissingImage = card.catalog?.imageUrl === null && !card.photo;
-  const imageNote = isMissingImage ? messages.catalog.noImage : '';
+  const missingNote = isMissingImage ? messages.catalog.noImage : '';
+  const imageNote = hasEnglishImage(card) ? messages.catalog.englishImage : missingNote;
   const hasImage = Boolean(card.catalog ?? card.photo);
   const detail = [card.game, card.setName, card.collectorNumber, imageNote]
     .filter(Boolean)

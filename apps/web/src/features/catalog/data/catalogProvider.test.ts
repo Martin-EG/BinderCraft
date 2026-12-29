@@ -6,6 +6,7 @@ vi.unmock('./catalogProvider');
 
 it('exposes the catalog operations', () => {
   expect(Object.keys(catalogProvider).toSorted()).toEqual([
+    'getEnglishImages',
     'getPrice',
     'listCards',
     'listSets',
