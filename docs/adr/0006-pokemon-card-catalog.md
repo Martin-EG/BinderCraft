@@ -17,6 +17,10 @@ for an evaluation of TCGdex before connecting it.
   text, set and language, without a referrer.
 - Search uses the name, set and language in the request. The collector number and
   the set total are compared in the browser because the API matches partial numbers.
+- The catalog compares the whole search text with card names. For several words the
+  request has only the one that looks most like a card name. The browser then shows the
+  cards with the complete name or, without any, those whose name and set contain every
+  word, such as "suicune hgss promo".
 - Digital Pokémon TCG Pocket sets are excluded.
 - A picked card stays in memory until a binder that uses it is saved. The card is
   stored first, so a binder never points to a missing card.
