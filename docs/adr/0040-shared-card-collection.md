@@ -25,6 +25,9 @@ start. With many cards on screen, the work grew with the square of the collectio
 ## Consequences
 
 - A new page that shows cards must add the provider.
-- Cards load again when the page opens, the window gets the focus or a card changes, and
-  no longer each time another card appears on the page.
+- Cards load again when the provider appears, the window gets the focus or a card changes,
+  and no longer each time another card appears on the page. Moving between a binder and
+  its studio keeps the provider, so it does not load them again.
+- After a failed load, the next component that needs the cards loads them again. An image
+  without a photo does not, because a missing card would then repeat the failure forever.
 - Tests of components that show cards use `renderWithCards` instead of `renderFeature`.
