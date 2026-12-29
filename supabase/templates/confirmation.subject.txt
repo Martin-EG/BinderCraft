@@ -1,0 +1,1 @@
+{{ if eq .Data.locale "es" }}Confirma tu correo electrónico{{ else }}Confirm your email address{{ end }}

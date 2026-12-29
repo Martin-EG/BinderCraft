@@ -50,7 +50,7 @@ skipped. Until you share a code, only existing accounts can sign in.
    also refuses people with a code.
 2. Choose how new people confirm their email. The built-in email service of Supabase only
    delivers to members of the project team, so pick one:
-   - Set up [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp). This is the
+   - Set up custom SMTP, as [section 4](#4-send-the-account-emails) explains. This is the
      better choice, and password resets work too.
    - Turn off **Confirm email** for the email provider. New people get in right away, but
      their address is not checked and they cannot reset a forgotten password by email.
@@ -71,7 +71,47 @@ insert into public.inviters (user_id) select id from auth.users where email = 'y
 
 Use the second statement again if the only account that can invite is deleted.
 
-## 4. Adjust the limits
+## 4. Send the account emails
+
+Supabase Auth sends the confirmation and password emails. These steps use
+[Resend](https://resend.com), which production uses. You need a domain of your own.
+
+### Connect Resend
+
+1. In Resend, add the domain and create the DNS records that it shows. Keep an existing
+   `_dmarc` record, because a domain can only have one. Wait until the domain is verified.
+2. Create an API key with **Sending access**, limited to that domain. Never commit it or
+   give it to the host. Only Supabase needs it.
+3. In Supabase, open **Authentication > Email > SMTP Settings**, turn on custom SMTP and
+   save these values:
+
+   | Field        | Value                                      |
+   | ------------ | ------------------------------------------ |
+   | Sender email | An address of the domain, such as no-reply |
+   | Sender name  | `BinderCraft`                              |
+   | Host         | `smtp.resend.com`                          |
+   | Port         | `465`                                      |
+   | Username     | `resend`                                   |
+   | Password     | The API key                                |
+
+4. Before inviting many people, check **Authentication > Rate Limits** in Supabase and the
+   sending limits of the Resend plan.
+
+### Copy the templates
+
+The emails are written in English and Spanish in `supabase/templates`. In
+**Authentication > Email > Templates**, replace the subject and body of each one:
+
+| Supabase template | Subject                    | Body                |
+| ----------------- | -------------------------- | ------------------- |
+| Confirm sign up   | `confirmation.subject.txt` | `confirmation.html` |
+| Reset password    | `recovery.subject.txt`     | `recovery.html`     |
+
+Copy them again after every change to these files. Then request a password reset in each
+language and check the subject, the text and the link. See
+`docs/adr/0041-account-emails.md`.
+
+## 5. Adjust the limits
 
 Each account has limits for images, binders, cards and requests. See
 `docs/adr/0037-account-limits.md`. Compare 250 MB for each account with the storage of
@@ -90,7 +130,7 @@ select id, 1000000000 from auth.users where email = 'you@example.com'
 on conflict (user_id) do update set storage_bytes = excluded.storage_bytes;
 ```
 
-## 5. Review reports
+## 6. Review reports
 
 Visitors can report a shared binder. Nobody is notified, so look regularly in the SQL
 editor:
@@ -113,13 +153,13 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 6. Check the site
+## 7. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
-5. Request a password reset and follow the link in the email.
+5. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 

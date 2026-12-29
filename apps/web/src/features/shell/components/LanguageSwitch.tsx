@@ -1,6 +1,7 @@
 import { use } from 'react';
 
 import { Button } from '@bindercraft/shared/ui';
+import { useSaveLocale } from '@features/auth/hooks/useSaveLocale';
 import { LocaleContext } from '@i18n/localeContext';
 
 // The offered language describes itself, so people who need it can read it.
@@ -11,13 +12,19 @@ const offers = {
 
 export const LanguageSwitch = () => {
   const { locale, setLocale } = use(LocaleContext);
+  const saveLocale = useSaveLocale();
   const offer = offers[locale];
+
+  const switchLanguage = () => {
+    setLocale(offer.locale);
+    saveLocale(offer.locale);
+  };
 
   return (
     <Button
       aria-label={offer.label}
       lang={offer.locale}
-      onClick={() => setLocale(offer.locale)}
+      onClick={switchLanguage}
       size="compact"
       variant="quiet"
     >

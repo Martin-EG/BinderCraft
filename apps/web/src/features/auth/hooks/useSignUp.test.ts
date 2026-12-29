@@ -1,7 +1,9 @@
 import { act, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
+import { LocaleProvider } from '@i18n/LocaleProvider';
 
 import { authRepository } from '../data/authRepository';
 import { navigateTo } from '../data/navigateTo';
@@ -23,7 +25,26 @@ describe('useSignUp', () => {
     act(() => result.current.run(credentials));
 
     await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
-    expect(authRepository.signUp).toHaveBeenCalledExactlyOnceWith(credentials);
+    expect(authRepository.signUp).toHaveBeenCalledExactlyOnceWith({
+      ...credentials,
+      locale: 'en',
+    });
+  });
+
+  it('saves the language of the page on the new account', async () => {
+    vi.spyOn(authRepository, 'signUp').mockResolvedValue({ isSignedIn: false });
+    const { result } = renderFeatureHook(
+      () => useSignUp(),
+      ({ children }) => createElement(LocaleProvider, { initialLocale: 'es', children }),
+    );
+    act(() => result.current.run(credentials));
+
+    await waitFor(() =>
+      expect(authRepository.signUp).toHaveBeenCalledExactlyOnceWith({
+        ...credentials,
+        locale: 'es',
+      }),
+    );
   });
 
   it('waits for the email confirmation', async () => {
