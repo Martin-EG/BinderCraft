@@ -37,6 +37,9 @@ export interface CardQuery {
 }
 
 export interface CatalogProvider {
+  readonly getEnglishImages: (
+    cardIds: readonly string[],
+  ) => Promise<Readonly<Record<string, string>>>;
   readonly listCards: (
     language: CatalogLanguage,
     filter: {
