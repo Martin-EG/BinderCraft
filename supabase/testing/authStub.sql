@@ -28,5 +28,8 @@ alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql immutable as $$
   select (string_to_array(name, '/'))[1 : array_length(string_to_array(name, '/'), 1) - 1]
 $$;
+create function storage.operation() returns text language sql stable as $$
+  select current_setting('storage.operation', true)
+$$;
 grant usage on schema storage to anon, authenticated;
 grant all on storage.objects to anon, authenticated;

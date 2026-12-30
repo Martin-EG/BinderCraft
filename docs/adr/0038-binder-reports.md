@@ -33,5 +33,5 @@ works with the Supabase dashboard because there is no administration screen.
   account to be removed in Supabase.
 - If the owner replaces the link before the review, the reported link no longer opens.
 - Deleting the binder also deletes its reports.
-- Previews that are already open can stay visible for up to ten minutes.
+- Previews that a visitor already opened can stay in that browser for up to ten minutes.
 - Someone could fill the 20 reports of a binder and hide a later one until the review.

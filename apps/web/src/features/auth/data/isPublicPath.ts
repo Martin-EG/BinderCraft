@@ -10,5 +10,7 @@ const publicPaths = [
   '/api/waitlist',
   '/privacy',
 ];
+const PREVIEWS = '/api/shared-preview/';
 
-export const isPublicPath = (pathname: string): boolean => publicPaths.includes(pathname);
+export const isPublicPath = (pathname: string): boolean =>
+  publicPaths.includes(pathname) || pathname.startsWith(PREVIEWS);

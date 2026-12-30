@@ -8,6 +8,9 @@ type StorageHandler = (
 ) => Promise<StorageResponse>;
 
 const OBJECT_PATH = '/storage/v1/object/';
+const COPY = 'storage.object.copy';
+const DOWNLOAD = 'storage.object.get_authenticated';
+const SIGN = 'storage.object.sign_many';
 const toJson = (body: unknown, status = 200): StorageResponse => ({
   bytes: Buffer.from(JSON.stringify(body)),
   contentType: 'application/json',
@@ -21,6 +24,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     sql: string,
     values: unknown[],
     headers: StorageRequest['headers'] = {},
+    operation?: string,
   ) =>
     database.runAs(
       userId,
@@ -29,10 +33,12 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
         return rows.map(({ name }) => name);
       },
       headers,
+      operation,
     );
   const listReadable = (
     userId: string | null,
     names: string[],
+    operation: string,
     headers?: StorageRequest['headers'],
   ) =>
     query(
@@ -40,6 +46,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
       'select name from storage.objects where name = any($1)',
       [names],
       headers,
+      operation,
     );
 
   const add = async (userId: string | null, name: string, file: Blob) => {
@@ -78,7 +85,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
 
     if (request.method === 'GET') {
       if (path.startsWith('sign/')) return send(files.get(name));
-      const [readable] = await listReadable(userId, [name], request.headers);
+      const [readable] = await listReadable(userId, [name], DOWNLOAD, request.headers);
       return send(readable === undefined ? undefined : files.get(readable));
     }
     if (request.method === 'DELETE') {
@@ -102,13 +109,13 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     }
     if (path === 'copy') {
       const { destinationKey, sourceKey } = readBody();
-      const [readable] = await listReadable(userId, [sourceKey]);
+      const [readable] = await listReadable(userId, [sourceKey], COPY);
       const file = files.get(readable ?? '');
       return file ? add(userId, destinationKey, file) : send(undefined);
     }
     if (path === 'sign/artwork') {
       const { paths } = readBody();
-      const readable = await listReadable(userId, paths, request.headers);
+      const readable = await listReadable(userId, paths, SIGN, request.headers);
       return toJson(
         paths.map((requested: string) => ({
           path: requested,

@@ -193,6 +193,7 @@ See `docs/adr/0045-landing-page-and-waitlist.md`.
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
 - Publish terms and a privacy notice. `/privacy` only covers the waitlist.
-- Limit repeated requests from one address to `/api/shared-binder` at the host. The
-  database only limits how often each link is opened.
+- Limit repeated requests from one address to `/api/shared-binder` and
+  `/api/shared-preview` at the host. The database only limits how often each link is
+  opened. Pictures of shared binders pass through the host and count as its traffic.
 - Set up error monitoring and database backups.

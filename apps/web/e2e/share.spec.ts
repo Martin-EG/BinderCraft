@@ -40,7 +40,12 @@ test('shares a binder, then turns the link off and replaces it', async ({
     .toBeGreaterThan(0);
   await expect(visitor.getByRole('button', { name: /leaf|save|share/i })).toHaveCount(0);
   expect((await new AxeBuilder({ page: visitor }).analyze()).violations).toEqual([]);
-  expect(requested.filter((address) => address.includes('/preview'))).not.toEqual([]);
+  const previews = requested.filter((address) => address.includes('/shared-preview/'));
+  expect(previews).not.toEqual([]);
+  expect(requested.filter((address) => address.includes('/storage/'))).toEqual([]);
+  const openPreview = async () => (await visitor.request.get(previews[0] ?? '')).status();
+  expect(await openPreview()).toBe(200);
+  expect((await page.request.get(previews[0] ?? '')).status()).toBe(404);
   expect(requested.filter((address) => address.includes('/original'))).toEqual([]);
   const token = new URL(url).hash.slice(1);
   expect(requested.filter((address) => address.split('#')[0]?.includes(token))).toEqual(
@@ -70,6 +75,7 @@ test('shares a binder, then turns the link off and replaces it', async ({
 
   await button(page, 'Turn off link').click();
   await expect(page.getByText(/Nobody can open it/)).toBeVisible();
+  expect(await openPreview()).toBe(404);
   await visitor.reload();
   await expect(
     visitor.getByRole('heading', { name: 'This link does not work' }),
@@ -81,6 +87,7 @@ test('shares a binder, then turns the link off and replaces it', async ({
   expect(newUrl).not.toBe(url);
   await visitor.goto(newUrl);
   await expect(visitor.getByRole('heading', { name: 'Trade night' })).toBeVisible();
+  expect(await openPreview()).toBe(200);
   await visitor.goto(url);
   await expect(
     visitor.getByRole('heading', { name: 'This link does not work' }),

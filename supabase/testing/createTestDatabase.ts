@@ -13,6 +13,7 @@ export interface TestDatabase {
     userId: string | null,
     run: (transaction: Transaction) => Promise<Result>,
     headers?: Readonly<Record<string, string>>,
+    storageOperation?: string,
   ) => Promise<Result>;
 }
 
@@ -39,7 +40,7 @@ export const createTestDatabase = async (): Promise<TestDatabase> => {
       );
       return id;
     },
-    runAs: (userId, run, headers = {}) =>
+    runAs: (userId, run, headers = {}, storageOperation = '') =>
       admin.transaction(async (transaction) => {
         const claims = userId ? JSON.stringify({ sub: userId }) : '';
         await transaction.query(`select set_config('request.jwt.claims', $1, true)`, [
@@ -47,6 +48,9 @@ export const createTestDatabase = async (): Promise<TestDatabase> => {
         ]);
         await transaction.query(`select set_config('request.headers', $1, true)`, [
           JSON.stringify(headers),
+        ]);
+        await transaction.query(`select set_config('storage.operation', $1, true)`, [
+          storageOperation,
         ]);
         await transaction.exec(`set local role ${userId ? 'authenticated' : 'anon'}`);
         return run(transaction);

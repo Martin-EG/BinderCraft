@@ -11,6 +11,7 @@ describe('isPublicPath', () => {
     '/share',
     '/api/report-shared-binder',
     '/api/shared-binder',
+    '/api/shared-preview/binder/asset',
     '/api/waitlist',
     '/',
     '/privacy',
@@ -22,5 +23,6 @@ describe('isPublicPath', () => {
     '/reset-password',
     '/login/other',
     '/share/other',
+    '/api/other',
   ])('protects %s', (pathname) => expect(isPublicPath(pathname)).toBe(false));
 });
