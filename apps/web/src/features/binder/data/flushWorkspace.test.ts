@@ -5,6 +5,7 @@ import { buildBinder } from '@bindercraft/domain/testing';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { createRepositoryStub } from '../testing/createRepositoryStub';
+import { createServerStub } from '../testing/createServerStub';
 import { flushWorkspace } from './flushWorkspace';
 import { saveWorkspace } from './saveWorkspace';
 
@@ -67,6 +68,21 @@ describe('flushWorkspace', () => {
     useWorkspaceStore.setState({ saveStatus: 'conflict' });
     await flushWorkspace(repository);
     expect(repository.save).toHaveBeenCalledOnce();
+  });
+
+  it('saves over an earlier save whose answer was lost', async () => {
+    const server = createServerStub({ ...buildBinder(), revision: 3 });
+    const lose = async (binder: Binder): Promise<Binder> => {
+      await server.repository.save(binder);
+      throw new Error('Offline');
+    };
+    addLeaf();
+    await saveWorkspace(createRepositoryStub({ save: lose }));
+    addLeaf();
+    await flushWorkspace(server.repository);
+
+    expect(server.read().revision).toBe(5);
+    expect(server.read().leaves).toHaveLength(4);
   });
 
   it('never rejects while the page is closing', async () => {
