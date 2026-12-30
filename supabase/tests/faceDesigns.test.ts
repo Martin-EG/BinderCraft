@@ -35,7 +35,12 @@ const upload = (name: string) => database.admin.query(ADD_FILE, [name]);
 const copyFile = (userId: string | null, name: string) =>
   database.runAs(
     userId,
-    (transaction) => transaction.query(ADD_FILE, [name]),
+    (transaction) =>
+      transaction.query(
+        `insert into storage.objects (bucket_id, name, metadata)
+         values ('artwork', $1, '{"mimetype":"image/jpeg"}')`,
+        [name],
+      ),
     {},
     'storage.object.copy',
   );

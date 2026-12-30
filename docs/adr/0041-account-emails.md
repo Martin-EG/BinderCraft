@@ -28,9 +28,9 @@ Supabase Auth sends them, and their text existed only in its dashboard.
 
 ## Known gaps
 
-- The templates are copied to the Supabase dashboard by hand. There is no
-  `supabase/config.toml`, because pushing one would also replace the other settings of
-  the project.
+- The templates are copied to the Supabase dashboard by hand. `supabase/config.toml`
+  only describes the image check. Do not run `supabase config push`, because it would
+  also replace the other settings of the project.
 - An account without a saved language gets emails in English until the person signs in
   again or uses the language switch. People who stay signed in are not updated before that.
 - After a failed save, emails keep the previous language until the next switch.

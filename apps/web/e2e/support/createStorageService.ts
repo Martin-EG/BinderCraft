@@ -13,7 +13,7 @@ const COPY = 'storage.object.copy';
 const DOWNLOAD = 'storage.object.get_authenticated';
 const SIGN = 'storage.object.sign_many';
 const INSERT_FILE = `insert into storage.objects (bucket_id, name, metadata)
-  values ('artwork', $1, jsonb_build_object('size', $2::int))`;
+  values ('artwork', $1, jsonb_build_object('size', $2::int, 'mimetype', $3::text))`;
 const toJson = (body: unknown, status = 200): StorageResponse => ({
   bytes: Buffer.from(JSON.stringify(body)),
   contentType: 'application/json',
@@ -62,11 +62,11 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     file: Blob,
     operation?: string,
   ) => {
-    await query(userId, INSERT_FILE, [name, file.size], {}, operation);
+    await query(userId, INSERT_FILE, [name, file.size, file.type], {}, operation);
     return keep(name, file);
   };
   const addAsServer = async (name: string, file: Blob) => {
-    await database.admin.query(INSERT_FILE, [name, file.size]);
+    await database.admin.query(INSERT_FILE, [name, file.size, file.type]);
     return keep(name, file);
   };
 

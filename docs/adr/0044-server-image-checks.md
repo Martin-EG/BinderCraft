@@ -21,7 +21,8 @@ host must not hold a secret key.
   stored, so there is nothing to hide, share or clean up.
 - The storage policy no longer accepts uploads from accounts, signed upload links or the
   resumable and S3 interfaces. Accounts can only copy their own files, which is how a
-  binder is duplicated.
+  binder is duplicated. A copy must declare an image type, because Storage lets the sender
+  change it.
 - The function confirms the session with the sign-in service and reads the free space with
   the rights of the account. It builds the path itself, so nobody can write into another
   account.

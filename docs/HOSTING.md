@@ -156,6 +156,9 @@ there is nothing to configure.
    npx supabase functions deploy store-image --use-api --remote=your-project-ref
    ```
 
+Never run `supabase config push`. It would replace the sign-in and email settings that you
+made in the dashboard with defaults. `functions deploy` does not change them.
+
 Build and deploy it again after every change to `supabase/functions` or `packages/images`.
 
 When you update a site that already has accounts, keep this order: deploy the function,
@@ -192,7 +195,8 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
 5. Save a card photo of 25 to 30 MB, which proves that the function accepts large files.
-6. Request a password reset in each language and follow the link in the email.
+6. Duplicate a binder with artwork and open the copy, which proves that copies still work.
+7. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 

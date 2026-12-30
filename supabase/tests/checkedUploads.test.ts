@@ -9,13 +9,20 @@ let database: TestDatabase;
 let owner: string;
 let stranger: string;
 
-const addFile = (operation: string, userId = owner) =>
+const addFile = (
+  operation: string,
+  {
+    mimetype = 'image/jpeg',
+    userId = owner,
+  }: { mimetype?: string | null; userId?: string } = {},
+) =>
   database.runAs(
     userId,
     (transaction) =>
       transaction.query(
-        `insert into storage.objects (bucket_id, name) values ('artwork', $1)`,
-        [`${owner}/${crypto.randomUUID()}/original`],
+        `insert into storage.objects (bucket_id, name, metadata)
+         values ('artwork', $1, jsonb_build_object('mimetype', $2::text))`,
+        [`${owner}/${crypto.randomUUID()}/original`, mimetype],
       ),
     {},
     operation,
@@ -63,7 +70,22 @@ describe('copies of checked files', () => {
     await expect(addFile(operation)).resolves.toBeDefined();
   });
 
+  it.each(['image/png', 'image/webp'])('accepts the type %s', async (mimetype) => {
+    await expect(addFile('storage.object.copy', { mimetype })).resolves.toBeDefined();
+  });
+
+  it.each(['text/html', 'application/pdf', 'image/svg+xml', '', null])(
+    'refuses a copy that declares the type "%s"',
+    async (mimetype) => {
+      await expect(addFile('storage.object.copy', { mimetype })).rejects.toMatchObject(
+        REFUSED,
+      );
+    },
+  );
+
   it('refuses copies into another account', async () => {
-    await expect(addFile('storage.object.copy', stranger)).rejects.toMatchObject(REFUSED);
+    await expect(
+      addFile('storage.object.copy', { userId: stranger }),
+    ).rejects.toMatchObject(REFUSED);
   });
 });

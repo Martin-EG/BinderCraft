@@ -42,7 +42,7 @@ const addFile = (size: number | null, userId = owner) =>
          values ('artwork', $1, $2)`,
         [
           `${userId}/${createId()}/preview`,
-          size === null ? null : JSON.stringify({ size }),
+          JSON.stringify({ mimetype: 'image/jpeg', size: size ?? undefined }),
         ],
       ),
     {},
