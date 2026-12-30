@@ -35,8 +35,9 @@ its storage or slow it down for others.
   it, fields that the database does not know could hold any amount of text.
 - One save writes several times, so 600 writes are about 200 saves of a binder. Normal
   use stays far below that.
-- Views are counted for each link, not for each visitor. No address of a visitor is
-  stored, and calling the database directly does not avoid the limit.
+- The database counts views for each link, not for each visitor. It stores no address of
+  a visitor, and calling it directly does not avoid the limit. The application also limits
+  each address, see `docs/adr/0044-address-limits.md`.
 - The account page shows the used space. Save errors say when a limit is the reason.
 - Signing in, signing up and password emails are limited by Supabase.
 
@@ -48,7 +49,8 @@ its storage or slow it down for others.
   database. The used space on the account page does not include it.
 - Saving a design stores a new preview, so a full account must free some space before it
   can save a design again.
-- Someone with a link can use up its views for a minute and block other visitors.
+- Someone with a link can use up its views for a minute and block other visitors. This
+  takes several addresses or direct calls to the database.
 - Reading the own account and unknown links are not limited.
 - Designs are read in one request for each binder. A binder with more than 1,000 designs
   would miss some of them.

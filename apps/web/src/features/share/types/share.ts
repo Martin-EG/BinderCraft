@@ -1,6 +1,8 @@
 import type { Binder, Card } from '@bindercraft/domain';
 import type { FaceDesign } from '@features/artwork/types/design';
 
+export type SharedProblem = 'busy' | 'failed' | 'unavailable';
+
 export type ShareStatus = 'blocked' | 'none' | 'off' | 'on';
 
 export interface ShareRepository {
