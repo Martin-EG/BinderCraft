@@ -9,14 +9,26 @@ import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { useBinderGestures } from '../hooks/useBinderGestures';
+import { BinderScene } from './BinderScene';
 import { BinderViewer } from './BinderViewer';
 
 vi.mock('@react-three/fiber', () => ({
-  Canvas: ({ 'aria-label': label }: { 'aria-label': string; children: ReactNode }) => (
-    <div aria-label={label} role="img" />
+  Canvas: ({
+    'aria-label': label,
+    children,
+  }: {
+    'aria-label': string;
+    children: ReactNode;
+  }) => (
+    <div aria-label={label} role="img">
+      {children}
+    </div>
   ),
   invalidate: vi.fn(),
 }));
+
+vi.mock('./BinderScene', () => ({ BinderScene: vi.fn(() => null) }));
+vi.mock('./SceneCamera', () => ({ SceneCamera: () => null }));
 
 vi.mock('../hooks/useBinderGestures', async (importOriginal) => {
   const original = await importOriginal<{
@@ -42,6 +54,24 @@ describe('BinderViewer', () => {
 
     act(() => useWorkspaceStore.getState().goToSpread(1));
     expect(screen.getByRole('button', { name: 'Close binder' })).toBeVisible();
+  });
+
+  it('highlights every card of a selected group', () => {
+    const positions = [
+      { row: 0, column: 0 },
+      { row: 1, column: 2 },
+    ];
+    renderWithCards(<BinderViewer onFailure={vi.fn()} />);
+    expect(vi.mocked(BinderScene).mock.lastCall?.[0].highlights).toEqual([]);
+
+    act(() =>
+      useWorkspaceStore
+        .getState()
+        .select({ kind: 'group', faceId: 'leaf-0-front', positions }),
+    );
+    expect(vi.mocked(BinderScene).mock.lastCall?.[0].highlights).toEqual(
+      positions.map((position) => ({ faceId: 'leaf-0-front', position })),
+    );
   });
 
   it('shows the card that is being moved and explains how', () => {
