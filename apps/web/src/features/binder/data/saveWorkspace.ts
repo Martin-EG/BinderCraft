@@ -1,8 +1,10 @@
+import type { Binder } from '@bindercraft/domain';
 import { RevisionConflictError } from '@bindercraft/shared/saving';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import type { BinderRepository } from '../types/repository';
 import { trackSave } from './pendingSave';
+import { saveOverUnconfirmed } from './saveOverUnconfirmed';
 
 export const saveWorkspace = async (repository: BinderRepository): Promise<void> => {
   const { session } = useWorkspaceStore.getState();
@@ -11,27 +13,41 @@ export const saveWorkspace = async (repository: BinderRepository): Promise<void>
   const isSameSession = (): boolean =>
     useWorkspaceStore.getState().session?.history.present.id === present.id;
 
+  const confirm = (savedBinder: Binder, revision: number): void => {
+    if (!isSameSession()) return;
+    useWorkspaceStore.setState((state) => ({
+      session: state.session && {
+        ...state.session,
+        revision,
+        savedBinder,
+        failedBinder: null,
+        unconfirmed: [],
+      },
+    }));
+  };
+
   useWorkspaceStore.setState({ saveStatus: 'saving' });
   try {
     const { revision } = await trackSave(
       present,
-      repository.save({ ...present, revision: session.revision }),
+      saveOverUnconfirmed(repository, {
+        binder: present,
+        revision: session.revision,
+        unconfirmed: session.unconfirmed,
+        onConfirm: confirm,
+      }),
     );
-    if (!isSameSession()) return;
-    useWorkspaceStore.setState((state) => ({
-      saveStatus: 'saved',
-      session: state.session && {
-        ...state.session,
-        revision,
-        savedBinder: present,
-        failedBinder: null,
-      },
-    }));
+    confirm(present, revision);
+    if (isSameSession()) useWorkspaceStore.setState({ saveStatus: 'saved' });
   } catch (error) {
     if (!isSameSession()) return;
     useWorkspaceStore.setState((state) => ({
       saveStatus: error instanceof RevisionConflictError ? 'conflict' : 'error',
-      session: state.session && { ...state.session, failedBinder: present },
+      session: state.session && {
+        ...state.session,
+        failedBinder: present,
+        unconfirmed: [...new Set([...state.session.unconfirmed, present])],
+      },
     }));
   }
 };

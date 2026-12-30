@@ -53,6 +53,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
         revision: binder.revision,
         savedBinder: binder,
         failedBinder: null,
+        unconfirmed: [],
       },
     }),
   close: () => set({ ...closedState, view: 'flat', hasViewFailed: false }),
