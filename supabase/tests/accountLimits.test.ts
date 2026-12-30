@@ -34,11 +34,19 @@ const addCard = (id = createId(), userId = owner) =>
     [id],
   );
 const addFile = (size: number | null, userId = owner) =>
-  run(
+  database.runAs(
     userId,
-    `insert into storage.objects (bucket_id, name, metadata)
-     values ('artwork', $1, $2)`,
-    [`${userId}/${createId()}/preview`, size === null ? null : JSON.stringify({ size })],
+    (transaction) =>
+      transaction.query(
+        `insert into storage.objects (bucket_id, name, metadata)
+         values ('artwork', $1, $2)`,
+        [
+          `${userId}/${createId()}/preview`,
+          size === null ? null : JSON.stringify({ size }),
+        ],
+      ),
+    {},
+    'storage.object.copy',
   );
 const buildBinder = () =>
   createBinder({ coverColor: 'cobalt', leafCount: 1, name: 'Mine', template }, createId);
@@ -87,8 +95,7 @@ describe('account limits', () => {
     await saveBinder(binder);
     const addAsset = async () => {
       const assetId = createId();
-      await run(
-        owner,
+      await database.admin.query(
         `insert into storage.objects (bucket_id, name)
          values ('artwork', $1 || '/original'), ('artwork', $1 || '/preview')`,
         [`${owner}/${assetId}`],
@@ -123,7 +130,7 @@ describe('account limits', () => {
     await expect(save({ ...design, revision: 1, zoom: 120 })).resolves.toBeDefined();
   });
 
-  it('stops uploads when the storage is full', async () => {
+  it('stops copies when the storage is full', async () => {
     await setAllowance('storage_bytes', 50_000);
     await addFile(30_000);
     await addFile(30_000);

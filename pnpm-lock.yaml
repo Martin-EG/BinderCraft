@@ -257,6 +257,9 @@ importers:
       '@bindercraft/geometry':
         specifier: workspace:*
         version: link:../../packages/geometry
+      '@bindercraft/images':
+        specifier: workspace:*
+        version: link:../../packages/images
       '@bindercraft/print':
         specifier: workspace:*
         version: link:../../packages/print
@@ -405,6 +408,12 @@ importers:
 
   packages/geometry: {}
 
+  packages/images:
+    dependencies:
+      '@bindercraft/print':
+        specifier: workspace:*
+        version: link:../print
+
   packages/print:
     dependencies:
       '@bindercraft/geometry':
@@ -476,6 +485,13 @@ importers:
         version: 5.1.2(@types/node@24.19.5)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@napi-rs/canvas@1.2.1))(vite@8.4.5(@types/node@24.19.5)(esbuild@0.28.2))
 
   supabase:
+    dependencies:
+      '@bindercraft/images':
+        specifier: workspace:*
+        version: link:../packages/images
+      '@supabase/supabase-js':
+        specifier: ^2.121.0
+        version: 2.121.0
     devDependencies:
       '@bindercraft/domain':
         specifier: workspace:*
@@ -486,6 +502,9 @@ importers:
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@24.19.5)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@napi-rs/canvas@1.2.1))(vite@8.4.5(@types/node@24.19.5)(esbuild@0.28.2))

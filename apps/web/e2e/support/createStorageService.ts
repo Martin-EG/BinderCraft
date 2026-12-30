@@ -5,9 +5,15 @@ import type { StorageRequest, StorageResponse } from './types';
 type StorageHandler = (
   request: StorageRequest,
   userId: string | null,
+  isServer?: boolean,
 ) => Promise<StorageResponse>;
 
 const OBJECT_PATH = '/storage/v1/object/';
+const COPY = 'storage.object.copy';
+const DOWNLOAD = 'storage.object.get_authenticated';
+const SIGN = 'storage.object.sign_many';
+const INSERT_FILE = `insert into storage.objects (bucket_id, name, metadata)
+  values ('artwork', $1, jsonb_build_object('size', $2::int))`;
 const toJson = (body: unknown, status = 200): StorageResponse => ({
   bytes: Buffer.from(JSON.stringify(body)),
   contentType: 'application/json',
@@ -21,6 +27,7 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     sql: string,
     values: unknown[],
     headers: StorageRequest['headers'] = {},
+    operation?: string,
   ) =>
     database.runAs(
       userId,
@@ -29,10 +36,12 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
         return rows.map(({ name }) => name);
       },
       headers,
+      operation,
     );
   const listReadable = (
     userId: string | null,
     names: string[],
+    operation: string,
     headers?: StorageRequest['headers'],
   ) =>
     query(
@@ -40,17 +49,25 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
       'select name from storage.objects where name = any($1)',
       [names],
       headers,
+      operation,
     );
 
-  const add = async (userId: string | null, name: string, file: Blob) => {
-    await query(
-      userId,
-      `insert into storage.objects (bucket_id, name, metadata)
-       values ('artwork', $1, jsonb_build_object('size', $2::int))`,
-      [name, file.size],
-    );
+  const keep = (name: string, file: Blob) => {
     files.set(name, file);
     return toJson({ Key: `artwork/${name}` });
+  };
+  const add = async (
+    userId: string | null,
+    name: string,
+    file: Blob,
+    operation?: string,
+  ) => {
+    await query(userId, INSERT_FILE, [name, file.size], {}, operation);
+    return keep(name, file);
+  };
+  const addAsServer = async (name: string, file: Blob) => {
+    await database.admin.query(INSERT_FILE, [name, file.size]);
+    return keep(name, file);
   };
 
   const send = async (file: Blob | undefined): Promise<StorageResponse> =>
@@ -62,6 +79,9 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
         }
       : toJson({ message: 'Object not found' }, 404);
 
+  const uploadAsServer = ({ bytes, contentType }: StorageRequest, name: string) =>
+    addAsServer(name, new Blob([new Uint8Array(bytes)], { type: contentType }));
+
   const upload = async (request: StorageRequest, userId: string | null, name: string) => {
     const form = await new Response(new Uint8Array(request.bytes), {
       headers: { 'Content-Type': request.contentType },
@@ -71,14 +91,14 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     return add(userId, name, file);
   };
 
-  const handle: StorageHandler = async (request, userId) => {
+  const handle: StorageHandler = async (request, userId, isServer = false) => {
     const path = request.url.pathname.replace(OBJECT_PATH, '');
     const name = path.replace(/^(sign\/)?artwork\//, '');
     const readBody = () => JSON.parse(request.bytes.toString());
 
     if (request.method === 'GET') {
       if (path.startsWith('sign/')) return send(files.get(name));
-      const [readable] = await listReadable(userId, [name], request.headers);
+      const [readable] = await listReadable(userId, [name], DOWNLOAD, request.headers);
       return send(readable === undefined ? undefined : files.get(readable));
     }
     if (request.method === 'DELETE') {
@@ -102,13 +122,13 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
     }
     if (path === 'copy') {
       const { destinationKey, sourceKey } = readBody();
-      const [readable] = await listReadable(userId, [sourceKey]);
+      const [readable] = await listReadable(userId, [sourceKey], COPY);
       const file = files.get(readable ?? '');
-      return file ? add(userId, destinationKey, file) : send(undefined);
+      return file ? add(userId, destinationKey, file, COPY) : send(undefined);
     }
     if (path === 'sign/artwork') {
       const { paths } = readBody();
-      const readable = await listReadable(userId, paths, request.headers);
+      const readable = await listReadable(userId, paths, SIGN, request.headers);
       return toJson(
         paths.map((requested: string) => ({
           path: requested,
@@ -119,12 +139,12 @@ export const createStorageService = (database: TestDatabase): StorageHandler => 
         })),
       );
     }
-    return upload(request, userId, name);
+    return isServer ? uploadAsServer(request, name) : upload(request, userId, name);
   };
 
-  return async (request, userId) => {
+  return async (request, userId, isServer) => {
     try {
-      return await handle(request, userId);
+      return await handle(request, userId, isServer);
     } catch (error) {
       const isRefused = String(error).includes('row-level security');
       const statusCode = isRefused ? '403' : '400';

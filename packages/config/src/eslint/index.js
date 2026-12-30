@@ -37,6 +37,7 @@ export const createEslintConfig = () =>
         '**/.next*/**',
         '**/.turbo/**',
         '**/coverage/**',
+        '**/dist/**',
         '**/storybook-static/**',
         '**/playwright-report/**',
         '**/test-results/**',
@@ -82,7 +83,11 @@ export const createEslintConfig = () =>
       },
     },
     {
-      files: ['{apps,packages}/*/src/**/*.{ts,tsx,js}', 'shared/**/*.{ts,tsx}'],
+      files: [
+        '{apps,packages}/*/src/**/*.{ts,tsx,js}',
+        'shared/**/*.{ts,tsx}',
+        'supabase/functions/**/*.ts',
+      ],
       ignores: UNTESTED_BY_DESIGN,
       rules: { 'bindercraft/require-test-file': 'error' },
     },

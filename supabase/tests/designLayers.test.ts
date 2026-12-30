@@ -23,10 +23,9 @@ const run = async <Row>(sql: string, values: unknown[] = [], userId = owner) =>
     async (transaction) => (await transaction.query<Row>(sql, values)).rows,
   );
 const upload = (assetId: string, file: string, userId = owner) =>
-  run(
+  database.admin.query(
     `insert into storage.objects (bucket_id, name) values ('artwork', $1)`,
     [`${userId}/${assetId}/${file}`],
-    userId,
   );
 
 const buildLayer = (changes: object = {}) => ({

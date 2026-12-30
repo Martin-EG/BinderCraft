@@ -30,7 +30,7 @@ as a gap to close before other people join.
 - Originals stored before this change keep their hidden data, also when their binder is
   duplicated. Only the owner can read them. Saving a new crop of a card photo replaces
   its original with a clean one.
-- The server does not check the files. Someone who calls the storage service directly can
-  store hidden data in their own account.
+- The server repeats this step since `0044-server-image-checks.md`. Files that someone
+  stored directly before that change can still have hidden data.
 - Extra brightness data for HDR screens is removed. Animated PNG files keep one picture.
 - Text or places that are visible in the picture are not removed.

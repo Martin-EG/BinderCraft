@@ -40,8 +40,8 @@ its storage or slow it down for others.
 
 ## Known gaps
 
-- The size of a file is only known after its upload. An account can exceed the limit by
-  the files that it uploads at the same moment, each up to 30 MB.
+- The space is checked before a file is stored, without counting that file. An account can
+  exceed the limit by the files that it uploads at the same moment, each up to 30 MB.
 - Saving a design stores a new preview, so a full account must free some space before it
   can save a design again.
 - Someone with a link can use up its views for a minute and block other visitors.

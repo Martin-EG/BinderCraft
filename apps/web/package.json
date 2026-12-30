@@ -32,6 +32,7 @@
     "@bindercraft/contracts": "workspace:*",
     "@bindercraft/domain": "workspace:*",
     "@bindercraft/geometry": "workspace:*",
+    "@bindercraft/images": "workspace:*",
     "@bindercraft/print": "workspace:*",
     "@bindercraft/shared": "workspace:*",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

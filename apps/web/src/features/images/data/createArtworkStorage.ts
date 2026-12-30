@@ -1,8 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { removeMetadata } from '@bindercraft/images';
+
 import type { ArtworkStorage } from '../types/storage';
-import { removeMetadata } from './metadata/removeMetadata';
 import { removeAllAssets } from './removeAllAssets';
+import { uploadImage } from './uploadImage';
 
 const BUCKET = 'artwork';
 const PREVIEW_URL_SECONDS = 3600;
@@ -71,20 +73,16 @@ export const createArtworkStorage = (getClient: () => SupabaseClient): ArtworkSt
     },
     removeAll: async () => removeAllAssets(getBucket(), await getUserId()),
     upload: async (assetId, files) => {
-      const paths = await getPaths(assetId);
       const original = await removeMetadata(files.original);
-      const results = await Promise.all([
-        getBucket().upload(paths.original, original),
-        getBucket().upload(paths.preview, files.preview),
+      // Waiting for both lets the caller remove everything that was stored after a failure.
+      const results = await Promise.allSettled([
+        uploadImage(getClient(), assetId, 'original', original),
+        uploadImage(getClient(), assetId, 'preview', files.preview),
       ]);
-      results.forEach(({ error }) => {
-        if (error) throw error;
+      results.forEach((result) => {
+        if (result.status === 'rejected') throw result.reason;
       });
     },
-    uploadPreview: async (assetId, file) => {
-      const { preview } = await getPaths(assetId);
-      const { error } = await getBucket().upload(preview, file);
-      if (error) throw error;
-    },
+    uploadPreview: (assetId, file) => uploadImage(getClient(), assetId, 'preview', file),
   };
 };

@@ -47,8 +47,10 @@ You need Node 24, pnpm 12 and a [Supabase](https://supabase.com) project.
 2. Put your project URL and **publishable** key in `apps/web/.env.local`. The app never
    needs a secret or `service_role` key.
 3. In the Supabase SQL editor, run every file in `supabase/migrations` in order.
-4. In **Authentication > URL Configuration**, allow `http://localhost:3000/**`.
-5. Start the app and open http://localhost:3000.
+4. Deploy the function that checks images, as the
+   [hosting guide](docs/HOSTING.md#6-deploy-the-image-check) explains.
+5. In **Authentication > URL Configuration**, allow `http://localhost:3000/**`.
+6. Start the app and open http://localhost:3000.
 
    ```bash
    pnpm dev
@@ -82,11 +84,12 @@ Turborepo workspace.
 | `apps/web`           | The application, with one folder for each feature  |
 | `packages/domain`    | Binder rules, layouts and commands                 |
 | `packages/geometry`  | Millimeter, pixel, point and crop calculations     |
+| `packages/images`    | Image formats, limits and removal of hidden data   |
 | `packages/print`     | Sheets, PDF, PNG and ZIP files                     |
 | `packages/contracts` | Validation of stored and exchanged data            |
 | `packages/config`    | ESLint configuration and project rules             |
 | `shared`             | Design tokens, themes and reusable interface parts |
-| `supabase`           | Database migrations, access rules and their tests  |
+| `supabase`           | Migrations, access rules and the image check       |
 
 ## Documentation
 

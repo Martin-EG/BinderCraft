@@ -86,8 +86,8 @@ describe('delete_account', () => {
   it('waits until the files of the account are removed', async () => {
     const add = `insert into storage.objects (bucket_id, name) values ('artwork', $1)`;
     const other = await database.addUser();
-    await run(other, add, [`${other}/${createId()}/preview`]);
-    await run(owner, add, [`${owner}/${createId()}/original`]);
+    await database.admin.query(add, [`${other}/${createId()}/preview`]);
+    await database.admin.query(add, [`${owner}/${createId()}/original`]);
 
     await expect(deleteAccount(owner)).rejects.toMatchObject({ code: 'PT409' });
     expect(await count(OWNED, [owner])).toMatchObject({ binders: 1, users: 1 });

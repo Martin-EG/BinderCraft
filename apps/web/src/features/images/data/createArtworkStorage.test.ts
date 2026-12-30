@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, it, vi } from 'vitest';
 
-import { createExif, createPngChunk } from '../testing/metadataFixtures';
+import { createExif, createPngChunk } from '@bindercraft/images/testing';
+
 import { createArtworkStorage } from './createArtworkStorage';
 
 const setup = (error: Error | null = null, userId: string | null = 'user') => {
@@ -20,18 +21,18 @@ const setup = (error: Error | null = null, userId: string | null = 'user') => {
     })),
     list: vi.fn(async () => ({ data: [], error })),
     remove: vi.fn(async () => ({ data: [], error })),
-    upload: vi.fn<(path: string, file: Blob) => Promise<unknown>>(async () => ({
-      data: {},
-      error,
-    })),
   };
+  const invoke = vi.fn<(address: string, options: { body: Blob }) => Promise<unknown>>(
+    async () => ({ data: {}, error }),
+  );
   const from = vi.fn(() => bucket);
   const session = userId ? { user: { id: userId } } : null;
   const client = {
     auth: { getSession: async () => ({ data: { session }, error: null }) },
+    functions: { invoke },
     storage: { from },
   } as unknown as SupabaseClient;
-  return { bucket, from, storage: createArtworkStorage(() => client) };
+  return { bucket, from, invoke, storage: createArtworkStorage(() => client) };
 };
 
 const PNG_START = [...[137, 80, 78, 71, 13, 10, 26, 10], ...createPngChunk('IHDR', [1])];
@@ -44,21 +45,39 @@ const files = {
 };
 
 describe('createArtworkStorage', () => {
-  it('uploads both files inside the account folder', async () => {
-    const { bucket, from, storage } = setup();
+  it('sends both files to the function that checks them', async () => {
+    const { from, invoke, storage } = setup();
     await storage.upload('asset', files);
 
-    expect(from).toHaveBeenCalledWith('artwork');
-    expect(bucket.upload.mock.calls).toEqual([
-      ['user/asset/original', expect.any(Blob)],
-      ['user/asset/preview', files.preview],
+    expect(invoke.mock.calls).toEqual([
+      ['store-image?asset=asset&role=original', { body: expect.any(Blob) }],
+      ['store-image?asset=asset&role=preview', { body: files.preview }],
     ]);
+    expect(from).not.toHaveBeenCalled();
+  });
+
+  it('waits for both files before it reports a failure', async () => {
+    const { invoke, storage } = setup();
+    let finish = () => {};
+    invoke.mockResolvedValueOnce({ error: new Error('Denied') });
+    invoke.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = () => resolve({ error: null });
+      }),
+    );
+    const onSettled = vi.fn();
+    const uploading = storage.upload('asset', files).finally(onSettled);
+    await vi.waitFor(() => expect(invoke).toHaveBeenCalledTimes(2));
+    expect(onSettled).not.toHaveBeenCalled();
+
+    finish();
+    await expect(uploading).rejects.toThrow('Denied');
   });
 
   it('uploads the original without its hidden data', async () => {
-    const { bucket, storage } = setup();
+    const { invoke, storage } = setup();
     await storage.upload('asset', files);
-    const original = bucket.upload.mock.calls[0]?.[1];
+    const original = invoke.mock.calls[0]?.[1].body;
     const bytes = new Uint8Array((await original?.arrayBuffer()) ?? []);
 
     expect([...bytes]).toEqual(PNG_START);
@@ -66,11 +85,11 @@ describe('createArtworkStorage', () => {
   });
 
   it('uploads nothing when hidden data cannot be removed', async () => {
-    const { bucket, storage } = setup();
+    const { invoke, storage } = setup();
     const original = new Blob(['unknown']);
 
     await expect(storage.upload('asset', { ...files, original })).rejects.toThrow('type');
-    expect(bucket.upload).not.toHaveBeenCalled();
+    expect(invoke).not.toHaveBeenCalled();
   });
 
   it('copies, downloads and removes complete assets', async () => {
@@ -97,12 +116,14 @@ describe('createArtworkStorage', () => {
   });
 
   it('handles previews without an original', async () => {
-    const { bucket, storage } = setup();
+    const { bucket, invoke, storage } = setup();
     await storage.copyPreview('asset', 'copy');
     await storage.uploadPreview('asset', files.preview);
 
     expect(bucket.copy.mock.calls).toEqual([['user/asset/preview', 'user/copy/preview']]);
-    expect(bucket.upload.mock.calls).toEqual([['user/asset/preview', files.preview]]);
+    expect(invoke.mock.calls).toEqual([
+      ['store-image?asset=asset&role=preview', { body: files.preview }],
+    ]);
   });
 
   it('signs previews and omits missing files', async () => {

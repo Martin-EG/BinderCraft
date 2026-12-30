@@ -1,0 +1,6 @@
+project_id = "bindercraft"
+
+# The function checks the session itself, which also works with the new signing keys.
+[functions.store-image]
+verify_jwt = false
+entrypoint = "./functions/store-image/dist/index.js"
