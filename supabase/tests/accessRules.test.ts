@@ -5,6 +5,9 @@ import { createAccountContent } from '../testing/createAccountContent';
 import type { TestDatabase } from '../testing/createTestDatabase';
 import { createTestDatabase } from '../testing/createTestDatabase';
 
+// Everything except the system and the parts that Supabase manages, so new schemas count.
+const APPLICATION_SCHEMAS = `select oid from pg_namespace
+  where nspname !~ '^pg_' and nspname not in ('information_schema', 'auth', 'storage')`;
 const DENIED = { code: '42501' };
 
 const ownedTables = [
@@ -101,7 +104,7 @@ describe('coverage', () => {
     const rows = await listAll<{ name: string }>(
       `select relnamespace::regnamespace || '.' || relname as name from pg_class
        where relkind in ('r', 'v', 'm', 'p', 'f')
-         and relnamespace::regnamespace::text in ('public', 'limits', 'moderation', 'sharing')`,
+         and relnamespace in (${APPLICATION_SCHEMAS})`,
     );
     const known = [
       ...ownedTables
@@ -117,7 +120,7 @@ describe('coverage', () => {
   it('has a rule for every function', async () => {
     const rows = await listAll<{ name: string }>(
       `select pronamespace::regnamespace || '.' || proname as name from pg_proc
-       where pronamespace::regnamespace::text in ('public', 'limits', 'moderation', 'sharing')`,
+       where pronamespace in (${APPLICATION_SCHEMAS})`,
     );
     const known = [
       ...Object.keys({
@@ -136,7 +139,7 @@ describe('coverage', () => {
     const rows = await listAll(
       `select relname from pg_class
        where relkind in ('r', 'p') and not relrowsecurity
-         and relnamespace::regnamespace::text in ('public', 'limits', 'moderation', 'sharing')`,
+         and relnamespace in (${APPLICATION_SCHEMAS})`,
     );
 
     expect(rows).toEqual([]);

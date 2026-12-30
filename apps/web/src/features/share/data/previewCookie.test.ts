@@ -19,6 +19,13 @@ describe('preview cookie', () => {
     });
   });
 
+  it('does not expire while a page waits in the background', () => {
+    const cookie = createPreviewCookie('binder', access);
+
+    expect(cookie).not.toHaveProperty('maxAge');
+    expect(cookie).not.toHaveProperty('expires');
+  });
+
   it('works without encryption only outside production', () => {
     expect(createPreviewCookie('binder', access).secure).toBe(false);
   });

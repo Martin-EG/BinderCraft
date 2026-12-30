@@ -21,12 +21,17 @@ the share was turned off, replaced or blocked.
   them, so each request checks the link again.
 - `/api/shared-preview/<binder>/<asset>` passes the pictures on. The token travels in a
   cookie that scripts cannot read and that is only sent for the pictures of that binder,
-  so it stays out of addresses and logs.
+  so it stays out of addresses and logs. It lasts until the browser closes, because a
+  page in the background does not renew it. This extends no access: the link is checked
+  for each picture.
+- The route asks a second time when the storage fails, because a page does not ask again
+  for a picture that failed.
 - The addresses of pictures no longer contain the account identifier of the owner.
-- The identifier stays part of the storage path. A visitor who calls the database with a
-  valid token can still read it. It is random, opens nothing and names nobody. It only
-  shows that two links have the same owner. Hiding it needs a copy of every picture for
-  each share, which is not worth the storage.
+- The identifier stays part of the storage path. A visitor with a valid token can still
+  read it in the cookie with the browser tools, or by calling the database. It is
+  random, opens nothing and names nobody. It only shows that two links have the same
+  owner. Hiding it needs a copy of every picture for each share, which is not worth the
+  storage.
 
 ## Known gaps
 
