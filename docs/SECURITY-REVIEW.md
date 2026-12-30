@@ -22,13 +22,13 @@ corrections only work after these steps:
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40, open    |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
-| 6   | Medium   | CI does not check dependencies or secrets             | Open, has its own task      |
+| 6   | Low      | CI actions are chosen by tag                          | Open                        |
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Needs a rule at the host    |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
 | 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
-| 11  | Low      | A development tool has a known weakness               | Open, belongs to finding 6  |
-| 12  | Low | The previous address still serves the site | Needs a Vercel setting |
+| 11  | Low      | A development tool had a known weakness               | Corrected in PR 42          |
+| 12  | Low      | The previous address still serves the site            | Needs a Vercel setting      |
 
 High: another person can reach private content, or one person can stop the service for
 everyone. Medium: a protection is missing, but something else limits the damage. Low:
@@ -83,13 +83,15 @@ small effect, or only trusted people can cause it.
   password. The settings of the real project could not be read in this review.
 - **Correction:** set the values in section 3 of `HOSTING.md`.
 
-### 6. CI does not check dependencies or secrets
+### 6. CI actions are chosen by tag
 
-- **Evidence:** `ci.yml` has no such step, Dependabot alerts are off, and actions are
-  chosen by tag instead of by commit. Checked by hand for this review: gitleaks found
-  nothing in the 98 commits of all branches, and `pnpm audit` only reports finding 11.
-- **Correction:** the task "Revisar dependencias y secretos en CI". The manual check only
-  covers today, so finish it before many people join.
+- **Evidence:** `ci.yml` uses tags such as `pnpm/action-setup@v4`, which their owners can
+  move to other code. The jobs only have read access and no secrets. Dependabot alerts are
+  off, so new advisories only appear when CI runs.
+- **Correction:** choose the actions by commit and turn on Dependabot alerts.
+- **Already corrected:** the review began without any check of dependencies or secrets.
+  [PR 42](https://github.com/Martin-EG/BinderCraft/pull/42) added both. By hand, gitleaks
+  also found nothing in the 98 commits of all branches.
 
 ### 7. Unknown share links and visitor pictures have no rate
 
@@ -119,12 +121,12 @@ small effect, or only trusted people can cause it.
 - **Correction:** use another Supabase project for development, and remove the address
   from production. `HOSTING.md` says so now.
 
-### 11. A development tool has a known weakness
+### 11. A development tool had a known weakness
 
-- **Evidence:** `pnpm audit` reports `minimatch` before 11.0.25
+- **Evidence:** `pnpm audit` reported `minimatch` before 11.0.25
   ([GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr), moderate).
-  Only ESLint uses it, with patterns from this repository. It is not part of the site.
-- **Correction:** update it together with finding 6.
+  Only ESLint uses it, so it was not part of the site.
+- **Correction:** PR 42 updates it. `pnpm audit` reports nothing now.
 
 ### 12. The previous address still serves the site
 
@@ -163,6 +165,9 @@ small effect, or only trusted people can cause it.
 - The settings of the real Supabase and Vercel projects. The published site was only read
   without an account. Check that preview deployments
   do not use the production Supabase project.
+- The landing page with a waitlist of
+  [PR 41](https://github.com/Martin-EG/BinderCraft/pull/41), which is open. It accepts
+  data from people without an account, so review it before it is merged.
 - A restored backup, which section 20 of the PRD asks for.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
   test plans of PR 37 and PR 40 after deploying them.
