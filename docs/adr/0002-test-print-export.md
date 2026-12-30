@@ -32,3 +32,4 @@ fit test needs printed panels, so a clearly labeled test export is required firs
 Measure the calibration line and trim with a ruler. Trim error must not exceed
 0.5 mm. Cut the panels, insert them and check continuity. Create new template and
 profile versions with measured values before marking them verified.
+`docs/MEASUREMENTS.md` has the steps.

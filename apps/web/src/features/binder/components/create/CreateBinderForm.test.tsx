@@ -2,6 +2,8 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as Domain from '@bindercraft/domain';
+import { binderTemplates, getTemplate } from '@bindercraft/domain';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
@@ -13,6 +15,12 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 
 const submit = () =>
   userEvent.click(screen.getByRole('button', { name: 'Create binder' }));
+
+vi.mock('@bindercraft/domain', async (importOriginal) => {
+  const domain = await importOriginal<typeof Domain>();
+  const measured = { ...domain.getTemplate('compact-4', 1), version: 2 };
+  return { ...domain, binderTemplates: [...domain.binderTemplates, measured] };
+});
 
 beforeEach(() => {
   localStorage.clear();
@@ -40,6 +48,16 @@ describe('CreateBinderForm', () => {
       coverColor: 'violet',
     });
     expect(push).toHaveBeenCalledWith(`/binders/${binder?.id}`);
+  });
+
+  it('offers a layout once when it has a newer version', () => {
+    renderFeature(<CreateBinderForm />);
+
+    expect(binderTemplates).toContainEqual({
+      ...getTemplate('compact-4', 1),
+      version: 2,
+    });
+    expect(screen.getAllByRole('radio', { name: /Compact 4/ })).toHaveLength(1);
   });
 
   it('explains a missing name', async () => {

@@ -21,6 +21,7 @@ export { shiftPositions } from './pockets/shiftPositions';
 export { binderTemplates } from './templates/binderTemplates';
 export { getNewestTemplate } from './templates/getNewestTemplate';
 export { getTemplate } from './templates/getTemplate';
+export { listNewestTemplates } from './templates/listNewestTemplates';
 export type * from './types/binder';
 export type * from './types/card';
 export type * from './types/command';

@@ -5,7 +5,11 @@ import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 
 import type { CoverColor, TemplateKey } from '@bindercraft/domain';
-import { binderTemplates, getNewestTemplate } from '@bindercraft/domain';
+import {
+  binderTemplates,
+  getNewestTemplate,
+  listNewestTemplates,
+} from '@bindercraft/domain';
 import { Button, ChoiceGroup, Page, PageTitle, TextField } from '@bindercraft/shared/ui';
 import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import type { Messages } from '@i18n/types/messages';
@@ -19,7 +23,7 @@ import { CoverFace } from '../cover/CoverFace';
 import { CreateForm, FormCover } from './CreateBinderForm.styles';
 
 const getTemplateChoices = (messages: Messages) =>
-  binderTemplates.map(({ geometry, key }) => ({
+  listNewestTemplates(binderTemplates).map(({ geometry, key }) => ({
     value: key,
     label: messages.create.templates[key],
     description: messages.create.pockets(geometry.columns, geometry.rows),
