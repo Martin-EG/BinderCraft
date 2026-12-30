@@ -22,7 +22,8 @@ export const es: Messages = {
     errorDescription:
       'Los cambios que aparecen como guardados están a salvo. Intenta abrir esta página de nuevo.',
     notFoundTitle: 'Página no encontrada',
-    notFoundDescription: 'La dirección puede estar incompleta o la página ya no existe.',
+    notFoundDescription:
+      'Este bolsillo está vacío. La dirección puede estar incompleta o la página ya no existe.',
     retry: 'Intentar de nuevo',
   },
   account: {

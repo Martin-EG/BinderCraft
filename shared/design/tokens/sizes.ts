@@ -13,6 +13,7 @@ export const sizes = {
   sidebar: '19rem',
   tile: '16rem',
   page: '80rem',
+  notice: '80dvh',
   cardList: '34rem',
   bottomBar: '3.75rem',
   sheet: '60dvh',

@@ -32,7 +32,11 @@ describe('proxy', () => {
     ['/', true],
     ['/binders/1', true],
     ['/_next/static/chunk.js', false],
+    ['/_next/image', false],
+    ['/favicon.ico', false],
     ['/icon.svg', false],
+    ['/favicon.icox', true],
+    ['/icon.svg/missing', true],
   ])('matches %s: %s', (pathname, expected) => {
     expect(new RegExp(`^${config.matcher[0]}$`).test(pathname)).toBe(expected);
   });

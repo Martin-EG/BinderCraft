@@ -30,3 +30,10 @@ test('explains an unknown address', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });
+
+test('sends a visitor to sign in from an address like the icon', async ({ request }) => {
+  const response = await request.get('/favicon.icox', { maxRedirects: 0 });
+
+  expect(response.status()).toBe(307);
+  expect(response.headers().location).toContain('/login');
+});
