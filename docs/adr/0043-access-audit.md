@@ -26,6 +26,8 @@ the share was turned off, replaced or blocked.
   for each picture.
 - The route asks a second time when the storage fails, because a page does not ask again
   for a picture that failed.
+- The route only passes on JPEG, PNG and WebP files, because an owner can store a file
+  under any type.
 - The addresses of pictures no longer contain the account identifier of the owner.
 - The identifier stays part of the storage path. A visitor with a valid token can still
   read it in the cookie with the browser tools, or by calling the database. It is

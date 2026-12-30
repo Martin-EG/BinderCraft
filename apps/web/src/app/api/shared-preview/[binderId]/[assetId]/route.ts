@@ -10,6 +10,9 @@ interface PreviewContext {
   readonly params: Promise<{ readonly assetId: string; readonly binderId: string }>;
 }
 
+// Owners can store a file under any type, so only pictures are passed on.
+const PICTURE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
 const refuse = (status: number): NextResponse =>
   new NextResponse(null, { headers: { 'Cache-Control': 'no-store' }, status });
 
@@ -23,7 +26,7 @@ export const GET = async (
   try {
     const client = createVisitorClient(access.token);
     const preview = await readSharedPreview(client, access.ownerId, assetId);
-    if (!preview) return refuse(404);
+    if (!preview || !PICTURE_TYPES.has(preview.type)) return refuse(404);
     return new NextResponse(preview, {
       headers: { 'Cache-Control': 'private, max-age=600', 'Content-Type': preview.type },
     });
