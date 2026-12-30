@@ -23,11 +23,20 @@ describe('readSharedPreview', () => {
   });
 
   it('finds nothing when the link does not allow the picture', async () => {
-    const { read } = setup(() =>
+    const { read, request } = setup(() =>
       Response.json({ message: 'Object not found', statusCode: '404' }, { status: 400 }),
     );
 
     expect(await read()).toBeNull();
+    expect(request).toHaveBeenCalledOnce();
+  });
+
+  it('tries again after one failure', async () => {
+    const { read, request } = setup(() => new Response('picture'));
+    request.mockResolvedValueOnce(Response.json({ message: 'Down' }, { status: 503 }));
+
+    expect(await (await read())?.text()).toBe('picture');
+    expect(request).toHaveBeenCalledTimes(2);
   });
 
   it('reports failures', async () => {

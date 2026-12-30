@@ -35,8 +35,8 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
 
 ## Known gaps
 
-- A visitor who calls the database directly can read the internal account identifier of
-  the owner. `0043-access-audit.md` explains why this is accepted.
+- A visitor can read the internal account identifier of the owner in the picture cookie
+  or by calling the database. `0043-access-audit.md` explains why this is accepted.
 - Archived binders stay shared until the owner turns the link off.
 - Abuse reporting and takedown are described in `0038-binder-reports.md`.
 - Links work for other people only when the app is hosted.
