@@ -23,6 +23,11 @@ with this repository yet.
    | -------------------------------------- | ----------------------------- |
    | `NEXT_PUBLIC_SUPABASE_URL`             | Project URL from Supabase     |
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from Supabase |
+   | `SUPPORT_EMAIL`                        | Address that you read         |
+   | `OPERATOR_NAME`                        | Who is responsible, in a line |
+
+   The last two appear on `/privacy`, `/terms` and `/support`. Without them the site
+   works, but those pages say that no support email is published.
 
 5. Choose **Deploy**.
 
@@ -158,7 +163,26 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 7. Check the site
+## 7. Answer support and data requests
+
+Use an address that receives mail, and send a test message to it from another account.
+Sending with Resend does not create a mailbox.
+
+When someone who cannot sign in asks to delete their account, check that the request
+comes from the email of the account. Then, in the Supabase dashboard:
+
+1. Copy their user ID from **Authentication > Users**.
+2. In **Storage > artwork**, delete the folder named with that ID. Deleting the account
+   first leaves files that belong to nobody.
+3. Delete the user in **Authentication > Users**.
+
+For a request to see or correct data, look it up in the table editor with the same ID.
+
+The privacy notice and the terms describe what the application does. When a change
+collects, shares or keeps something new, update their text in `apps/web/src/i18n/legal`
+and their date in `legalDates.ts`. See `docs/adr/0046-privacy-terms-and-support.md`.
+
+## 8. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -170,7 +194,8 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Publish terms and a privacy notice.
+- Have the privacy notice and the terms reviewed, ideally with legal advice. State in
+  them how long the backups and records of your providers last.
 - Limit repeated requests from one address to `/api/shared-binder` and
   `/api/shared-preview` at the host. The database only limits how often each link is
   opened. Pictures of shared binders pass through the host and count as its traffic.

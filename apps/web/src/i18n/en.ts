@@ -1,4 +1,7 @@
+import { legalEn } from './legal/en';
+
 export const en = {
+  legal: legalEn,
   common: {
     cancel: 'Cancel',
     close: 'Close',

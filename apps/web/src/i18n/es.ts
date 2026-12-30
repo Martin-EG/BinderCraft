@@ -1,3 +1,4 @@
+import { legalEs } from './legal/es';
 import type { Messages } from './types/messages';
 
 const sides = { back: 'reverso', front: 'frente' };
@@ -6,6 +7,7 @@ const count = (amount: number, singular: string, plural: string): string =>
   `${amount} ${amount === 1 ? singular : plural}`;
 
 export const es: Messages = {
+  legal: legalEs,
   common: {
     cancel: 'Cancelar',
     close: 'Cerrar',

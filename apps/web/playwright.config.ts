@@ -6,6 +6,8 @@ const environment = {
   NEXT_DIST_DIR: '.next-e2e',
   NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'test-key',
+  SUPPORT_EMAIL: 'support@example.com',
+  OPERATOR_NAME: 'BinderCraft test operator',
 };
 const channel = process.env.PLAYWRIGHT_CHANNEL;
 const channelOption = channel ? { channel } : {};

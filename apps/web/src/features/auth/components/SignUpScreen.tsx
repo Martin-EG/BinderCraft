@@ -39,6 +39,7 @@ export const SignUpScreen = () => {
         onSubmit={run}
         submitLabel={messages.auth.signUp}
       />
+      <p>{messages.legal.acceptance}</p>
     </AuthScreen>
   );
 };

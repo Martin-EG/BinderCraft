@@ -23,6 +23,17 @@ vi.mock('../data/navigateTo', () => ({ navigateTo: vi.fn() }));
 afterEach(() => vi.restoreAllMocks());
 
 describe('SignUpScreen', () => {
+  it('links the terms and privacy notice before the account exists', () => {
+    renderFeature(<SignUpScreen />);
+
+    expect(screen.getByText(/you accept the terms/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      '/privacy',
+    );
+  });
+
   it('asks the collector to check their email', async () => {
     vi.spyOn(authRepository, 'signUp').mockResolvedValue({ isSignedIn: false });
     renderFeature(<SignUpScreen />);

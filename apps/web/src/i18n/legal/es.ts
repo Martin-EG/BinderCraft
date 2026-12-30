@@ -1,0 +1,193 @@
+import type { LegalMessages } from '../types/legal';
+
+export const legalEs: LegalMessages = {
+  acceptance:
+    'Al crear una cuenta aceptas los términos. El aviso de privacidad explica qué guardamos.',
+  contactEmail: 'Escríbenos a:',
+  contactMissing: 'Todavía no se ha publicado el correo de soporte.',
+  contactTitle: 'Contacto',
+  links: { privacy: 'Privacidad', terms: 'Términos', support: 'Ayuda' },
+  navigation: 'Privacidad, términos y ayuda',
+  operator: (name) => `Responsable de este sitio y de tus datos: ${name}`,
+  updated: (date) => `Última actualización: ${date}`,
+  documents: {
+    privacy: {
+      title: 'Aviso de privacidad',
+      intro:
+        'Este aviso explica qué guarda BinderCraft, quién lo recibe y cómo borrarlo.',
+      sections: [
+        {
+          title: 'Qué guardamos',
+          items: [
+            'Tu cuenta: correo, contraseña (el servicio de acceso solo conserva una versión cifrada que no se puede leer), idioma y el código de invitación que usaste.',
+            'Tu contenido: carpetas, páginas, cartas, fotos de cartas, imágenes, textos y diseños que guardas.',
+            'Enlaces compartidos: si cada enlace está activo, una huella del enlace y un conteo de visitas recientes. No registramos quiénes son los visitantes.',
+            'Invitaciones: los códigos que creas y cuántas veces se usó cada uno.',
+            'Reportes sobre una carpeta compartida: el motivo, los detalles que escribe quien reporta, el enlace y la fecha.',
+            'Datos técnicos: el espacio que usas, un conteo de cambios recientes, y la dirección IP, el navegador y la hora de las solicitudes en los registros del servicio de acceso y del alojamiento.',
+          ],
+        },
+        {
+          title: 'Fotos e imágenes',
+          paragraphs: [
+            'Las imágenes son privadas en tu cuenta, salvo que compartas la carpeta que las muestra. Antes de subir una imagen, tu navegador elimina datos ocultos como el lugar donde se tomó la foto. Las imágenes subidas antes del 28 de diciembre de 2026 pueden conservarlos en el archivo original, al que solo tienen acceso tú y quien opera el sitio.',
+            'Lo que se ve en una imagen se queda en ella. No subas documentos ni fotos de personas que no estén de acuerdo.',
+          ],
+        },
+        {
+          title: 'Para qué lo usamos',
+          paragraphs: [
+            'Para que la app funcione: iniciar tu sesión, guardar y mostrar tus carpetas, enviar correos de la cuenta, aplicar límites, evitar abusos y revisar reportes.',
+            'No hay publicidad ni analítica de uso, y no vendemos tus datos. Los correos de la cuenta no rastrean si los abres o haces clic.',
+          ],
+        },
+        {
+          title: 'Quién recibe tus datos',
+          items: [
+            'Supabase: base de datos, inicio de sesión y almacenamiento de archivos.',
+            'Vercel: aloja el sitio y recibe las solicitudes que tu navegador le hace.',
+            'Resend: envía los correos de confirmación y de contraseña, así que recibe tu correo y el mensaje.',
+            'TCGdex: el catálogo de cartas. Tu navegador le pide directamente búsquedas, datos, precios e imágenes de cartas, así que recibe tu dirección IP y lo que buscas. Esto también pasa con quien visita una carpeta compartida que tenga cartas del catálogo.',
+            'Las personas con tu enlace compartido, como se explica abajo.',
+            'Quien opera BinderCraft, que puede acceder a los datos guardados para dar el servicio, ayudarte y revisar reportes.',
+            'Autoridades, cuando la ley lo exija.',
+          ],
+          paragraphs: [
+            'Estos proveedores pueden tratar datos fuera de tu país, incluso en Estados Unidos.',
+          ],
+        },
+        {
+          title: 'Carpetas compartidas',
+          paragraphs: [
+            'Una carpeta es privada hasta que creas un enlace. Cualquiera con el enlace puede ver su nombre, portada, páginas, cartas con sus datos, tus fotos de cartas ya recortadas y tus diseños, incluidas las partes que quedan fuera de los bolsillos. No puede ver tu correo, los archivos originales ni otras carpetas.',
+            'Puedes desactivar el enlace. Las páginas ya abiertas pueden mostrar imágenes hasta 10 minutos más, y las copias o capturas que hayan hecho los visitantes no se pueden recuperar.',
+          ],
+        },
+        {
+          title: 'Cookies y almacenamiento del navegador',
+          items: [
+            'Cookies que mantienen tu sesión iniciada.',
+            'Una cookie que recuerda el idioma que eliges, durante un año.',
+            'Una cookie que permite a tu navegador cargar las imágenes de una carpeta compartida que abres.',
+            'Tu tema claro u oscuro, guardado en tu navegador.',
+            'Las carpetas que las primeras versiones guardaban solo en tu navegador siguen ahí hasta que borres sus datos.',
+          ],
+          paragraphs: ['Ninguno se usa para publicidad ni analítica.'],
+        },
+        {
+          title: 'Herramientas de imagen con IA',
+          paragraphs: [
+            'BinderCraft puede redactar un prompt para una herramienta de imagen, pero no le envía nada. La herramienta que elijas recibe lo que tú pegues y adjuntes, según sus propios términos.',
+          ],
+        },
+        {
+          title: 'Cuánto tiempo lo conservamos',
+          paragraphs: [
+            'Tu contenido se conserva hasta que lo borres o borres tu cuenta. Algunos archivos de contenido borrado pueden quedar hasta que borres la cuenta. Los reportes se conservan hasta que se borre la carpeta.',
+            'Las copias en los respaldos y registros de nuestros proveedores pueden permanecer después del borrado hasta que expiren.',
+          ],
+        },
+        {
+          title: 'Cómo borrar tu cuenta',
+          items: [
+            'Inicia sesión y abre “Cuenta” desde tus carpetas.',
+            'Elige “Eliminar cuenta” y escribe tu contraseña.',
+          ],
+          paragraphs: [
+            'El borrado es inmediato y no se puede deshacer. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
+            'Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta y pide que la borremos.',
+          ],
+        },
+        {
+          title: 'Tus derechos',
+          paragraphs: [
+            'Puedes pedir acceso, rectificación o cancelación de tus datos, u oponerte a su uso. Escríbenos. Podemos pedirte que escribas desde el correo de tu cuenta.',
+            'Cuando cambiemos este aviso, cambiaremos su fecha.',
+          ],
+        },
+      ],
+    },
+    terms: {
+      title: 'Términos de uso',
+      intro:
+        'Estos términos aplican cuando usas BinderCraft o abres una carpeta compartida.',
+      sections: [
+        {
+          title: 'El servicio',
+          paragraphs: [
+            'BinderCraft te ayuda a planear y diseñar carpetas de cartas coleccionables. Está en una etapa temprana: se ofrece tal como es, puede fallar, cambiar o dejar de funcionar, y hoy no pide ningún pago. Conserva tus propias copias de lo que te importe.',
+          ],
+        },
+        {
+          title: 'Tu cuenta',
+          paragraphs: [
+            'Necesitas un código de invitación. Mantén tu contraseña en privado y usa tu propio correo. Cada cuenta tiene límites de espacio, carpetas y cartas.',
+          ],
+        },
+        {
+          title: 'Tu contenido',
+          paragraphs: [
+            'Lo que subes y creas sigue siendo tuyo. Nos permites guardarlo, procesarlo y mostrarlo solo en lo necesario para dar el servicio, incluso a las personas a quienes des un enlace compartido.',
+            'Sube solo lo que tengas derecho a usar. No subas contenido ilegal u ofensivo, ni información personal de otras personas sin su permiso.',
+          ],
+        },
+        {
+          title: 'Reportes y retiro',
+          paragraphs: [
+            'Cualquiera que vea una carpeta compartida puede reportarla. Podemos bloquear un enlace, o retirar contenido o una cuenta que incumpla estos términos o la ley.',
+          ],
+        },
+        {
+          title: 'Cartas, precios e impresión',
+          items: [
+            'BinderCraft no está afiliado a Nintendo, The Pokémon Company ni a ninguna editorial de cartas. Los nombres e imágenes de las cartas son de sus dueños.',
+            'Los datos y precios del catálogo vienen de TCGdex, pueden estar equivocados o desactualizados y no son un avalúo.',
+            'Las medidas de los bolsillos para imprimir son estimadas. Imprime una página de prueba antes de usar buen papel.',
+          ],
+        },
+        {
+          title: 'Responsabilidad',
+          paragraphs: [
+            'Hasta donde la ley lo permita, no respondemos por pérdida de datos, materiales de impresión u otros daños indirectos por usar el servicio. Nada de esto elimina los derechos que te da la ley.',
+          ],
+        },
+        {
+          title: 'Terminación y cambios',
+          paragraphs: [
+            'Puedes borrar tu cuenta cuando quieras. Podemos cambiar estos términos y, al hacerlo, cambiaremos su fecha. Si no estás de acuerdo, deja de usar el servicio.',
+          ],
+        },
+      ],
+    },
+    support: {
+      title: 'Ayuda y soporte',
+      intro: 'Respuestas a preguntas comunes y cómo contactarnos.',
+      sections: [
+        {
+          title: 'Olvidé mi contraseña',
+          paragraphs: [
+            'En la pantalla de inicio de sesión, elige “¿Olvidaste tu contraseña?”. Abre el enlace en el mismo navegador.',
+          ],
+        },
+        {
+          title: 'Quiero borrar mi cuenta',
+          paragraphs: [
+            'Abre “Cuenta” desde tus carpetas y elige “Eliminar cuenta”. Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta.',
+          ],
+        },
+        {
+          title: 'Una carpeta compartida muestra algo que no debería',
+          paragraphs: [
+            'Usa “Reportar carpeta” en la página compartida. No necesitas cuenta.',
+          ],
+        },
+        {
+          title: 'Algo no funciona',
+          paragraphs: [
+            'Escríbenos qué hiciste, qué viste, tu dispositivo y tu navegador. Nunca envíes tu contraseña.',
+          ],
+        },
+      ],
+    },
+  },
+};

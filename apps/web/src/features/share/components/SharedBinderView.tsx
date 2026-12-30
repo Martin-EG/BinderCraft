@@ -1,6 +1,7 @@
 import { Page, PageHeading } from '@bindercraft/shared/ui';
 import { SpreadView } from '@features/binder/components/workspace/SpreadView';
 import { BinderName } from '@features/binder/components/workspace/WorkspaceHeader.styles';
+import { LegalLinks } from '@features/common/components/LegalLinks';
 import { useMessages } from '@i18n/useMessages';
 
 import { useSharedSession } from '../hooks/useSharedSession';
@@ -34,6 +35,7 @@ export const SharedBinderView = ({ shared, token }: SharedBinderViewProps) => {
         </PageHeading>
         {content}
         <ReportBinder token={token} />
+        <LegalLinks />
       </Page>
     </SharedSourceProvider>
   );
