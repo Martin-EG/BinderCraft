@@ -4,16 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { testToken } from '../testing/sharedFixture';
 import { readSharedBinder } from './readSharedBinder';
 
-const previews = [
-  { assetId: 'a', path: 'owner/a/preview' },
-  { assetId: 'b', path: 'owner/b/preview' },
-];
+const binder = { id: 'binder' };
 
-const setup = (content: unknown, signed: unknown = [], status = 200) => {
-  const request = vi.fn<typeof fetch>().mockImplementation(async (url) => {
-    const isFile = String(url).includes('/storage/');
-    return Response.json(isFile ? signed : content, { status: isFile ? status : 200 });
-  });
+const setup = (content: unknown, status = 200) => {
+  const request = vi
+    .fn<typeof fetch>()
+    .mockImplementation(async () => Response.json(content, { status }));
   const client = createClient('http://localhost:1', 'public', {
     auth: { persistSession: false },
     global: { fetch: request },
@@ -22,47 +18,44 @@ const setup = (content: unknown, signed: unknown = [], status = 200) => {
 };
 
 describe('readSharedBinder', () => {
-  it('replaces storage paths with short-lived links', async () => {
-    const { read, request } = setup({ binder: { id: 'binder' }, previews }, [
-      { path: 'owner/a/preview', error: null, signedURL: '/object/sign/a?token=1' },
-      { path: 'owner/b/preview', error: 'Not found', signedURL: null },
-    ]);
+  it('replaces storage paths with addresses that do not name the owner', async () => {
+    const { read, request } = setup({
+      binder,
+      previews: [
+        { assetId: 'a', path: 'owner/a/preview' },
+        { assetId: 'b', path: 'owner/b/preview' },
+      ],
+    });
+    const shared = await read();
 
-    expect(await read()).toEqual({
-      binder: { id: 'binder' },
-      previewUrls: { a: 'http://localhost:1/storage/v1/object/sign/a?token=1' },
+    expect(shared).toEqual({
+      binderId: 'binder',
+      content: {
+        binder,
+        previewUrls: {
+          a: '/api/shared-preview/binder/a',
+          b: '/api/shared-preview/binder/b',
+        },
+      },
+      ownerId: 'owner',
     });
-    expect(JSON.parse(String(request.mock.lastCall?.[1]?.body))).toEqual({
-      expiresIn: 600,
-      paths: ['owner/a/preview', 'owner/b/preview'],
-    });
+    expect(JSON.stringify(shared?.content)).not.toContain('owner');
+    expect(request).toHaveBeenCalledOnce();
   });
 
   it('returns nothing for a link that is off', async () => {
-    const { read, request } = setup(null);
-
-    expect(await read()).toBeNull();
-    expect(request).toHaveBeenCalledOnce();
+    expect(await setup(null).read()).toBeNull();
   });
 
-  it('skips file links when there are no pictures', async () => {
-    const { read, request } = setup({ previews: [] });
-
-    expect(await read()).toEqual({ previewUrls: {} });
-    expect(request).toHaveBeenCalledOnce();
+  it('needs no owner when there are no pictures', async () => {
+    expect(await setup({ binder, previews: [] }).read()).toEqual({
+      binderId: 'binder',
+      content: { binder, previewUrls: {} },
+      ownerId: null,
+    });
   });
 
   it('reports failures', async () => {
-    await expect(
-      setup({ previews }, { message: 'Down' }, 500).read(),
-    ).rejects.toMatchObject({ message: 'Down' });
-
-    const failing = createClient('http://localhost:1', 'public', {
-      auth: { persistSession: false },
-      global: { fetch: async () => Response.json({ code: 'X' }, { status: 400 }) },
-    });
-    await expect(readSharedBinder(failing, testToken)).rejects.toMatchObject({
-      code: 'X',
-    });
+    await expect(setup({ code: 'X' }, 400).read()).rejects.toMatchObject({ code: 'X' });
   });
 });

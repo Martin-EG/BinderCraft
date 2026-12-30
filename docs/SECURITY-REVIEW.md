@@ -1,8 +1,8 @@
 # Security review before the invitations
 
-Date: 2026-12-30. Reviewed version: `main` at `9f4e2ee`, plus the open pull requests
-[37](https://github.com/Martin-EG/BinderCraft/pull/37) and
-[40](https://github.com/Martin-EG/BinderCraft/pull/40).
+Date: 2026-12-30. Reviewed version: `main` at `9f4e2ee`, plus pull requests
+[37](https://github.com/Martin-EG/BinderCraft/pull/37), merged since then, and
+[40](https://github.com/Martin-EG/BinderCraft/pull/40), still open.
 
 It covers the session, invitations, permissions, files, share links and headers, as
 sections 15.1 and 20 of `PRD.md` ask.
@@ -12,12 +12,13 @@ sections 15.1 and 20 of `PRD.md` ask.
 **Not ready for guests yet.** No finding of high severity is without a correction, but two
 corrections only work after these steps:
 
-1. Merge pull request 37, deploy it and apply its migration (finding 1).
+1. Apply `20261229000000_shared_preview_downloads.sql` (finding 1). PR 37 is merged and
+   the published site already uses it.
 2. Apply `20261230020000_design_size.sql` (finding 2).
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
-| 1   | High     | Shared pictures can outlive their link                | Corrected in PR 37, open    |
+| 1   | High     | Shared pictures can outlive their link                | Corrected, needs migration  |
 | 2   | High     | One account can fill the database                     | Corrected with this review  |
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40, open    |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
@@ -38,8 +39,8 @@ small effect, or only trusted people can cause it.
 
 ### 1. Shared pictures can outlive their link
 
-- **Evidence:** the audit in PR 37 describes it, with a test that fails on `main`. The
-  policy "Visitors read shared previews" on `main` does not limit the operation.
+- **Evidence:** the audit in PR 37 describes it, with a test that failed without the
+  correction. The policy "Visitors read shared previews" did not limit the operation.
 - **Correction:** PR 37. The policy only allows downloads, and the application checks the
   link for every picture. Links signed before that keep working until the signing key of
   the Supabase project changes.
@@ -176,9 +177,9 @@ small effect, or only trusted people can cause it.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
   test plans of PR 37 and PR 40 after deploying them.
 
-## When both pull requests meet
+## When PR 40 is merged
 
-PR 37 and PR 40 conflict in `apps/web/e2e/support/createStorageService.ts`, where the
+PR 40 conflicts with `main` in `apps/web/e2e/support/createStorageService.ts`, where the
 constant `INSERT_FILE` of PR 40 stays. `supabase/testing/createAccountContent.ts` must
 then add its files as the server (`database.admin.query`), because accounts can no longer
 upload. With these two changes, every database test passes.
