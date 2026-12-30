@@ -1,20 +1,14 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
-const PREVIEW_URL_SECONDS = 600;
+import { createPreviewUrl } from './createPreviewUrl';
 
 const rowSchema = z
-  .looseObject({ previews: z.array(z.object({ assetId: z.string(), path: z.string() })) })
+  .looseObject({
+    binder: z.looseObject({ id: z.string() }),
+    previews: z.array(z.object({ assetId: z.string(), path: z.string() })),
+  })
   .nullable();
-
-const signPreviews = async (client: SupabaseClient, paths: string[]) => {
-  if (paths.length === 0) return [];
-  const { data, error } = await client.storage
-    .from('artwork')
-    .createSignedUrls(paths, PREVIEW_URL_SECONDS);
-  if (error) throw error;
-  return data;
-};
 
 export const readSharedBinder = async (client: SupabaseClient, token: string) => {
   const { data, error } = await client.rpc('get_shared_binder', { token });
@@ -23,15 +17,10 @@ export const readSharedBinder = async (client: SupabaseClient, token: string) =>
   if (!row) return null;
 
   const { previews, ...content } = row;
-  const signed = await signPreviews(
-    client,
-    previews.map(({ path }) => path),
-  );
+  const binderId = content.binder.id;
   const previewUrls = Object.fromEntries(
-    previews.flatMap(({ assetId }, index) => {
-      const url = signed[index]?.signedUrl;
-      return url ? [[assetId, url]] : [];
-    }),
+    previews.map(({ assetId }) => [assetId, createPreviewUrl(binderId, assetId)]),
   );
-  return { ...content, previewUrls };
+  const ownerId = previews[0]?.path.split('/')[0] ?? null;
+  return { binderId, content: { ...content, previewUrls }, ownerId };
 };

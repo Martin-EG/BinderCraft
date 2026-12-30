@@ -19,8 +19,9 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
 - `get_shared_binder` returns one binder, the cards placed in it and its designs. It
   leaves out layers, unplaced cards and designs of removed leaves.
 - Visitors have no table access. A storage policy lets a request with the
-  `x-share-token` header read only the previews that the shared binder uses. A server
-  route creates links to them that last ten minutes. The page renews them every eight.
+  `x-share-token` header download only the previews that the shared binder uses. A
+  server route passes them on and checks the link each time. See
+  `0043-access-audit.md`.
 - Previews are re-encoded copies without photo metadata. Originals are never shared.
 - The visitor page reuses the binder and 3D views. `CardSourceContext` and
   `ArtworkSourceContext` replace the account as the source of cards and artwork, in a
@@ -34,8 +35,8 @@ unguessable, read-only link in 2D and 3D, without exposing originals or other bi
 
 ## Known gaps
 
-- Preview links contain the internal account identifier of the owner.
-- Preview links that were already created work until their ten minutes end.
+- A visitor who calls the database directly can read the internal account identifier of
+  the owner. `0043-access-audit.md` explains why this is accepted.
 - Archived binders stay shared until the owner turns the link off.
 - Abuse reporting and takedown are described in `0038-binder-reports.md`.
 - Links work for other people only when the app is hosted.
