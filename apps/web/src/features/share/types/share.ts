@@ -9,6 +9,11 @@ export interface ShareRepository {
   readonly setActive: (binderId: string, isActive: boolean) => Promise<void>;
 }
 
+export interface PreviewAccess {
+  readonly ownerId: string;
+  readonly token: string;
+}
+
 export interface SharedBinder {
   readonly binder: Binder;
   readonly cards: readonly Card[];

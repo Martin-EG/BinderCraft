@@ -7,5 +7,7 @@ const publicPaths = [
   '/api/report-shared-binder',
   '/api/shared-binder',
 ];
+const PREVIEWS = '/api/shared-preview/';
 
-export const isPublicPath = (pathname: string): boolean => publicPaths.includes(pathname);
+export const isPublicPath = (pathname: string): boolean =>
+  publicPaths.includes(pathname) || pathname.startsWith(PREVIEWS);

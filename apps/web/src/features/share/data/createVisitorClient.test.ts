@@ -14,7 +14,7 @@ it('sends the token with file requests and never a session', async () => {
   const request = vi.fn<typeof fetch>().mockImplementation(async () => Response.json([]));
   vi.stubGlobal('fetch', request);
 
-  await createVisitorClient(testToken).storage.from('artwork').createSignedUrls(['a'], 1);
+  await createVisitorClient(testToken).storage.from('artwork').download('a');
   const headers = new Headers(request.mock.lastCall?.[1]?.headers);
 
   expect(headers.get('x-share-token')).toBe(testToken);
