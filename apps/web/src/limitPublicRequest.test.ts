@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { limitSharedRequest } from './limitSharedRequest';
+import { limitPublicRequest } from './limitPublicRequest';
 
 const from = (address: string) => new Headers({ 'x-real-ip': address });
 const repeat = (times: number, pathname: string, headers: Headers) =>
-  Array.from({ length: times }, () => limitSharedRequest(pathname, headers));
+  Array.from({ length: times }, () => limitPublicRequest(pathname, headers));
 
 beforeEach(() => vi.useFakeTimers({ now: 0 }));
 afterEach(() => vi.useRealTimers());
 
-describe('limitSharedRequest', () => {
+describe('limitPublicRequest', () => {
   it('refuses the 61st view from one address within a minute', async () => {
     const headers = from('10.0.0.1');
     const allowed = repeat(60, '/api/shared-binder', headers);
-    const refused = limitSharedRequest('/api/shared-binder', headers);
+    const refused = limitPublicRequest('/api/shared-binder', headers);
 
     expect(allowed.every((response) => response === null)).toBe(true);
     expect(refused?.status).toBe(429);
@@ -29,8 +29,17 @@ describe('limitSharedRequest', () => {
     const allowed = repeat(1200, '/api/shared-preview/binder/a', headers);
 
     expect(allowed.every((response) => response === null)).toBe(true);
-    expect(limitSharedRequest('/api/shared-preview/other/b', headers)?.status).toBe(429);
-    expect(limitSharedRequest('/api/shared-binder', headers)).toBeNull();
+    expect(limitPublicRequest('/api/shared-preview/other/b', headers)?.status).toBe(429);
+    expect(limitPublicRequest('/api/shared-binder', headers)).toBeNull();
+  });
+
+  it('refuses the 11th waitlist request from one address within a minute', () => {
+    const headers = from('10.0.0.4');
+    const allowed = repeat(10, '/api/waitlist', headers);
+
+    expect(allowed.every((response) => response === null)).toBe(true);
+    expect(limitPublicRequest('/api/waitlist', headers)?.status).toBe(429);
+    expect(limitPublicRequest('/api/shared-binder', headers)).toBeNull();
   });
 
   it('leaves other paths and unknown addresses alone', () => {
