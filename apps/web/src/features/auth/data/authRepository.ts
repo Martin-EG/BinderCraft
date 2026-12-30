@@ -33,7 +33,7 @@ export const createAuthRepository = (getClient: () => SupabaseClient) => ({
       email,
       options: {
         data: { invitation_code: code, locale },
-        emailRedirectTo: getCallbackUrl('/'),
+        emailRedirectTo: getCallbackUrl('/binders'),
       },
       password,
     });

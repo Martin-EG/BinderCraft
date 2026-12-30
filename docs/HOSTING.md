@@ -158,19 +158,46 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 7. Check the site
+## 7. Read the waitlist
+
+Visitors without a session see the landing page at `/`, where they can join the beta
+waitlist. Nobody is notified and no email is sent. Read the list in the SQL editor:
+
+```sql
+select email, locale, joined_at from waitlist.entries order by joined_at;
+```
+
+People can delete their own email at `/privacy`. To do it for them, run:
+
+```sql
+delete from waitlist.entries where email = lower('you@example.com');
+```
+
+- Addresses are not confirmed, so someone can enter the email of another person. Say in the
+  first email why it arrived, and offer a way to leave the list.
+- Read the list again before every email, because people can leave it. Delete copies that you
+  no longer need.
+- The database accepts 300 requests to join each minute for the whole site. Limit repeated
+  requests from one address to `/api/waitlist` at the host too, so that one person cannot use
+  them all during a campaign.
+
+See `docs/adr/0045-landing-page-and-waitlist.md`.
+
+## 8. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
-5. Request a password reset in each language and follow the link in the email.
+5. Open the site in a private window, join the waitlist, find the email in the list and
+   delete it at `/privacy`.
+6. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Publish terms and a privacy notice.
+- Publish terms and a privacy notice. `/privacy` only covers the waitlist.
 - Limit repeated requests from one address to `/api/shared-binder` and
   `/api/shared-preview` at the host. The database only limits how often each link is
   opened. Pictures of shared binders pass through the host and count as its traffic.

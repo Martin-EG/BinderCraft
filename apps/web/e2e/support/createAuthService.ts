@@ -118,6 +118,11 @@ export const createAuthService = (database: TestDatabase): AuthService => {
           const { rows } = await database.admin.query(sql, [body.link]);
           return { status: rows.length > 0 ? 200 : 404, body: null };
         }
+        case '/test/waitlist': {
+          const sql = 'select locale from waitlist.entries where email = $1';
+          const email = url.searchParams.get('email');
+          return { status: 200, body: (await database.admin.query(sql, [email])).rows };
+        }
         case '/auth/v1/signup':
           return signUp(body);
         case '/auth/v1/token':

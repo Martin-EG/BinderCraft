@@ -40,7 +40,9 @@ export const BinderWorkspace = ({ binderId, headerActions }: BinderWorkspaceProp
     return (
       <Page>
         <EmptyState
-          action={<NavigationLink href="/">{messages.workspace.back}</NavigationLink>}
+          action={
+            <NavigationLink href="/binders">{messages.workspace.back}</NavigationLink>
+          }
           description={
             isMissing
               ? messages.workspace.missingDescription

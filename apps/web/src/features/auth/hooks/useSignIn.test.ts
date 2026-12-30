@@ -49,7 +49,7 @@ describe('useSignIn', () => {
     );
     expect(navigateTo).not.toHaveBeenCalled();
     await act(async () => save.resolve(null));
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
   });
 
   it('signs in when the language cannot be saved', async () => {
@@ -58,7 +58,7 @@ describe('useSignIn', () => {
     const { result } = renderFeatureHook(() => useSignIn());
     act(() => result.current.run(credentials));
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
     expect(result.current.errorCode).toBeNull();
   });
 
@@ -67,7 +67,7 @@ describe('useSignIn', () => {
     const { result } = renderFeatureHook(() => useSignIn('//evil.test'));
     act(() => result.current.run(credentials));
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
   });
 
   it('reports a failure without leaving the page', async () => {

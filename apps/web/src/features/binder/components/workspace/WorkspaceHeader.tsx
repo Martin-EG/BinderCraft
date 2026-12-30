@@ -22,7 +22,7 @@ export const WorkspaceHeader = ({ actions, onReload }: WorkspaceHeaderProps) => 
   return (
     <PageHeading>
       <div>
-        <BackLink href="/">{messages.workspace.back}</BackLink>
+        <BackLink href="/binders">{messages.workspace.back}</BackLink>
         <BinderName>{binder.name}</BinderName>
       </div>
       <HeaderControls>

@@ -39,7 +39,7 @@ describe('SignUpScreen', () => {
     renderFeature(<SignUpScreen />);
     await submit();
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
     expect(screen.queryByText('Check your email')).not.toBeInTheDocument();
   });
 

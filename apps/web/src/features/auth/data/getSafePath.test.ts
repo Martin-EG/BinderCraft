@@ -18,6 +18,6 @@ describe('getSafePath', () => {
     '/.//evil.test',
     'javascript:alert(1)',
   ])('replaces %j', (path) => {
-    expect(getSafePath(path)).toBe('/');
+    expect(getSafePath(path)).toBe('/binders');
   });
 });

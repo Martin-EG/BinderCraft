@@ -27,7 +27,7 @@ describe('ArtworkWorkspace', () => {
 
   it.each([
     ['binder', 'removed', 'This page no longer exists', '/binders/binder'],
-    ['missing', 'leaf-0-front', 'Binder not found', '/'],
+    ['missing', 'leaf-0-front', 'Binder not found', '/binders'],
   ])('recovers from %s / %s', async (binderId, faceId, title, href) => {
     renderWithCards(<ArtworkWorkspace binderId={binderId} faceId={faceId} />);
 

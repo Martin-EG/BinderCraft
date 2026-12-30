@@ -170,6 +170,14 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const values = [body.token, body.reason, body.details];
           return { status: 200, body: await run(userId, sql, values) };
         }
+        case 'POST /rpc/join_waitlist': {
+          const values = [body.email, body.locale, body.consent_version];
+          await run(userId, 'select join_waitlist($1, $2, $3)', values);
+          return { status: 204 };
+        }
+        case 'POST /rpc/leave_waitlist':
+          await run(userId, 'select leave_waitlist($1)', [body.email]);
+          return { status: 204 };
         case 'GET /face_designs': {
           const binderId = url.searchParams.get('binder_id')?.replace('eq.', '');
           return { status: 200, body: await run(userId, SELECT_DESIGNS, [binderId]) };
