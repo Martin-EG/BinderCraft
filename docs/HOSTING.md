@@ -196,9 +196,8 @@ delete from waitlist.entries where email = lower('you@example.com');
   first email why it arrived, and offer a way to leave the list.
 - Read the list again before every email, because people can leave it. Delete copies that you
   no longer need.
-- The database accepts 300 requests to join each minute for the whole site. Limit repeated
-  requests from one address to `/api/waitlist` at the host too, so that one person cannot use
-  them all during a campaign.
+- The database accepts 300 requests to join each minute for the whole site. The application
+  also limits each address, as [section 8](#8-limit-requests-from-one-address) explains.
 
 See `docs/adr/0045-landing-page-and-waitlist.md`.
 
@@ -211,9 +210,10 @@ The application refuses an address that asks too often, with status 429 and a
 | ----------------------- | ---------------------- |
 | `/api/shared-binder`    | 60                     |
 | `/api/shared-preview/*` | 1,200                  |
+| `/api/waitlist`         | 10                     |
 
 Nothing has to be set up on Vercel. The values are in
-`apps/web/src/features/share/data/limitSharedRequest.ts`.
+`apps/web/src/limitPublicRequest.ts`.
 
 The address comes from `x-real-ip` or else from `x-forwarded-for`. Vercel sets both. On
 another host, the proxy in front of the application must replace them with the address of
@@ -224,7 +224,8 @@ Each running copy of the application counts on its own and starts at zero, so a 
 several copies allows more. For one shared count, add a rule in Vercel:
 
 1. Open the project, choose **Firewall**, then **Configure** and **New Rule**.
-2. Match the request path when it starts with `/api/shared-`.
+2. Match the request path when it starts with `/api/shared-` or is
+   `/api/waitlist`.
 3. Choose the action **Rate Limit**, a fixed window of 60 seconds, 1,200 requests and the
    IP address as the key.
 4. Keep the response **429** for requests over the limit, then save and publish the rule.
