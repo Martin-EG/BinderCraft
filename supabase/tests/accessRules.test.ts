@@ -29,6 +29,8 @@ const privateTables = [
   'limits.share_activity',
   'moderation.open_reports',
   'moderation.reports',
+  'waitlist.activity',
+  'waitlist.entries',
 ];
 const TEMPLATES = 'public.binder_template_versions';
 
@@ -43,6 +45,8 @@ const accountFunctions = {
 };
 const visitorFunctions = {
   'public.get_shared_binder': `select get_shared_binder('unknown')`,
+  'public.join_waitlist': `select join_waitlist('ana@example.com', 'en', '1')`,
+  'public.leave_waitlist': `select leave_waitlist('ana@example.com')`,
   'public.report_shared_binder': `select report_shared_binder('unknown', 'other', '')`,
   'sharing.can_read_preview': `select sharing.can_read_preview('unknown')`,
 };
@@ -59,6 +63,7 @@ const privateFunctions = {
   'sharing.list_previews':
     'select sharing.list_previews(gen_random_uuid(), gen_random_uuid())',
   'sharing.read_binder': `select sharing.read_binder('unknown')`,
+  'waitlist.count_request': `select waitlist.count_request('join')`,
 };
 const triggerFunctions = [
   'limits.check_count',

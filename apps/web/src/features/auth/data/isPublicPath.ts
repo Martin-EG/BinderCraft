@@ -1,4 +1,5 @@
 const publicPaths = [
+  '/',
   '/login',
   '/signup',
   '/forgot-password',
@@ -9,6 +10,8 @@ const publicPaths = [
   '/support',
   '/api/report-shared-binder',
   '/api/shared-binder',
+  '/api/waitlist',
+  '/privacy',
 ];
 const PREVIEWS = '/api/shared-preview/';
 

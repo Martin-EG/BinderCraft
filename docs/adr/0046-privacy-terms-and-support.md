@@ -14,6 +14,8 @@ help. Sections 15.1 and 20 of `docs/PRD.md` require them.
 - The sign-in, sign-up, password, account and shared binder pages link to them.
 - The sign-up form says that creating an account accepts the terms. There is no checkbox
   and the acceptance is not recorded.
+- `/privacy` also covers the beta waitlist of ADR 0045 and holds the form to remove an
+  email. It replaces the page that only covered the waitlist.
 - The support email and the name of the responsible person come from `SUPPORT_EMAIL` and
   `OPERATOR_NAME`. The repository holds neither, and the pages say when the email is
   missing instead of showing an address that nobody reads.

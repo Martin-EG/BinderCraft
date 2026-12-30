@@ -28,6 +28,13 @@ export const legalEn: LegalMessages = {
           ],
         },
         {
+          title: 'Beta waitlist',
+          paragraphs: [
+            'If you join the waitlist, we keep your email, the language of the page, the day you joined and which version of the consent text you accepted. We use them only to send you emails about the BinderCraft beta.',
+            'The list is in our database at Supabase, and no page of this site shows it. We keep your email until you remove it with the form at the end of this page, which does not change a BinderCraft account.',
+          ],
+        },
+        {
           title: 'Photos and images',
           paragraphs: [
             'Images stay private in your account unless you share the binder that shows them. Before an image is uploaded, your browser removes hidden data such as the place where a photo was taken. Images uploaded before December 28, 2026 may still contain it in the original file, which only you and the operator can reach.',

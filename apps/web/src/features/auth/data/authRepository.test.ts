@@ -47,7 +47,7 @@ describe('authRepository', () => {
       ...credentials,
       options: {
         data: { invitation_code: 'A1B2C3D4E5F6', locale: 'es' },
-        emailRedirectTo: `${callback}?next=%2F`,
+        emailRedirectTo: `${callback}?next=%2Fbinders`,
       },
     });
     expect(auth.resetPasswordForEmail).toHaveBeenCalledExactlyOnceWith(

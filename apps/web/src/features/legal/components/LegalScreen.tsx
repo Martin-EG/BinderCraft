@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { use } from 'react';
 
 import { Page, PageTitle } from '@bindercraft/shared/ui';
@@ -15,11 +16,12 @@ import { LegalArticle, LegalNote } from './LegalScreen.styles';
 import { LegalSectionView } from './LegalSectionView';
 
 interface LegalScreenProps {
+  readonly children?: ReactNode;
   readonly contact: LegalContact;
   readonly kind: LegalDocumentKind;
 }
 
-export const LegalScreen = ({ contact, kind }: LegalScreenProps) => {
+export const LegalScreen = ({ children, contact, kind }: LegalScreenProps) => {
   const { legal } = useMessages();
   const { locale } = use(LocaleContext);
   const { intro, sections, title } = legal.documents[kind];
@@ -36,6 +38,7 @@ export const LegalScreen = ({ contact, kind }: LegalScreenProps) => {
           {sections.map((section) => (
             <LegalSectionView key={section.title} section={section} />
           ))}
+          {children}
           <LegalContactBlock contact={contact} />
         </LegalArticle>
       </Page>

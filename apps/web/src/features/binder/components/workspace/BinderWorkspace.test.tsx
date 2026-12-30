@@ -78,6 +78,9 @@ describe('BinderWorkspace', () => {
     renderWithCards(<BinderWorkspace binderId={binderId} />);
 
     expect(await screen.findByRole('heading', { name: title })).toBeVisible();
-    expect(screen.getByRole('link', { name: 'My binders' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'My binders' })).toHaveAttribute(
+      'href',
+      '/binders',
+    );
   });
 });

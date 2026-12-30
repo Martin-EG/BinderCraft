@@ -27,7 +27,7 @@ describe('ResetPasswordScreen', () => {
     renderFeature(<ResetPasswordScreen />);
     await submit();
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
   });
 
   it('explains a rejected password', async () => {

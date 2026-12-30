@@ -33,7 +33,7 @@ describe('auth callback', () => {
   });
 
   it('never redirects to another site', async () => {
-    expect(await open('?code=abc&next=//evil.test')).toBe('http://localhost/');
+    expect(await open('?code=abc&next=//evil.test')).toBe('http://localhost/binders');
   });
 
   it('explains missing and expired codes', async () => {

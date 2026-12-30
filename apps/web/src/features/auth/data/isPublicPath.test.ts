@@ -15,10 +15,13 @@ describe('isPublicPath', () => {
     '/api/report-shared-binder',
     '/api/shared-binder',
     '/api/shared-preview/binder/asset',
+    '/api/waitlist',
+    '/',
+    '/privacy',
   ])('opens %s to visitors', (pathname) => expect(isPublicPath(pathname)).toBe(true));
 
   it.each([
-    '/',
+    '/binders',
     '/binders/new',
     '/reset-password',
     '/login/other',

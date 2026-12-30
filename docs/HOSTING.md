@@ -163,7 +163,32 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 7. Answer support and data requests
+## 7. Read the waitlist
+
+Visitors without a session see the landing page at `/`, where they can join the beta
+waitlist. Nobody is notified and no email is sent. Read the list in the SQL editor:
+
+```sql
+select email, locale, joined_at from waitlist.entries order by joined_at;
+```
+
+People can delete their own email at `/privacy`. To do it for them, run:
+
+```sql
+delete from waitlist.entries where email = lower('you@example.com');
+```
+
+- Addresses are not confirmed, so someone can enter the email of another person. Say in the
+  first email why it arrived, and offer a way to leave the list.
+- Read the list again before every email, because people can leave it. Delete copies that you
+  no longer need.
+- The database accepts 300 requests to join each minute for the whole site. Limit repeated
+  requests from one address to `/api/waitlist` at the host too, so that one person cannot use
+  them all during a campaign.
+
+See `docs/adr/0045-landing-page-and-waitlist.md`.
+
+## 8. Answer support and data requests
 
 Use an address that receives mail, and send a test message to it from another account.
 Sending with Resend does not create a mailbox.
@@ -186,13 +211,15 @@ The privacy notice and the terms describe what the application does. When a chan
 collects, shares or keeps something new, update their text in `apps/web/src/i18n/legal`
 and their date in `legalDates.ts`. See `docs/adr/0046-privacy-terms-and-support.md`.
 
-## 8. Check the site
+## 9. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
-5. Request a password reset in each language and follow the link in the email.
+5. Open the site in a private window, join the waitlist, find the email in the list and
+   delete it at `/privacy`.
+6. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 

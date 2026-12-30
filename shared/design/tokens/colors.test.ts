@@ -7,7 +7,7 @@ describe.each([
   ['light', lightColors],
   ['dark', darkColors],
 ])('%s theme contrast', (_, colors) => {
-  const { artwork, binder, border, card, cover, coverText, interactive } = colors;
+  const { artwork, binder, border, brand, card, cover, coverText, interactive } = colors;
   const { status, surface, text } = colors;
 
   it.each([
@@ -21,6 +21,10 @@ describe.each([
     ['error text', status.error, surface.default],
     ['error notice', status.error, status.errorSurface],
     ['attention text', status.attention, surface.canvas],
+    ['brand text', brand.text, brand.surface],
+    ['soft brand text', brand.textSoft, brand.surface],
+    ['accent button', brand.onAccent, brand.accent],
+    ['accent button hover', brand.onAccent, brand.accentHover],
     ['pocket number', binder.pocketNumber, binder.pocket],
     ...Object.entries(card).map(([name, color]) => [
       `${name} card`,
@@ -40,6 +44,7 @@ describe.each([
     ['focus ring', border.focus, surface.canvas],
     ['control border', border.control, surface.default],
     ['pocket selection', binder.selection, binder.page],
+    ['focus ring on the brand color', brand.accent, brand.surface],
     ['alignment guide', artwork.guide, binder.pocket],
     ['layer handle', artwork.handle, artwork.paper],
     ['pocket border', binder.pocketBorder, binder.page],

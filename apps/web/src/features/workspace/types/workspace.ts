@@ -63,6 +63,7 @@ export interface WorkspaceSession {
   readonly revision: number;
   readonly savedBinder: Binder;
   readonly failedBinder: Binder | null;
+  readonly unconfirmed: readonly Binder[];
 }
 
 export interface PickerOptions {

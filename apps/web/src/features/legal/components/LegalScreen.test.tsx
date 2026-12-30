@@ -14,6 +14,16 @@ const kinds: readonly LegalDocumentKind[] = ['privacy', 'terms', 'support'];
 const locales = ['en', 'es'] as const;
 
 describe('LegalScreen', () => {
+  it('shows the extra content of its page', () => {
+    renderFeature(
+      <LegalScreen contact={contact} kind="privacy">
+        <button type="button">Extra action</button>
+      </LegalScreen>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Extra action' })).toBeVisible();
+  });
+
   it.each(locales.flatMap((locale) => kinds.map((kind) => ({ kind, locale }))))(
     'shows every section of $kind in $locale',
     async ({ kind, locale }) => {

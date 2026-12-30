@@ -13,7 +13,7 @@ test.use({ locale: 'es-MX' });
 
 test('follows the browser language on every screen', async ({ page }) => {
   await mockCatalog(page);
-  await page.goto('/');
+  await page.goto('/login');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await page.getByLabel('Correo electrónico').fill(await createAccount());
   await page.getByLabel('Contraseña').fill(password);

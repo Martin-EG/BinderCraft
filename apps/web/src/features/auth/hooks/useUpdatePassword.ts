@@ -6,5 +6,5 @@ import { useAuthAction } from './useAuthAction';
 export const useUpdatePassword = () =>
   useAuthAction(async (credentials: Credentials) => {
     await authRepository.updatePassword(credentials);
-    navigateTo('/');
+    navigateTo('/binders');
   });

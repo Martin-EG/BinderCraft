@@ -28,6 +28,13 @@ export const legalEs: LegalMessages = {
           ],
         },
         {
+          title: 'Lista de espera de la beta',
+          paragraphs: [
+            'Si te unes a la lista de espera, guardamos tu correo, el idioma de la página, el día en que te uniste y qué versión del texto de consentimiento aceptaste. Solo los usamos para enviarte correos sobre la beta de BinderCraft.',
+            'La lista está en nuestra base de datos en Supabase y ninguna página de este sitio la muestra. Conservamos tu correo hasta que lo elimines con el formulario al final de esta página, que no cambia una cuenta de BinderCraft.',
+          ],
+        },
+        {
           title: 'Fotos e imágenes',
           paragraphs: [
             'Las imágenes son privadas en tu cuenta, salvo que compartas la carpeta que las muestra. Antes de subir una imagen, tu navegador elimina datos ocultos como el lugar donde se tomó la foto. Las imágenes subidas antes del 28 de diciembre de 2026 pueden conservarlos en el archivo original, al que solo tienen acceso tú y quien opera el sitio.',

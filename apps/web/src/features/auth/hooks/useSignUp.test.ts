@@ -24,7 +24,7 @@ describe('useSignUp', () => {
     const { result } = renderFeatureHook(() => useSignUp());
     act(() => result.current.run(credentials));
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
     expect(authRepository.signUp).toHaveBeenCalledExactlyOnceWith({
       ...credentials,
       locale: 'en',
