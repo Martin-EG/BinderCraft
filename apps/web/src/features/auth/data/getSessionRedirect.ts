@@ -11,5 +11,6 @@ export const getSessionRedirect = (
 ): string | null => {
   if (isSignedIn) return ['/login', '/signup'].includes(pathname) ? '/' : null;
   if (isPublicPath(pathname)) return null;
+  if (pathname === '/') return `/beta${search}`;
   return `/login?${new URLSearchParams({ next: `${pathname}${search}` })}`;
 };

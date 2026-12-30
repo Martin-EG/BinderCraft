@@ -11,6 +11,9 @@ describe('isPublicPath', () => {
     '/share',
     '/api/report-shared-binder',
     '/api/shared-binder',
+    '/api/waitlist',
+    '/beta',
+    '/beta/privacy',
   ])('opens %s to visitors', (pathname) => expect(isPublicPath(pathname)).toBe(true));
 
   it.each(['/', '/binders/new', '/reset-password', '/login/other', '/share/other'])(
