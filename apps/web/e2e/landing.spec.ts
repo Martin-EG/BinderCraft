@@ -63,6 +63,16 @@ test('shows the email field without scrolling on a phone', async ({ page }) => {
   expect(width).toBe(375);
 });
 
+test('gives the form to delete an email the full width of the page', async ({ page }) => {
+  await page.goto('/beta/privacy');
+  const readWidth = async (selector: string) =>
+    (await page.locator(selector).boundingBox())?.width;
+
+  const textWidth = await readWidth('main > section:first-of-type');
+  expect(textWidth).toBeGreaterThan(0);
+  expect(await readWidth('main > section:has(form)')).toBe(textWidth);
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`is accessible in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
