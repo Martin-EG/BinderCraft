@@ -44,6 +44,8 @@ its storage or slow it down for others.
 
 - The size of a file is only known after its upload. An account can exceed the limit by
   the files that it uploads at the same moment, each up to 30 MB.
+- The size limit is for each design, so 2,000 designs can still use about 68 MB of the
+  database. The used space on the account page does not include it.
 - Saving a design stores a new preview, so a full account must free some space before it
   can save a design again.
 - Someone with a link can use up its views for a minute and block other visitors.

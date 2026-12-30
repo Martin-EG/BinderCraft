@@ -13,7 +13,7 @@ sections 15.1 and 20 of `PRD.md` ask.
 corrections only work after these steps:
 
 1. Merge pull request 37, deploy it and apply its migration (finding 1).
-2. Apply `20261230010000_design_size.sql` (finding 2).
+2. Apply `20261230020000_design_size.sql` (finding 2).
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
@@ -50,7 +50,7 @@ small effect, or only trusted people can cause it.
   5 MB of extra text was accepted, used 4.7 MB of the database and did not count as used
   space in `get_account_usage`. An account can have 2,000 designs, so it could fill the
   database that everyone shares.
-- **Correction:** `20261230010000_design_size.sql` limits the pockets of a design to 2 KB
+- **Correction:** `20261230020000_design_size.sql` limits the pockets of a design to 2 KB
   and its layers to 32 KB. The largest design that the studio can make fits, and tests in
   `designLayers.test.ts` cover both cases. Older designs are not checked. This finds them:
 
@@ -58,6 +58,10 @@ small effect, or only trusted people can cause it.
   select id, binder_id from public.face_designs
   where octet_length(region::text) > 2048 or octet_length(layers::text) > 32768;
   ```
+
+- **What remains:** the limit is for each design. An account with 2,000 designs can still
+  use about 68 MB of the database, which does not count as used space. Several accounts
+  together could fill a small database, so watch its size in Supabase.
 
 ### 3. The server does not check uploaded images
 
