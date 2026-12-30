@@ -20,7 +20,7 @@ corrections only work after these steps:
 | 1   | High     | Shared pictures can outlive their link                | Corrected in PR 37, open    |
 | 2   | High     | One account can fill the database                     | Corrected with this review  |
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40, open    |
-| 4   | Medium   | Session cookies could travel without encryption       | Corrected with this review  |
+| 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
 | 6   | Medium   | CI does not check dependencies or secrets             | Open, has its own task      |
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Needs a rule at the host    |
@@ -28,6 +28,7 @@ corrections only work after these steps:
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
 | 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
 | 11  | Low      | A development tool has a known weakness               | Open, belongs to finding 6  |
+| 12  | Low | The previous address still serves the site | Needs a Vercel setting |
 
 High: another person can reach private content, or one person can stop the service for
 everyone. Medium: a protection is missing, but something else limits the damage. Low:
@@ -68,7 +69,8 @@ small effect, or only trusted people can cause it.
 ### 4. Session cookies could travel without encryption
 
 - **Evidence:** a browser test read the cookies after signing in: `secure` was `false`.
-  `Strict-Transport-Security` protects later visits, but not the first one.
+  Browsers open every `.app` address with HTTPS, so production was already protected.
+  Another domain would not be.
 - **Correction:** `sessionCookieOptions` marks them as `Secure` in the browser and on the
   server. A test in `account.spec.ts` checks both. The cookies stay readable by scripts,
   as `adr/0003-supabase-accounts-and-storage.md` explains. The content policy with a
@@ -124,6 +126,15 @@ small effect, or only trusted people can cause it.
   Only ESLint uses it, with patterns from this repository. It is not part of the site.
 - **Correction:** update it together with finding 6.
 
+### 12. The previous address still serves the site
+
+- **Evidence:** `binder-craft.vercel.app` answers with the whole application and uses the
+  same Supabase project as `www.bindercraft.app`. People could sign in at two addresses,
+  and rules made at the host for one domain might not cover the other.
+- **Correction:** redirect it to `www.bindercraft.app` in the domain settings of Vercel.
+  In Supabase, use the new address as **Site URL** and remove the old one from
+  **Redirect URLs**.
+
 ## Checked without findings
 
 - **Session:** pages send people without a session to sign in, also with a false
@@ -141,14 +152,16 @@ small effect, or only trusted people can cause it.
   is not sent to servers. Turning off, replacing, blocking and deleting stop the binder.
 - **Headers:** the built site was asked for pages, API routes and files. The policy uses
   a new nonce for each answer, without `unsafe-inline` or `unsafe-eval` for scripts.
-  Framing is refused.
+  Framing is refused. `www.bindercraft.app` sends the same headers, and
+  `bindercraft.app` redirects to it.
 - **Content:** no user text is written as HTML. The only inline script is a constant. The
   email templates only print the link that Supabase creates.
-- **Secrets:** the browser files contain no secret key.
+- **Secrets:** the browser files contain no secret key, also on the published sign-in page.
 
 ## Not checked
 
-- The settings of the real Supabase and Vercel projects. Check that preview deployments
+- The settings of the real Supabase and Vercel projects. The published site was only read
+  without an account. Check that preview deployments
   do not use the production Supabase project.
 - A restored backup, which section 20 of the PRD asks for.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
