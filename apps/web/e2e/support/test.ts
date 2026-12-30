@@ -7,6 +7,7 @@ import { mockCatalog } from './mockCatalog';
 export const password = 'test-password';
 
 interface AccountOptions {
+  readonly data?: object;
   readonly isInviter?: boolean;
   readonly storageBytes?: number;
 }

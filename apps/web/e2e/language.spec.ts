@@ -1,9 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
+import type { Response } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { isPhone } from './support/isPhone';
 import { mockCatalog } from './support/mockCatalog';
 import { createAccount, password } from './support/test';
+
+const isAccountUpdate = (response: Response): boolean =>
+  response.url().endsWith('/auth/v1/user') && response.request().method() === 'PUT';
 
 test.use({ locale: 'es-MX' });
 
@@ -43,14 +47,31 @@ test('remembers the language on the account of a signed-in person', async ({ pag
   await page.goto('/login');
   await page.getByLabel('Correo electrónico').fill(await createAccount());
   await page.getByLabel('Contraseña').fill(password);
+  const savedAtSignIn = page.waitForResponse(isAccountUpdate);
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await expect(page.getByRole('link', { name: 'Crear carpeta' })).toBeVisible();
-  const saved = page.waitForResponse(
-    (response) =>
-      response.url().endsWith('/auth/v1/user') && response.request().method() === 'PUT',
-  );
+  expect((await savedAtSignIn).request().postDataJSON()).toMatchObject({
+    data: { locale: 'es' },
+  });
+  const saved = page.waitForResponse(isAccountUpdate);
   await page.getByRole('button', { name: 'EN: view in English' }).click();
 
   expect(await (await saved).json()).toMatchObject({ user_metadata: { locale: 'en' } });
   await expect(page.getByRole('link', { name: 'Create binder' })).toBeVisible();
+});
+
+test('keeps the language that the account already has', async ({ page }) => {
+  const updates: Response[] = [];
+  page.on('response', (response) => {
+    if (isAccountUpdate(response)) updates.push(response);
+  });
+  await page.goto('/login');
+  await page
+    .getByLabel('Correo electrónico')
+    .fill(await createAccount({ data: { locale: 'en' } }));
+  await page.getByLabel('Contraseña').fill(password);
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+
+  await expect(page.getByRole('link', { name: 'Crear carpeta' })).toBeVisible();
+  expect(updates).toEqual([]);
 });

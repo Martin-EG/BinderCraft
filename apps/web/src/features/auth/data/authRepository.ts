@@ -53,6 +53,13 @@ export const createAuthRepository = (getClient: () => SupabaseClient) => ({
     if (error) throw error;
     if (data.session) await throwOnError(auth.updateUser({ data: { locale } }));
   },
+  saveMissingLocale: async (locale: Locale) => {
+    const { auth } = getClient();
+    const { data, error } = await auth.getSession();
+    if (error) throw error;
+    if (data.session && !data.session.user.user_metadata.locale)
+      await throwOnError(auth.updateUser({ data: { locale } }));
+  },
   updatePassword: ({ password }: Credentials) =>
     throwOnError(getClient().auth.updateUser({ password })),
 });

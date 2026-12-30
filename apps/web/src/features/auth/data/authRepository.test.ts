@@ -100,11 +100,28 @@ describe('authRepository', () => {
     expect(auth.updateUser).not.toHaveBeenCalled();
   });
 
+  it('saves a language only on an account that has none', async () => {
+    const { auth, repository } = setup();
+    const openSession = (metadata: object) =>
+      auth.getSession.mockResolvedValue({
+        data: { session: { user: { user_metadata: metadata } } },
+        error: null,
+      });
+    openSession({ locale: 'en' });
+    await repository.saveMissingLocale('es');
+    expect(auth.updateUser).not.toHaveBeenCalled();
+
+    openSession({});
+    await repository.saveMissingLocale('es');
+    expect(auth.updateUser).toHaveBeenCalledExactlyOnceWith({ data: { locale: 'es' } });
+  });
+
   it('throws provider errors', async () => {
     const error = new AuthApiError('Invalid', 400, 'invalid_credentials');
 
     await expect(setup(error).repository.signIn(credentials)).rejects.toBe(error);
     await expect(setup(error).repository.signUp(invited)).rejects.toBe(error);
     await expect(setup(error).repository.saveLocale('es')).rejects.toBe(error);
+    await expect(setup(error).repository.saveMissingLocale('es')).rejects.toBe(error);
   });
 });
