@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { fetchSharedBinder } from '../data/fetchSharedBinder';
+import { TooManyRequestsError } from '../data/TooManyRequestsError';
 import { testShared, testToken } from '../testing/sharedFixture';
 import { SharedBinderScreen } from './SharedBinderScreen';
 
@@ -31,6 +32,14 @@ describe('SharedBinderScreen', () => {
     renderFeature(<SharedBinderScreen />);
 
     expect(await screen.findByText(/owner may have turned it off/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
+  });
+
+  it('asks to wait after too many requests', async () => {
+    vi.mocked(fetchSharedBinder).mockRejectedValue(new TooManyRequestsError());
+    renderFeature(<SharedBinderScreen />);
+
+    expect(await screen.findByText(/Wait a minute and reload/)).toBeVisible();
     expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
   });
 

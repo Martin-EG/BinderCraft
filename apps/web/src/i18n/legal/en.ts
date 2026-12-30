@@ -25,6 +25,7 @@ export const legalEn: LegalMessages = {
             'Invitations: codes you create and how many times each was used.',
             'Reports about a shared binder: the reason, the details written by the person who reports, the link and the date.',
             'Technical data: the space you use, a count of recent changes, and the IP address, browser and time of requests in the records of the sign-in service and our hosting.',
+            'To stop abuse, our server counts the requests of each IP address to shared binders and the waitlist, one minute at a time. The count stays in its memory and is not written to the database or to logs.',
           ],
         },
         {

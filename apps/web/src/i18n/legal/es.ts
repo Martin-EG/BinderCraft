@@ -25,6 +25,7 @@ export const legalEs: LegalMessages = {
             'Invitaciones: los códigos que creas y cuántas veces se usó cada uno.',
             'Reportes sobre una carpeta compartida: el motivo, los detalles que escribe quien reporta, el enlace y la fecha.',
             'Datos técnicos: el espacio que usas, un conteo de cambios recientes, y la dirección IP, el navegador y la hora de las solicitudes en los registros del servicio de acceso y del alojamiento.',
+            'Para evitar abusos, nuestro servidor cuenta las solicitudes de cada dirección IP a las carpetas compartidas y a la lista de espera, de un minuto en un minuto. La cuenta se queda en su memoria y no se guarda en la base de datos ni en registros.',
           ],
         },
         {

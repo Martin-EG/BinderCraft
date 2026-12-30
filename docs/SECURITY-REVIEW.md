@@ -24,7 +24,7 @@ corrections only work after these steps:
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
 | 6   | Low      | CI actions are chosen by tag                          | Open                        |
-| 7   | Low      | Unknown share links and visitor pictures have no rate | Needs a rule at the host    |
+| 7   | Low      | Unknown share links and visitor pictures have no rate | Corrected after this review |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
 | 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
@@ -103,7 +103,8 @@ small effect, or only trusted people can cause it.
 - **Evidence:** the database counts views of a working link. Wrong tokens are answered
   without a limit, and so are the pictures of PR 37. Tokens have 244 random bits, so this
   is about cost and not about guessing.
-- **Correction:** a limit for each address at the host, as `HOSTING.md` describes.
+- **Correction:** the application limits each address, see
+  `docs/adr/0048-address-limits.md`. `HOSTING.md` shows an optional rule at the host.
 
 ### 8. An inviter can create any number of codes
 

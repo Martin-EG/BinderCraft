@@ -4,9 +4,13 @@ import { getSupabaseConfig } from '@features/auth/data/getSupabaseConfig';
 import { updateSession } from '@features/auth/data/updateSession';
 import { createContentPolicy } from '@features/shell/data/createContentPolicy';
 
+import { limitPublicRequest } from './limitPublicRequest';
+
 const POLICY_HEADER = 'Content-Security-Policy';
 
 export const proxy = async (request: NextRequest): Promise<NextResponse> => {
+  const refusal = limitPublicRequest(request.nextUrl.pathname, request.headers);
+  if (refusal) return refusal;
   const nonce = btoa(crypto.randomUUID());
   const policy = createContentPolicy({
     isDevelopment: process.env.NODE_ENV === 'development',

@@ -347,6 +347,9 @@ export const en = {
     error: 'That change was not saved. Try again.',
     loadError: 'Sharing could not be loaded. Check your connection and try again.',
     readOnly: 'Shared with you. View only. Choose a card to see its details.',
+    busyTitle: 'Too many requests',
+    busyDescription:
+      'This link or your network asked too often. Wait a minute and reload the page.',
     unavailableTitle: 'This link does not work',
     unavailableDescription:
       'It may be incomplete, or the owner may have turned it off. Ask them for a new link.',

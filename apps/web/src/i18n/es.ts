@@ -358,6 +358,9 @@ export const es: Messages = {
     loadError:
       'No se pudo cargar la opción de compartir. Revisa tu conexión e inténtalo de nuevo.',
     readOnly: 'Compartida contigo. Solo lectura. Elige una carta para ver sus detalles.',
+    busyTitle: 'Demasiadas peticiones',
+    busyDescription:
+      'Este enlace o tu red hicieron demasiadas consultas. Espera un minuto y recarga la página.',
     unavailableTitle: 'Este enlace no funciona',
     unavailableDescription:
       'Puede estar incompleto o quizá su dueño lo desactivó. Pídele un enlace nuevo.',
