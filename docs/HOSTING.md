@@ -176,7 +176,7 @@ delete from waitlist.entries where email = lower('you@example.com');
   requests from one address to `/api/waitlist` at the host too, so that one person cannot use
   them all during a campaign.
 
-See `docs/adr/0043-landing-page-and-waitlist.md`.
+See `docs/adr/0045-landing-page-and-waitlist.md`.
 
 ## 8. Check the site
 

@@ -20,4 +20,8 @@ it('shows the binder, the form and what people agree to', () => {
     'href',
     '/privacy',
   );
+  expect(screen.getByRole('link', { name: 'I already have an account' })).toHaveAttribute(
+    'href',
+    '/login',
+  );
 });

@@ -45,7 +45,7 @@ test('shows visitors the landing page and keeps the library for accounts', async
   await expect(page).toHaveURL(/:\d+\/\?ref=video$/);
   await expect(page.getByRole('button', { name: 'Sign out' })).toHaveCount(0);
 
-  await page.getByRole('link', { name: 'Sign in' }).click();
+  await page.getByRole('link', { name: 'I already have an account' }).click();
   await page.waitForURL('/login');
   await signIn(page, await createAccount());
   await expect(page.getByRole('heading', { name: 'My binders' })).toBeVisible();

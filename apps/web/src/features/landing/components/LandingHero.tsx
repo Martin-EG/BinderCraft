@@ -15,7 +15,7 @@ import { WaitlistForm } from './WaitlistForm';
 export const WAITLIST_ID = 'waitlist';
 
 export const LandingHero = () => {
-  const { landing } = useMessages();
+  const { auth, landing } = useMessages();
 
   return (
     <HeroBand>
@@ -27,6 +27,7 @@ export const LandingHero = () => {
             <HeroLede>{landing.lede}</HeroLede>
           </div>
           <WaitlistForm action="join" consent={landing.consent} id={WAITLIST_ID} />
+          <BrandLink href="/login">{auth.haveAccount}</BrandLink>
           <HeroNote>
             {landing.removal} <BrandLink href="/privacy">{landing.privacyLink}</BrandLink>
           </HeroNote>

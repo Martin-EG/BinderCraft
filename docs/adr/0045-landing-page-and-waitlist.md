@@ -1,4 +1,4 @@
-# 0043: Landing page and beta waitlist
+# 0045: Landing page and beta waitlist
 
 - Status: accepted
 - Date: 2026-12-30
