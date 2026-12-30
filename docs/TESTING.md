@@ -207,3 +207,11 @@ The validation workflow must run:
 
 The test suite must fail when a mandatory test, coverage threshold or release
 quality gate fails.
+
+## 10. Security checks
+
+CI runs `pnpm audit --audit-level=high`, which fails on high or critical
+advisories, and gitleaks over the history of each checked-out commit. A secret
+that fails the `secrets` job must be treated as leaked: replace the credential
+first. History is not rewritten, so after rotation add the finding's fingerprint
+to `.gitleaksignore` with a comment that names the rotation.
