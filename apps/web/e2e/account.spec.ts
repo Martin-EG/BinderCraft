@@ -12,6 +12,30 @@ test('returns to the requested page after signing in', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Create a binder' })).toBeVisible();
 });
 
+test('sends the session only over HTTPS', async ({ context, page }) => {
+  const readSession = async () =>
+    (await context.cookies()).filter(({ name }) => name.startsWith('sb-'));
+  const isProtected = { sameSite: 'Lax', secure: true };
+  const email = await createAccount();
+
+  await page.goto('/login');
+  await signIn(page, email);
+  const fromBrowser = await readSession();
+  expect(fromBrowser).not.toEqual([]);
+  fromBrowser.forEach((cookie) => expect(cookie).toMatchObject(isProtected));
+
+  await page.goto('/forgot-password');
+  await page.getByLabel('Email').fill(email);
+  await page.getByRole('button', { name: 'Send reset link' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
+  await context.clearCookies({ name: /auth-token(\.\d+)?$/ });
+  await page.goto(`/auth/callback?code=${encodeURIComponent(email)}`);
+  await expect(page.getByRole('heading', { name: 'My binders' })).toBeVisible();
+  const fromServer = await readSession();
+  expect(fromServer).not.toEqual([]);
+  fromServer.forEach((cookie) => expect(cookie).toMatchObject(isProtected));
+});
+
 test('rejects wrong credentials', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill(await createAccount());
