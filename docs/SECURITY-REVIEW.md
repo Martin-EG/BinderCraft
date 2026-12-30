@@ -9,16 +9,18 @@ sections 15.1 and 20 of `PRD.md` ask.
 
 ## Result
 
-**Not ready for guests yet.** No finding of high severity is without a correction, but two
-corrections only work after these steps:
+**No finding of high severity is open.** The owner applied both migrations in Supabase on
+2026-12-30: `20261229000000_shared_preview_downloads.sql` (finding 1) and
+`20261230020000_design_size.sql` (finding 2).
 
-1. Apply `20261229000000_shared_preview_downloads.sql` (finding 1). PR 37 is merged and
-   the published site already uses it.
-2. Apply `20261230020000_design_size.sql` (finding 2).
+Two findings of medium severity remain before the invitations:
+
+1. Merge PR 40 and follow its deployment steps (finding 3).
+2. Change the password settings in Supabase (finding 5).
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
-| 1   | High     | Shared pictures can outlive their link                | Corrected, needs migration  |
+| 1   | High     | Shared pictures can outlive their link                | Corrected in PR 37          |
 | 2   | High     | One account can fill the database                     | Corrected with this review  |
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40, open    |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
@@ -172,8 +174,8 @@ small effect, or only trusted people can cause it.
   without an account. Check that preview deployments
   do not use the production Supabase project.
 - The landing page with a waitlist of
-  [PR 41](https://github.com/Martin-EG/BinderCraft/pull/41), which is open. It accepts
-  data from people without an account, so review it before it is merged.
+  [PR 41](https://github.com/Martin-EG/BinderCraft/pull/41), which was merged after
+  this review. It accepts data from people without an account, so review it too.
 - A restored backup, which section 20 of the PRD asks for.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
   test plans of PR 37 and PR 40 after deploying them.
