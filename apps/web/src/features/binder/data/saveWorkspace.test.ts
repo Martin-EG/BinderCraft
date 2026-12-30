@@ -56,6 +56,17 @@ describe('saveWorkspace', () => {
     expect(server.read().leaves.map(({ id }) => id)).toEqual(['leaf-1', 'leaf-0']);
   });
 
+  it('does not keep a save that started offline', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValueOnce(false);
+    const save = vi.fn().mockRejectedValue(new Error('Offline'));
+    await saveWorkspace(createRepositoryStub({ save }));
+
+    expect(useWorkspaceStore.getState()).toMatchObject({
+      saveStatus: 'error',
+      session: { failedBinder: binder, unconfirmed: [] },
+    });
+  });
+
   it('ignores results after the session closes', async () => {
     const pending = saveWorkspace(createRepositoryStub());
     useWorkspaceStore.getState().close();
