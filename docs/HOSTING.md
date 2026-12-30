@@ -37,7 +37,8 @@ In **Authentication > URL Configuration**:
 
 1. Set **Site URL** to the address of the site, such as `https://example.vercel.app`.
 2. Add `https://example.vercel.app/**` to **Redirect URLs**.
-3. Keep `http://localhost:3000/**` for development.
+3. Use another Supabase project for development. Add `http://localhost:3000/**` there and
+   not in production.
 
 Without this, links in confirmation and password emails open the wrong address.
 
@@ -56,6 +57,10 @@ skipped. Until you share a code, only existing accounts can sign in.
      their address is not checked and they cannot reset a forgotten password by email.
 3. In the app, open **Invite people**, create a code and send it with the site address.
    Each code creates up to 10 accounts. Delete it to stop it earlier.
+4. In the settings of the email provider, set the minimum password length to 8 and turn on
+   **Secure password change**. The form asks for eight characters, but someone who calls
+   Supabase directly only meets the rule that is set there. Turn on the protection
+   against leaked passwords too if your plan includes it.
 
 Accounts that existed when `20261223080000_invitations.sql` was run can invite others. In
 a new Supabase project there are none yet. Run this in the SQL editor, sign up with the
@@ -169,4 +174,5 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 - Limit repeated requests from one address to `/api/shared-binder` and
   `/api/shared-preview` at the host. The database only limits how often each link is
   opened. Pictures of shared binders pass through the host and count as its traffic.
+- Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.

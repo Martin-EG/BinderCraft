@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createRequestClient } from './createRequestClient';
+import { sessionCookieOptions } from './sessionCookieOptions';
 
 vi.mock('@supabase/ssr', async (importOriginal) => {
   const original = await importOriginal<typeof SupabaseSsr>();
@@ -17,6 +18,14 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('createRequestClient', () => {
+  it('uses the cookie settings of the session', () => {
+    createRequestClient(new NextRequest('http://localhost/'));
+
+    expect(vi.mocked(createServerClient).mock.lastCall?.[2]).toMatchObject({
+      cookieOptions: sessionCookieOptions,
+    });
+  });
+
   it('reads request cookies and writes refreshed ones without caching', async () => {
     const request = new NextRequest('http://localhost/', {
       headers: { cookie: 'session=old' },

@@ -22,6 +22,7 @@ one Supabase project for both. There is no API server yet.
   database is the security boundary.
 - Session cookies are readable by JavaScript because the browser calls Supabase
   directly. Script injection prevention therefore matters; do not render raw HTML.
+  In production they are `Secure`, so they are only sent over HTTPS.
 - Binders from older browser storage are copied only on request, with new
   identities. The originals stay in the browser.
 - Database tests run the real migrations on PGlite. E2E tests use the same
