@@ -26,6 +26,8 @@ export const saveWorkspace = async (repository: BinderRepository): Promise<void>
     }));
   };
 
+  // A save that starts offline does not reach the database, so it needs no check later.
+  const canArrive = navigator.onLine;
   useWorkspaceStore.setState({ saveStatus: 'saving' });
   try {
     const { revision } = await trackSave(
@@ -46,7 +48,9 @@ export const saveWorkspace = async (repository: BinderRepository): Promise<void>
       session: state.session && {
         ...state.session,
         failedBinder: present,
-        unconfirmed: [...new Set([...state.session.unconfirmed, present])],
+        unconfirmed: canArrive
+          ? [...new Set([...state.session.unconfirmed, present])]
+          : state.session.unconfirmed,
       },
     }));
   }

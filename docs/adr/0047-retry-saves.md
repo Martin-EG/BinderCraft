@@ -1,4 +1,4 @@
-# 0044: Retry failed saves
+# 0047: Retry failed saves
 
 - Status: accepted
 - Date: 2026-12-30
@@ -18,6 +18,8 @@ pressed "Try again" or made another change.
 - A save can reach the database while its answer is lost. The tab remembers what it sent
   without an answer. When a later save is rejected, it sends those documents again: the
   database returns the new revision only for the document that it stored.
+- A save that starts while the browser is offline is not remembered, so editing offline
+  does not add requests after a conflict.
 - The binder counts as unsaved until the database confirms it.
 
 ## Limits
