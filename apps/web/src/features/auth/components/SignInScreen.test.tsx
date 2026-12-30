@@ -29,6 +29,7 @@ describe('SignInScreen', () => {
     [undefined, '/'],
   ])('continues from %s to %s', async (nextPath, expected) => {
     vi.spyOn(authRepository, 'signIn').mockResolvedValue();
+    vi.spyOn(authRepository, 'saveMissingLocale').mockResolvedValue();
     renderFeature(<SignInScreen nextPath={nextPath} />);
     await signIn();
 
