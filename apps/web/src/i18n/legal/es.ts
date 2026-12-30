@@ -95,13 +95,13 @@ export const legalEs: LegalMessages = {
           ],
           paragraphs: [
             'El borrado es inmediato y no se puede deshacer. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
-            'Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta y pide que la borremos.',
+            'Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta y pide que la borremos. Después escribimos a ese correo y no borramos nada hasta que contestes.',
           ],
         },
         {
           title: 'Tus derechos',
           paragraphs: [
-            'Puedes pedir acceso, rectificación o cancelación de tus datos, u oponerte a su uso. Escríbenos. Podemos pedirte que escribas desde el correo de tu cuenta.',
+            'Puedes pedir acceso, rectificación o cancelación de tus datos, u oponerte a su uso. Escríbenos. Antes de actuar, escribimos al correo de tu cuenta y esperamos tu respuesta.',
             'Cuando cambiemos este aviso, cambiaremos su fecha.',
           ],
         },

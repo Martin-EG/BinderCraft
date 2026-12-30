@@ -168,8 +168,12 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 Use an address that receives mail, and send a test message to it from another account.
 Sending with Resend does not create a mailbox.
 
-When someone who cannot sign in asks to delete their account, check that the request
-comes from the email of the account. Then, in the Supabase dashboard:
+The sender of an email can be faked. Before you delete, show or correct data for a request
+that arrives by email, write a new message to the address of the account, not a reply to the
+request, and wait for the answer. Do nothing without it.
+
+When someone who cannot sign in has confirmed that they want their account deleted, in the
+Supabase dashboard:
 
 1. Copy their user ID from **Authentication > Users**.
 2. In **Storage > artwork**, delete the folder named with that ID. Deleting the account

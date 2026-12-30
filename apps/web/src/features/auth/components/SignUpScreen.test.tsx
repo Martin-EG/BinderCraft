@@ -26,7 +26,11 @@ describe('SignUpScreen', () => {
   it('links the terms and privacy notice before the account exists', () => {
     renderFeature(<SignUpScreen />);
 
-    expect(screen.getByText(/you accept the terms/)).toBeVisible();
+    const acceptance = screen.getByText(/you accept the terms/);
+    const submitButton = screen.getByRole('button', { name: 'Create account' });
+    expect(acceptance.compareDocumentPosition(submitButton)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
       'href',

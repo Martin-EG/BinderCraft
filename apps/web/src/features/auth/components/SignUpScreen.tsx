@@ -38,8 +38,9 @@ export const SignUpScreen = () => {
         isPending={isPending || isSuccess}
         onSubmit={run}
         submitLabel={messages.auth.signUp}
-      />
-      <p>{messages.legal.acceptance}</p>
+      >
+        <p>{messages.legal.acceptance}</p>
+      </AuthForm>
     </AuthScreen>
   );
 };

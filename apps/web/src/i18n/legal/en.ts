@@ -95,13 +95,13 @@ export const legalEn: LegalMessages = {
           ],
           paragraphs: [
             'Deletion is immediate and cannot be undone. It removes your account, binders, cards, photos, designs, share links, invitation codes and the reports about your binders. Accounts created with your codes stay. Download the designs you want to keep first.',
-            'If you cannot sign in, write to us from the email address of your account and ask us to delete it.',
+            'If you cannot sign in, write to us from the email address of your account and ask us to delete it. We then write to that address and delete nothing until you answer.',
           ],
         },
         {
           title: 'Your choices',
           paragraphs: [
-            'You can ask to see, correct or delete your data, or object to its use. Write to us. We may ask you to write from the email address of your account.',
+            'You can ask to see, correct or delete your data, or object to its use. Write to us. Before we act, we write to the address of your account and wait for your answer.',
             'We will change the date of this notice when we change it.',
           ],
         },
