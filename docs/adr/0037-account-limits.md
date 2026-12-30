@@ -37,7 +37,7 @@ its storage or slow it down for others.
   use stays far below that.
 - The database counts views for each link, not for each visitor. It stores no address of
   a visitor, and calling it directly does not avoid the limit. The application also limits
-  each address, see `docs/adr/0044-address-limits.md`.
+  each address, see `docs/adr/0048-address-limits.md`.
 - The account page shows the used space. Save errors say when a limit is the reason.
 - Signing in, signing up and password emails are limited by Supabase.
 

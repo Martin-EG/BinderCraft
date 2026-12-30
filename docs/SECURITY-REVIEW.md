@@ -104,7 +104,7 @@ small effect, or only trusted people can cause it.
   without a limit, and so are the pictures of PR 37. Tokens have 244 random bits, so this
   is about cost and not about guessing.
 - **Correction:** the application limits each address, see
-  `docs/adr/0044-address-limits.md`. `HOSTING.md` shows an optional rule at the host.
+  `docs/adr/0048-address-limits.md`. `HOSTING.md` shows an optional rule at the host.
 
 ### 8. An inviter can create any number of codes
 

@@ -1,4 +1,4 @@
-# 0044: Request limits for each address
+# 0048: Request limits for each address
 
 - Status: accepted
 - Date: 2026-12-30
