@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSharedContent } from '../testing/createSharedContent';
 import { testShared, testToken } from '../testing/sharedFixture';
 import { fetchSharedBinder } from './fetchSharedBinder';
+import { TooManyRequestsError } from './TooManyRequestsError';
 
 const request = vi.fn<typeof fetch>();
 
@@ -28,6 +29,12 @@ describe('fetchSharedBinder', () => {
 
     request.mockResolvedValue(Response.json(null, { status: 502 }));
     await expect(fetchSharedBinder(testToken)).rejects.toThrow('could not be loaded');
+  });
+
+  it('separates too many requests from other failures', async () => {
+    request.mockResolvedValue(Response.json(null, { status: 429 }));
+
+    await expect(fetchSharedBinder(testToken)).rejects.toThrow(TooManyRequestsError);
   });
 
   it('does not ask about incomplete tokens', async () => {

@@ -119,9 +119,28 @@ language and check the subject, the text and the link. See
 ## 5. Adjust the limits
 
 Each account has limits for images, binders, cards and requests. See
-`docs/adr/0037-account-limits.md`. Compare 250 MB for each account with the storage of
-your Supabase plan before you invite many people. Change the limit for everyone in the
-SQL editor:
+`docs/adr/0037-account-limits.md`.
+
+### Compare them with your Supabase plan
+
+These are the allowances of the plans in December 2026. Check the
+[pricing page](https://supabase.com/pricing), because they change.
+
+| Supabase                              | Free   | Pro    |
+| ------------------------------------- | ------ | ------ |
+| File storage                          | 1 GB   | 100 GB |
+| Accounts that fill it with 250 MB     | 4      | 400    |
+| Database                              | 500 MB | 8 GB   |
+| Accounts that fill it with 68 MB      | 7      | 117    |
+| Downloads each month (without cache)  | 5 GB   | 250 GB |
+
+The 68 MB are the largest possible designs of one account. Real accounts use much less,
+and Supabase also needs part of the database. On the Free plan, 100 MB for each account
+leaves room for 10 full accounts. Watch both sizes in Supabase as people join.
+
+### Change the account limits
+
+Change the limit for everyone in the SQL editor:
 
 ```sql
 update limits.allowances set storage_bytes = 100000000 where user_id is null;
@@ -183,7 +202,37 @@ delete from waitlist.entries where email = lower('you@example.com');
 
 See `docs/adr/0045-landing-page-and-waitlist.md`.
 
-## 8. Check the site
+## 8. Limit requests from one address
+
+The application refuses an address that asks too often, with status 429 and a
+`Retry-After` header:
+
+| Path                    | Requests in one minute |
+| ----------------------- | ---------------------- |
+| `/api/shared-binder`    | 60                     |
+| `/api/shared-preview/*` | 1,200                  |
+
+Nothing has to be set up on Vercel. The values are in
+`apps/web/src/features/share/data/limitSharedRequest.ts`.
+
+The address comes from `x-real-ip` or else from `x-forwarded-for`. Vercel sets both. On
+another host, the proxy in front of the application must replace them with the address of
+the visitor. A header that visitors can send lets them avoid the limit, and the address of
+the proxy puts all visitors under one limit.
+
+Each running copy of the application counts on its own and starts at zero, so a host with
+several copies allows more. For one shared count, add a rule in Vercel:
+
+1. Open the project, choose **Firewall**, then **Configure** and **New Rule**.
+2. Match the request path when it starts with `/api/shared-`.
+3. Choose the action **Rate Limit**, a fixed window of 60 seconds, 1,200 requests and the
+   IP address as the key.
+4. Keep the response **429** for requests over the limit, then save and publish the rule.
+
+The number of rate limit rules depends on the plan. See the
+[rate limiting guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
+
+## 9. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -198,8 +247,7 @@ See `docs/adr/0045-landing-page-and-waitlist.md`.
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
 - Publish terms and a privacy notice. `/privacy` only covers the waitlist.
-- Limit repeated requests from one address to `/api/shared-binder` and
-  `/api/shared-preview` at the host. The database only limits how often each link is
-  opened. Pictures of shared binders pass through the host and count as its traffic.
+- Check the limit for each address, as [section 8](#8-limit-requests-from-one-address)
+  explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.

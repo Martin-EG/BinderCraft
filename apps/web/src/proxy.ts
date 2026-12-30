@@ -2,11 +2,14 @@ import type { NextRequest, NextResponse } from 'next/server';
 
 import { getSupabaseConfig } from '@features/auth/data/getSupabaseConfig';
 import { updateSession } from '@features/auth/data/updateSession';
+import { limitSharedRequest } from '@features/share/data/limitSharedRequest';
 import { createContentPolicy } from '@features/shell/data/createContentPolicy';
 
 const POLICY_HEADER = 'Content-Security-Policy';
 
 export const proxy = async (request: NextRequest): Promise<NextResponse> => {
+  const refusal = limitSharedRequest(request.nextUrl.pathname, request.headers);
+  if (refusal) return refusal;
   const nonce = btoa(crypto.randomUUID());
   const policy = createContentPolicy({
     isDevelopment: process.env.NODE_ENV === 'development',
