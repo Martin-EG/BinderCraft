@@ -10,6 +10,7 @@ export const typography = {
     title: '1.625rem',
     display: 'clamp(2rem, 5vw, 3rem)',
     pocket: 'clamp(0.5rem, 11cqi, 0.9375rem)',
+    pocketDisplay: 'clamp(2rem, 62cqi, 6rem)',
   },
   weight: { regular: '400', medium: '550', bold: '700' },
   lineHeight: { tight: '1.15', body: '1.5' },

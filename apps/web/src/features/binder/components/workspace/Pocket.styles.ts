@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 
 import type { RelativeRect } from '@bindercraft/geometry';
+import { pocketSurface } from '@features/common/components/pocketSurface.styles';
 
 const toPercent = (fraction: number): string => `${fraction * 100}%`;
 
@@ -15,25 +16,7 @@ const pocketFrame = css<PocketFrameProps>`
   width: ${({ $rect }) => toPercent($rect.width)};
   height: ${({ $rect }) => toPercent($rect.height)};
   padding: 0;
-  container-type: inline-size;
-  border: ${({ theme }) => theme.borders.thin} solid
-    ${({ theme }) => theme.colors.binder.pocketBorder};
-  border-radius: ${({ theme }) => theme.radius.xs};
-  background: ${({ theme }) => theme.colors.binder.pocket};
-  color: ${({ theme }) => theme.colors.binder.pocketNumber};
-
-  &::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 35%,
-      ${({ theme }) => theme.colors.binder.sheen} 36% 52%,
-      transparent 53%
-    );
-    content: '';
-    pointer-events: none;
-  }
+  ${pocketSurface}
 `;
 
 // The card sheet covers the lower part of the screen.

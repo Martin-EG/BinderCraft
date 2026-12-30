@@ -14,7 +14,8 @@ export const en = {
     errorTitle: 'Something went wrong',
     errorDescription: 'Changes that show as saved are safe. Try to open this page again.',
     notFoundTitle: 'Page not found',
-    notFoundDescription: 'The address may be incomplete, or the page no longer exists.',
+    notFoundDescription:
+      'This pocket is empty. The address may be incomplete, or the page no longer exists.',
     retry: 'Try again',
   },
   account: {
