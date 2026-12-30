@@ -31,6 +31,8 @@ its storage or slow it down for others.
 - Supabase returns at most 1,000 rows for each request, without an error. Cards are read
   in pages until the list matches its total, so a full account sees all of them.
 - Every file counts as at least 10 KB, so many tiny files reach the limit too.
+- A design also has a size limit: 2 KB for its pockets and 32 KB for its layers. Without
+  it, fields that the database does not know could hold any amount of text.
 - One save writes several times, so 600 writes are about 200 saves of a binder. Normal
   use stays far below that.
 - Views are counted for each link, not for each visitor. No address of a visitor is
