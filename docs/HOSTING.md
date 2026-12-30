@@ -224,11 +224,13 @@ Each running copy of the application counts on its own and starts at zero, so a 
 several copies allows more. For one shared count, add a rule in Vercel:
 
 1. Open the project, choose **Firewall**, then **Configure** and **New Rule**.
-2. Match the request path when it starts with `/api/shared-` or is
-   `/api/waitlist`.
+2. Match the request path when it starts with `/api/shared-`.
 3. Choose the action **Rate Limit**, a fixed window of 60 seconds, 1,200 requests and the
    IP address as the key.
 4. Keep the response **429** for requests over the limit, then save and publish the rule.
+
+If your plan allows a second rule, add one for the path `/api/waitlist` with 10 requests in
+60 seconds. Without it, only the application limits the waitlist for each address.
 
 The number of rate limit rules depends on the plan. See the
 [rate limiting guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
