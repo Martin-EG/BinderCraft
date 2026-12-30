@@ -56,6 +56,17 @@ describe('shared preview route', () => {
     expect(closed.headers.get('cache-control')).toBe('no-store');
   });
 
+  it.each(['text/html', 'image/svg+xml', ''])(
+    'does not pass on a file stored as "%s"',
+    async (type) => {
+      vi.mocked(readSharedPreview).mockResolvedValue(new Blob(['file'], { type }));
+      const response = await open();
+
+      expect(response.status).toBe(404);
+      expect(await response.text()).toBe('');
+    },
+  );
+
   it('reports service failures without details', async () => {
     vi.mocked(readSharedPreview).mockRejectedValue(new Error('Secret detail'));
     const response = await open();
