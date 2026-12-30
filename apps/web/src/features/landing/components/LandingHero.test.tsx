@@ -18,6 +18,6 @@ it('shows the binder, the form and what people agree to', () => {
   expect(screen.getByText(/you agree to receive emails/)).toBeVisible();
   expect(screen.getByRole('link', { name: /^Privacy/ })).toHaveAttribute(
     'href',
-    '/beta/privacy',
+    '/privacy',
   );
 });

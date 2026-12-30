@@ -21,7 +21,7 @@ export const LandingFooter = () => {
         <AccentLink href={`#${WAITLIST_ID}`}>{landing.join.title}</AccentLink>
         <FooterLinks aria-label={landing.footerLabel}>
           <BrandLink href="/login">{landing.signIn}</BrandLink>
-          <BrandLink href="/beta/privacy">{landing.privacyLink}</BrandLink>
+          <BrandLink href="/privacy">{landing.privacyLink}</BrandLink>
         </FooterLinks>
         <FooterNote>{landing.independent}</FooterNote>
       </FooterLayout>

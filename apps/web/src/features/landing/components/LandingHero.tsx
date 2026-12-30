@@ -28,8 +28,7 @@ export const LandingHero = () => {
           </div>
           <WaitlistForm action="join" consent={landing.consent} id={WAITLIST_ID} />
           <HeroNote>
-            {landing.removal}{' '}
-            <BrandLink href="/beta/privacy">{landing.privacyLink}</BrandLink>
+            {landing.removal} <BrandLink href="/privacy">{landing.privacyLink}</BrandLink>
           </HeroNote>
         </HeroCopy>
       </HeroLayout>

@@ -155,14 +155,14 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 
 ## 7. Read the waitlist
 
-Visitors without a session see the landing page at `/beta`, where they can join the beta
+Visitors without a session see the landing page at `/`, where they can join the beta
 waitlist. Nobody is notified and no email is sent. Read the list in the SQL editor:
 
 ```sql
 select email, locale, joined_at from waitlist.entries order by joined_at;
 ```
 
-People can delete their own email at `/beta/privacy`. To do it for them, run:
+People can delete their own email at `/privacy`. To do it for them, run:
 
 ```sql
 delete from waitlist.entries where email = lower('you@example.com');
@@ -185,14 +185,14 @@ See `docs/adr/0043-landing-page-and-waitlist.md`.
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
 5. Open the site in a private window, join the waitlist, find the email in the list and
-   delete it at `/beta/privacy`.
+   delete it at `/privacy`.
 6. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Publish terms and a privacy notice. `/beta/privacy` only covers the waitlist.
+- Publish terms and a privacy notice. `/privacy` only covers the waitlist.
 - Limit repeated requests from one address to `/api/shared-binder` at the host. The
   database only limits how often each link is opened.
 - Set up error monitoring and database backups.

@@ -12,12 +12,15 @@ describe('isPublicPath', () => {
     '/api/report-shared-binder',
     '/api/shared-binder',
     '/api/waitlist',
-    '/beta',
-    '/beta/privacy',
+    '/',
+    '/privacy',
   ])('opens %s to visitors', (pathname) => expect(isPublicPath(pathname)).toBe(true));
 
-  it.each(['/', '/binders/new', '/reset-password', '/login/other', '/share/other'])(
-    'protects %s',
-    (pathname) => expect(isPublicPath(pathname)).toBe(false),
-  );
+  it.each([
+    '/binders',
+    '/binders/new',
+    '/reset-password',
+    '/login/other',
+    '/share/other',
+  ])('protects %s', (pathname) => expect(isPublicPath(pathname)).toBe(false));
 });

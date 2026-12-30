@@ -7,7 +7,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
 
     test('shows the landing page', async ({ page }) => {
-      await page.goto('/beta');
+      await page.goto('/');
       await page
         .getByRole('img', { name: /^An open 3D binder/ })
         .scrollIntoViewIfNeeded();

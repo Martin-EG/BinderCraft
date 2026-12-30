@@ -1,10 +1,15 @@
-import { BinderLibrary } from '@features/binder/components/library/BinderLibrary';
-import { CardCollectionProvider } from '@features/cards/components/CardCollectionProvider';
+import type { Metadata } from 'next';
 
-export default function LibraryPage() {
-  return (
-    <CardCollectionProvider>
-      <BinderLibrary />
-    </CardCollectionProvider>
-  );
+import { LandingScreen } from '@features/landing/components/LandingScreen';
+import { messagesByLocale } from '@i18n/messages';
+import { readLocale } from '@i18n/readLocale';
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const { landing } = messagesByLocale[await readLocale()];
+  const summary = { description: landing.metaDescription, title: landing.metaTitle };
+  return { ...summary, openGraph: { ...summary, type: 'website' } };
+};
+
+export default function LandingPage() {
+  return <LandingScreen />;
 }

@@ -25,8 +25,8 @@ afterEach(() => {
 describe('SignInScreen', () => {
   it.each([
     ['/binders/1', '/binders/1'],
-    ['//evil.test', '/'],
-    [undefined, '/'],
+    ['//evil.test', '/binders'],
+    [undefined, '/binders'],
   ])('continues from %s to %s', async (nextPath, expected) => {
     vi.spyOn(authRepository, 'signIn').mockResolvedValue();
     vi.spyOn(authRepository, 'saveMissingLocale').mockResolvedValue();

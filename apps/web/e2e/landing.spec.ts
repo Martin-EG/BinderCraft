@@ -31,7 +31,7 @@ test('joins the waitlist twice with the same answer and leaves it', async ({
     .getByRole('link', { name: /^Privacy/ })
     .first()
     .click();
-  await expect(page).toHaveURL(/\/beta\/privacy$/);
+  await expect(page).toHaveURL(/\/privacy$/);
   await page.getByRole('textbox', { name: 'Email' }).fill(email);
   await page.getByRole('button', { name: 'Remove my email' }).click();
   await expect(page.getByRole('status')).toContainText('it is now deleted');
@@ -41,8 +41,8 @@ test('joins the waitlist twice with the same answer and leaves it', async ({
 test('shows visitors the landing page and keeps the library for accounts', async ({
   page,
 }) => {
-  await page.goto('/?ref=video');
-  await expect(page).toHaveURL(/\/beta\?ref=video$/);
+  await page.goto('/beta?ref=video');
+  await expect(page).toHaveURL(/:\d+\/\?ref=video$/);
   await expect(page.getByRole('button', { name: 'Sign out' })).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Sign in' }).click();
@@ -50,6 +50,11 @@ test('shows visitors the landing page and keeps the library for accounts', async
   await signIn(page, await createAccount());
   await expect(page.getByRole('heading', { name: 'My binders' })).toBeVisible();
   await page.goto('/');
+  await expect(page).toHaveURL(/\/binders$/);
+  await page.getByRole('link', { name: 'Create binder' }).click();
+  await expect(page).toHaveURL(/\/binders\/new$/);
+  await page.getByRole('link', { name: 'BinderCraft', exact: true }).click();
+  await expect(page).toHaveURL(/\/binders$/);
   await expect(page.getByRole('heading', { name: 'My binders' })).toBeVisible();
 });
 
@@ -64,7 +69,7 @@ test('shows the email field without scrolling on a phone', async ({ page }) => {
 });
 
 test('gives the form to delete an email the full width of the page', async ({ page }) => {
-  await page.goto('/beta/privacy');
+  await page.goto('/privacy');
   const readWidth = async (selector: string) =>
     (await page.locator(selector).boundingBox())?.width;
 
@@ -76,7 +81,7 @@ test('gives the form to delete an email the full width of the page', async ({ pa
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`is accessible in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    for (const path of ['/beta', '/beta/privacy']) {
+    for (const path of ['/', '/privacy']) {
       await page.goto(path);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     }
@@ -88,7 +93,7 @@ test.describe('in Spanish', () => {
 
   test('joins with the language of the page', async ({ page, request }) => {
     const email = createEmail();
-    await page.goto('/beta');
+    await page.goto('/');
     await page.getByLabel('Correo electrónico').fill(email);
     await page.getByRole('button', { name: 'Unirme a la lista' }).click();
 

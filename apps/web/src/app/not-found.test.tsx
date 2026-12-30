@@ -9,5 +9,5 @@ it('leads back to the binders', () => {
   renderWithDesign(<NotFoundPage />);
 
   expect(screen.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/');
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/binders');
 });

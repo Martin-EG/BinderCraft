@@ -10,10 +10,11 @@ session only saw the sign-in form, and accounts need an invitation code.
 
 ## Decisions
 
-- The landing page is at `/beta`. A visitor who opens `/` is redirected there and keeps the
-  query. `/` stays the library of a signed-in person, so no link inside the app changes.
-- A redirect is used instead of a rewrite, because the header reads the address to decide
-  whether to offer "Sign out".
+- The landing page is at `/`, so the campaign can use the plain domain. The library of a
+  signed-in person moved from `/` to `/binders`, beside the pages that already were there.
+- A signed-in person who opens `/` is redirected to `/binders`, so old bookmarks work. The
+  links of shared binders and account emails did not change.
+- `/beta` redirects to `/`, because it was the first address of the page.
 - The binder is drawn with SVG and the page turns with CSS, so it needs no 3D bundle. With
   reduced motion the page is already turned. The cards and the landscape are original.
 - The form asks only for the email. The text above the button says what people agree to, and

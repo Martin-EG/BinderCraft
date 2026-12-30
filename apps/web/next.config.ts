@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   compiler: { styledComponents: true },
   headers: async () => [{ headers: securityHeaders, source: '/:path*' }],
   poweredByHeader: false,
+  redirects: async () => [{ destination: '/', permanent: false, source: '/beta' }],
   reactStrictMode: true,
   transpilePackages: [
     '@bindercraft/contracts',

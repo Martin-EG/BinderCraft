@@ -1,4 +1,5 @@
 const publicPaths = [
+  '/',
   '/login',
   '/signup',
   '/forgot-password',
@@ -7,8 +8,7 @@ const publicPaths = [
   '/api/report-shared-binder',
   '/api/shared-binder',
   '/api/waitlist',
-  '/beta',
-  '/beta/privacy',
+  '/privacy',
 ];
 
 export const isPublicPath = (pathname: string): boolean => publicPaths.includes(pathname);

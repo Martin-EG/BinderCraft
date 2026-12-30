@@ -14,7 +14,7 @@ it('leads to the form, the sign in and the privacy page', () => {
   expect(addresses).toEqual([
     ['Join the beta waitlist', '#waitlist'],
     ['Sign in', '/login'],
-    ['Privacy and how to delete your email', '/beta/privacy'],
+    ['Privacy and how to delete your email', '/privacy'],
   ]);
 });
 

@@ -26,7 +26,7 @@ export const PrivacyScreen = () => {
         </PrivacySection>
       ))}
       <WaitlistForm action="leave" />
-      <NavigationLink href="/beta" size="compact" variant="quiet">
+      <NavigationLink href="/" size="compact" variant="quiet">
         {landing.privacyBack}
       </NavigationLink>
     </PrivacyPage>

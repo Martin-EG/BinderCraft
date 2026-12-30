@@ -13,7 +13,7 @@ it('explains what is kept and offers to delete it', async () => {
   expect(screen.getByRole('form', { name: 'Remove my email' })).toBeVisible();
   expect(screen.getByRole('link', { name: 'Back to BinderCraft' })).toHaveAttribute(
     'href',
-    '/beta',
+    '/',
   );
   expect(await getAxeViolations(container)).toEqual([]);
 });
