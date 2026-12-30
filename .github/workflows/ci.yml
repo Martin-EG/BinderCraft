@@ -52,6 +52,30 @@ jobs:
             apps/web/test-results/**/error-context.md
           if-no-files-found: ignore
 
+  # Fails on high or critical advisories; moderate ones are reported in the log.
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+
+  # Scans the whole git history, so a secret removed in a later commit still fails.
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: >
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.2
+          detect --source /repo --log-opts=--all --redact --verbose --exit-code 1
+
   visual:
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.66.1-noble
