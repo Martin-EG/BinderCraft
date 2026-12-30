@@ -1,4 +1,4 @@
-{{ if eq .Data.locale "es" }}
+{{ if eq (printf "%v" .Data.locale) "es" }}
 <h2>Confirma tu correo electrónico</h2>
 
 <p>

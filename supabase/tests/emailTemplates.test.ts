@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const LANGUAGES =
-  /^\{\{ if eq \.Data\.locale "es" \}\}([^]+)\{\{ else \}\}([^]+)\{\{ end \}\}\n$/;
+  /^\{\{ if eq \(printf "%v" \.Data\.locale\) "es" \}\}([^]+)\{\{ else \}\}([^]+)\{\{ end \}\}\n$/;
 
 const readLanguages = (file: string) => {
   const template = readFileSync(new URL(`../templates/${file}`, import.meta.url), 'utf8');

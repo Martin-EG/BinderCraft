@@ -20,6 +20,7 @@ Supabase Auth sends them, and their text existed only in its dashboard.
 - `supabase/templates` holds the subject and body of each email. One template contains
   both languages and uses English when `locale` is missing or unknown.
 - People can edit their own metadata, so the templates compare `locale` and never print it.
+  They compare it as text, because a value of another type would make the template fail.
 - Supabase sends the emails through Resend with custom SMTP. The app needs no Resend
   package or key.
 
