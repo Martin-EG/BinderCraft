@@ -1,6 +1,8 @@
 import type { IncomingMessage } from 'node:http';
 import { createServer } from 'node:http';
 
+import { createStoreImage } from '@bindercraft/database/store-image';
+import { createServices } from '@bindercraft/database/store-image/services';
 import { createTestDatabase } from '@bindercraft/database/testing';
 
 import { supabaseUrl } from './config';
@@ -13,6 +15,15 @@ const readBytes = async (request: IncomingMessage): Promise<Buffer> => {
   for await (const chunk of request) chunks.push(Buffer.from(chunk));
   return Buffer.concat(chunks);
 };
+
+const SECRET_KEY = 'test-secret';
+const handleStoreImage = createStoreImage(
+  createServices({
+    SUPABASE_ANON_KEY: 'test-key',
+    SUPABASE_SERVICE_ROLE_KEY: SECRET_KEY,
+    SUPABASE_URL: supabaseUrl,
+  }),
+);
 
 const startSupabase = async () => {
   const database = await createTestDatabase();
@@ -38,11 +49,21 @@ const startSupabase = async () => {
       token: incoming.headers.authorization?.replace('Bearer ', '') ?? null,
       url: new URL(incoming.url ?? '/', supabaseUrl),
     };
+    if (target.url.pathname === '/functions/v1/store-image') {
+      const { headers, method, url } = target;
+      const response = await handleStoreImage(
+        new Request(url, { body: new Uint8Array(bytes), headers, method }),
+      );
+      outgoing.writeHead(response.status, { 'Content-Type': 'application/json' });
+      outgoing.end(await response.text());
+      return;
+    }
     if (target.url.pathname.startsWith('/storage/')) {
       const contentType = incoming.headers['content-type'] ?? '';
       const response = await handleStorage(
         { ...target, bytes, contentType },
         auth.getUserId(target.token),
+        target.token === SECRET_KEY,
       );
       outgoing.writeHead(response.status, { 'Content-Type': response.contentType });
       outgoing.end(response.bytes);

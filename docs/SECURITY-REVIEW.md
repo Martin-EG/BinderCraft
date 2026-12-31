@@ -15,14 +15,14 @@ sections 15.1 and 20 of `PRD.md` ask.
 
 Two findings of medium severity remain before the invitations:
 
-1. Merge PR 40 and follow its deployment steps (finding 3).
+1. Follow the deployment steps of PR 40 (finding 3).
 2. Change the password settings in Supabase (finding 5).
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
 | 1   | High     | Shared pictures can outlive their link                | Corrected in PR 37          |
 | 2   | High     | One account can fill the database                     | Corrected with this review  |
-| 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40, open    |
+| 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40          |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
 | 6   | Low      | CI actions are chosen by tag                          | Open                        |
@@ -68,8 +68,8 @@ small effect, or only trusted people can cause it.
 
 ### 3. The server does not check uploaded images
 
-- **Evidence:** on `main`, Storage only compares the size and the declared type. The
-  content is checked in the browser, which can be skipped. The bucket only accepts image
+- **Evidence:** before PR 40, Storage only compared the size and the declared type. The
+  content was checked in the browser, which could be skipped. The bucket only accepts image
   types and the site sends `nosniff`, so such a file cannot run as a script.
 - **Correction:** PR 40. An Edge Function checks each file before it is stored.
 
@@ -179,10 +179,3 @@ small effect, or only trusted people can cause it.
 - A restored backup, which section 20 of the PRD asks for.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
   test plans of PR 37 and PR 40 after deploying them.
-
-## When PR 40 is merged
-
-PR 40 conflicts with `main` in `apps/web/e2e/support/createStorageService.ts`, where the
-constant `INSERT_FILE` of PR 40 stays. `supabase/testing/createAccountContent.ts` must
-then add its files as the server (`database.admin.query`), because accounts can no longer
-upload. With these two changes, every database test passes.

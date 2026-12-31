@@ -30,7 +30,7 @@ test('uploads a turned photo without its location', async ({ page }) => {
     .setInputFiles({ name: 'card.jpg', mimeType: 'image/jpeg', buffer: photo });
   await expect(page.getByRole('img', { name: 'Cropped card photo' })).toBeVisible();
   const uploading = page.waitForRequest(
-    (request) => request.method() === 'POST' && request.url().endsWith('/original'),
+    (request) => request.method() === 'POST' && request.url().endsWith('role=original'),
   );
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const body = (await uploading).postDataBuffer() ?? Buffer.alloc(0);

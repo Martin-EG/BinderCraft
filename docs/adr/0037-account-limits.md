@@ -43,8 +43,8 @@ its storage or slow it down for others.
 
 ## Known gaps
 
-- The size of a file is only known after its upload. An account can exceed the limit by
-  the files that it uploads at the same moment, each up to 30 MB.
+- The space is checked before a file is stored, without counting that file. An account can
+  exceed the limit by the files that it uploads at the same moment, each up to 30 MB.
 - The size limit is for each design, so 2,000 designs can still use about 68 MB of the
   database. The used space on the account page does not include it.
 - Saving a design stores a new preview, so a full account must free some space before it

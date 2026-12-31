@@ -37,6 +37,6 @@ People store photos and designs, but could not delete their account. Section 10 
 - The password is checked by the sign-in service before the deletion, not again by
   `delete_account`. Someone who already controls a session can call it directly.
 - Another device can stay open for up to an hour, until its access token expires. It can
-  no longer read or save account data, but it could still upload a file that nobody owns.
+  no longer read or save account data, and `store-image` refuses its uploads.
 - Files whose binder or card was deleted while offline are removed with the account, but
   not earlier.

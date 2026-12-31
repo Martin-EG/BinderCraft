@@ -30,15 +30,25 @@ const addBinder = async (userId: string) => {
   return { binder, faceId: leaf.front.id };
 };
 
-const upload = (userId: string | null, name: string) =>
-  run(userId, `insert into storage.objects (bucket_id, name) values ('artwork', $1)`, [
-    name,
-  ]);
+const ADD_FILE = `insert into storage.objects (bucket_id, name) values ('artwork', $1)`;
+const upload = (name: string) => database.admin.query(ADD_FILE, [name]);
+const copyFile = (userId: string | null, name: string) =>
+  database.runAs(
+    userId,
+    (transaction) =>
+      transaction.query(
+        `insert into storage.objects (bucket_id, name, metadata)
+         values ('artwork', $1, '{"mimetype":"image/jpeg"}')`,
+        [name],
+      ),
+    {},
+    'storage.object.copy',
+  );
 
 const addAsset = async (userId: string): Promise<string> => {
   const assetId = createId();
-  await upload(userId, `${userId}/${assetId}/original`);
-  await upload(userId, `${userId}/${assetId}/preview`);
+  await upload(`${userId}/${assetId}/original`);
+  await upload(`${userId}/${assetId}/preview`);
   return assetId;
 };
 
@@ -131,7 +141,7 @@ describe('save_face_design', () => {
   it('requires both uploaded files', async () => {
     const { faceId } = await addBinder(owner);
     const assetId = createId();
-    await upload(owner, `${owner}/${assetId}/original`);
+    await upload(`${owner}/${assetId}/original`);
 
     await expect(save(buildDesign(faceId, assetId))).rejects.toThrow('not uploaded');
   });
@@ -243,7 +253,7 @@ describe('ownership', () => {
       [owner, `${owner}/original`],
       [null, `${owner}/${createId()}/original`],
     ] as const) {
-      await expect(upload(userId, name)).rejects.toMatchObject({ code: '42501' });
+      await expect(copyFile(userId, name)).rejects.toMatchObject({ code: '42501' });
     }
   });
 

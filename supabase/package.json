@@ -4,15 +4,23 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./testing": "./testing/createTestDatabase.ts"
+    "./testing": "./testing/createTestDatabase.ts",
+    "./store-image": "./functions/store-image/createStoreImage.ts",
+    "./store-image/services": "./functions/store-image/createServices.ts"
   },
   "scripts": {
+    "build": "esbuild functions/store-image/index.ts --bundle --format=esm --platform=browser --target=es2023 --outfile=functions/store-image/dist/index.js",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "@bindercraft/domain": "workspace:*",
     "@electric-sql/pglite": "^0.6.4",
     "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@bindercraft/images": "workspace:*",
+    "@supabase/supabase-js": "^2.121.0"
   }
 }

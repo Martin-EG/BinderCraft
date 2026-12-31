@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ImageLoadError } from '../data/ImageLoadError';
+import { ImageLoadError } from '@bindercraft/images';
+
 import { loadArtworkImage } from '../data/loadArtworkImage';
 import type { ArtworkImage, ImageErrorCode } from '../types/image';
 
