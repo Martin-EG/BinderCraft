@@ -43,6 +43,10 @@ host must not hold a secret key.
   used 4 GB of memory in a test.
 - The function is bundled into one file before it is deployed, because Deno does not read
   the workspace packages. `docs/HOSTING.md` explains the steps.
+- The bundle is committed. The Supabase GitHub integration deploys the files of the
+  repository without building them, so it could not find a bundle that git ignored.
+- The Supabase client is an `npm:` import with a fixed version, so the committed file only
+  holds code of this project. A test compares it with the source and the installed version.
 
 ## Known gaps
 

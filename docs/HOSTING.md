@@ -168,6 +168,10 @@ Photos and designs are stored by the Edge Function `store-image`, which checks e
 first. See `docs/adr/0044-server-image-checks.md`. Supabase gives it the keys it needs, so
 there is nothing to configure.
 
+Supabase deploys the committed file `supabase/functions/store-image/bundle/index.js`. With
+**Deploy to production** turned on in the [GitHub integration](#automatic-deployment), a
+merge to `main` deploys it. To deploy it yourself:
+
 1. Build the function:
 
    ```bash
@@ -189,7 +193,9 @@ there is nothing to configure.
 Never run `supabase config push`. It would replace the sign-in and email settings that you
 made in the dashboard with defaults. `functions deploy` does not change them.
 
-Build and deploy it again after every change to `supabase/functions` or `packages/images`.
+After every change to `supabase/functions`, `packages/images` or `packages/print`, or to the
+version of `@supabase/supabase-js`, run the build and commit the bundle. A test fails when the
+bundle is out of date.
 
 When you update a site that already has accounts, keep this order: deploy the function,
 deploy the application, then apply `20261231000000_checked_uploads.sql` with

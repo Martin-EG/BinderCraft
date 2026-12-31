@@ -38,6 +38,7 @@ export const createEslintConfig = () =>
         '**/.turbo/**',
         '**/coverage/**',
         '**/dist/**',
+        'supabase/functions/*/bundle/**',
         '**/storybook-static/**',
         '**/playwright-report/**',
         '**/test-results/**',

@@ -1,6 +1,7 @@
 project_id = "bindercraft"
 
+# The bundle is committed, because the Supabase integration does not build the project.
 # The function checks the session itself, which also works with the new signing keys.
 [functions.store-image]
 verify_jwt = false
-entrypoint = "./functions/store-image/dist/index.js"
+entrypoint = "./functions/store-image/bundle/index.js"

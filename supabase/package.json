@@ -9,7 +9,7 @@
     "./store-image/services": "./functions/store-image/createServices.ts"
   },
   "scripts": {
-    "build": "esbuild functions/store-image/index.ts --bundle --format=esm --platform=browser --target=es2023 --outfile=functions/store-image/dist/index.js",
+    "build": "esbuild functions/store-image/index.ts --bundle --format=esm --platform=browser --target=es2023 --alias:@supabase/supabase-js=npm:@supabase/supabase-js@2.121.0 --external:npm:* --outfile=functions/store-image/bundle/index.js",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
