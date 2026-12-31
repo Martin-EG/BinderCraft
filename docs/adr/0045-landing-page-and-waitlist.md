@@ -41,5 +41,7 @@ session only saw the sign-in form, and accounts need an invitation code.
   The application limits each address, see `docs/adr/0048-address-limits.md`.
 - Someone who calls the database directly can skip the hidden field and fill the list. New
   people then read that the list is busy until the operator deletes the false entries.
+- Requests that the database refuses undo their own count, so the limit of 300 does not stop
+  them. This includes every request to join a full list.
 - The page is not indexed by search engines, like the rest of the site.
 - A shared link has a title and a description, but no picture.

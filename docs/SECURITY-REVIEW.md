@@ -2,7 +2,7 @@
 
 Date: 2026-12-30. Reviewed version: `main` at `9f4e2ee`, plus pull requests
 [37](https://github.com/Martin-EG/BinderCraft/pull/37), merged since then, and
-[40](https://github.com/Martin-EG/BinderCraft/pull/40), still open. The waitlist of
+[40](https://github.com/Martin-EG/BinderCraft/pull/40), merged on 2026-12-31. The waitlist of
 [PR 41](https://github.com/Martin-EG/BinderCraft/pull/41) was reviewed on 2026-12-31, at
 `e4d1b08`.
 
@@ -195,7 +195,9 @@ small effect, or only trusted people can cause it.
 
 - **Evidence:** the 300 requests of a minute are for the whole site. Someone who calls the
   database directly can use them up, so nobody else can join or leave. At that rate the
-  list is full in less than three hours.
+  list is full in less than three hours. Refused requests, such as those to a full list or
+  with a false email, undo their own count, so the limit does not stop them. They store
+  nothing, but a full list counts its entries each time, which takes some milliseconds.
 - **Correction:** accepted, as `adr/0045-landing-page-and-waitlist.md` explains. It does not
   affect accounts or binders. `HOSTING.md` says how to clean the list, and the operator can
   remove an email there.
