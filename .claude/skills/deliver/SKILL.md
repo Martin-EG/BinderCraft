@@ -18,7 +18,8 @@ You are the builder. The `reviewer` agent judges the work.
    the description sections from `CLAUDE.md`. Run it with the checkout of the branch as
    the working directory, because the hook reads the approval from there.
 6. Follow the pull request as `CLAUDE.md` requires. Send every later code fix through the
-   reviewer before pushing it.
+   reviewer before pushing it. Each of these fixes starts a new count at round 1, with
+   the same limit of 3.
 7. Tell the user when all checks pass. Leave the merge to the user.
 
 Never write the approval record yourself. Only the reviewer does.
