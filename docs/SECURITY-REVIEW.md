@@ -11,17 +11,15 @@ sections 15.1 and 20 of `PRD.md` ask.
 
 ## Result
 
-**No finding of high or medium severity is open.** The owner applied these migrations in production:
+**Every finding is corrected or accepted.** The owner applied these migrations in
+production:
 
 - On 2026-12-30, `20261229000000_shared_preview_downloads.sql` (finding 1) and
   `20261230020000_design_size.sql` (finding 2).
 - On 2026-12-31, `20261231010000_waitlist_protection.sql` (findings 13 and 15).
 
-By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) and
-changed the password settings in Supabase (finding 5).
-
-Two findings of low severity still need a setting: finding 10 in Supabase and finding 12 in
-Vercel.
+By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) and changed
+the settings of Supabase and Vercel (findings 5, 10 and 12).
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
@@ -34,9 +32,9 @@ Vercel.
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Corrected after this review |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
-| 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
+| 10  | Low      | Production accepts sign-in links to `localhost`       | Corrected in Supabase       |
 | 11  | Low      | A development tool had a known weakness               | Corrected in PR 42          |
-| 12  | Low      | The previous address still serves the site            | Needs a Vercel setting      |
+| 12  | Low      | The previous address still serves the site            | Corrected in Vercel         |
 | 13  | High     | The waitlist can fill the database                    | Corrected in PR 50          |
 | 14  | Low      | Another site can add emails through its visitors      | Corrected in PR 50          |
 | 15  | Low      | An email of the waitlist can be a formula             | Corrected in PR 50          |
@@ -141,8 +139,8 @@ small effect, or only trusted people can cause it.
 
 - **Evidence:** `HOSTING.md` asked to keep `http://localhost:3000/**` in the allowed
   addresses. Using such a link needs a program on the computer of the person.
-- **Correction:** use another Supabase project for development, and remove the address
-  from production. `HOSTING.md` says so now.
+- **Correction:** development uses another Supabase project, and the owner had removed the
+  address from production by 2026-12-31. `HOSTING.md` says so now.
 
 ### 11. A development tool had a known weakness
 
@@ -153,12 +151,12 @@ small effect, or only trusted people can cause it.
 
 ### 12. The previous address still serves the site
 
-- **Evidence:** `binder-craft.vercel.app` answers with the whole application and uses the
+- **Evidence:** `binder-craft.vercel.app` answered with the whole application and used the
   same Supabase project as `www.bindercraft.app`. People could sign in at two addresses,
   and rules made at the host for one domain might not cover the other.
-- **Correction:** redirect it to `www.bindercraft.app` in the domain settings of Vercel.
-  In Supabase, use the new address as **Site URL** and remove the old one from
-  **Redirect URLs**.
+- **Correction:** Vercel redirects it to `www.bindercraft.app`, which was checked on
+  2026-12-31 for the first page and for sign-in. In Supabase, the owner set the new address
+  as **Site URL** and removed the old one from **Redirect URLs**.
 
 ### 13. The waitlist can fill the database
 
