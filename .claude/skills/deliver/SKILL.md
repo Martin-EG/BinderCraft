@@ -14,7 +14,8 @@ You are the builder. The `reviewer` agent judges the work.
 4. After 3 rounds without approval, stop. Show the user the open findings and ask how to
    continue.
 5. On `APPROVED`, push the branch. Then open the pull request in a separate command, with
-   the description sections from `CLAUDE.md`.
+   the description sections from `CLAUDE.md`. Run it with the checkout of the branch as
+   the working directory, because the hook reads the approval from there.
 6. Follow the pull request as `CLAUDE.md` requires. Send every later code fix through the
    reviewer before pushing it.
 7. Tell the user when all checks pass. Leave the merge to the user.

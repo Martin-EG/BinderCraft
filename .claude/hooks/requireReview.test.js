@@ -49,6 +49,7 @@ describe('requireReview', () => {
 
   it.each([
     'gh pr create --fill',
+    'gh pr new --fill',
     'git push && gh pr create',
     'git push\ngh pr create',
     'GH_PAGER=cat gh pr create',

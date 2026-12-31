@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const BLOCK_EXIT_CODE = 2;
-const PULL_REQUEST_COMMAND = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*gh\s+pr\s+create\b/;
+const PULL_REQUEST_COMMAND = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*gh\s+pr\s+(?:create|new)\b/;
 
 const runGit = (cwd, ...args) =>
   execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
