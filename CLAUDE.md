@@ -63,9 +63,12 @@ Read these documents before making changes:
 
 ### Review before the pull request
 
-- When a feature or fix is complete, run the `deliver` skill in
-  `.claude/skills/deliver/SKILL.md`. The `reviewer` agent must approve the
-  commit before the pull request is opened.
+- A request for a feature or fix includes its delivery. When the implementation
+  is complete, run the `deliver` skill in `.claude/skills/deliver/SKILL.md` in the
+  same turn, without asking or offering it first.
+- This rule is the user's standing permission to create the branch, commit, push
+  it and open the pull request. Skip the delivery only when the user asks for it.
+- The `reviewer` agent must approve the commit before the pull request is opened.
 - Agents that cannot run Claude Code skills must follow the same steps, with an
   independent review in place of the `reviewer` agent.
 
