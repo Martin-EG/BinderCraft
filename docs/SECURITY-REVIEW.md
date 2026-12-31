@@ -230,11 +230,13 @@ small effect, or only trusted people can cause it.
   as text.
 - **Secrets:** the browser files contain no secret key, also on the published sign-in page.
 
-## Not checked
+## Checked by the owner
 
-- The settings of the real Supabase and Vercel projects. The published site was only read
-  without an account. Check that preview deployments
-  do not use the production Supabase project.
-- A restored backup, which section 20 of the PRD asks for.
-- The policies against a real Supabase Storage. The tests use a stand-in, so follow the
-  test plans of PR 37 and PR 40 after deploying them.
+This review could not reach the real projects. The owner reported these checks as done on
+2026-12-31, without findings:
+
+- Preview deployments do not use the production Supabase project.
+- A backup was restored, which section 20 of the PRD asks for.
+- The policies work on the real Supabase Storage, with the test plans of PR 37 and PR 40.
+
+Repeat them after a change to the projects, the backups or the storage policies.
