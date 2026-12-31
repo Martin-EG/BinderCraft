@@ -40,7 +40,7 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['{packages,supabase}/**/*.test.{ts,js}'],
+          include: ['{packages,supabase}/**/*.test.{ts,js}', '.claude/hooks/*.test.js'],
         },
       },
       {
