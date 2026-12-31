@@ -10,4 +10,3 @@ alter policy "Owners add artwork" on storage.objects
     and metadata ->> 'mimetype' in ('image/jpeg', 'image/png', 'image/webp')
     and (select limits.has_storage_space())
   );
-alter policy "Owners add artwork" on storage.objects rename to "Owners copy artwork";
