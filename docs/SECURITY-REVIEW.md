@@ -11,16 +11,17 @@ sections 15.1 and 20 of `PRD.md` ask.
 
 ## Result
 
-**No finding of high severity is open.** The owner applied these migrations in production:
+**No finding of high or medium severity is open.** The owner applied these migrations in production:
 
 - On 2026-12-30, `20261229000000_shared_preview_downloads.sql` (finding 1) and
   `20261230020000_design_size.sql` (finding 2).
 - On 2026-12-31, `20261231010000_waitlist_protection.sql` (findings 13 and 15).
 
-Two findings of medium severity remain before the invitations:
+By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) and
+changed the password settings in Supabase (finding 5).
 
-1. Follow the deployment steps of PR 40 (finding 3).
-2. Change the password settings in Supabase (finding 5).
+Two findings of low severity still need a setting: finding 10 in Supabase and finding 12 in
+Vercel.
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
@@ -28,7 +29,7 @@ Two findings of medium severity remain before the invitations:
 | 2   | High     | One account can fill the database                     | Corrected with this review  |
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40          |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
-| 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
+| 5   | Medium   | The password rules only exist in the browser          | Corrected in Supabase       |
 | 6   | Low      | CI actions are chosen by tag                          | Corrected in PR 50          |
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Corrected after this review |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
@@ -80,6 +81,7 @@ small effect, or only trusted people can cause it.
   content was checked in the browser, which could be skipped. The bucket only accepts image
   types and the site sends `nosniff`, so such a file cannot run as a script.
 - **Correction:** PR 40. An Edge Function checks each file before it is stored.
+  The owner had followed the deployment steps in section 6 of `HOSTING.md` by 2026-12-31.
 
 ### 4. Session cookies could travel without encryption
 
@@ -96,7 +98,7 @@ small effect, or only trusted people can cause it.
 - **Evidence:** the form asks for eight characters, but the sign-up service can be called
   directly and Supabase accepts six by default. A stolen session can also set a new
   password. The settings of the real project could not be read in this review.
-- **Correction:** set the values in section 3 of `HOSTING.md`.
+- **Correction:** the owner had set the values in section 3 of `HOSTING.md` by 2026-12-31.
 
 ### 6. CI actions are chosen by tag
 
