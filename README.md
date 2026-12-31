@@ -46,7 +46,24 @@ You need Node 24, pnpm 12 and a [Supabase](https://supabase.com) project.
 
 2. Put your project URL and **publishable** key in `apps/web/.env.local`. The app never
    needs a secret or `service_role` key.
-3. In the Supabase SQL editor, run every file in `supabase/migrations` in order.
+3. Create the database. The Supabase CLI runs every file in `supabase/migrations` in
+   order and records each one:
+
+   ```bash
+   npx supabase login
+   ```
+
+   ```bash
+   npx supabase link --project-ref your-project-ref
+   ```
+
+   ```bash
+   npx supabase db push
+   ```
+
+   Do not paste migrations into the SQL editor, because it does not record them. See
+   [database migrations](docs/HOSTING.md#database-migrations).
+
 4. Deploy the function that checks images, as the
    [hosting guide](docs/HOSTING.md#6-deploy-the-image-check) explains.
 5. In **Authentication > URL Configuration**, allow `http://localhost:3000/**`.

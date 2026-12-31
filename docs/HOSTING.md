@@ -6,7 +6,8 @@ with this repository yet.
 
 ## Before you start
 
-- Every file in `supabase/migrations` has been run in the Supabase project.
+- Every file in `supabase/migrations` has been applied to the Supabase project, as
+  [database migrations](#database-migrations) explains.
 - The `store-image` function is deployed, as [section 6](#6-deploy-the-image-check)
   explains. Without it, nobody can save a photo or a design.
 - You have the project URL and the **publishable** key. Never give the host a secret or
@@ -186,7 +187,8 @@ made in the dashboard with defaults. `functions deploy` does not change them.
 Build and deploy it again after every change to `supabase/functions` or `packages/images`.
 
 When you update a site that already has accounts, keep this order: deploy the function,
-deploy the application, then run `20261231000000_checked_uploads.sql`. The migration
+deploy the application, then apply `20261231000000_checked_uploads.sql` with
+[`db push`](#database-migrations). The migration
 closes the old way of uploading, so pages that were open before must be loaded again.
 
 ## 7. Review reports
@@ -291,3 +293,57 @@ The number of rate limit rules depends on the plan. See the
   explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.
+
+## Database migrations
+
+Supabase records each applied migration in `supabase_migrations.schema_migrations`. The
+CLI and the GitHub integration read this history to decide what to run. The SQL editor
+does not write to it, so use the CLI to change the schema.
+
+The project reference is the first part of the project URL. Sign in and connect the
+repository once:
+
+```bash
+npx supabase login
+```
+
+```bash
+npx supabase link --project-ref your-project-ref
+```
+
+Compare the files with the history, preview what would run and then apply it:
+
+```bash
+npx supabase migration list
+```
+
+```bash
+npx supabase db push --dry-run
+```
+
+```bash
+npx supabase db push
+```
+
+### Repair a missing history
+
+A project whose migrations were run in the SQL editor has the tables but no history. The
+Supabase Preview check or `db push` then starts from the first file and fails with
+`relation "binder_template_versions" already exists`.
+
+In the output of `migration list`, find the files that have no remote version. Mark only
+those whose SQL has already run, replacing the example with their version numbers:
+
+```bash
+npx supabase migration repair --status applied 20261222190000 20261222230000
+```
+
+This changes the history and runs no SQL. A file that is marked by mistake is never
+applied, so leave out any that you are not sure about and check the database first.
+
+### Automatic deployment
+
+With **Deploy to production** turned on in the Supabase GitHub integration, a merge to
+`main` applies new migrations without waiting for you. Turn it off if a change must be
+deployed in a set order, such as the one in
+[section 6](#6-deploy-the-image-check).
