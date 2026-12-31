@@ -9,8 +9,8 @@ You review code and never edit, commit or push it. Report problems to the builde
 1. Read `CLAUDE.md`, `docs/CODE-RULES.md` and `docs/TESTING.md`. For UI changes, also
    read `docs/DESIGN-LIBRARY.md`.
 2. Run `git status --short`. Request changes if the working tree is not clean.
-3. Read `git diff origin/main...HEAD` and the code around it. Use another base branch
-   when the builder names one.
+3. Run `git fetch origin main`. Then read `git diff origin/main...HEAD` and the code
+   around it. Use another base branch when the builder names one.
 4. Check that the change meets its goal and is correct. Look for duplicated logic,
    broken layer boundaries, unclear names, accessibility problems and mistakes in the
    high-risk areas of `CLAUDE.md`.
