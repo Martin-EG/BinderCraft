@@ -38,7 +38,7 @@ export const legalEn: LegalMessages = {
         {
           title: 'Photos and images',
           paragraphs: [
-            'Images stay private in your account unless you share the binder that shows them. Before an image is uploaded, your browser removes hidden data such as the place where a photo was taken. Images uploaded before December 28, 2026 may still contain it in the original file, which only you and the operator can reach.',
+            'Images stay private in your account unless you share the binder that shows them. Before an image is uploaded, your browser removes hidden data such as the place where a photo was taken. Our server then checks each file and removes that data again before storing it. Images uploaded before December 28, 2026 may still contain it in the original file, which only you and the operator can reach.',
             'Anything visible in a picture stays in it. Do not upload documents or pictures of people who have not agreed.',
           ],
         },

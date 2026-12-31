@@ -7,6 +7,8 @@ with this repository yet.
 ## Before you start
 
 - Every file in `supabase/migrations` has been run in the Supabase project.
+- The `store-image` function is deployed, as [section 6](#6-deploy-the-image-check)
+  explains. Without it, nobody can save a photo or a design.
 - You have the project URL and the **publishable** key. Never give the host a secret or
   `service_role` key. The application does not need one.
 - Vercel's free Hobby plan is for personal, non-commercial use only. See its
@@ -159,7 +161,40 @@ select id, 1000000000 from auth.users where email = 'you@example.com'
 on conflict (user_id) do update set storage_bytes = excluded.storage_bytes;
 ```
 
-## 6. Review reports
+## 6. Deploy the image check
+
+Photos and designs are stored by the Edge Function `store-image`, which checks each file
+first. See `docs/adr/0044-server-image-checks.md`. Supabase gives it the keys it needs, so
+there is nothing to configure.
+
+1. Build the function:
+
+   ```bash
+   pnpm --filter @bindercraft/database build
+   ```
+
+2. Sign in to Supabase:
+
+   ```bash
+   npx supabase login
+   ```
+
+3. Deploy it with your project reference, which is the first part of the project URL:
+
+   ```bash
+   npx supabase functions deploy store-image --use-api --remote=your-project-ref
+   ```
+
+Never run `supabase config push`. It would replace the sign-in and email settings that you
+made in the dashboard with defaults. `functions deploy` does not change them.
+
+Build and deploy it again after every change to `supabase/functions` or `packages/images`.
+
+When you update a site that already has accounts, keep this order: deploy the function,
+deploy the application, then run `20261231000000_checked_uploads.sql`. The migration
+closes the old way of uploading, so pages that were open before must be loaded again.
+
+## 7. Review reports
 
 Visitors can report a shared binder. Nobody is notified, so look regularly in the SQL
 editor:
@@ -182,7 +217,7 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 7. Read the waitlist
+## 8. Read the waitlist
 
 Visitors without a session see the landing page at `/`, where they can join the beta
 waitlist. Nobody is notified and no email is sent. Read the list in the SQL editor:
@@ -202,11 +237,11 @@ delete from waitlist.entries where email = lower('you@example.com');
 - Read the list again before every email, because people can leave it. Delete copies that you
   no longer need.
 - The database accepts 300 requests to join each minute for the whole site. The application
-  also limits each address, as [section 9](#9-limit-requests-from-one-address) explains.
+  also limits each address, as [section 10](#10-limit-requests-from-one-address) explains.
 
 See `docs/adr/0045-landing-page-and-waitlist.md`.
 
-## 8. Answer support and data requests
+## 9. Answer support and data requests
 
 Use an address that receives mail, and send a test message to it from another account.
 Sending with Resend does not create a mailbox.
@@ -229,7 +264,7 @@ The privacy notice and the terms describe what the application does. When a chan
 collects, shares or keeps something new, update their text in `apps/web/src/i18n/legal`
 and their date in `legalDates.ts`. See `docs/adr/0046-privacy-terms-and-support.md`.
 
-## 9. Limit requests from one address
+## 10. Limit requests from one address
 
 The application refuses an address that asks too often, with status 429 and a
 `Retry-After` header:
@@ -263,15 +298,17 @@ If your plan allows a second rule, add one for the path `/api/waitlist` with 10 
 The number of rate limit rules depends on the plan. See the
 [rate limiting guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
 
-## 10. Check the site
+## 11. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
 3. Open a saved design and download the PDF.
 4. Create a share link and open it in a private window or on another device.
-5. Open the site in a private window, join the waitlist, find the email in the list and
+5. Save a card photo of 25 to 30 MB, which proves that the function accepts large files.
+6. Duplicate a binder with artwork and open the copy, which proves that copies still work.
+7. Open the site in a private window, join the waitlist, find the email in the list and
    delete it at `/privacy`.
-6. Request a password reset in each language and follow the link in the email.
+8. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 
@@ -279,7 +316,7 @@ The number of rate limit rules depends on the plan. See the
 - Decide who reviews reports of shared binders and how often.
 - Have the privacy notice and the terms reviewed, ideally with legal advice. State in
   them how long the backups and records of your providers last.
-- Check the limit for each address, as [section 9](#9-limit-requests-from-one-address)
+- Check the limit for each address, as [section 10](#10-limit-requests-from-one-address)
   explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.

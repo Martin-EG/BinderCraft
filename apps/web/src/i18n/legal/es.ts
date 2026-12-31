@@ -38,7 +38,7 @@ export const legalEs: LegalMessages = {
         {
           title: 'Fotos e imágenes',
           paragraphs: [
-            'Las imágenes son privadas en tu cuenta, salvo que compartas la carpeta que las muestra. Antes de subir una imagen, tu navegador elimina datos ocultos como el lugar donde se tomó la foto. Las imágenes subidas antes del 28 de diciembre de 2026 pueden conservarlos en el archivo original, al que solo tienen acceso tú y quien opera el sitio.',
+            'Las imágenes son privadas en tu cuenta, salvo que compartas la carpeta que las muestra. Antes de subir una imagen, tu navegador elimina datos ocultos como el lugar donde se tomó la foto. Después, nuestro servidor revisa cada archivo y vuelve a eliminar esos datos antes de guardarlo. Las imágenes subidas antes del 28 de diciembre de 2026 pueden conservarlos en el archivo original, al que solo tienen acceso tú y quien opera el sitio.',
             'Lo que se ve en una imagen se queda en ella. No subas documentos ni fotos de personas que no estén de acuerdo.',
           ],
         },

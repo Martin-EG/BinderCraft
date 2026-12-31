@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
     '@bindercraft/contracts',
     '@bindercraft/domain',
     '@bindercraft/geometry',
+    '@bindercraft/images',
     '@bindercraft/print',
     '@bindercraft/shared',
   ],

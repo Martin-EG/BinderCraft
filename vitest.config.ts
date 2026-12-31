@@ -12,6 +12,7 @@ export default defineConfig({
       include: [
         '{apps,packages}/*/src/**/*.{ts,tsx}',
         'shared/{design,history,identity,images,saving,ui}/**/*.{ts,tsx}',
+        'supabase/functions/**/*.ts',
       ],
       exclude: [
         '**/*.{test,stories,types,d}.*',
@@ -19,13 +20,14 @@ export default defineConfig({
         '**/types/**',
         '**/testing/**',
         '**/index.ts',
+        '**/dist/**',
       ],
       thresholds: {
         lines: 90,
         functions: 90,
         statements: 90,
         branches: 85,
-        'packages/{geometry,domain,contracts,print}/src/**': {
+        'packages/{geometry,domain,contracts,images,print}/src/**': {
           lines: 100,
           functions: 100,
           statements: 100,

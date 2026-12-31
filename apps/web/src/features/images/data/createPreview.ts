@@ -1,10 +1,14 @@
-const MAX_EDGE = 1600;
+import { imageLimits } from '@bindercraft/images';
+
 const JPEG_QUALITY = 0.85;
 
 export const createPreview = async (
   source: ImageBitmap | HTMLCanvasElement,
 ): Promise<Blob> => {
-  const scale = Math.min(1, MAX_EDGE / Math.max(source.width, source.height));
+  const scale = Math.min(
+    1,
+    imageLimits.preview.edge / Math.max(source.width, source.height),
+  );
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(source.width * scale));
   canvas.height = Math.max(1, Math.round(source.height * scale));

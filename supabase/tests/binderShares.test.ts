@@ -45,8 +45,7 @@ const run = <Row>(
 
 const addAsset = async (): Promise<string> => {
   const assetId = createId();
-  await run(
-    owner,
+  await database.admin.query(
     `insert into storage.objects (bucket_id, name)
      values ('artwork', $1 || '/original'), ('artwork', $1 || '/preview')`,
     [`${owner}/${assetId}`],

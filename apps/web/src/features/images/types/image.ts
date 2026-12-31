@@ -1,6 +1,6 @@
-export type ImageErrorCode = 'type' | 'size' | 'damaged' | 'total';
-export type ImageFormat = 'jpeg' | 'png' | 'webp';
-export type ImageBytes = Uint8Array<ArrayBuffer>;
+import type { ImageFault } from '@bindercraft/images';
+
+export type ImageErrorCode = ImageFault | 'total';
 
 export interface ArtworkImage {
   readonly file: File;

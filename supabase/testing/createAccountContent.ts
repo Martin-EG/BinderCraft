@@ -15,7 +15,7 @@ export const createAccountContent = async (database: TestDatabase, name: string)
     );
 
   const assetId = createId();
-  await run(
+  await database.admin.query(
     `insert into storage.objects (bucket_id, name)
      values ('artwork', $1 || '/original'), ('artwork', $1 || '/preview')`,
     [`${userId}/${assetId}`],
