@@ -1,6 +1,7 @@
 'use client';
 
 import { EmptyState, Page } from '@bindercraft/shared/ui';
+import { LegalLinks } from '@features/common/components/LegalLinks';
 import { useMessages } from '@i18n/useMessages';
 
 import { getSharedProblem } from '../data/getSharedProblem';
@@ -17,6 +18,7 @@ export const SharedBinderScreen = () => {
     return (
       <Page>
         <p role="status">{messages.common.loading}</p>
+        <LegalLinks />
       </Page>
     );
   }
@@ -31,6 +33,7 @@ export const SharedBinderScreen = () => {
   return (
     <Page>
       <EmptyState description={description} title={title} />
+      <LegalLinks />
     </Page>
   );
 };

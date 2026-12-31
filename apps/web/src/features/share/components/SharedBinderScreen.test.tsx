@@ -21,6 +21,10 @@ describe('SharedBinderScreen', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Loading');
     expect(await screen.findByRole('heading', { name: 'Test binder' })).toBeVisible();
     expect(fetchSharedBinder).toHaveBeenCalledWith(testToken);
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      '/privacy',
+    );
   });
 
   it('explains links that are off', async () => {
@@ -28,6 +32,7 @@ describe('SharedBinderScreen', () => {
     renderFeature(<SharedBinderScreen />);
 
     expect(await screen.findByText(/owner may have turned it off/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
   });
 
   it('asks to wait after too many requests', async () => {
@@ -35,6 +40,7 @@ describe('SharedBinderScreen', () => {
     renderFeature(<SharedBinderScreen />);
 
     expect(await screen.findByText(/Wait a minute and reload/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
   });
 
   it('separates connection problems', async () => {

@@ -73,9 +73,9 @@ test('gives the form to delete an email the full width of the page', async ({ pa
   const readWidth = async (selector: string) =>
     (await page.locator(selector).boundingBox())?.width;
 
-  const textWidth = await readWidth('main > section:first-of-type');
+  const textWidth = await readWidth('article > section:first-of-type');
   expect(textWidth).toBeGreaterThan(0);
-  expect(await readWidth('main > section:has(form)')).toBe(textWidth);
+  expect(await readWidth('article > section:has(form)')).toBe(textWidth);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

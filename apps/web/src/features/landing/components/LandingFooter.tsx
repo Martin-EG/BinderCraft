@@ -12,7 +12,7 @@ import { WAITLIST_ID } from './LandingHero';
 import { BrandLink } from './LandingHero.styles';
 
 export const LandingFooter = () => {
-  const { landing } = useMessages();
+  const { landing, legal } = useMessages();
 
   return (
     <FooterBand>
@@ -22,6 +22,8 @@ export const LandingFooter = () => {
         <FooterLinks aria-label={landing.footerLabel}>
           <BrandLink href="/login">{landing.signIn}</BrandLink>
           <BrandLink href="/privacy">{landing.privacyLink}</BrandLink>
+          <BrandLink href="/terms">{legal.links.terms}</BrandLink>
+          <BrandLink href="/support">{legal.links.support}</BrandLink>
         </FooterLinks>
         <FooterNote>{landing.independent}</FooterNote>
       </FooterLayout>

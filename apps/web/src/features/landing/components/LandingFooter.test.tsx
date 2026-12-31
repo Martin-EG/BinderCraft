@@ -5,7 +5,7 @@ import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { LandingFooter } from './LandingFooter';
 
-it('leads to the form, the sign in and the privacy page', () => {
+it('leads to the form, the sign in and the legal pages', () => {
   renderFeature(<LandingFooter />);
   const addresses = screen
     .getAllByRole('link')
@@ -15,6 +15,8 @@ it('leads to the form, the sign in and the privacy page', () => {
     ['Join the beta waitlist', '#waitlist'],
     ['Sign in', '/login'],
     ['Privacy and how to delete your email', '/privacy'],
+    ['Terms', '/terms'],
+    ['Help', '/support'],
   ]);
 });
 

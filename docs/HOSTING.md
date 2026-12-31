@@ -26,6 +26,11 @@ with this repository yet.
    | -------------------------------------- | ----------------------------- |
    | `NEXT_PUBLIC_SUPABASE_URL`             | Project URL from Supabase     |
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from Supabase |
+   | `SUPPORT_EMAIL`                        | Address that you read         |
+   | `OPERATOR_NAME`                        | Who is responsible, in a line |
+
+   The last two appear on `/privacy`, `/terms` and `/support`. Without them the site
+   works, but those pages say that no support email is published.
 
 5. Choose **Deploy**.
 
@@ -234,11 +239,34 @@ delete from waitlist.entries where email = lower('you@example.com');
 - Read the list again before every email, because people can leave it. Delete copies that you
   no longer need.
 - The database accepts 300 requests to join each minute for the whole site. The application
-  also limits each address, as [section 9](#9-limit-requests-from-one-address) explains.
+  also limits each address, as [section 10](#10-limit-requests-from-one-address) explains.
 
 See `docs/adr/0045-landing-page-and-waitlist.md`.
 
-## 9. Limit requests from one address
+## 9. Answer support and data requests
+
+Use an address that receives mail, and send a test message to it from another account.
+Sending with Resend does not create a mailbox.
+
+The sender of an email can be faked. Before you delete, show or correct data for a request
+that arrives by email, write a new message to the address of the account, not a reply to the
+request, and wait for the answer. Do nothing without it.
+
+When someone who cannot sign in has confirmed that they want their account deleted, in the
+Supabase dashboard:
+
+1. Copy their user ID from **Authentication > Users**.
+2. In **Storage > artwork**, delete the folder named with that ID. Deleting the account
+   first leaves files that belong to nobody.
+3. Delete the user in **Authentication > Users**.
+
+For a request to see or correct data, look it up in the table editor with the same ID.
+
+The privacy notice and the terms describe what the application does. When a change
+collects, shares or keeps something new, update their text in `apps/web/src/i18n/legal`
+and their date in `legalDates.ts`. See `docs/adr/0046-privacy-terms-and-support.md`.
+
+## 10. Limit requests from one address
 
 The application refuses an address that asks too often, with status 429 and a
 `Retry-After` header:
@@ -272,7 +300,7 @@ If your plan allows a second rule, add one for the path `/api/waitlist` with 10 
 The number of rate limit rules depends on the plan. See the
 [rate limiting guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
 
-## 10. Check the site
+## 11. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -288,8 +316,9 @@ The number of rate limit rules depends on the plan. See the
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Publish terms and a privacy notice. `/privacy` only covers the waitlist.
-- Check the limit for each address, as [section 9](#9-limit-requests-from-one-address)
+- Have the privacy notice and the terms reviewed, ideally with legal advice. State in
+  them how long the backups and records of your providers last.
+- Check the limit for each address, as [section 10](#10-limit-requests-from-one-address)
   explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.

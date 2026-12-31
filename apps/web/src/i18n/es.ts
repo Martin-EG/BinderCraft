@@ -1,3 +1,4 @@
+import { legalEs } from './legal/es';
 import type { Messages } from './types/messages';
 
 const sides = { back: 'reverso', front: 'frente' };
@@ -6,6 +7,7 @@ const count = (amount: number, singular: string, plural: string): string =>
   `${amount} ${amount === 1 ? singular : plural}`;
 
 export const es: Messages = {
+  legal: legalEs,
   common: {
     cancel: 'Cancelar',
     close: 'Cerrar',
@@ -177,20 +179,6 @@ export const es: Messages = {
     independent:
       'BinderCraft es un proyecto independiente. No está afiliado, patrocinado ni respaldado por Nintendo, The Pokémon Company ni ninguna otra editorial de cartas.',
     footerLabel: 'Más información',
-    privacyTitle: 'Tu correo y la lista de espera',
-    privacyBack: 'Volver a BinderCraft',
-    keepTitle: 'Qué guardamos',
-    keepText:
-      'Tu correo, el idioma de la página, el día en que te uniste y qué versión del texto de consentimiento aceptaste.',
-    useTitle: 'Para qué lo usamos',
-    useText:
-      'Solo para enviarte correos sobre la beta de BinderCraft. No vendemos tu correo ni lo usamos para nada más.',
-    whereTitle: 'Dónde está',
-    whereText:
-      'En la base de datos de BinderCraft, alojada en Supabase. Este sitio no tiene ninguna página que muestre la lista.',
-    removeTitle: 'Cómo eliminarlo',
-    removeText:
-      'Escribe tu correo abajo y se elimina de la lista de espera de inmediato. Esto no cambia una cuenta de BinderCraft.',
   },
   localImport: {
     title: (amount) =>

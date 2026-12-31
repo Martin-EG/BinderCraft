@@ -26,7 +26,10 @@ it('shows pages, cards and artwork without editing tools', async () => {
     null,
   ]);
   expect(screen.getByRole('button', { name: 'Report binder' })).toBeVisible();
-  expect(screen.queryByRole('link')).toBeNull();
+  const linkTargets = screen
+    .getAllByRole('link')
+    .map((link) => link.getAttribute('href'));
+  expect(linkTargets).toEqual(['/privacy', '/terms', '/support']);
 
   await userEvent.click(screen.getByRole('button', { name: 'Pocket 3, Snapshot' }));
   const dialog = screen.getByRole('dialog', { name: 'Snapshot' });

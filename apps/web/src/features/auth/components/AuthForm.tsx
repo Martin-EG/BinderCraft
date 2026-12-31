@@ -1,4 +1,4 @@
-import type { SubmitEvent } from 'react';
+import type { ReactNode, SubmitEvent } from 'react';
 import { useState } from 'react';
 
 import { Button, Notice, TextField } from '@bindercraft/shared/ui';
@@ -9,6 +9,7 @@ import type { AuthErrorCode, AuthField, Credentials } from '../types/auth';
 import { AuthFormLayout } from './AuthForm.styles';
 
 interface AuthFormProps {
+  readonly children?: ReactNode;
   readonly errorCode: AuthErrorCode | null;
   readonly fields: readonly AuthField[];
   readonly isNewPassword?: boolean;
@@ -20,6 +21,7 @@ interface AuthFormProps {
 const NEW_PASSWORD_LENGTH = 8;
 
 export const AuthForm = ({
+  children,
   errorCode,
   fields,
   isNewPassword = false,
@@ -92,6 +94,7 @@ export const AuthForm = ({
       {fields.map(renderField)}
       {passwordHint}
       {errorNotice}
+      {children}
       <Button isLoading={isPending} type="submit">
         {submitLabel}
       </Button>

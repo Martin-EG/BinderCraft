@@ -18,6 +18,10 @@ describe('AccountScreen', () => {
     const { container } = renderFeature(<AccountScreen />);
 
     expect(await screen.findByText('Signed in as me@example.com')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      '/privacy',
+    );
     expect(await getAxeViolations(container)).toEqual([]);
     await userEvent.click(screen.getByRole('button', { name: 'Delete account' }));
     expect(screen.getByRole('dialog')).toBeVisible();

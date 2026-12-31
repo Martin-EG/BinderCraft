@@ -1,4 +1,7 @@
+import { legalEn } from './legal/en';
+
 export const en = {
+  legal: legalEn,
   common: {
     cancel: 'Cancel',
     close: 'Close',
@@ -167,20 +170,6 @@ export const en = {
     independent:
       'BinderCraft is an independent project. It is not affiliated with, sponsored by or endorsed by Nintendo, The Pokémon Company or any other card publisher.',
     footerLabel: 'More information',
-    privacyTitle: 'Your email and the waitlist',
-    privacyBack: 'Back to BinderCraft',
-    keepTitle: 'What we keep',
-    keepText:
-      'Your email, the language of the page, the day you joined and which version of the consent text you accepted.',
-    useTitle: 'What we use it for',
-    useText:
-      'Only to send you emails about the BinderCraft beta. We do not sell your email or use it for anything else.',
-    whereTitle: 'Where it is',
-    whereText:
-      'In the BinderCraft database, which is hosted by Supabase. This site has no page that shows the list.',
-    removeTitle: 'How to delete it',
-    removeText:
-      'Enter your email below and it is deleted from the waitlist right away. This does not change a BinderCraft account.',
   },
   localImport: {
     title: (count: number) =>

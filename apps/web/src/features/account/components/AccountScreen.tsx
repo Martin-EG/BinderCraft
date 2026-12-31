@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { Button, Page, PageHeading, PageTitle } from '@bindercraft/shared/ui';
+import { LegalLinks } from '@features/common/components/LegalLinks';
 import { useMessages } from '@i18n/useMessages';
 
 import { useAccountEmail } from '../hooks/useAccountEmail';
@@ -36,6 +37,7 @@ export const AccountScreen = () => {
           {account.delete}
         </Button>
       </AccountSection>
+      <LegalLinks />
       {dialog}
     </Page>
   );

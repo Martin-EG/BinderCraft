@@ -7,13 +7,11 @@ import PrivacyPage, { generateMetadata } from './page';
 
 vi.mock('@i18n/readLocale', () => ({ readLocale: async () => 'en' }));
 
-it('renders the privacy page with its own title', async () => {
+it('renders the notice with the form to leave the waitlist and its own title', async () => {
   renderFeature(<PrivacyPage />);
 
-  expect(
-    screen.getByRole('heading', { level: 1, name: 'Your email and the waitlist' }),
-  ).toBeVisible();
-  expect((await generateMetadata()).title).toBe(
-    'Your email and the waitlist · BinderCraft',
-  );
+  expect(screen.getByRole('heading', { level: 1, name: 'Privacy notice' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Beta waitlist' })).toBeVisible();
+  expect(screen.getByRole('form', { name: 'Remove my email' })).toBeVisible();
+  expect((await generateMetadata()).title).toBe('Privacy notice · BinderCraft');
 });

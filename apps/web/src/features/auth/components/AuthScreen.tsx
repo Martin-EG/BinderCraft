@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { LegalLinks } from '@features/common/components/LegalLinks';
 import { NavigationLink } from '@features/common/components/NavigationLink';
 
 import { AuthDescription, AuthLayout, AuthLinks, AuthTitle } from './AuthScreen.styles';
@@ -41,6 +42,7 @@ export const AuthScreen = ({
       </div>
       {children}
       {linkList}
+      <LegalLinks />
     </AuthLayout>
   );
 };

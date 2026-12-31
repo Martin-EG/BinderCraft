@@ -25,9 +25,12 @@ describe('AuthScreen', () => {
     expect(await getAxeViolations(container)).toEqual([]);
   });
 
-  it('omits empty navigation', () => {
+  it('keeps only the legal links without account links', () => {
     renderWithDesign(<AuthScreen description="Sent" title="Check your email" />);
 
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('navigation', { name: 'Check your email' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
   });
 });
