@@ -188,7 +188,7 @@ Build and deploy it again after every change to `supabase/functions` or `package
 
 When you update a site that already has accounts, keep this order: deploy the function,
 deploy the application, then apply `20261231000000_checked_uploads.sql` with
-[`db push`](#database-migrations). The migration
+[`db push --remote`](#database-migrations). The migration
 closes the old way of uploading, so pages that were open before must be loaded again.
 
 ## 7. Review reports
@@ -311,18 +311,20 @@ npx supabase login
 npx supabase link --project-ref your-project-ref
 ```
 
-Compare the files with the history, preview what would run and then apply it:
+These commands work on a local database unless you add `--remote`, which selects the
+linked project. Compare the files with the history, preview what would run and then apply
+it:
 
 ```bash
-npx supabase migration list
+npx supabase migration list --remote
 ```
 
 ```bash
-npx supabase db push --dry-run
+npx supabase db push --remote --dry-run
 ```
 
 ```bash
-npx supabase db push
+npx supabase db push --remote
 ```
 
 ### Repair a missing history
@@ -335,7 +337,7 @@ In the output of `migration list`, find the files that have no remote version. M
 those whose SQL has already run, replacing the example with their version numbers:
 
 ```bash
-npx supabase migration repair --status applied 20261222190000 20261222230000
+npx supabase migration repair --remote --status applied 20261222190000 20261222230000
 ```
 
 This changes the history and runs no SQL. A file that is marked by mistake is never
