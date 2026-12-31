@@ -238,6 +238,8 @@ delete from waitlist.entries where email = lower('you@example.com');
   first email why it arrived, and offer a way to leave the list.
 - Read the list again before every email, because people can leave it. Delete copies that you
   no longer need.
+- The list takes 50,000 emails. When it is full, new people read that it is busy, so delete
+  false entries. To allow more, change the number in `join_waitlist` with a migration.
 - The database accepts 300 requests to join each minute for the whole site. The application
   also limits each address, as [section 10](#10-limit-requests-from-one-address) explains.
 
