@@ -92,7 +92,9 @@ export const legalEn: LegalMessages = {
           title: 'How long we keep it',
           paragraphs: [
             'Your content stays until you delete it or your account. Some files of deleted content can remain until you delete the account. Reports stay until the binder is deleted.',
-            'Copies in the backups and records of our providers can remain after deletion until they expire.',
+            'Records of requests are kept for about 1 hour by our hosting (Vercel) and 1 day by the database and sign-in service (Supabase). The emails we send and their records stay at Resend for 30 days.',
+            'We use the free plans of these providers. The database plan includes no automatic backups, and we keep none of our own.',
+            'The sign-in service can also keep a history of account activity in our database, with no fixed end. Providers may keep their own security copies longer, under their policies.',
           ],
         },
         {

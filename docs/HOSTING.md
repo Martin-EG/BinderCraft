@@ -322,8 +322,9 @@ The number of rate limit rules depends on the plan. See the
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Have the privacy notice and the terms reviewed, ideally with legal advice. State in
-  them how long the backups and records of your providers last.
+- Have the privacy notice and the terms reviewed, ideally with legal advice.
+- The privacy notice states how long the free plans of Vercel, Supabase and Resend keep
+  records, and that there are no backups. Update it when you change a plan or add backups.
 - Check the limit for each address, as [section 10](#10-limit-requests-from-one-address)
   explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
