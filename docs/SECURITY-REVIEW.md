@@ -11,12 +11,11 @@ sections 15.1 and 20 of `PRD.md` ask.
 
 ## Result
 
-**One finding of high severity needs a migration.** Finding 13 stays open in production
-until `20261231010000_waitlist_protection.sql` is applied in Supabase.
+**No finding of high severity is open.** The owner applied these migrations in production:
 
-The owner applied the migrations of the other two on 2026-12-30:
-`20261229000000_shared_preview_downloads.sql` (finding 1) and
-`20261230020000_design_size.sql` (finding 2).
+- On 2026-12-30, `20261229000000_shared_preview_downloads.sql` (finding 1) and
+  `20261230020000_design_size.sql` (finding 2).
+- On 2026-12-31, `20261231010000_waitlist_protection.sql` (findings 13 and 15).
 
 Two findings of medium severity remain before the invitations:
 
@@ -30,16 +29,16 @@ Two findings of medium severity remain before the invitations:
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40          |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
-| 6   | Low      | CI actions are chosen by tag                          | Needs a GitHub setting      |
+| 6   | Low      | CI actions are chosen by tag                          | Corrected in PR 50          |
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Corrected after this review |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
 | 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
 | 11  | Low      | A development tool had a known weakness               | Corrected in PR 42          |
 | 12  | Low      | The previous address still serves the site            | Needs a Vercel setting      |
-| 13  | High     | The waitlist can fill the database                    | Needs a migration           |
-| 14  | Low      | Another site can add emails through its visitors      | Corrected with this change  |
-| 15  | Low      | An email of the waitlist can be a formula             | Needs a migration           |
+| 13  | High     | The waitlist can fill the database                    | Corrected in PR 50          |
+| 14  | Low      | Another site can add emails through its visitors      | Corrected in PR 50          |
+| 15  | Low      | An email of the waitlist can be a formula             | Corrected in PR 50          |
 | 16  | Low      | One person can keep the waitlist busy                 | Accepted                    |
 
 High: another person can reach private content, or one person can stop the service for
@@ -101,14 +100,15 @@ small effect, or only trusted people can cause it.
 
 ### 6. CI actions are chosen by tag
 
-- **Evidence:** `ci.yml` uses tags such as `pnpm/action-setup@v4`, which their owners can
-  move to other code. The jobs only have read access and no secrets. Dependabot alerts are
-  off, so new advisories only appear when CI runs.
+- **Evidence:** `ci.yml` used tags such as `pnpm/action-setup@v4`, which their owners can
+  move to other code. The jobs only have read access and no secrets. Dependabot alerts were
+  off, so new advisories only appeared when CI ran.
 - **Correction:** `ci.yml` names the commit of each action, the same ones that the tags
-  chose on 2026-12-31. A test in `pinnedActions.test.js` refuses tags.
-- **What remains:** the owner turns on Dependabot alerts. They cover the packages, but
-  GitHub does not send alerts for actions chosen by commit, so update those by hand. The
-  images of gitleaks and Playwright are still chosen by tag.
+  chose on 2026-12-31. A test in `pinnedActions.test.js` refuses tags. The owner turned on
+  Dependabot alerts on the same day.
+- **What remains:** the alerts cover the packages, but GitHub does not send them for actions
+  chosen by commit, so update those by hand. The images of gitleaks and Playwright are
+  still chosen by tag.
 - **Already corrected:** the review began without any check of dependencies or secrets.
   [PR 42](https://github.com/Martin-EG/BinderCraft/pull/42) added both. By hand, gitleaks
   also found nothing in the 98 commits of all branches.
