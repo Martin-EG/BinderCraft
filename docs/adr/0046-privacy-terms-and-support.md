@@ -26,7 +26,7 @@ help. Sections 15.1 and 20 of `docs/PRD.md` require them.
 
 - No lawyer has reviewed the texts. They state no minimum age, governing law or legal
   basis for each use.
-- The notice does not name how long provider backups and records last, as ADR 0036 asks.
-  It depends on the plans of the Supabase and Vercel projects.
+- The periods of the providers in the notice are those of their free plans on
+  December 31, 2026, taken from their documentation. Nothing checks that they still apply.
 - There is no export of all the data of an account. Requests are answered by hand.
 - Terms that change are not announced by email.

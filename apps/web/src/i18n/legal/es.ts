@@ -92,7 +92,9 @@ export const legalEs: LegalMessages = {
           title: 'Cuánto tiempo lo conservamos',
           paragraphs: [
             'Tu contenido se conserva hasta que lo borres o borres tu cuenta. Algunos archivos de contenido borrado pueden quedar hasta que borres la cuenta. Los reportes se conservan hasta que se borre la carpeta.',
-            'Las copias en los respaldos y registros de nuestros proveedores pueden permanecer después del borrado hasta que expiren.',
+            'Los registros de las solicitudes se conservan alrededor de 1 hora en nuestro alojamiento (Vercel) y 1 día en el servicio de base de datos e inicio de sesión (Supabase). Los correos que enviamos y sus registros permanecen 30 días en Resend.',
+            'Usamos los planes gratuitos de estos proveedores. El plan de la base de datos no incluye respaldos automáticos y nosotros no guardamos respaldos propios.',
+            'El servicio de inicio de sesión también puede guardar en nuestra base de datos un historial de la actividad de la cuenta, sin un plazo fijo. Los proveedores pueden conservar más tiempo sus propias copias de seguridad, según sus políticas.',
           ],
         },
         {

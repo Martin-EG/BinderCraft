@@ -3,7 +3,7 @@ import type { Locale } from '@i18n/types/locale';
 
 // Change a date together with the text of its document, in both languages.
 const updatedOn: Readonly<Record<LegalDocumentKind, string | null>> = {
-  privacy: '2026-12-30',
+  privacy: '2026-12-31',
   support: null,
   terms: '2026-12-30',
 };
