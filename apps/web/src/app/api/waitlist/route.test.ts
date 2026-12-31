@@ -11,8 +11,12 @@ vi.mock('@features/auth/data/createAnonymousClient', () => ({
 }));
 
 const entry = { email: 'ana@example.com', locale: 'es', trap: '' };
-const createRequest = (method: string, body: string) =>
-  new Request('http://localhost/api/waitlist', { method, body });
+const createRequest = (method: string, body: string, type = 'application/json') =>
+  new Request('http://localhost/api/waitlist', {
+    method,
+    body,
+    headers: { 'Content-Type': type },
+  });
 const post = (body: unknown) => POST(createRequest('POST', JSON.stringify(body)));
 const setup = (status: number, body?: unknown) => {
   const stub = createSupabaseStub(status, body);
@@ -48,6 +52,26 @@ describe('waitlist route', () => {
     expect((await POST(createRequest('POST', 'not json'))).status).toBe(400);
     expect((await post({ ...entry, email: 'ana' })).status).toBe(400);
     expect(createAnonymousClient).not.toHaveBeenCalled();
+  });
+
+  it.each(['text/plain', 'text/plain; application/json', 'application/jsonp'])(
+    'refuses %s, which other sites could send from the browser of a visitor',
+    async (type) => {
+      const body = JSON.stringify(entry);
+
+      expect((await POST(createRequest('POST', body, type))).status).toBe(415);
+      expect((await DELETE(createRequest('DELETE', body, type))).status).toBe(415);
+      expect(createAnonymousClient).not.toHaveBeenCalled();
+    },
+  );
+
+  it('accepts JSON with a character set', async () => {
+    setup(204);
+    const type = 'application/json; charset=utf-8';
+
+    expect((await POST(createRequest('POST', JSON.stringify(entry), type))).status).toBe(
+      204,
+    );
   });
 
   it('answers programs that fill the hidden field without saving', async () => {

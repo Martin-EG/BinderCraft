@@ -27,12 +27,19 @@ session only saw the sign-in form, and accounts need an invitation code.
   email, and the worst result is that a person has to join again.
 - Against spam, a hidden field catches simple programs and the database accepts 300 requests
   each minute for each action. Addresses of visitors are not stored in the database.
+- The route only accepts JSON, so other sites cannot send emails from the browser of their
+  visitors.
+- The database stops at 50,000 entries, because it is shared with the binders. People can
+  still leave a full list.
+- Emails that a spreadsheet would run as a formula, or that a mail program would split, are
+  refused. Such addresses are valid but very rare.
 
 ## Known gaps
 
 - Emails are not confirmed, and there is no email to people who join.
 - Programs with several addresses can still use the requests of a minute and block others.
   The application limits each address, see `docs/adr/0048-address-limits.md`.
-- Someone who calls the database directly can skip the hidden field.
+- Someone who calls the database directly can skip the hidden field and fill the list. New
+  people then read that the list is busy until the operator deletes the false entries.
 - The page is not indexed by search engines, like the rest of the site.
 - A shared link has a title and a description, but no picture.

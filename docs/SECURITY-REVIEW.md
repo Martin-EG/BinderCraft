@@ -2,15 +2,20 @@
 
 Date: 2026-12-30. Reviewed version: `main` at `9f4e2ee`, plus pull requests
 [37](https://github.com/Martin-EG/BinderCraft/pull/37), merged since then, and
-[40](https://github.com/Martin-EG/BinderCraft/pull/40), still open.
+[40](https://github.com/Martin-EG/BinderCraft/pull/40), still open. The waitlist of
+[PR 41](https://github.com/Martin-EG/BinderCraft/pull/41) was reviewed on 2026-12-31, at
+`e4d1b08`.
 
 It covers the session, invitations, permissions, files, share links and headers, as
 sections 15.1 and 20 of `PRD.md` ask.
 
 ## Result
 
-**No finding of high severity is open.** The owner applied both migrations in Supabase on
-2026-12-30: `20261229000000_shared_preview_downloads.sql` (finding 1) and
+**One finding of high severity needs a migration.** Finding 13 stays open in production
+until `20261231010000_waitlist_protection.sql` is applied in Supabase.
+
+The owner applied the migrations of the other two on 2026-12-30:
+`20261229000000_shared_preview_downloads.sql` (finding 1) and
 `20261230020000_design_size.sql` (finding 2).
 
 Two findings of medium severity remain before the invitations:
@@ -25,13 +30,17 @@ Two findings of medium severity remain before the invitations:
 | 3   | Medium   | The server does not check uploaded images             | Corrected in PR 40          |
 | 4   | Low      | Session cookies could travel without encryption       | Corrected with this review  |
 | 5   | Medium   | The password rules only exist in the browser          | Needs a Supabase setting    |
-| 6   | Low      | CI actions are chosen by tag                          | Open                        |
+| 6   | Low      | CI actions are chosen by tag                          | Needs a GitHub setting      |
 | 7   | Low      | Unknown share links and visitor pictures have no rate | Corrected after this review |
 | 8   | Low      | An inviter can create any number of codes             | Accepted                    |
 | 9   | Low      | A code can be used up with false addresses            | Accepted                    |
 | 10  | Low      | Production accepts sign-in links to `localhost`       | Needs a Supabase setting    |
 | 11  | Low      | A development tool had a known weakness               | Corrected in PR 42          |
 | 12  | Low      | The previous address still serves the site            | Needs a Vercel setting      |
+| 13  | High     | The waitlist can fill the database                    | Needs a migration           |
+| 14  | Low      | Another site can add emails through its visitors      | Corrected with this change  |
+| 15  | Low      | An email of the waitlist can be a formula             | Needs a migration           |
+| 16  | Low      | One person can keep the waitlist busy                 | Accepted                    |
 
 High: another person can reach private content, or one person can stop the service for
 everyone. Medium: a protection is missing, but something else limits the damage. Low:
@@ -95,7 +104,11 @@ small effect, or only trusted people can cause it.
 - **Evidence:** `ci.yml` uses tags such as `pnpm/action-setup@v4`, which their owners can
   move to other code. The jobs only have read access and no secrets. Dependabot alerts are
   off, so new advisories only appear when CI runs.
-- **Correction:** choose the actions by commit and turn on Dependabot alerts.
+- **Correction:** `ci.yml` names the commit of each action, the same ones that the tags
+  chose on 2026-12-31. A test in `pinnedActions.test.js` refuses tags.
+- **What remains:** the owner turns on Dependabot alerts. They cover the packages, but
+  GitHub does not send alerts for actions chosen by commit, so update those by hand. The
+  images of gitleaks and Playwright are still chosen by tag.
 - **Already corrected:** the review began without any check of dependencies or secrets.
   [PR 42](https://github.com/Martin-EG/BinderCraft/pull/42) added both. By hand, gitleaks
   also found nothing in the 98 commits of all branches.
@@ -145,6 +158,48 @@ small effect, or only trusted people can cause it.
   In Supabase, use the new address as **Site URL** and remove the old one from
   **Redirect URLs**.
 
+### 13. The waitlist can fill the database
+
+- **Evidence:** `join_waitlist` had no limit for the whole list, and anyone can call it
+  without the application. With 300 requests a minute and the longest emails, a test
+  measured about 660 bytes for each entry. That is about 285 MB a day in the database that
+  everyone shares.
+- **Correction:** `20261231010000_waitlist_protection.sql` stops at 50,000 entries, about
+  33 MB. Tests in `waitlist.test.ts` check that a full list still lets people leave and
+  answers the same for new and repeated emails.
+
+### 14. Another site can add emails through its visitors
+
+- **Evidence:** the route read JSON from a request of type `text/plain`, which a browser
+  sends to another site without asking. A page could make its visitors add emails, each
+  from a different address, and avoid the limit for each address. Removing emails this way
+  was not possible.
+- **Correction:** the route only accepts `application/json`. Tests in `route.test.ts` and
+  `landing.spec.ts` check it.
+
+### 15. An email of the waitlist can be a formula
+
+- **Evidence:** the list accepted `=HYPERLINK("http://example.com/@a.b")`. A spreadsheet
+  runs such text when the operator opens an exported list. Commas and semicolons could
+  split one entry into two recipients.
+- **Correction:** the form, the route and the same migration refuse emails that start with
+  `=`, `+` or `-`, or contain brackets, quotes, commas, colons, semicolons or backslashes.
+  Older entries are not checked. This finds them:
+
+  ```sql
+  select email from waitlist.entries
+  where email ~ '^[=+-]' or email ~ '[][\\(),:;<>"]';
+  ```
+
+### 16. One person can keep the waitlist busy
+
+- **Evidence:** the 300 requests of a minute are for the whole site. Someone who calls the
+  database directly can use them up, so nobody else can join or leave. At that rate the
+  list is full in less than three hours.
+- **Correction:** accepted, as `adr/0045-landing-page-and-waitlist.md` explains. It does not
+  affect accounts or binders. `HOSTING.md` says how to clean the list, and the operator can
+  remove an email there.
+
 ## Checked without findings
 
 - **Session:** pages send people without a session to sign in, also with a false
@@ -166,6 +221,11 @@ small effect, or only trusted people can cause it.
   `bindercraft.app` redirects to it.
 - **Content:** no user text is written as HTML. The only inline script is a constant. The
   email templates only print the link that Supabase creates.
+- **Waitlist:** visitors and accounts cannot read, change or delete the list or its
+  counts. Joining and leaving give the same answer for known and unknown emails. The route
+  answers without details and writes no email to the logs. Other spellings of its path are
+  redirected for visitors, so they do not avoid the limit. The email in the page is written
+  as text.
 - **Secrets:** the browser files contain no secret key, also on the published sign-in page.
 
 ## Not checked
@@ -173,9 +233,6 @@ small effect, or only trusted people can cause it.
 - The settings of the real Supabase and Vercel projects. The published site was only read
   without an account. Check that preview deployments
   do not use the production Supabase project.
-- The landing page with a waitlist of
-  [PR 41](https://github.com/Martin-EG/BinderCraft/pull/41), which was merged after
-  this review. It accepts data from people without an account, so review it too.
 - A restored backup, which section 20 of the PRD asks for.
 - The policies against a real Supabase Storage. The tests use a stand-in, so follow the
   test plans of PR 37 and PR 40 after deploying them.

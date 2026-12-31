@@ -13,7 +13,12 @@ type Save = (
 
 const reply = (status: number): NextResponse => new NextResponse(null, { status });
 
+const isJson = ({ headers }: Request): boolean =>
+  /^application\/json(;|$)/i.test(headers.get('Content-Type') ?? '');
+
 const handle = async (request: Request, save: Save): Promise<NextResponse> => {
+  // Other sites can send plain text from the browser of their visitors, but not JSON.
+  if (!isJson(request)) return reply(415);
   const { data: entry } = waitlistSchema.safeParse(
     await request.json().catch(() => null),
   );

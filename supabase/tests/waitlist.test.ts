@@ -3,6 +3,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { TestDatabase } from '../testing/createTestDatabase';
 import { createTestDatabase } from '../testing/createTestDatabase';
 
+const MAX_ENTRIES = 50_000;
 const REQUESTS_PER_MINUTE = 300;
 
 let database: TestDatabase;
@@ -73,9 +74,39 @@ describe('waitlist', () => {
     ['ana@example', 'en'],
     ['ana maria@example.com', 'en'],
     [`${'a'.repeat(250)}@b.co`, 'en'],
+    ['=HYPERLINK("http://example.com/@a.b")', 'en'],
+    ["+cmd|'/c'!A0@example.com", 'en'],
+    ['-1@example.com', 'en'],
+    ['ana,leo@example.com', 'en'],
+    ['ana;leo@example.com', 'en'],
+    ['<ana@example.com>', 'en'],
+    ['[ana]@example.com', 'en'],
+    ['ana\\leo@example.com', 'en'],
     ['ana@example.com', 'fr'],
   ])('refuses %s in %s', async (email, locale) => {
     await expect(join(email, locale)).rejects.toThrow('check constraint');
+  });
+
+  it('accepts the usual signs inside an email', async () => {
+    await join("o'neil+beta-1=a@mail.example.com");
+
+    expect(await listEntries()).toHaveLength(1);
+  });
+
+  it('stops growing when it is full, without revealing who is on it', async () => {
+    await join('ana@example.com');
+    await database.admin.query(
+      `insert into waitlist.entries
+       select number || '@example.com', 'en', '1' from generate_series(2, $1::int) number`,
+      [MAX_ENTRIES],
+    );
+    const full = { code: 'PT429', message: 'Waitlist is full' };
+
+    await expect(join('new@example.com')).rejects.toMatchObject(full);
+    await expect(join('ana@example.com')).rejects.toMatchObject(full);
+    await leave('ana@example.com');
+    await join('new@example.com');
+    await expect(join('ana@example.com')).rejects.toMatchObject(full);
   });
 
   it('limits the requests of one minute, also for repeated emails', async () => {

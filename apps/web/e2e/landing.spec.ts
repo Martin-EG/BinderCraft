@@ -38,6 +38,17 @@ test('joins the waitlist twice with the same answer and leaves it', async ({
   expect(await readEntries(request, email)).toEqual([]);
 });
 
+test('refuses the plain text that another site could send', async ({ request }) => {
+  const email = createEmail();
+  const answer = await request.post('/api/waitlist', {
+    data: JSON.stringify({ email, locale: 'en', trap: '' }),
+    headers: { 'Content-Type': 'text/plain', Origin: 'https://other.example' },
+  });
+
+  expect(answer.status()).toBe(415);
+  expect(await readEntries(request, email)).toEqual([]);
+});
+
 test('shows visitors the landing page and keeps the library for accounts', async ({
   page,
 }) => {
