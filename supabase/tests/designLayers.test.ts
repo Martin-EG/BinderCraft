@@ -196,6 +196,41 @@ describe('design layers', () => {
     await expect(save(buildDesign(buildLayers()))).rejects.toThrow('Invalid layers');
   });
 
+  it('accepts the largest design that the studio can make', async () => {
+    const pockets = template.geometry;
+    const region = Array.from({ length: pockets.rows * pockets.columns }, (_, index) => ({
+      row: Math.floor(index / pockets.columns),
+      column: index % pockets.columns,
+    }));
+    const texts = { content: '\u{1F0CF}'.repeat(200), name: '\u{1F0CF}'.repeat(120) };
+    const layers = Array.from({ length: 8 }, () =>
+      buildText({ ...texts, pockets: region, x: -1234.123456789012 }),
+    );
+
+    await expect(save({ ...buildDesign(layers), region })).resolves.toBe(1);
+  });
+
+  it.each([
+    [
+      'layers',
+      { layers: [buildFill({ extra: 'a'.repeat(32_768) })] },
+      'face_designs_layers_size',
+    ],
+    [
+      'pockets',
+      { region: [{ row: 0, column: 0, extra: 'a'.repeat(2048) }] },
+      'face_designs_region_size',
+    ],
+  ])('rejects unknown content that fills the %s', async (_, changes, constraint) => {
+    const design = buildDesign([buildFill()]);
+
+    await expect(save({ ...design, ...changes })).rejects.toMatchObject({
+      code: '23514',
+      constraint,
+    });
+    expect(await run('select id from public.face_designs')).toEqual([]);
+  });
+
   it('requires every image and the preview in the same account', async () => {
     const stranger = await database.addUser();
     const otherId = createId();

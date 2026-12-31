@@ -31,10 +31,13 @@ its storage or slow it down for others.
 - Supabase returns at most 1,000 rows for each request, without an error. Cards are read
   in pages until the list matches its total, so a full account sees all of them.
 - Every file counts as at least 10 KB, so many tiny files reach the limit too.
+- A design also has a size limit: 2 KB for its pockets and 32 KB for its layers. Without
+  it, fields that the database does not know could hold any amount of text.
 - One save writes several times, so 600 writes are about 200 saves of a binder. Normal
   use stays far below that.
-- Views are counted for each link, not for each visitor. No address of a visitor is
-  stored, and calling the database directly does not avoid the limit.
+- The database counts views for each link, not for each visitor. It stores no address of
+  a visitor, and calling it directly does not avoid the limit. The application also limits
+  each address, see `docs/adr/0048-address-limits.md`.
 - The account page shows the used space. Save errors say when a limit is the reason.
 - Signing in, signing up and password emails are limited by Supabase.
 
@@ -42,9 +45,12 @@ its storage or slow it down for others.
 
 - The space is checked before a file is stored, without counting that file. An account can
   exceed the limit by the files that it uploads at the same moment, each up to 30 MB.
+- The size limit is for each design, so 2,000 designs can still use about 68 MB of the
+  database. The used space on the account page does not include it.
 - Saving a design stores a new preview, so a full account must free some space before it
   can save a design again.
-- Someone with a link can use up its views for a minute and block other visitors.
+- Someone with a link can use up its views for a minute and block other visitors. This
+  takes several addresses or direct calls to the database.
 - Reading the own account and unknown links are not limited.
 - Designs are read in one request for each binder. A binder with more than 1,000 designs
   would miss some of them.

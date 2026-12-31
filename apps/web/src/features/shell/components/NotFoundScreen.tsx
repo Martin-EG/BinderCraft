@@ -13,7 +13,7 @@ export const NotFoundScreen = () => {
       <EmptyPocketArt />
       <PageTitle>{messages.shell.notFoundTitle}</PageTitle>
       <NotFoundDescription>{messages.shell.notFoundDescription}</NotFoundDescription>
-      <NavigationLink href="/">{messages.workspace.back}</NavigationLink>
+      <NavigationLink href="/binders">{messages.workspace.back}</NavigationLink>
     </NotFoundPage>
   );
 };

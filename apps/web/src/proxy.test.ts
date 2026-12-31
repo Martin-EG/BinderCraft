@@ -28,6 +28,23 @@ describe('proxy', () => {
     expect(policies[0]).toContain(`'nonce-${forwarded[0]?.get('x-nonce')}'`);
   });
 
+  it('refuses too many shared views before any other work', async () => {
+    vi.mocked(updateSession).mockReset();
+    vi.mocked(updateSession).mockImplementation(async () => NextResponse.next());
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'http://localhost:1');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'public');
+    const request = new NextRequest('http://localhost/api/shared-binder', {
+      headers: { 'x-real-ip': '10.0.0.1' },
+      method: 'POST',
+    });
+    const statuses: number[] = [];
+    for (let view = 0; view < 61; view += 1) statuses.push((await proxy(request)).status);
+
+    expect(statuses.lastIndexOf(200)).toBe(59);
+    expect(statuses[60]).toBe(429);
+    expect(updateSession).toHaveBeenCalledTimes(60);
+  });
+
   it.each([
     ['/', true],
     ['/binders/1', true],

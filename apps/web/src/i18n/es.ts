@@ -125,6 +125,73 @@ export const es: Messages = {
       unknown: 'Algo salió mal. Revisa tu conexión e inténtalo de nuevo.',
     },
   },
+  landing: {
+    metaTitle: 'BinderCraft: únete a la lista de espera de la beta',
+    metaDescription:
+      'Planea cada página de tu carpeta de cartas, llena los bolsillos con tu propio arte y mírala en 3D.',
+    title: '¿Y si tu carpeta se viera así?',
+    lede: 'Planea tus páginas, extiende tu propio arte por los bolsillos e imprímelo.',
+    binderLabel:
+      'Una página de la carpeta se da vuelta y revela un paisaje junto a un lago que continúa por los bolsillos, alrededor de dos cartas.',
+    email: 'Correo electrónico',
+    emailInvalid: 'Escribe un correo completo, como nombre@example.com.',
+    errors: {
+      busy: 'Hay mucha gente aquí en este momento. Espera un minuto e inténtalo de nuevo.',
+      unknown: 'No funcionó. Revisa tu conexión e inténtalo de nuevo.',
+    },
+    join: {
+      title: 'Únete a la lista de espera de la beta',
+      submit: 'Unirme a la lista',
+      doneTitle: 'Recibimos tu solicitud',
+      done: (email) => `Escribiremos a ${email} cuando haya noticias de la beta.`,
+    },
+    leave: {
+      title: 'Eliminar mi correo',
+      submit: 'Eliminar mi correo',
+      doneTitle: 'Listo',
+      done: (email) => `Si ${email} estaba en la lista de espera, ya se eliminó.`,
+    },
+    consent: 'Al unirte, aceptas recibir correos sobre la beta de BinderCraft.',
+    removal: 'Puedes eliminar tu correo de la lista en cualquier momento.',
+    privacyLink: 'Privacidad y cómo eliminar tu correo',
+    planTitle: 'Planea cada página antes de enfundar una carta',
+    planText:
+      'Elige un diseño de 4, 6 o 9 bolsillos y coloca, intercambia y mueve cartas hasta que te guste. Busca cartas Pokémon en inglés, español y japonés, o agrega cualquier carta con tu propia foto.',
+    planImage:
+      'Una página con nueve bolsillos. Siete tienen cartas de colores y dos están vacíos.',
+    spreadTitle: 'Extiende una imagen por los bolsillos',
+    spreadText:
+      'Coloca una imagen detrás de tus cartas y BinderCraft la divide para cada bolsillo. Toma en cuenta los espacios, así que las líneas se siguen encontrando.',
+    spreadImage:
+      'El estudio de arte, con un paisaje colocado en ocho bolsillos alrededor de una carta.',
+    viewTitle: 'Mírala desde todos los ángulos en 3D',
+    viewText: 'Abre la carpeta, arrastra las páginas y recórrela antes de imprimir.',
+    viewImage:
+      'Una carpeta abierta en 3D, con anillos y una página con un paisaje en sus bolsillos.',
+    printTitle: 'Imprime tu arte y recórtalo',
+    printText:
+      'Descarga un PDF en A4 o carta con marcas de corte. Las medidas de los bolsillos todavía son estimadas y no las hemos comprobado con carpetas reales, así que imprime primero una página de prueba.',
+    printImage: 'Una hoja impresa con cuatro partes de un paisaje y marcas de corte.',
+    closingTitle: '¿Quieres probarla antes?',
+    signIn: 'Iniciar sesión',
+    independent:
+      'BinderCraft es un proyecto independiente. No está afiliado, patrocinado ni respaldado por Nintendo, The Pokémon Company ni ninguna otra editorial de cartas.',
+    footerLabel: 'Más información',
+    privacyTitle: 'Tu correo y la lista de espera',
+    privacyBack: 'Volver a BinderCraft',
+    keepTitle: 'Qué guardamos',
+    keepText:
+      'Tu correo, el idioma de la página, el día en que te uniste y qué versión del texto de consentimiento aceptaste.',
+    useTitle: 'Para qué lo usamos',
+    useText:
+      'Solo para enviarte correos sobre la beta de BinderCraft. No vendemos tu correo ni lo usamos para nada más.',
+    whereTitle: 'Dónde está',
+    whereText:
+      'En la base de datos de BinderCraft, alojada en Supabase. Este sitio no tiene ninguna página que muestre la lista.',
+    removeTitle: 'Cómo eliminarlo',
+    removeText:
+      'Escribe tu correo abajo y se elimina de la lista de espera de inmediato. Esto no cambia una cuenta de BinderCraft.',
+  },
   localImport: {
     title: (amount) =>
       `${count(amount, 'carpeta está guardada', 'carpetas están guardadas')} solo en este navegador`,
@@ -303,6 +370,9 @@ export const es: Messages = {
     loadError:
       'No se pudo cargar la opción de compartir. Revisa tu conexión e inténtalo de nuevo.',
     readOnly: 'Compartida contigo. Solo lectura. Elige una carta para ver sus detalles.',
+    busyTitle: 'Demasiadas peticiones',
+    busyDescription:
+      'Este enlace o tu red hicieron demasiadas consultas. Espera un minuto y recarga la página.',
     unavailableTitle: 'Este enlace no funciona',
     unavailableDescription:
       'Puede estar incompleto o quizá su dueño lo desactivó. Pídele un enlace nuevo.',

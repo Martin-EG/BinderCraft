@@ -5,7 +5,7 @@ import { renderFeature } from '@features/common/testing/renderFeature';
 
 import { AppHeader } from './AppHeader';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/binders' }));
 
 describe('AppHeader', () => {
   it('links home and offers the theme control', () => {

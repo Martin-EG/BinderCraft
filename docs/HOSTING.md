@@ -39,7 +39,8 @@ In **Authentication > URL Configuration**:
 
 1. Set **Site URL** to the address of the site, such as `https://example.vercel.app`.
 2. Add `https://example.vercel.app/**` to **Redirect URLs**.
-3. Keep `http://localhost:3000/**` for development.
+3. Use another Supabase project for development. Add `http://localhost:3000/**` there and
+   not in production.
 
 Without this, links in confirmation and password emails open the wrong address.
 
@@ -58,6 +59,10 @@ skipped. Until you share a code, only existing accounts can sign in.
      their address is not checked and they cannot reset a forgotten password by email.
 3. In the app, open **Invite people**, create a code and send it with the site address.
    Each code creates up to 10 accounts. Delete it to stop it earlier.
+4. In the settings of the email provider, set the minimum password length to 8 and turn on
+   **Secure password change**. The form asks for eight characters, but someone who calls
+   Supabase directly only meets the rule that is set there. Turn on the protection
+   against leaked passwords too if your plan includes it.
 
 Accounts that existed when `20261223080000_invitations.sql` was run can invite others. In
 a new Supabase project there are none yet. Run this in the SQL editor, sign up with the
@@ -116,9 +121,28 @@ language and check the subject, the text and the link. See
 ## 5. Adjust the limits
 
 Each account has limits for images, binders, cards and requests. See
-`docs/adr/0037-account-limits.md`. Compare 250 MB for each account with the storage of
-your Supabase plan before you invite many people. Change the limit for everyone in the
-SQL editor:
+`docs/adr/0037-account-limits.md`.
+
+### Compare them with your Supabase plan
+
+These are the allowances of the plans in December 2026. Check the
+[pricing page](https://supabase.com/pricing), because they change.
+
+| Supabase                              | Free   | Pro    |
+| ------------------------------------- | ------ | ------ |
+| File storage                          | 1 GB   | 100 GB |
+| Accounts that fill it with 250 MB     | 4      | 400    |
+| Database                              | 500 MB | 8 GB   |
+| Accounts that fill it with 68 MB      | 7      | 117    |
+| Downloads each month (without cache)  | 5 GB   | 250 GB |
+
+The 68 MB are the largest possible designs of one account. Real accounts use much less,
+and Supabase also needs part of the database. On the Free plan, 100 MB for each account
+leaves room for 10 full accounts. Watch both sizes in Supabase as people join.
+
+### Change the account limits
+
+Change the limit for everyone in the SQL editor:
 
 ```sql
 update limits.allowances set storage_bytes = 100000000 where user_id is null;
@@ -162,7 +186,7 @@ made in the dashboard with defaults. `functions deploy` does not change them.
 Build and deploy it again after every change to `supabase/functions` or `packages/images`.
 
 When you update a site that already has accounts, keep this order: deploy the function,
-deploy the application, then run `20261230000000_checked_uploads.sql`. The migration
+deploy the application, then run `20261231000000_checked_uploads.sql`. The migration
 closes the old way of uploading, so pages that were open before must be loaded again.
 
 ## 7. Review reports
@@ -188,7 +212,65 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 `moderation.unblock_binder` allows a blocked link again. See
 `docs/adr/0038-binder-reports.md`.
 
-## 8. Check the site
+## 8. Read the waitlist
+
+Visitors without a session see the landing page at `/`, where they can join the beta
+waitlist. Nobody is notified and no email is sent. Read the list in the SQL editor:
+
+```sql
+select email, locale, joined_at from waitlist.entries order by joined_at;
+```
+
+People can delete their own email at `/privacy`. To do it for them, run:
+
+```sql
+delete from waitlist.entries where email = lower('you@example.com');
+```
+
+- Addresses are not confirmed, so someone can enter the email of another person. Say in the
+  first email why it arrived, and offer a way to leave the list.
+- Read the list again before every email, because people can leave it. Delete copies that you
+  no longer need.
+- The database accepts 300 requests to join each minute for the whole site. The application
+  also limits each address, as [section 9](#9-limit-requests-from-one-address) explains.
+
+See `docs/adr/0045-landing-page-and-waitlist.md`.
+
+## 9. Limit requests from one address
+
+The application refuses an address that asks too often, with status 429 and a
+`Retry-After` header:
+
+| Path                    | Requests in one minute |
+| ----------------------- | ---------------------- |
+| `/api/shared-binder`    | 60                     |
+| `/api/shared-preview/*` | 1,200                  |
+| `/api/waitlist`         | 10                     |
+
+Nothing has to be set up on Vercel. The values are in
+`apps/web/src/limitPublicRequest.ts`.
+
+The address comes from `x-real-ip` or else from `x-forwarded-for`. Vercel sets both. On
+another host, the proxy in front of the application must replace them with the address of
+the visitor. A header that visitors can send lets them avoid the limit, and the address of
+the proxy puts all visitors under one limit.
+
+Each running copy of the application counts on its own and starts at zero, so a host with
+several copies allows more. For one shared count, add a rule in Vercel:
+
+1. Open the project, choose **Firewall**, then **Configure** and **New Rule**.
+2. Match the request path when it starts with `/api/shared-`.
+3. Choose the action **Rate Limit**, a fixed window of 60 seconds, 1,200 requests and the
+   IP address as the key.
+4. Keep the response **429** for requests over the limit, then save and publish the rule.
+
+If your plan allows a second rule, add one for the path `/api/waitlist` with 10 requests in
+60 seconds. Without it, only the application limits the waitlist for each address.
+
+The number of rate limit rules depends on the plan. See the
+[rate limiting guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
+
+## 10. Check the site
 
 1. Sign in and open a binder in the flat and 3D views.
 2. Search the card catalog and place a card.
@@ -196,13 +278,16 @@ select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
 4. Create a share link and open it in a private window or on another device.
 5. Save a card photo of 25 to 30 MB, which proves that the function accepts large files.
 6. Duplicate a binder with artwork and open the copy, which proves that copies still work.
-7. Request a password reset in each language and follow the link in the email.
+7. Open the site in a private window, join the waitlist, find the email in the list and
+   delete it at `/privacy`.
+8. Request a password reset in each language and follow the link in the email.
 
 ## Before a public launch
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
-- Publish terms and a privacy notice.
-- Limit repeated requests from one address to `/api/shared-binder` at the host. The
-  database only limits how often each link is opened.
+- Publish terms and a privacy notice. `/privacy` only covers the waitlist.
+- Check the limit for each address, as [section 9](#9-limit-requests-from-one-address)
+  explains. Pictures of shared binders pass through the host and count as its traffic.
+- Work through the open points of `docs/SECURITY-REVIEW.md`.
 - Set up error monitoring and database backups.

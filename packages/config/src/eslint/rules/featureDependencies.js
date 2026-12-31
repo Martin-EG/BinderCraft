@@ -22,6 +22,7 @@ const ALLOWED_FEATURES = {
   common: [],
   images: ['auth', 'common'],
   invitations: ['auth', 'common'],
+  landing: ['auth', 'common'],
   share: ['artwork', 'auth', 'binder', 'cards', 'common', 'images', 'workspace'],
   shell: ['auth', 'common'],
   viewer: ['artwork', 'cards', 'common', 'workspace'],

@@ -12,7 +12,7 @@ export const useSignUp = () => {
 
   return useAuthAction(async (credentials: Credentials) => {
     const signUpResult = await authRepository.signUp({ ...credentials, locale });
-    if (signUpResult.isSignedIn) navigateTo('/');
+    if (signUpResult.isSignedIn) navigateTo('/binders');
     return signUpResult;
   });
 };

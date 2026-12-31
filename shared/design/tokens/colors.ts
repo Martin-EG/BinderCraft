@@ -54,6 +54,29 @@ const cardColors = {
   sky: palette.sky200,
 };
 
+const brandColors = {
+  surface: palette.cobalt600,
+  spine: palette.cobalt700,
+  text: palette.white,
+  textSoft: palette.mist100,
+  accent: palette.marigold300,
+  accentHover: palette.marigold200,
+  onAccent: palette.ink950,
+};
+
+const sceneryColors = {
+  night: palette.cobalt800,
+  dusk: palette.violet500,
+  blush: palette.blush300,
+  dawn: palette.peach200,
+  sun: palette.cream100,
+  farHill: palette.orchid300,
+  nearHill: palette.orchid500,
+  water: palette.periwinkle400,
+  shore: palette.navy700,
+  ground: palette.ink900,
+};
+
 export const lightColors = {
   surface: {
     canvas: palette.mist50,
@@ -90,6 +113,8 @@ export const lightColors = {
   cover: coverColors,
   coverText: coverTextColors,
   card: cardColors,
+  brand: brandColors,
+  scenery: sceneryColors,
 };
 
 export type SemanticColors = {
@@ -134,4 +159,6 @@ export const darkColors: SemanticColors = {
   cover: coverColors,
   coverText: coverTextColors,
   card: cardColors,
+  brand: brandColors,
+  scenery: sceneryColors,
 };

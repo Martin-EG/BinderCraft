@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 
 import { colorModeScript } from '@bindercraft/shared/design/colorModeScript';
 import { AppHeader } from '@features/shell/components/AppHeader';
 import { AppProviders } from '@features/shell/components/AppProviders';
-import { getPreferredLocale } from '@i18n/getPreferredLocale';
-import { LOCALE_COOKIE } from '@i18n/localeCookie';
 import { messagesByLocale } from '@i18n/messages';
-import type { Locale } from '@i18n/types/locale';
+import { readLocale } from '@i18n/readLocale';
 
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/caveat';
@@ -19,12 +17,6 @@ import '@fontsource-variable/orbitron';
 import '@fontsource-variable/oswald';
 import '@fontsource-variable/pixelify-sans';
 import '@fontsource-variable/playfair-display';
-
-const readLocale = async (): Promise<Locale> =>
-  getPreferredLocale({
-    acceptLanguage: (await headers()).get('accept-language'),
-    saved: (await cookies()).get(LOCALE_COOKIE)?.value,
-  });
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const { shell } = messagesByLocale[await readLocale()];

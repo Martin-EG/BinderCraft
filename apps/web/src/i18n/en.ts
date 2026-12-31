@@ -116,6 +116,72 @@ export const en = {
       unknown: 'Something went wrong. Check your connection and try again.',
     },
   },
+  landing: {
+    metaTitle: 'BinderCraft: join the beta waitlist',
+    metaDescription:
+      'Plan every page of your card binder, fill the pockets with your own art and see it in 3D.',
+    title: 'What if your binder looked like this?',
+    lede: 'Plan your pages, spread your own art across the pockets and print it.',
+    binderLabel:
+      'A binder page turns and reveals one lakeside landscape that continues across the pockets, around two cards.',
+    email: 'Email',
+    emailInvalid: 'Enter a complete email address, such as name@example.com.',
+    errors: {
+      busy: 'Many people are here right now. Wait a minute and try again.',
+      unknown: 'That did not work. Check your connection and try again.',
+    },
+    join: {
+      title: 'Join the beta waitlist',
+      submit: 'Join the waitlist',
+      doneTitle: 'Your request is in',
+      done: (email: string) =>
+        `We will write to ${email} when there is news about the beta.`,
+    },
+    leave: {
+      title: 'Remove my email',
+      submit: 'Remove my email',
+      doneTitle: 'Done',
+      done: (email: string) => `If ${email} was on the waitlist, it is now deleted.`,
+    },
+    consent: 'By joining, you agree to receive emails about the BinderCraft beta.',
+    removal: 'You can delete your email from the list at any time.',
+    privacyLink: 'Privacy and how to delete your email',
+    planTitle: 'Plan every page before you sleeve a card',
+    planText:
+      'Pick a layout with 4, 6 or 9 pockets, then place, swap and move cards until it looks right. Search Pokémon cards in English, Spanish and Japanese, or add any card with your own photo.',
+    planImage: 'A page with nine pockets. Seven hold colorful cards and two are empty.',
+    spreadTitle: 'Spread one picture across the pockets',
+    spreadText:
+      'Place an image behind your cards and BinderCraft splits it for each pocket. It takes the gaps into account, so lines still meet.',
+    spreadImage:
+      'The art studio, with one landscape placed across eight pockets around a card.',
+    viewTitle: 'See it from every angle in 3D',
+    viewText: 'Open the binder, drag the pages and look around it before you print.',
+    viewImage: 'An open 3D binder with rings and a page with a landscape in its pockets.',
+    printTitle: 'Print your art and cut it out',
+    printText:
+      'Download a PDF for A4 or US Letter with cut marks. Pocket sizes are still estimates that we have not checked against real binders, so print a test page first.',
+    printImage: 'A printed sheet with four pieces of a landscape and cut marks.',
+    closingTitle: 'Want to try it early?',
+    signIn: 'Sign in',
+    independent:
+      'BinderCraft is an independent project. It is not affiliated with, sponsored by or endorsed by Nintendo, The Pokémon Company or any other card publisher.',
+    footerLabel: 'More information',
+    privacyTitle: 'Your email and the waitlist',
+    privacyBack: 'Back to BinderCraft',
+    keepTitle: 'What we keep',
+    keepText:
+      'Your email, the language of the page, the day you joined and which version of the consent text you accepted.',
+    useTitle: 'What we use it for',
+    useText:
+      'Only to send you emails about the BinderCraft beta. We do not sell your email or use it for anything else.',
+    whereTitle: 'Where it is',
+    whereText:
+      'In the BinderCraft database, which is hosted by Supabase. This site has no page that shows the list.',
+    removeTitle: 'How to delete it',
+    removeText:
+      'Enter your email below and it is deleted from the waitlist right away. This does not change a BinderCraft account.',
+  },
   localImport: {
     title: (count: number) =>
       `${count} ${count === 1 ? 'binder is' : 'binders are'} saved only in this browser`,
@@ -292,6 +358,9 @@ export const en = {
     error: 'That change was not saved. Try again.',
     loadError: 'Sharing could not be loaded. Check your connection and try again.',
     readOnly: 'Shared with you. View only. Choose a card to see its details.',
+    busyTitle: 'Too many requests',
+    busyDescription:
+      'This link or your network asked too often. Wait a minute and reload the page.',
     unavailableTitle: 'This link does not work',
     unavailableDescription:
       'It may be incomplete, or the owner may have turned it off. Ask them for a new link.',

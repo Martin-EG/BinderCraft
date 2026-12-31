@@ -22,7 +22,7 @@ describe('useUpdatePassword', () => {
     const { result } = renderFeatureHook(() => useUpdatePassword());
     act(() => result.current.run(credentials));
 
-    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/'));
+    await waitFor(() => expect(navigateTo).toHaveBeenCalledExactlyOnceWith('/binders'));
     expect(authRepository.updatePassword).toHaveBeenCalledExactlyOnceWith(credentials);
   });
 

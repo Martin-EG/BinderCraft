@@ -97,6 +97,7 @@ Turborepo workspace.
 - [Code rules](docs/CODE-RULES.md), [design library](docs/DESIGN-LIBRARY.md) and
   [testing](docs/TESTING.md). Read these before you change code.
 - [Hosting](docs/HOSTING.md)
+- [Security review](docs/SECURITY-REVIEW.md)
 - [Decisions](docs/adr) and the reasons behind them
 
 ## Credits

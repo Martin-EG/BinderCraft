@@ -50,7 +50,7 @@ export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) =>
         description: messages.workspace.missingDescription,
       };
 
-  const href = binder ? `/binders/${binder.id}` : '/';
+  const href = binder ? `/binders/${binder.id}` : '/binders';
   const linkLabel = binder ? messages.artwork.back : messages.workspace.back;
   return (
     <Page>

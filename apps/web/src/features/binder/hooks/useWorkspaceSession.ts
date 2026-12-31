@@ -8,6 +8,7 @@ import { flushWorkspace } from '../data/flushWorkspace';
 import { readAfterSave } from '../data/pendingSave';
 import { binderKeys } from './binderKeys';
 import { useAutosave } from './useAutosave';
+import { useSaveRetry } from './useSaveRetry';
 import { useUnsavedChangesWarning } from './useUnsavedChangesWarning';
 
 type SessionStatus = 'loading' | 'missing' | 'error' | 'ready';
@@ -35,6 +36,7 @@ export const useWorkspaceSession = (binderId: string): WorkspaceSessionControls 
     staleTime: Infinity,
   });
   useAutosave();
+  useSaveRetry();
   useUnsavedChangesWarning();
 
   useEffect(() => {

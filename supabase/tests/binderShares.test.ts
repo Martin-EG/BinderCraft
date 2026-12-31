@@ -34,11 +34,13 @@ const run = <Row>(
   sql: string,
   values: unknown[] = [],
   headers: Record<string, string> = {},
+  storageOperation?: string,
 ) =>
   database.runAs(
     userId,
     async (transaction) => (await transaction.query<Row>(sql, values)).rows,
     headers,
+    storageOperation,
   );
 
 const addAsset = async (): Promise<string> => {
@@ -97,15 +99,20 @@ const view = async (token: string) => {
   );
   return row?.shared ?? null;
 };
-const listFiles = async (headers?: Record<string, string>) => {
+const DOWNLOAD = 'storage.object.get_authenticated';
+const listFiles = async (headers?: Record<string, string>, operation = DOWNLOAD) => {
   const rows = await run<{ name: string }>(
     null,
     'select name from storage.objects',
     [],
     headers,
+    operation,
   );
   return rows.map(({ name }) => name).toSorted();
 };
+const openPreviews = (token: string) => listFiles({ 'x-share-token': token });
+const decide = (action: 'block_binder' | 'unblock_binder') =>
+  database.admin.query(`select moderation.${action}($1)`, [binder.id]);
 const setActive = (isActive: boolean, userId = owner) =>
   run(
     userId,
@@ -173,6 +180,21 @@ describe('share links', () => {
     expect(await listFiles({ 'x-share-token': 'wrong' })).toEqual([]);
   });
 
+  it('lets visitors download previews but never create links that outlive the share', async () => {
+    const headers = { 'x-share-token': await share() };
+
+    expect(await listFiles(headers, 'object.get_authenticated')).toHaveLength(2);
+    for (const operation of [
+      'storage.object.sign',
+      'storage.object.sign_many',
+      'storage.object.list',
+      'storage.object.copy',
+      '',
+    ]) {
+      expect(await listFiles(headers, operation)).toEqual([]);
+    }
+  });
+
   it('hides artwork that belongs to a removed leaf', async () => {
     const token = await share();
     const [, second] = binder.leaves;
@@ -190,6 +212,19 @@ describe('share links', () => {
 
     await setActive(true);
     expect(await view(token)).not.toBeNull();
+    expect(await openPreviews(token)).toHaveLength(2);
+  });
+
+  it('stops the binder and its previews while blocked', async () => {
+    const token = await share();
+    await decide('block_binder');
+    await setActive(true);
+    expect(await view(token)).toBeNull();
+    expect(await openPreviews(token)).toEqual([]);
+    await expect(share()).rejects.toMatchObject({ code: 'PT403' });
+
+    await decide('unblock_binder');
+    expect(await openPreviews(token)).toHaveLength(2);
   });
 
   it('replaces the old link for good', async () => {
@@ -199,6 +234,12 @@ describe('share links', () => {
 
     expect(await view(oldToken)).toBeNull();
     expect(await view(newToken)).not.toBeNull();
+    expect(await openPreviews(oldToken)).toEqual([]);
+    expect(await openPreviews(newToken)).toHaveLength(2);
+
+    await setActive(false);
+    await setActive(true);
+    expect(await view(oldToken)).toBeNull();
   });
 
   it('ends when the binder is deleted', async () => {
@@ -206,6 +247,17 @@ describe('share links', () => {
     await run(owner, 'delete from public.binders where id = $1', [binder.id]);
 
     expect(await view(token)).toBeNull();
+    expect(await openPreviews(token)).toEqual([]);
+  });
+
+  it('gives nothing to someone who only knows the account identifier', async () => {
+    await share();
+    const stranger = await database.addUser();
+    const sql = `select name from storage.objects where name like $1 || '/%'`;
+
+    for (const userId of [stranger, null]) {
+      expect(await run(userId, sql, [owner], {}, DOWNLOAD)).toEqual([]);
+    }
   });
 
   it('keeps control with the owner', async () => {

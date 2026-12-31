@@ -12,7 +12,7 @@ import { SignOutButton } from './SignOutButton';
 vi.mock('next/navigation', () => ({ usePathname: vi.fn() }));
 vi.mock('../data/navigateTo', () => ({ navigateTo: vi.fn() }));
 
-beforeEach(() => vi.mocked(usePathname).mockReturnValue('/'));
+beforeEach(() => vi.mocked(usePathname).mockReturnValue('/binders'));
 afterEach(() => {
   vi.restoreAllMocks();
   vi.mocked(navigateTo).mockClear();
