@@ -58,7 +58,7 @@ You need Node 24, pnpm 12 and a [Supabase](https://supabase.com) project.
    ```
 
    ```bash
-   npx supabase db push
+   npx supabase db push --remote
    ```
 
    Do not paste migrations into the SQL editor, because it does not record them. See
