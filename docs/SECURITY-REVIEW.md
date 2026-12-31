@@ -21,6 +21,9 @@ production:
 By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) and changed
 the settings of Supabase and Vercel (findings 5, 10 and 12).
 
+**Backups are still missing.** They are not one of the findings, see
+[Not checked](#not-checked).
+
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
 | 1   | High     | Shared pictures can outlive their link                | Corrected in PR 37          |
@@ -236,7 +239,11 @@ This review could not reach the real projects. The owner reported these checks a
 2026-12-31, without findings:
 
 - Preview deployments do not use the production Supabase project.
-- A backup was restored, which section 20 of the PRD asks for.
 - The policies work on the real Supabase Storage, with the test plans of PR 37 and PR 40.
 
-Repeat them after a change to the projects, the backups or the storage policies.
+Repeat them after a change to the projects or the storage policies.
+
+## Not checked
+
+- **Restoring a backup:** section 20 of `PRD.md` asks for a tested restore, which is still
+  missing. It needs a backup first, and the owner confirmed on 2026-12-31 that none exist.
