@@ -33,6 +33,7 @@ export const createEslintConfig = () =>
   tseslint.config(
     {
       ignores: [
+        '.claude/worktrees/**',
         '**/node_modules/**',
         '**/.next*/**',
         '**/.turbo/**',

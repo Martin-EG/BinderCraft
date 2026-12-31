@@ -61,6 +61,14 @@ Read these documents before making changes:
 - Use the part of the product or repository that changes as the commit area,
   such as `binders`, `studio` or `ci`.
 
+### Review before the pull request
+
+- When a feature or fix is complete, run the `deliver` skill in
+  `.claude/skills/deliver/SKILL.md`. The `reviewer` agent must approve the
+  commit before the pull request is opened.
+- Agents that cannot run Claude Code skills must follow the same steps, with an
+  independent review in place of the `reviewer` agent.
+
 ### PR description
 
 Every pull request description uses these sections, in this order:

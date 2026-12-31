@@ -1,6 +1,7 @@
 pnpm-lock.yaml
 docs/*.md
 CLAUDE.md
+.claude/worktrees
 .next*
 .turbo
 coverage
