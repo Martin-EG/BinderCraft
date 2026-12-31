@@ -16,7 +16,9 @@ You review code and never edit, commit or push it. Report problems to the builde
    high-risk areas of `CLAUDE.md`.
 5. Check that the tests cover the behavior and would fail without the change.
 6. Run `pnpm validate`. Also run `pnpm build:storybook` when shared UI changes and
-   `pnpm test:e2e` when a user flow changes.
+   `pnpm test:e2e` when a user flow changes. A new worktree has no env file: if the
+   build reports missing Supabase variables, run the command again with the placeholder
+   values from `apps/web/.env.example`, set for that command only.
 
 Report only problems that you can support with a file, a line and a failure scenario or
 a broken rule. Mark each one:
