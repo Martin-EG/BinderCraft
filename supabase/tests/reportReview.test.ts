@@ -130,8 +130,14 @@ describe('report review', () => {
   it('records nothing when nothing changes', async () => {
     await decide('dismiss');
     await decide('unblock');
-
     expect(await readDecisions()).toEqual([]);
+
+    await decide('block');
+    const { blocked } = await readQueue();
+    await decide('block');
+
+    expect(await readDecisions()).toHaveLength(1);
+    expect((await readQueue()).blocked).toEqual(blocked);
     await expect(decide('delete')).rejects.toThrow('Unknown decision');
   });
 

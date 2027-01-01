@@ -8,10 +8,12 @@ import {
   Notice,
   TextAreaField,
 } from '@bindercraft/shared/ui';
+import { REPORT_REASONS } from '@features/common/data/reportReasons';
+import type { ReportReason } from '@features/common/types/report';
 import { useMessages } from '@i18n/useMessages';
 
 import { REPORT_DETAILS_LENGTH } from '../data/reportSchema';
-import type { BinderReport, ReportReason } from '../types/report';
+import type { BinderReport } from '../types/report';
 import { ShareNote } from './ShareDialog.styles';
 
 interface ReportFormProps {
@@ -20,8 +22,6 @@ interface ReportFormProps {
   readonly onCancel: () => void;
   readonly onSend: (report: BinderReport) => void;
 }
-
-const reasons: readonly ReportReason[] = ['rights', 'inappropriate', 'personal', 'other'];
 
 export const ReportForm = ({
   hasError,
@@ -48,7 +48,7 @@ export const ReportForm = ({
       }}
     >
       <ChoiceGroup<ReportReason | ''>
-        choices={reasons.map((value) => ({ label: report.reasons[value], value }))}
+        choices={REPORT_REASONS.map((value) => ({ label: report.reasons[value], value }))}
         disabled={isPending}
         legend={report.reason}
         onChange={setReason}

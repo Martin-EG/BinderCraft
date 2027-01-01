@@ -62,14 +62,21 @@ returns void
 language plpgsql
 set search_path = ''
 as $$
+declare
+  v_blocked_at timestamptz;
+  v_count integer;
 begin
-  update public.binder_shares set blocked_at = now() where binder_id = target_binder_id;
+  select blocked_at into v_blocked_at from public.binder_shares
+  where binder_id = target_binder_id for update;
   if not found then
     raise exception 'Shared binder not found';
   end if;
-  perform moderation.record_decision(
-    target_binder_id, 'block', moderation.close_reports(target_binder_id)
-  );
+  update public.binder_shares set blocked_at = now()
+  where binder_id = target_binder_id and blocked_at is null;
+  v_count := moderation.close_reports(target_binder_id);
+  if v_blocked_at is null or v_count > 0 then
+    perform moderation.record_decision(target_binder_id, 'block', v_count);
+  end if;
 end;
 $$;
 

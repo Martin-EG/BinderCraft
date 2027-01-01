@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBinder } from '@bindercraft/domain/testing';
 import { getAxeViolations } from '@bindercraft/shared/testing';
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { moderationRepository } from '@features/moderation/data/moderationRepository';
 
 import { binderArchive } from '../../data/binderArchive';
 import { binderRepository } from '../../data/binderRepository';
@@ -22,6 +23,16 @@ describe('BinderLibrary', () => {
       '/binders/new',
     );
     expect(await getAxeViolations(container)).toEqual([]);
+  });
+
+  it('leads an administrator to the reports', async () => {
+    vi.spyOn(moderationRepository, 'isAdmin').mockResolvedValue(true);
+    renderFeature(<BinderLibrary />);
+
+    expect(await screen.findByRole('link', { name: 'Reports' })).toHaveAttribute(
+      'href',
+      '/admin/reports',
+    );
   });
 
   it('duplicates and deletes with confirmation', async () => {

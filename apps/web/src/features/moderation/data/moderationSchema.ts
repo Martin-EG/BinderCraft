@@ -1,12 +1,14 @@
 import { z } from 'zod';
 
+import { REPORT_REASONS } from '@features/common/data/reportReasons';
+
 const binder = { binderId: z.string(), ownerEmail: z.string().nullable() };
 
 const report = z.object({
   createdAt: z.string(),
   details: z.string(),
   id: z.number(),
-  reason: z.enum(['inappropriate', 'other', 'personal', 'rights']),
+  reason: z.enum(REPORT_REASONS),
 });
 
 export const moderationSchema = z.object({
