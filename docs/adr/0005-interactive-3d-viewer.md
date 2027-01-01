@@ -84,12 +84,15 @@ Chrome 159 on iOS 27.2.1, viewport 402 × 780, pixel ratio 3, on the preview dep
 - Memory was stable: textures, megabytes and 208 buffers did not change in three passes.
 - Both runs stayed near one frame every 33 ms in every view, also the flat one. These runs
   did not read the still frame rate, so the source of that cap is not known.
-- The lower pixel ratio gained nothing, so the application keeps its limit of 2.
+- Under that cap the lower pixel ratio could not show a gain, so the application keeps its
+  limit of 2.
+- The 3D rates are just under 30 FPS, so the page reports them as below the target.
 - This is a high-end phone. 30 FPS on a midrange phone is not verified.
 
 ## Known gaps
 
-- Performance and memory on phones are not measured.
+- No midrange or Android phone has been measured.
+- The cause of the cap near 30 FPS on the iPhone is not known.
 - Firefox and Safari are not tested.
 - There are no shadows.
 - Cover, ring and leaf thickness are visual estimates.
