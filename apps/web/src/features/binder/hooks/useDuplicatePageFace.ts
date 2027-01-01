@@ -3,13 +3,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { duplicateFace } from '@bindercraft/domain';
 import { createId } from '@bindercraft/shared/identity';
 import { copyFaceArtwork } from '@features/artwork/data/copyFaceArtwork';
-import { removeFaceDesign } from '@features/artwork/data/removeFaceDesign';
 import { artworkKeys } from '@features/artwork/hooks/artworkKeys';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 import { useWorkspaceBinder } from '@features/workspace/hooks/useWorkspaceBinder';
 
+import { discardStagedFaceCopy } from '../data/discardStagedFaceCopy';
 import { stageFaceCopy } from '../data/stageFaceCopy';
 import { waitForSavedLeaf } from '../data/waitForSavedLeaf';
+import { watchStagedFaceCopy } from '../data/watchStagedFaceCopy';
 import type { PageFaceCopy } from '../types/pageFaceCopy';
 import { binderKeys } from './binderKeys';
 
@@ -64,17 +65,19 @@ export const useDuplicatePageFace = () => {
       await waitForSavedLeaf(binderId, targetLeafId, target.id);
       getWorkspace();
       await stageFaceCopy(target.id, face.id, targetArtwork);
-      const copied = await copyFaceArtwork(binderId, [
-        { sourceId: source.id, targetId: face.id },
-      ]);
-
-      if (copied.length === 0) throw new Error('There is no source artwork to copy');
-
+      let copied: Awaited<ReturnType<typeof copyFaceArtwork>> = [];
+      const discard = () => discardStagedFaceCopy(face.id, copied);
       try {
+        copied = await copyFaceArtwork(binderId, [
+          { sourceId: source.id, targetId: face.id },
+        ]);
+        if (copied.length === 0) throw new Error('There is no source artwork to copy');
+
         await queryClient.invalidateQueries({ queryKey: artworkKeys.binder(binderId) });
         getWorkspace().execute({ type: 'replaceFace', face, faceId: target.id });
+        watchStagedFaceCopy(binderId, face.id, discard);
       } catch (error) {
-        await Promise.allSettled(copied.map(removeFaceDesign));
+        await discard().catch(() => undefined);
         throw error;
       }
     },

@@ -210,6 +210,11 @@ describe('share links', () => {
       leaves: [{ ...first, front: copy }, second],
     };
     await saveBinder(edited);
+    expect(
+      await run(owner, 'select public.discard_staged_face_copy($1) as discarded', [
+        copy.id,
+      ]),
+    ).toEqual([{ discarded: false }]);
     expect(await readFaces()).toEqual([{ id: first.back.id }, { id: copy.id }]);
     await expect(
       run(owner, 'delete from public.face_designs where id = $1', [artwork.id]),
@@ -238,6 +243,22 @@ describe('share links', () => {
 
     const copyArt = await addDesign(copy.id);
     const concurrentArt = await addDesign(second.back.id);
+    await expect(saveBinder(edited)).rejects.toMatchObject({ code: 'PT409' });
+
+    const discard = (userId: string) =>
+      run<{ discarded: boolean }>(
+        userId,
+        'select public.discard_staged_face_copy($1) as discarded',
+        [copy.id],
+      );
+    expect(await discard(await database.addUser())).toEqual([{ discarded: false }]);
+    expect(await discard(owner)).toEqual([{ discarded: true }]);
+    expect(await discard(owner)).toEqual([{ discarded: true }]);
+    expect(
+      await run(owner, 'select id from public.face_designs where page_face_id = $1', [
+        copy.id,
+      ]),
+    ).toEqual([]);
     await expect(saveBinder(edited)).rejects.toMatchObject({ code: 'PT409' });
 
     const token = await share();

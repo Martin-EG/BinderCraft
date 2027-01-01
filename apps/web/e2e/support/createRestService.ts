@@ -130,6 +130,13 @@ export const createRestService = (database: TestDatabase): RestHandler => {
             JSON.stringify(body.target_artwork),
           ]);
           return { status: 204 };
+        case 'POST /rpc/discard_staged_face_copy':
+          return {
+            status: 200,
+            body: await run(userId, 'select discard_staged_face_copy($1) as result', [
+              body.copy_face,
+            ]),
+          };
         case 'POST /rpc/delete_account':
           await run(userId, 'select delete_account()');
           return { status: 204 };

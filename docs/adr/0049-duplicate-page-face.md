@@ -21,5 +21,7 @@ selected cards.
   switch the whole face, including its artwork, without re-uploading any assets.
 - The server checks the confirmed destination artwork versions both when preparing
   and when activating a copy. A concurrent edit requires a fresh confirmation.
+- A prepared copy that cannot be saved or is dropped from history is discarded.
+  A copy already activated by a save stays available for undo and redo.
 - Only current faces and their artwork appear when reading or sharing a binder.
   Older artwork versions stay stored for undo and count toward account limits.

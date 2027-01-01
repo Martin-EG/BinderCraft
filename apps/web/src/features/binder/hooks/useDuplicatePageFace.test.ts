@@ -12,6 +12,9 @@ import { stageFaceCopy } from '../data/stageFaceCopy';
 import { useDuplicatePageFace } from './useDuplicatePageFace';
 import { useLeafCopyStatus } from './useLeafCopyStatus';
 
+vi.mock('../data/discardStagedFaceCopy', () => ({
+  discardStagedFaceCopy: vi.fn(async () => undefined),
+}));
 vi.mock('../data/stageFaceCopy', () => ({ stageFaceCopy: vi.fn(async () => undefined) }));
 
 const binder = buildBinder([
