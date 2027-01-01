@@ -24,6 +24,6 @@ export const toDatabaseKey = (id: string): string =>
 export const toManifestKey = (id: string): string =>
   `${SNAPSHOT_PREFIX}${id}/manifest.json`;
 
-// The version is part of the key, so a replaced file is copied again.
-export const toFileKey = ({ bucket, name, version }: StoredFile): string =>
-  `${FILE_PREFIX}${bucket}/${name}/${version}.age`;
+// A replaced file or a new encryption key changes the path, so the file is copied again.
+export const toFileKey = ({ bucket, name, version }: StoredFile, keyId: string): string =>
+  `${FILE_PREFIX}${bucket}/${name}/${version}.${keyId}.age`;

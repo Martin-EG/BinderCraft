@@ -20,7 +20,7 @@ const setUp = () => {
   const sources = createFakeSources();
   const backUp = (days: number, names: readonly string[]) => {
     sources.state.files = names.map((name) => testFile(name));
-    const services = { ...sources, archive, commit: 'abc', seal: reverse };
+    const services = { ...sources, archive, commit: 'abc', keyId: 'k1', seal: reverse };
     return createBackup({ ...services, now: () => daysAgo(days) });
   };
   const has = (part: string) => [...objects.keys()].some((key) => key.includes(part));

@@ -337,6 +337,9 @@ that adds or alters the privacy text, which already says that backups exist.
    and keep a second copy offline. Without it, no backup can be read. Only the line that
    starts with `age1`, the public key, goes to GitHub.
 
+   To change the key later, replace the variable. The next run copies every file again.
+   Keep the old key for 30 more days, because older copies need it.
+
    ```bash
    age-keygen -o ~/bindercraft-backup-key.txt
    ```
@@ -409,7 +412,7 @@ Rehearse after the setup, then every three months and after a change to the sche
    - `RESTORE_DATABASE_URL`: Session pooler address of the **test** project.
    - `RESTORE_SUPABASE_URL` and `RESTORE_SECRET_KEY`: the same for the test project.
    - `RESTORE_AGE_KEY_FILE`: full path of the key file.
-4. Without a copy yet, make one now:
+4. Without a copy yet, make one now. Do not run it while the workflow runs:
 
    ```bash
    pnpm --filter @bindercraft/database backups create
@@ -429,14 +432,15 @@ Rehearse after the setup, then every three months and after a change to the sche
 
    It refuses a project that already has accounts. When it stops halfway, run it again.
    If the rows do not load, check out the `commit` in the `manifest.json` of that copy,
-   create another test project and repeat from step 5.
+   create another test project and repeat from step 5. A copy made on a computer records
+   `unknown`, so use the `main` of that day.
 
 7. Deploy `store-image` to the test project, as [section 6](#6-deploy-the-image-check)
    explains. Run the application with the address and publishable key of the test project
-   in `apps/web/.env.local`.
+   in `apps/web/.env.local`. Put your usual file aside first.
 8. Sign in with an existing account, open a binder with photos and a saved design, and
    create a new photo. **Stop the timer** and write the result in the table below.
-9. Delete the test project, `apps/web/.env.local` and the variables file.
+9. Delete the test project and the variables file, and put back your `.env.local`.
 
 | Date    | Copy restored | Accounts | Files | Time | Problems |
 | ------- | ------------- | -------- | ----- | ---- | -------- |

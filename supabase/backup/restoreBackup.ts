@@ -4,21 +4,7 @@ import { listSnapshots } from './listSnapshots';
 import { readManifest } from './readManifest';
 import { toDatabaseKey, toFileKey } from './snapshotKeys';
 import type { Archive } from './types/archive';
-import type { Open } from './types/encryption';
-import type { Database, FileStore } from './types/sources';
-
-export interface RestoreServices {
-  readonly archive: Archive;
-  readonly database: Database;
-  readonly files: FileStore;
-  readonly open: Open;
-}
-
-export interface RestoreResult {
-  readonly commit: string;
-  readonly files: number;
-  readonly id: string;
-}
+import type { RestoreResult, RestoreServices } from './types/restore';
 
 const findSnapshot = async (archive: Archive, requested: string): Promise<string> => {
   const complete = (await listSnapshots(archive)).filter((item) => item.isComplete);
@@ -47,7 +33,10 @@ export const restoreBackup = async (
 
   // Files go first: if one fails, the database is still empty and this can run again.
   for (const file of manifest.files) {
-    await files.upload(file, await open(await archive.read(toFileKey(file))));
+    await files.upload(
+      file,
+      await open(await archive.read(toFileKey(file, manifest.keyId))),
+    );
   }
   await database.load(dump);
   return { commit: manifest.commit, files: manifest.files.length, id };

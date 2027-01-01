@@ -1,4 +1,5 @@
 import { Decrypter, Encrypter } from 'age-encryption';
+import { createHash } from 'node:crypto';
 
 import type { Open, Seal } from './types/encryption';
 
@@ -8,6 +9,9 @@ export const createSeal = (recipient: string): Seal => {
   encrypter.addRecipient(recipient);
   return (bytes) => encrypter.encrypt(bytes);
 };
+
+export const toKeyId = (recipient: string): string =>
+  createHash('sha256').update(recipient).digest('hex').slice(0, 16);
 
 export const createOpen = (identity: string): Open => {
   const decrypter = new Decrypter();

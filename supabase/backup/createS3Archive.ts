@@ -6,15 +6,7 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 
-import type { Archive } from './types/archive';
-
-export interface S3Settings {
-  readonly accessKeyId: string;
-  readonly bucket: string;
-  readonly endpoint: string;
-  readonly region: string;
-  readonly secretAccessKey: string;
-}
+import type { Archive, S3Settings } from './types/archive';
 
 export const createS3Archive = ({
   accessKeyId,

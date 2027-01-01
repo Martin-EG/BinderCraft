@@ -1,7 +1,7 @@
 import { generateIdentity, identityToRecipient } from 'age-encryption';
 import { describe, expect, it } from 'vitest';
 
-import { createOpen, createSeal, readIdentity } from './createEncryption';
+import { createOpen, createSeal, readIdentity, toKeyId } from './createEncryption';
 import { toBytes } from './testing/createFakeSources';
 
 describe('createEncryption', () => {
@@ -19,6 +19,11 @@ describe('createEncryption', () => {
     const open = createOpen(await generateIdentity());
 
     await expect(open(await seal(toBytes('x')))).rejects.toThrow();
+  });
+
+  it('gives every public key its own short fingerprint', () => {
+    expect(toKeyId('age1first')).toMatch(/^[0-9a-f]{16}$/);
+    expect(toKeyId('age1first')).not.toBe(toKeyId('age1second'));
   });
 
   it('reads the key from an age-keygen file', () => {

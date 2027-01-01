@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createDatabase } from './createDatabase';
-import type { Run } from './createRunner';
+import type { Run } from './types/run';
 
 const createFake = (output = '') => {
   const run = vi.fn<Run>().mockResolvedValue(Buffer.from(output));

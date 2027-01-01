@@ -1,12 +1,5 @@
 import { SNAPSHOT_PREFIX, toManifestKey, toSnapshotDate } from './snapshotKeys';
-import type { Archive } from './types/archive';
-
-export interface Snapshot {
-  readonly date: Date;
-  readonly id: string;
-  readonly isComplete: boolean;
-  readonly keys: readonly string[];
-}
+import type { Archive, Snapshot } from './types/archive';
 
 // Newest first. A snapshot is complete once its manifest, written last, exists.
 export const listSnapshots = async (archive: Archive): Promise<readonly Snapshot[]> => {

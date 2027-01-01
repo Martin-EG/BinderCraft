@@ -14,6 +14,7 @@ const setUp = (names: readonly string[]) => {
     ...sources,
     archive,
     commit: 'abc',
+    keyId: 'k1',
     now: () => new Date(Date.UTC(2027, 0, day++)),
     seal: reverse,
   };
@@ -31,12 +32,13 @@ describe('createBackup', () => {
     expect(result).toEqual({ copied: 1, files: 1, id: '2027-01-01T00-00-00Z' });
     const dump = objects.get(`snapshots/${result.id}/database.sql.gz.age`) ?? [];
     expect(decode(gunzipSync(new Uint8Array([...dump].toReversed())))).toBe('copy rows');
-    const file = objects.get('files/artwork/one/v1.age') ?? [];
+    const file = objects.get('files/artwork/one/v1.k1.age') ?? [];
     expect(decode(new Uint8Array([...file].toReversed()))).toBe('content of one');
     await expect(readManifest(archive, result.id)).resolves.toEqual({
       commit: 'abc',
       createdAt: '2027-01-01T00:00:00.000Z',
       files: [testFile('one')],
+      keyId: 'k1',
       migrations: ['1', '2'],
     });
   });
@@ -50,6 +52,16 @@ describe('createBackup', () => {
       copied: 1,
       files: 2,
     });
+  });
+
+  it('copies every file again after the encryption key changes', async () => {
+    const { objects, services } = setUp(['one']);
+    await createBackup(services);
+
+    await expect(createBackup({ ...services, keyId: 'k2' })).resolves.toMatchObject({
+      copied: 1,
+    });
+    expect(objects.has('files/artwork/one/v1.k2.age')).toBe(true);
   });
 
   it('leaves out a file that is deleted while the backup runs', async () => {

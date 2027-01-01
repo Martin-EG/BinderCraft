@@ -1,16 +1,17 @@
 import { readFile } from 'node:fs/promises';
 
-import type { BackupServices } from './createBackup';
 import { createDatabase } from './createDatabase';
-import { createOpen, createSeal, readIdentity } from './createEncryption';
+import { createOpen, createSeal, readIdentity, toKeyId } from './createEncryption';
 import { createFileStore } from './createFileStore';
 import { createRunner } from './createRunner';
 import { createS3Archive } from './createS3Archive';
-import type { Environment } from './createSettingsReader';
 import { createSettingsReader } from './createSettingsReader';
-import type { RestoreServices } from './restoreBackup';
 import { toConnectionEnvironment } from './toConnectionEnvironment';
 import type { Archive } from './types/archive';
+import type { BackupServices } from './types/backup';
+import type { Environment } from './types/environment';
+import type { RestoreServices } from './types/restore';
+import type { Services } from './types/services';
 
 const createArchive = (environment: Environment): Archive => {
   const read = createSettingsReader(environment);
@@ -26,7 +27,7 @@ const createArchive = (environment: Environment): Archive => {
 const createProjectDatabase = (environment: Environment, url: string) =>
   createDatabase(createRunner({ ...environment, ...toConnectionEnvironment(url) }));
 
-export const createServices = (environment: Environment) => {
+export const createServices = (environment: Environment): Services => {
   const read = createSettingsReader(environment);
 
   return {
@@ -36,6 +37,7 @@ export const createServices = (environment: Environment) => {
       commit: environment.GITHUB_SHA ?? 'unknown',
       database: createProjectDatabase(environment, read('BACKUP_DATABASE_URL')),
       files: createFileStore(read('BACKUP_SUPABASE_URL'), read('BACKUP_SECRET_KEY')),
+      keyId: toKeyId(read('BACKUP_AGE_RECIPIENT')),
       now: () => new Date(),
       seal: createSeal(read('BACKUP_AGE_RECIPIENT')),
     }),
@@ -50,5 +52,3 @@ export const createServices = (environment: Environment) => {
     }),
   };
 };
-
-export type Services = ReturnType<typeof createServices>;

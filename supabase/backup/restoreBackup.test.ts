@@ -8,7 +8,7 @@ import { createMemoryArchive } from './testing/createMemoryArchive';
 const setUp = async () => {
   const { archive } = createMemoryArchive();
   const source = createFakeSources([testFile('one')]);
-  const backup = { ...source, archive, commit: 'abc', seal: reverse };
+  const backup = { ...source, archive, commit: 'abc', keyId: 'k1', seal: reverse };
   await createBackup({ ...backup, now: () => new Date('2027-01-01T00:00:00Z') });
   await createBackup({ ...backup, now: () => new Date('2027-01-02T00:00:00Z') });
   const target = createFakeSources();

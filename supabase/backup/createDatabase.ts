@@ -1,4 +1,3 @@
-import type { Run } from './createRunner';
 import {
   APP_SCHEMAS,
   AUTH_TABLES,
@@ -8,6 +7,7 @@ import {
   PREPARE_LOAD,
 } from './databaseQueries';
 import type { StoredFile } from './types/manifest';
+import type { Run } from './types/run';
 import type { Database } from './types/sources';
 
 const FAIL_FAST = ['--no-psqlrc', '--set=ON_ERROR_STOP=1'];

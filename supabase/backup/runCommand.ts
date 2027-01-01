@@ -1,7 +1,7 @@
 import { createBackup } from './createBackup';
-import type { Services } from './createServices';
 import { pruneBackups } from './pruneBackups';
 import { restoreBackup } from './restoreBackup';
+import type { Services } from './types/services';
 
 const USAGE = 'Use one of: create, prune, restore <snapshot id or latest>';
 

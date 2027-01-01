@@ -24,8 +24,8 @@ describe('snapshotKeys', () => {
   it('builds the keys of a snapshot and of a file version', () => {
     expect(toDatabaseKey('a')).toBe('snapshots/a/database.sql.gz.age');
     expect(toManifestKey('a')).toBe('snapshots/a/manifest.json');
-    expect(toFileKey(testFile('u/d/original', 'abc'))).toBe(
-      'files/artwork/u/d/original/abc.age',
+    expect(toFileKey(testFile('u/d/original', 'abc'), 'k1')).toBe(
+      'files/artwork/u/d/original/abc.k1.age',
     );
   });
 });

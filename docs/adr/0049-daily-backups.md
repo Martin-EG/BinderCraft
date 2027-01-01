@@ -16,7 +16,7 @@ at most 24 hours of lost data, 4 hours to restore and a rehearsed restore.
   the storage can read an older copy. The owner keeps the secret key.
 - Only rows are saved. The schema comes from the migrations, and a restore goes into a new
   project, so it cannot replace a project that has accounts.
-- A file is copied once, under a version of its content. Daily full copies would exceed the
+- A file is copied once for each version of its content and each encryption key. Daily full copies would exceed the
   download allowance of the free plan.
 - Copies expire after 30 days. The newest complete one stays while later ones fail.
 - The list of files is not encrypted, because removing old files needs it and the job
@@ -30,4 +30,6 @@ at most 24 hours of lost data, 4 hours to restore and a rehearsed restore.
 - The job holds a secret key and the database password of production.
 - Whoever has the storage key can delete the copies. The bucket has no Object Lock.
 - All rows and each file are held in memory while they are encrypted.
+- If GitHub turns the schedule off, no copy expires until it runs again.
+- The database connection is encrypted, but the server certificate is not checked.
 - Dashboard settings and changes made outside the migrations are not saved.

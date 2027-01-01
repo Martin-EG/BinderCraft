@@ -55,7 +55,7 @@ export const legalEn: LegalMessages = {
             'Supabase: database, sign-in and file storage.',
             'Vercel: hosts the site and receives the requests your browser makes to it.',
             'Resend: sends the confirmation and password emails, so it receives your email address and the message.',
-            'GitHub: runs the daily backup, so the data passes through its servers while it is encrypted.',
+            'GitHub: runs the daily backup, so its servers read the data while they encrypt it.',
             'Backblaze: stores the encrypted backups and does not have the key to read the database or the images.',
             'TCGdex: the card catalog. Your browser asks it directly for searches, card data, prices and card pictures, so it receives your IP address and what you search for. This also happens to visitors of a shared binder with catalog cards.',
             'People with your share link, as explained below.',

@@ -1,4 +1,4 @@
-export type Environment = Readonly<Record<string, string | undefined>>;
+import type { Environment } from './types/environment';
 
 export const createSettingsReader =
   (environment: Environment) =>

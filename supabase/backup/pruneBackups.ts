@@ -1,17 +1,12 @@
 import { listSnapshots } from './listSnapshots';
 import { readManifest } from './readManifest';
 import { FILE_PREFIX, toFileKey } from './snapshotKeys';
-import type { Archive } from './types/archive';
+import type { Archive, PruneResult } from './types/archive';
 
 // The privacy notice names this period. Change both together.
 export const RETENTION_DAYS = 30;
 
 const DAY = 86_400_000;
-
-export interface PruneResult {
-  readonly files: number;
-  readonly snapshots: number;
-}
 
 export const pruneBackups = async (archive: Archive, now: Date): Promise<PruneResult> => {
   const cutoff = now.getTime() - RETENTION_DAYS * DAY;
@@ -25,7 +20,7 @@ export const pruneBackups = async (archive: Archive, now: Date): Promise<PruneRe
   for (const snapshot of snapshots.filter(isKept)) {
     if (!snapshot.isComplete) continue;
     const manifest = await readManifest(archive, snapshot.id);
-    for (const file of manifest.files) referenced.add(toFileKey(file));
+    for (const file of manifest.files) referenced.add(toFileKey(file, manifest.keyId));
   }
 
   const expired = snapshots.filter((snapshot) => !isKept(snapshot));

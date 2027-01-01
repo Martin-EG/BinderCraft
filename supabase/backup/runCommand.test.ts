@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { Services } from './createServices';
 import { runCommand } from './runCommand';
 import { createFakeSources, reverse, testFile } from './testing/createFakeSources';
 import { createMemoryArchive } from './testing/createMemoryArchive';
+import type { Services } from './types/services';
 
 const setUp = () => {
   const { archive } = createMemoryArchive();
@@ -15,6 +15,7 @@ const setUp = () => {
       ...source,
       archive,
       commit: 'abc',
+      keyId: 'k1',
       now: () => new Date('2027-01-01T00:00:00Z'),
       seal: reverse,
     }),

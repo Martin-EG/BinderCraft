@@ -21,6 +21,12 @@ describe('createRunner', () => {
     await expect(run(node, ['-e', script])).rejects.toThrow(/failed \(3\): broken$/);
   });
 
+  it('prefers the line with the error to an earlier warning', async () => {
+    const script = 'console.error("warning: old\\nerror: broken"); process.exit(1)';
+
+    await expect(run(node, ['-e', script])).rejects.toThrow(/: error: broken$/);
+  });
+
   it('reports a command that is not installed', async () => {
     await expect(run('missing-command', [])).rejects.toThrow('ENOENT');
   });

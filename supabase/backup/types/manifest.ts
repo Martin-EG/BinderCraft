@@ -9,5 +9,6 @@ export interface Manifest {
   readonly commit: string;
   readonly createdAt: string;
   readonly files: readonly StoredFile[];
+  readonly keyId: string;
   readonly migrations: readonly string[];
 }
