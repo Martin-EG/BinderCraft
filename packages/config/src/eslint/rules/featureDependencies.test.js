@@ -9,6 +9,7 @@ RuleTester.describe = describe;
 RuleTester.it = it;
 
 const features = '/repo/apps/web/src/features';
+const benchmark = `${features}/benchmark/hooks/useRun.ts`;
 const artwork = `${features}/artwork/components/Editor.tsx`;
 const binder = `${features}/binder/components/studio/Studio.tsx`;
 const cards = `${features}/cards/hooks/useCards.ts`;
@@ -22,6 +23,7 @@ const tester = new RuleTester({ languageOptions: { parser: tseslint.parser } });
 
 tester.run('feature-dependencies', featureDependencies, {
   valid: [
+    { filename: benchmark, code: "import { a } from '@features/binder/data/a';" },
     { filename: artwork, code: "import { a } from '@features/cards/hooks/useCards';" },
     { filename: artwork, code: "import { a } from '../hooks/useStudio';" },
     { filename: artwork, code: "import { useState } from 'react';" },
@@ -38,6 +40,7 @@ tester.run('feature-dependencies', featureDependencies, {
     },
   ],
   invalid: [
+    { filename: binder, code: "import { a } from '@features/benchmark/data/a';", errors },
     {
       filename: artwork,
       code: "import { a } from '@features/binder/hooks/useBinder';",

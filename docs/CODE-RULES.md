@@ -97,7 +97,7 @@ import path.
 packages. Reusable code that needs one of them belongs in
 `apps/web/src/features/common/`, which must not import another feature.
 
-Dependencies between features go one way: `share`, `binder`, `viewer`, `artwork`,
+Dependencies between features go one way: `share`, `benchmark`, `binder`, `viewer`, `artwork`,
 `cards`, `images`, `common`. A feature never imports one that comes before it. The state
 of the open binder lives in `workspace`, which imports no other feature. A page in `app/`
 combines features that must not import each other. The `feature-dependencies` rule lists

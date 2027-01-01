@@ -424,6 +424,33 @@ export const es: Messages = {
     image: 'Imagen',
     englishImage: 'En inglés',
   },
+  benchmark: {
+    title: 'Medición de rendimiento',
+    intro: (leaves) =>
+      `Crea una carpeta de ${leaves} hojas con cartas inventadas y pasa sus páginas. Tarda unos ocho minutos. Deja la pantalla encendida y no salgas. No se guarda ni se envía nada.`,
+    start: 'Iniciar medición',
+    preparing: (done, total) => `Preparando cartas: ${done} de ${total}`,
+    prepareError: 'No se pudieron preparar las cartas en este dispositivo.',
+    running: (phase, cycle) => `Midiendo: ${phase}, vuelta ${cycle}`,
+    phases: {
+      flat: 'Vista plana',
+      spatial: 'Vista 3D',
+      reduced: 'Vista 3D, calidad reducida',
+    },
+    results: 'Resultados',
+    passes: 'Llega a 30 FPS.',
+    below: 'No llega a 30 FPS.',
+    lost: (phase) => `${phase}: se perdió la vista.`,
+    memoryStable: 'La memoria en 3D se mantuvo estable.',
+    memoryGrew: 'La memoria en 3D creció entre vueltas.',
+    memoryUnknown: 'Faltan dos vueltas completas para juzgar la memoria en 3D.',
+    interrupted: 'Saliste de la pantalla durante la medición. Mide otra vez.',
+    reducedMotion:
+      'La reducción de movimiento está activa y las páginas no se animaron. Desactívala y mide otra vez.',
+    copy: 'Copiar el reporte',
+    copied: 'Copiado',
+    report: 'Reporte completo',
+  },
   viewer: {
     view: 'Vista',
     flat: 'Plana',

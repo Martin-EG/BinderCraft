@@ -16,6 +16,7 @@ describe('isPublicPath', () => {
     '/api/shared-binder',
     '/api/shared-preview/binder/asset',
     '/api/waitlist',
+    '/performance',
     '/',
     '/privacy',
   ])('opens %s to visitors', (pathname) => expect(isPublicPath(pathname)).toBe(true));
