@@ -40,8 +40,15 @@ export const createAuthService = (database: TestDatabase): AuthService => {
   ) => {
     const email = String(body.email);
     const id = await database.addUser(invitationCode);
+    await database.admin.query('update auth.users set email = $2 where id = $1', [
+      id,
+      email,
+    ]);
     if (body.isInviter) {
       await database.admin.query('insert into inviters values ($1)', [id]);
+    }
+    if (body.isAdmin) {
+      await database.admin.query('insert into moderation.admins values ($1)', [id]);
     }
     if (body.storageBytes !== undefined) {
       const sql =
@@ -112,12 +119,6 @@ export const createAuthService = (database: TestDatabase): AuthService => {
       switch (url.pathname) {
         case '/test/accounts':
           return { status: 201, body: toUser(await addAccount(body, true)) };
-        case '/test/blocked-links': {
-          const sql = `select moderation.block_binder(binder_id)
-            from moderation.open_reports where link = $1`;
-          const { rows } = await database.admin.query(sql, [body.link]);
-          return { status: rows.length > 0 ? 200 : 404, body: null };
-        }
         case '/test/waitlist': {
           const sql = 'select locale from waitlist.entries where email = $1';
           const email = url.searchParams.get('email');

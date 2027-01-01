@@ -5,6 +5,7 @@ import { EmptyState, Notice, Page, PageHeading, PageTitle } from '@bindercraft/s
 import { NavigationLink } from '@features/common/components/NavigationLink';
 import { SaveErrorNotice } from '@features/common/components/SaveErrorNotice';
 import { InvitationsLink } from '@features/invitations/components/InvitationsLink';
+import { AdminLink } from '@features/moderation/components/AdminLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useLibraryActions } from '../../hooks/useLibraryActions';
@@ -75,6 +76,7 @@ export const BinderLibrary = () => {
       <PageHeading>
         <PageTitle>{messages.library.title}</PageTitle>
         <HeadingActions>
+          <AdminLink />
           <InvitationsLink />
           <NavigationLink href="/account" variant="quiet">
             {messages.account.title}

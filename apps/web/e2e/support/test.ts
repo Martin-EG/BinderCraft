@@ -8,6 +8,7 @@ export const password = 'test-password';
 
 interface AccountOptions {
   readonly data?: object;
+  readonly isAdmin?: boolean;
   readonly isInviter?: boolean;
   readonly storageBytes?: number;
 }
