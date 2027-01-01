@@ -28,7 +28,7 @@ works with the Supabase dashboard because there is no administration screen.
 
 ## Known gaps
 
-- Nobody is notified about a new report. The operator has to look for them.
+- ADR 0049 adds an administration screen and an email alert.
 - An owner can duplicate a blocked binder and share the copy. Repeated abuse needs the
   account to be removed in Supabase.
 - If the owner replaces the link before the review, the reported link no longer opens.

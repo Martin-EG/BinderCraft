@@ -130,6 +130,17 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const sql = 'select get_account_usage() as result';
           return { status: 200, body: await run(userId, sql) };
         }
+        case 'POST /rpc/is_admin':
+          return { status: 200, body: await run(userId, 'select is_admin() as result') };
+        case 'POST /rpc/get_moderation_queue': {
+          const sql = 'select get_moderation_queue() as result';
+          return { status: 200, body: await run(userId, sql) };
+        }
+        case 'POST /rpc/moderate_binder': {
+          const sql = 'select moderate_binder($1, $2)';
+          await run(userId, sql, [body.target_binder_id, body.decision]);
+          return { status: 204 };
+        }
         case 'GET /inviters':
           return { status: 200, body: await run(userId, SELECT_INVITERS) };
         case 'GET /invitations':
