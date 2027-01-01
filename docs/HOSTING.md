@@ -337,12 +337,12 @@ that adds or alters the privacy text, which already says that backups exist.
    and keep a second copy offline. Without it, no backup can be read. Only the line that
    starts with `age1`, the public key, goes to GitHub.
 
-   To change the key later, replace the variable. The next run copies every file again.
-   Keep the old key for 30 more days, because older copies need it.
-
    ```bash
    age-keygen -o ~/bindercraft-backup-key.txt
    ```
+
+   To change the key later, replace the variable. The next run copies every file again.
+   Keep the old key until a run with the new one passes, and then 30 more days.
 
 2. **Create the storage.** These steps use [Backblaze B2](https://www.backblaze.com); any
    S3 compatible storage works, but then change its name in the privacy notice.
