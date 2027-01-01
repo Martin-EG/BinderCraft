@@ -7,9 +7,11 @@ const memory = { buffers: 1, heapMegabytes: null, textureMegabytes: 1, textures:
 
 const createStage = (changes: Partial<BenchmarkStage> = {}): BenchmarkStage => ({
   flatPages: 4,
+  flatTurnMs: 200,
   spreads: 3,
   hasFailed: () => false,
-  isHidden: () => false,
+  isDisturbed: () => false,
+  nextFrame: async () => undefined,
   readMemory: () => memory,
   recordFrames: () => ({ stop: () => [20, 20] }),
   showFlatPage: vi.fn(),
@@ -38,8 +40,39 @@ describe('runBenchmark', () => {
     expect(onStep).toHaveBeenLastCalledWith({ cycle: 1, phase: 'reduced' });
   });
 
+  it('records each turn only while it moves', async () => {
+    const calls: string[] = [];
+    const stage = createStage({
+      flatPages: 2,
+      spreads: 1,
+      recordFrames: () => {
+        calls.push('record');
+        return { stop: () => (calls.push('stop'), []) };
+      },
+      nextFrame: async () => void calls.push('frame'),
+      showFlatPage: () => void calls.push('show'),
+      wait: async (milliseconds) => void calls.push(`wait ${milliseconds}`),
+    });
+
+    await runBenchmark(stage, 1, vi.fn());
+
+    expect(calls.slice(0, 7)).toEqual([
+      'record',
+      'frame',
+      'show',
+      'wait 200',
+      'frame',
+      'stop',
+      'wait 200',
+    ]);
+  });
+
   it('marks a run that left the screen', async () => {
-    const results = await runBenchmark(createStage({ isHidden: () => true }), 1, vi.fn());
+    const results = await runBenchmark(
+      createStage({ isDisturbed: () => true }),
+      1,
+      vi.fn(),
+    );
 
     expect(results.isInterrupted).toBe(true);
   });

@@ -5,7 +5,8 @@ const GROWTH_ALLOWED = 1.05;
 
 export const isMemoryStable = (samples: readonly MemorySample[]): boolean | null => {
   const [first, ...later] = samples;
-  if (!first || later.length === 0) return null;
+  // Nothing counted means nothing was watched, not that nothing grew.
+  if (!first || first.textures === 0 || later.length === 0) return null;
   return later.every(
     ({ buffers, textureMegabytes, textures }) =>
       textures <= first.textures * GROWTH_ALLOWED &&

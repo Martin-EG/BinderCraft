@@ -33,7 +33,7 @@ describe('useBenchmarkRun', () => {
       onStep({ cycle: 1, phase: 'flat' });
       document.dispatchEvent(new Event('visibilitychange'));
       stage.showSpatial(1.5);
-      expect(stage.isHidden()).toBe(false);
+      expect(stage.isDisturbed()).toBe(false);
       return results;
     });
 
@@ -50,6 +50,55 @@ describe('useBenchmarkRun', () => {
     unmount();
     expect(useWorkspaceStore.getState().session).toBeNull();
     await waitFor(() => expect(release).toHaveBeenCalled());
+  });
+
+  it('keeps going and marks the run when the phone is rotated', async () => {
+    const width = window.innerWidth;
+    useWorkspaceStore.getState().setView('spatial');
+    let view = '';
+    vi.mocked(runBenchmark).mockImplementation(async (stage) => {
+      view = useWorkspaceStore.getState().view;
+      window.dispatchEvent(new Event('resize'));
+      expect(stage.isDisturbed()).toBe(false);
+      window.innerWidth = width + 400;
+      window.dispatchEvent(new Event('resize'));
+      expect(stage.isDisturbed()).toBe(true);
+      return results;
+    });
+
+    const { result, rerender } = renderHook(() => useBenchmarkRun(fixture, 1));
+    await waitFor(() => expect(result.current.report).not.toBeNull());
+    rerender();
+
+    expect(view).toBe('flat');
+    expect(runBenchmark).toHaveBeenCalledTimes(1);
+    window.innerWidth = width;
+  });
+
+  it('does not restart when the layout changes', async () => {
+    let onChange: () => void = () => undefined;
+    let isNarrow = true;
+    vi.stubGlobal('matchMedia', () => ({
+      get matches() {
+        return isNarrow;
+      },
+      addEventListener: (_: string, listener: () => void) => (onChange = listener),
+      removeEventListener: vi.fn(),
+    }));
+    vi.mocked(runBenchmark).mockImplementation(async (stage) => {
+      await stage.wait(60_000);
+      return results;
+    });
+    const { unmount } = renderHook(() => useBenchmarkRun(fixture, 1));
+
+    await act(async () => {
+      isNarrow = false;
+      onChange();
+    });
+
+    expect(runBenchmark).toHaveBeenCalledTimes(1);
+    unmount();
+    vi.unstubAllGlobals();
   });
 
   it('cancels quietly when the screen is left', async () => {

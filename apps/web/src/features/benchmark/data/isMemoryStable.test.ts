@@ -22,4 +22,8 @@ describe('isMemoryStable', () => {
     expect(isMemoryStable([sample(100)])).toBeNull();
     expect(isMemoryStable([])).toBeNull();
   });
+
+  it('cannot tell when nothing was counted', () => {
+    expect(isMemoryStable([sample(0), sample(0)])).toBeNull();
+  });
 });

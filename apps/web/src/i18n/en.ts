@@ -432,7 +432,7 @@ export const en = {
     memoryStable: '3D memory stayed stable.',
     memoryGrew: '3D memory grew between passes.',
     memoryUnknown: '3D memory needs two full passes to be judged.',
-    interrupted: 'The screen was left during the run. Measure again.',
+    interrupted: 'The screen was left or rotated during the run. Measure again.',
     reducedMotion:
       'Reduced motion is on, so pages did not animate. Turn it off and measure again.',
     copy: 'Copy the report',
