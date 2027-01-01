@@ -5,6 +5,7 @@ const sample = { buffers: 10, heapMegabytes: 20, textureMegabytes: 30, textures:
 export const createPhase = (fps: number, textures = [40, 40]): PhaseResult => ({
   frames: { fps, frames: 100, medianMs: 16, p95Ms: 20, worstMs: 60 },
   memory: textures.map((count) => ({ ...sample, textures: count })),
+  passes: [],
   pixelRatio: 2,
   turns: 80,
 });

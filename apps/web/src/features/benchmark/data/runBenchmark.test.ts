@@ -67,6 +67,22 @@ describe('runBenchmark', () => {
     ]);
   });
 
+  it('summarizes each pass on its own, so a slowdown shows', async () => {
+    let turns = 0;
+    const stage = createStage({
+      flatPages: 2,
+      recordFrames: () => {
+        const interval = (turns += 1) > 2 ? 40 : 20;
+        return { stop: () => [interval] };
+      },
+    });
+
+    const { flat } = await runBenchmark(stage, 2, vi.fn());
+
+    expect(flat.passes.map(({ fps }) => fps)).toEqual([50, 25]);
+    expect(flat.frames.frames).toBe(4);
+  });
+
   it('marks a run that left the screen', async () => {
     const results = await runBenchmark(
       createStage({ isDisturbed: () => true }),

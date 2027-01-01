@@ -17,7 +17,10 @@ const readGpu = (): string | null => {
 };
 
 const readModel = async ({ userAgentData }: ModelHints): Promise<string | null> => {
-  const values = await userAgentData?.getHighEntropyValues(['model', 'platformVersion']);
+  // The model is extra information, so a refusal must not lose the measurement.
+  const values = await userAgentData
+    ?.getHighEntropyValues(['model', 'platformVersion'])
+    .catch(() => null);
   if (!values?.model) return null;
   return `${values.model} (${values.platformVersion ?? '?'})`;
 };
