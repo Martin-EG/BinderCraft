@@ -52,6 +52,7 @@ describe('useDuplicatePageFace', () => {
           mode,
           source: first.front,
           target: second.back,
+          targetArtwork: { 'old-art': 1 },
           targetLeafId: second.id,
         }),
       );
@@ -74,7 +75,9 @@ describe('useDuplicatePageFace', () => {
         expect(copied.id).toBe(second.back.id);
         expect(stageFaceCopy).not.toHaveBeenCalled();
       } else {
-        expect(stageFaceCopy).toHaveBeenCalledWith(second.back.id, copied.id);
+        expect(stageFaceCopy).toHaveBeenCalledWith(second.back.id, copied.id, {
+          'old-art': 1,
+        });
         expect(result.current.artwork.getArtworks(copied.id)[0]?.design.assetId).not.toBe(
           testDesign.assetId,
         );
@@ -90,6 +93,24 @@ describe('useDuplicatePageFace', () => {
     },
   );
 
+  it('preserves the destination when the source artwork was deleted', async () => {
+    await designRepository.remove(testDesign.id);
+    const { result } = render();
+    act(() =>
+      result.current.duplicate({
+        mode: 'artwork',
+        source: first.front,
+        target: second.back,
+        targetArtwork: { 'old-art': 1 },
+        targetLeafId: second.id,
+      }),
+    );
+
+    await waitFor(() => expect(result.current.status.hasError).toBe(true));
+    expect(getTarget()).toBe(second.back);
+    expect(getStore().session?.history.past).toEqual([]);
+  });
+
   it('preserves the destination when artwork staging fails', async () => {
     vi.mocked(stageFaceCopy).mockRejectedValueOnce(new Error('Offline'));
     const { result } = render();
@@ -98,6 +119,7 @@ describe('useDuplicatePageFace', () => {
         mode: 'both',
         source: first.front,
         target: second.back,
+        targetArtwork: { 'old-art': 1 },
         targetLeafId: second.id,
       }),
     );

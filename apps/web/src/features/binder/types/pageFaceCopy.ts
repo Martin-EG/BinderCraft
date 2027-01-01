@@ -6,5 +6,6 @@ export interface PageFaceCopy {
   readonly mode: FaceCopyMode;
   readonly source: PageFace;
   readonly target: PageFace;
+  readonly targetArtwork: Readonly<Record<string, number>>;
   readonly targetLeafId: string;
 }

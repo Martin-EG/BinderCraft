@@ -21,7 +21,13 @@ export const useDuplicatePageFace = () => {
   const { mutate } = useMutation({
     meta: { isFaceCopy: true },
     mutationKey: binderKeys.leafCopy(binderId),
-    mutationFn: async ({ mode, source, target, targetLeafId }: PageFaceCopy) => {
+    mutationFn: async ({
+      mode,
+      source,
+      target,
+      targetArtwork,
+      targetLeafId,
+    }: PageFaceCopy) => {
       const getWorkspace = () => {
         const workspace = useWorkspaceStore.getState();
         const present = workspace.session?.history.present;
@@ -57,10 +63,12 @@ export const useDuplicatePageFace = () => {
 
       await waitForSavedLeaf(binderId, targetLeafId, target.id);
       getWorkspace();
-      await stageFaceCopy(target.id, face.id);
+      await stageFaceCopy(target.id, face.id, targetArtwork);
       const copied = await copyFaceArtwork(binderId, [
         { sourceId: source.id, targetId: face.id },
       ]);
+
+      if (copied.length === 0) throw new Error('There is no source artwork to copy');
 
       try {
         await queryClient.invalidateQueries({ queryKey: artworkKeys.binder(binderId) });
@@ -71,6 +79,8 @@ export const useDuplicatePageFace = () => {
       }
     },
     networkMode: 'always',
+    onError: () =>
+      queryClient.invalidateQueries({ queryKey: artworkKeys.binder(binderId) }),
     scope: { id: `leaf-copy-${binderId}` },
   });
 

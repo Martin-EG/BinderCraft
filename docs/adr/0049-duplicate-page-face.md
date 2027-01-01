@@ -1,4 +1,4 @@
-# 0043: Duplicate a page face
+# 0049: Duplicate a page face
 
 - Status: accepted
 - Date: 2027-01-01
@@ -19,5 +19,7 @@ selected cards.
 - Artwork is prepared on an inactive identity for the destination face. The editor
   replaces the face in one history entry once its artwork is ready. Undo and redo
   switch the whole face, including its artwork, without re-uploading any assets.
+- The server checks the confirmed destination artwork versions both when preparing
+  and when activating a copy. A concurrent edit requires a fresh confirmation.
 - Only current faces and their artwork appear when reading or sharing a binder.
   Older artwork versions stay stored for undo and count toward account limits.

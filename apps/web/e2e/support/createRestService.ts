@@ -124,9 +124,10 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           return { status: 200, body: await run(userId, sql, [document]) };
         }
         case 'POST /rpc/stage_face_copy':
-          await run(userId, 'select stage_face_copy($1, $2)', [
+          await run(userId, 'select stage_face_copy($1, $2, $3::jsonb)', [
             body.target_face,
             body.copy_face,
+            JSON.stringify(body.target_artwork),
           ]);
           return { status: 204 };
         case 'POST /rpc/delete_account':

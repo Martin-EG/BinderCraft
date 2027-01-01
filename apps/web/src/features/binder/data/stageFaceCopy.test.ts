@@ -12,9 +12,13 @@ describe('stageFaceCopy', () => {
     const { getClient, readRequest } = createSupabaseStub(204);
     vi.mocked(getSupabaseClient).mockImplementation(getClient);
 
-    await stageFaceCopy('target', 'copy');
+    await stageFaceCopy('target', 'copy', { artwork: 4 });
 
     expect(readRequest().url.pathname).toBe('/rest/v1/rpc/stage_face_copy');
-    expect(readRequest().body).toEqual({ target_face: 'target', copy_face: 'copy' });
+    expect(readRequest().body).toEqual({
+      target_face: 'target',
+      copy_face: 'copy',
+      target_artwork: { artwork: 4 },
+    });
   });
 });

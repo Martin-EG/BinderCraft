@@ -1,32 +1,102 @@
 alter table public.page_faces
   drop constraint page_faces_leaf_id_side_key,
-  add column is_current boolean not null default true;
+  add column is_current boolean not null default true,
+  add column copy_target_id uuid,
+  add column expected_artwork jsonb;
 
 create unique index page_faces_current_side_idx
   on public.page_faces (leaf_id, side) where is_current;
 
-create or replace function public.stage_face_copy(target_face uuid, copy_face uuid)
+alter policy "Owners read faces" on public.page_faces
+  using (
+    is_current and exists (
+      select 1 from public.binder_leaves
+      join public.binders on binders.id = binder_leaves.binder_id
+      where binder_leaves.id = page_faces.leaf_id
+        and binders.owner_id = (select auth.uid())
+    )
+  );
+
+create function public.face_artwork_versions(face uuid)
+returns jsonb
+language sql
+stable
+set search_path = ''
+as $$
+  select coalesce(jsonb_object_agg(id, revision), '{}'::jsonb)
+  from public.face_designs where page_face_id = face
+$$;
+
+revoke execute on function public.face_artwork_versions(uuid) from public, anon, authenticated;
+
+create function public.stage_face_copy(target_face uuid, copy_face uuid, target_artwork jsonb)
 returns void
 language plpgsql
 security definer
 set search_path = ''
 as $$
 begin
-  insert into public.page_faces (id, leaf_id, side, is_current)
-  select copy_face, faces.leaf_id, faces.side, false
+  perform 1
   from public.page_faces as faces
   join public.binder_leaves as leaves on leaves.id = faces.leaf_id
   join public.binders on binders.id = leaves.binder_id
-  where faces.id = target_face and faces.is_current and binders.owner_id = auth.uid();
+  where faces.id = target_face and binders.owner_id = auth.uid()
+  for update of binders;
 
   if not found then
     raise exception 'Target face unavailable' using errcode = '42501';
   end if;
+
+  if public.face_artwork_versions(target_face) is distinct from target_artwork then
+    raise exception 'The destination artwork changed' using errcode = 'PT409';
+  end if;
+
+  insert into public.page_faces (id, leaf_id, side, is_current, copy_target_id, expected_artwork)
+  select copy_face, leaf_id, side, false, target_face, target_artwork
+  from public.page_faces
+  where id = target_face and is_current;
+
+  if not found then
+    raise exception 'The destination face changed' using errcode = 'PT409';
+  end if;
 end;
 $$;
 
-revoke execute on function public.stage_face_copy(uuid, uuid) from public, anon;
-grant execute on function public.stage_face_copy(uuid, uuid) to authenticated;
+revoke execute on function public.stage_face_copy(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.stage_face_copy(uuid, uuid, jsonb) to authenticated;
+
+create function public.guard_historical_face_design()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_face uuid := case when tg_op = 'DELETE' then old.page_face_id else new.page_face_id end;
+begin
+  if tg_op = 'DELETE' then
+    -- The delete already holds a design lock, so it must not wait on an artwork save.
+    perform 1 from public.binders where id = old.binder_id for update nowait;
+    if not found then return old; end if;
+  end if;
+
+  if exists (
+    select 1 from public.page_faces
+    where id = v_face and not is_current and copy_target_id is null
+  ) then
+    raise exception 'The destination face changed' using errcode = 'PT409';
+  end if;
+
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.guard_historical_face_design() from public, anon, authenticated;
+
+create trigger guard_historical_face_design
+before insert or update or delete on public.face_designs
+for each row execute function public.guard_historical_face_design();
 
 create or replace function public.save_binder(document jsonb)
 returns integer
@@ -122,6 +192,23 @@ begin
   on conflict (id) do update set sort_order = excluded.sort_order
   where binder_leaves.binder_id = v_id;
 
+  if exists (
+    select 1
+    from jsonb_array_elements(document -> 'leaves') as leaf
+    cross join unnest(array['front', 'back']) as sides (face_side)
+    join public.page_faces as staged on staged.id = (leaf -> face_side ->> 'id')::uuid
+    join public.binder_leaves as saved_leaf on saved_leaf.id = staged.leaf_id
+    left join public.page_faces as target on target.id = staged.copy_target_id and target.is_current
+    where saved_leaf.binder_id = v_id and staged.copy_target_id is not null
+      and (
+        target.id is null
+        or public.face_artwork_versions(target.id) is distinct from staged.expected_artwork
+        or public.face_artwork_versions(staged.id) = '{}'::jsonb
+      )
+  ) then
+    raise exception 'The destination artwork changed' using errcode = 'PT409';
+  end if;
+
   update public.page_faces as face
   set is_current = false
   from jsonb_array_elements(document -> 'leaves') as leaf
@@ -138,7 +225,8 @@ begin
   from jsonb_array_elements(document -> 'leaves') as leaf
   join public.binder_leaves on id = (leaf ->> 'id')::uuid and binder_id = v_id
   cross join unnest(array['front', 'back']) as sides (face_side)
-  on conflict (id) do update set is_current = true
+  on conflict (id) do update
+  set is_current = true, copy_target_id = null, expected_artwork = null
   where page_faces.leaf_id = excluded.leaf_id and page_faces.side = excluded.side
     and exists (
       select 1 from public.binder_leaves

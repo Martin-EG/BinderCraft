@@ -65,7 +65,8 @@ export const PageFaceCopyAction = ({
   const canCopy = !isCopying && modes.length > 0 && targets.length > 0;
   const close = () => setSelectedId(null);
   const replacesCards = target && mode !== 'artwork' && target.face.placements.length > 0;
-  const replacesArt = target && mode !== 'cards' && getArtworks(target.value).length > 0;
+  const targetArtwork = target ? getArtworks(target.value) : [];
+  const replacesArt = mode !== 'cards' && targetArtwork.length > 0;
   const replacesContent = replacesCards || replacesArt;
 
   const dialog = target ? (
@@ -74,7 +75,15 @@ export const PageFaceCopyAction = ({
         onSubmit={(event) => {
           event.preventDefault();
           if (!canCopy || !modes.some(({ value }) => value === mode)) return;
-          duplicate({ mode, source, target: target.face, targetLeafId: target.leafId });
+          duplicate({
+            mode,
+            source,
+            target: target.face,
+            targetArtwork: Object.fromEntries(
+              targetArtwork.map(({ design }) => [design.id, design.revision]),
+            ),
+            targetLeafId: target.leafId,
+          });
           close();
           onCopy?.();
         }}
