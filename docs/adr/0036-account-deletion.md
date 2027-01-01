@@ -28,7 +28,7 @@ People store photos and designs, but could not delete their account. Section 10 
 
 ## Retention
 
-- The daily backups of `0049-daily-backups.md` keep the data for about 30 days. Logs of
+- The daily backups of `0050-daily-backups.md` keep the data for about 30 days. Logs of
   the Supabase project can also contain it. The privacy notice names these periods.
 
 ## Known gaps

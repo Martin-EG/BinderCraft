@@ -1,4 +1,4 @@
-# 0049: Daily backups
+# 0050: Daily backups
 
 - Status: accepted
 - Date: 2027-01-01
@@ -32,4 +32,4 @@ at most 24 hours of lost data, 4 hours to restore and a rehearsed restore.
 - All rows and each file are held in memory while they are encrypted.
 - If GitHub turns the schedule off, no copy expires until it runs again.
 - The database connection is encrypted, but the server certificate is not checked.
-- Dashboard settings and changes made outside the migrations are not saved.
+- Dashboard settings, Supabase Vault and changes made outside the migrations are not saved.

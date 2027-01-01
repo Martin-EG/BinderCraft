@@ -22,7 +22,7 @@ By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) 
 the settings of Supabase and Vercel (findings 5, 10 and 12).
 
 **A restore has not been rehearsed.** Daily backups were added after this review, as
-`adr/0049-daily-backups.md` explains. This is not one of the findings, see
+`adr/0050-daily-backups.md` explains. This is not one of the findings, see
 [Not checked](#not-checked).
 
 | #   | Severity | Finding                                               | State                       |

@@ -204,26 +204,57 @@ closes the old way of uploading, so pages that were open before must be loaded a
 
 ## 7. Review reports
 
-Visitors can report a shared binder. Nobody is notified, so look regularly in the SQL
-editor:
+Visitors can report a shared binder. Administrators review the reports at
+`/admin/reports`, which the list of binders links to. See
+`docs/adr/0049-report-review.md`.
+
+### Add an administrator
+
+Run this in the SQL editor with the email of an existing account:
+
+```sql
+insert into moderation.admins select id from auth.users where email = 'you@example.com';
+```
+
+To remove the role, delete the row of that account from `moderation.admins`. Use a strong
+password that no other site has, because this account can open every reported binder.
+
+### Get an email for new reports
+
+The database sends the alert with [Resend](#4-send-the-account-emails). Create a second
+API key with **Sending access**, limited to your domain. Then save the four values in the
+SQL editor, with your own address, sender and site:
+
+```sql
+select vault.create_secret('re_your_key', 'report_email_api_key');
+select vault.create_secret('BinderCraft <alerts@example.com>', 'report_email_from');
+select vault.create_secret('you@example.com', 'report_email_to');
+select vault.create_secret('https://www.example.com', 'report_email_site');
+```
+
+To change a value, open **Project Settings > Vault**. Report your own shared binder to
+check that the email arrives. When it does not, this shows the answer of Resend:
+
+```sql
+select status_code, content, error_msg from net._http_response order by created desc limit 5;
+```
+
+A binder sends one email until you decide its reports, so dismiss them before you test
+the same binder again.
+
+### Without the screen
+
+The SQL editor still works, and records each decision too:
 
 ```sql
 select * from moderation.open_reports;
 ```
 
-Add the `link` to the address of the site to see the reported binder. Then use its
-`binder_id` for one decision:
-
 ```sql
 select moderation.block_binder('00000000-0000-0000-0000-000000000000');
 ```
 
-```sql
-select moderation.dismiss_reports('00000000-0000-0000-0000-000000000000');
-```
-
-`moderation.unblock_binder` allows a blocked link again. See
-`docs/adr/0038-binder-reports.md`.
+`moderation.dismiss_reports` and `moderation.unblock_binder` take the same identifier.
 
 ## 8. Read the waitlist
 
@@ -324,7 +355,7 @@ The number of rate limit rules depends on the plan. See the
 
 `.github/workflows/backup.yml` copies the database and the stored files every day to
 storage outside Supabase, encrypted with [age](https://age-encryption.org). See
-`docs/adr/0049-daily-backups.md`. The targets of `PRD.md` are at most 24 hours of lost data
+`docs/adr/0050-daily-backups.md`. The targets of `PRD.md` are at most 24 hours of lost data
 and 4 hours to restore.
 
 ### Set it up once
@@ -397,7 +428,8 @@ missing runs, create a daily check in a monitor such as
 
 The schema comes from `supabase/migrations`, not from the backup. A change made only in the
 dashboard is not saved. Dashboard settings are not saved either: addresses, SMTP, email
-templates, rate limits, Vercel variables and the keys themselves.
+templates, rate limits, Vercel variables and the keys themselves. Neither is Supabase Vault,
+which holds the values of the [report emails](#get-an-email-for-new-reports).
 
 ### Rehearse a restore
 
@@ -449,8 +481,9 @@ Rehearse after the setup, then every three months and after a change to the sche
 ### Restore after a loss
 
 Follow the rehearsal with a new project as the new production. Then repeat sections 2 to 6
-of this guide, and set the new URL and keys in Vercel and in the `backup` environment.
-People must sign in again, with the same password.
+of this guide and [save the values of the report emails](#get-an-email-for-new-reports)
+again, or reports arrive without an email. Set the new URL and keys in Vercel and in the
+`backup` environment. People must sign in again, with the same password.
 
 A copy brings back what people deleted after it was made. Before opening the site, delete
 again the accounts and waitlist emails that you know were removed since, and turn off share
