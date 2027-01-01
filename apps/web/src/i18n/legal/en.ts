@@ -55,6 +55,8 @@ export const legalEn: LegalMessages = {
             'Supabase: database, sign-in and file storage.',
             'Vercel: hosts the site and receives the requests your browser makes to it.',
             'Resend: sends the confirmation and password emails, so it receives your email address and the message.',
+            'GitHub: runs the daily backup, so the data passes through its servers while it is encrypted.',
+            'Backblaze: stores the encrypted backups and does not have the key to read the database or the images.',
             'TCGdex: the card catalog. Your browser asks it directly for searches, card data, prices and card pictures, so it receives your IP address and what you search for. This also happens to visitors of a shared binder with catalog cards.',
             'People with your share link, as explained below.',
             'The operator of BinderCraft, who can reach stored data to run the service, help you and review reports.',
@@ -93,7 +95,9 @@ export const legalEn: LegalMessages = {
           paragraphs: [
             'Your content stays until you delete it or your account. Some files of deleted content can remain until you delete the account. Reports stay until the binder is deleted.',
             'Records of requests are kept for about 1 hour by our hosting (Vercel) and 1 day by the database and sign-in service (Supabase). The emails we send and their records stay at Resend for 30 days.',
-            'We use the free plans of these providers. The database plan includes no automatic backups, and we keep none of our own.',
+            'Every day we keep an encrypted backup of the database and the images in separate storage. We use it only to recover the service.',
+            'Each backup is deleted about 30 days after it is made. If new backups fail, we keep the last complete one until there is another. So what you delete can stay in backups for about 30 days, and can come back for a while if we restore one.',
+            'The list of files in each backup is not encrypted: it holds internal identifiers and file types, with no names, email addresses or images.',
             'The sign-in service can also keep a history of account activity in our database, with no fixed end. Providers may keep their own security copies longer, under their policies.',
           ],
         },
@@ -104,7 +108,7 @@ export const legalEn: LegalMessages = {
             'Choose “Delete account” and enter your password.',
           ],
           paragraphs: [
-            'Deletion is immediate and cannot be undone. It removes your account, binders, cards, photos, designs, share links, invitation codes and the reports about your binders. Accounts created with your codes stay. Download the designs you want to keep first.',
+            'Deletion is immediate and cannot be undone, although backups keep the data until they expire. It removes your account, binders, cards, photos, designs, share links, invitation codes and the reports about your binders. Accounts created with your codes stay. Download the designs you want to keep first.',
             'If you cannot sign in, write to us from the email address of your account and ask us to delete it. We then write to that address and delete nothing until you answer.',
           ],
         },
