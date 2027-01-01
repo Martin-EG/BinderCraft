@@ -1,4 +1,4 @@
-export type ReportReason = 'inappropriate' | 'other' | 'personal' | 'rights';
+import type { ReportReason } from '@features/common/types/report';
 
 export interface BinderReport {
   readonly details: string;

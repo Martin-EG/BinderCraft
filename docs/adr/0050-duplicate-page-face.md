@@ -1,4 +1,4 @@
-# 0049: Duplicate a page face
+# 0050: Duplicate a page face
 
 - Status: accepted
 - Date: 2027-01-01

@@ -27,6 +27,8 @@ const privateTables = [
   'limits.account_activity',
   'limits.allowances',
   'limits.share_activity',
+  'moderation.admins',
+  'moderation.decisions',
   'moderation.open_reports',
   'moderation.reports',
   'waitlist.activity',
@@ -39,6 +41,9 @@ const accountFunctions = {
   'public.create_invitation': 'select create_invitation()',
   'public.delete_account': 'select delete_account()',
   'public.get_account_usage': 'select get_account_usage()',
+  'public.get_moderation_queue': 'select get_moderation_queue()',
+  'public.is_admin': 'select is_admin()',
+  'public.moderate_binder': `select moderate_binder(gen_random_uuid(), 'dismiss')`,
   'public.save_binder': `select save_binder('{}')`,
   'public.save_face_design': `select save_face_design('{}')`,
   'public.share_binder': 'select share_binder(gen_random_uuid())',
@@ -57,7 +62,9 @@ const privateFunctions = {
   'limits.get_allowance': 'select limits.get_allowance(gen_random_uuid())',
   'limits.get_storage_bytes': 'select limits.get_storage_bytes(gen_random_uuid())',
   'moderation.block_binder': 'select moderation.block_binder(gen_random_uuid())',
+  'moderation.close_reports': 'select moderation.close_reports(gen_random_uuid())',
   'moderation.dismiss_reports': 'select moderation.dismiss_reports(gen_random_uuid())',
+  'moderation.record_decision': `select moderation.record_decision(gen_random_uuid(), 'block', 0)`,
   'moderation.unblock_binder': 'select moderation.unblock_binder(gen_random_uuid())',
   'sharing.find_binder': `select sharing.find_binder('unknown')`,
   'sharing.list_previews':
@@ -68,6 +75,7 @@ const privateFunctions = {
 const triggerFunctions = [
   'limits.check_count',
   'limits.count_change',
+  'moderation.notify_report',
   'public.use_invitation',
 ];
 
