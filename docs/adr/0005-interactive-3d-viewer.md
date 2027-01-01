@@ -74,25 +74,29 @@ passes, with 360 cards. The frame rates of that run are not results.
 
 ### iPhone 17 Pro, 2027-01-01
 
-Chrome 159 on iOS 27.2.1, viewport 402 × 780, pixel ratio 3, on the preview deployment.
+iOS 27.2.1, pixel ratio 3, on the preview deployment: Safari 27.2 (viewport 402 × 754) and
+Chrome 159 (viewport 402 × 780). The owner ran every measurement.
 
-| Run            | Flat     | 3D       | 3D at 1.5 | 3D memory after each pass |
-| -------------- | -------- | -------- | --------- | ------------------------- |
-| Low Power Mode | 30.1 FPS | 29.2 FPS | 29.2 FPS  | 46 textures, 119 MB       |
-| Normal mode    | 30.1 FPS | 29.6 FPS | 29.6 FPS  | 46 textures, 119 MB       |
+| Run                    | Still    | Flat     | 3D       | 3D at 1.5 |
+| ---------------------- | -------- | -------- | -------- | --------- |
+| Safari, normal mode    | 60.3 FPS | 54.3 FPS | 57.9 FPS | 57.9 FPS  |
+| Chrome, normal mode    | not read | 30.1 FPS | 29.6 FPS | 29.6 FPS  |
+| Chrome, Low Power Mode | not read | 30.1 FPS | 29.2 FPS | 29.2 FPS  |
 
-- Memory was stable: textures, megabytes and 208 buffers did not change in three passes.
-- Both runs stayed near one frame every 33 ms in every view, also the flat one. These runs
-  did not read the still frame rate, so the source of that cap is not known.
-- Under that cap the lower pixel ratio could not show a gain, so the application keeps its
-  limit of 2.
-- The 3D rates are just under 30 FPS, so the page reports them as below the target.
+- Safari reaches the 30 FPS target in every view. The 95th percentile of a 3D turn is one
+  frame at 60 FPS, 17 ms.
+- Chrome gave 30 FPS with nothing moving on this phone, read later, and Safari 59.8. The
+  Chrome rates are therefore at the cap of the browser, not at the cost of the page.
+- Memory was stable. In Safari the three 3D passes ended with 82, 46 and 64 textures
+  (144, 119 and 132 MB) and 208 buffers, never above the first pass. In both Chrome runs
+  every pass ended with 46 textures, 119 MB and 208 buffers.
+- The lower pixel ratio gained nothing, so the application keeps its limit of 2.
 - This is a high-end phone. 30 FPS on a midrange phone is not verified.
 
 ## Known gaps
 
 - No midrange or Android phone has been measured.
-- The cause of the cap near 30 FPS on the iPhone is not known.
+- Why Chrome on the measured iPhone hands out only 30 FPS is not known.
 - Firefox and Safari are not tested.
 - There are no shadows.
 - Cover, ring and leaf thickness are visual estimates.
