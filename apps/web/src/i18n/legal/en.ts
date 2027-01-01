@@ -24,6 +24,7 @@ export const legalEn: LegalMessages = {
             'Sharing: whether each share link is on, a fingerprint of the link and a count of recent views. We do not record who the visitors are.',
             'Invitations: codes you create and how many times each was used.',
             'Reports about a shared binder: the reason, the details written by the person who reports, the link and the date.',
+            'Decisions about reported links: what was decided, the identifier of the binder, the identifier of the administrator account that decided, the number of reports closed and the date.',
             'Technical data: the space you use, a count of recent changes, and the IP address, browser and time of requests in the records of the sign-in service and our hosting.',
             'To stop abuse, our server counts the requests of each IP address to shared binders and the waitlist, one minute at a time. The count stays in its memory and is not written to the database or to logs.',
           ],
@@ -91,7 +92,7 @@ export const legalEn: LegalMessages = {
         {
           title: 'How long we keep it',
           paragraphs: [
-            'Your content stays until you delete it or your account. Some files of deleted content can remain until you delete the account. Reports stay until the binder is deleted.',
+            'Your content stays until you delete it or your account. Some files of deleted content can remain until you delete the account. Reports stay until the binder is deleted. The record of decisions about reported links has no fixed end, and stays after the binder or the account is deleted.',
             'Records of requests are kept for about 1 hour by our hosting (Vercel) and 1 day by the database and sign-in service (Supabase). The emails we send and their records stay at Resend for 30 days.',
             'We use the free plans of these providers. The database plan includes no automatic backups, and we keep none of our own.',
             'The sign-in service can also keep a history of account activity in our database, with no fixed end. Providers may keep their own security copies longer, under their policies.',
@@ -104,7 +105,7 @@ export const legalEn: LegalMessages = {
             'Choose “Delete account” and enter your password.',
           ],
           paragraphs: [
-            'Deletion is immediate and cannot be undone. It removes your account, binders, cards, photos, designs, share links, invitation codes and the reports about your binders. Accounts created with your codes stay. Download the designs you want to keep first.',
+            'Deletion is immediate and cannot be undone. It removes your account, binders, cards, photos, designs, share links, invitation codes and the reports about your binders. The record of decisions about reported links stays. Accounts created with your codes stay. Download the designs you want to keep first.',
             'If you cannot sign in, write to us from the email address of your account and ask us to delete it. We then write to that address and delete nothing until you answer.',
           ],
         },

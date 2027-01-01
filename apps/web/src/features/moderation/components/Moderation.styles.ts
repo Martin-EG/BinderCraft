@@ -29,3 +29,9 @@ export const Actions = styled.div`
 export const ViewLink = styled.a`
   color: ${({ theme }) => theme.colors.text.primary};
 `;
+
+export const SaveStatus = styled.p`
+  &:empty {
+    position: absolute;
+  }
+`;

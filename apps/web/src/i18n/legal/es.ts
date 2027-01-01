@@ -24,6 +24,7 @@ export const legalEs: LegalMessages = {
             'Enlaces compartidos: si cada enlace está activo, una huella del enlace y un conteo de visitas recientes. No registramos quiénes son los visitantes.',
             'Invitaciones: los códigos que creas y cuántas veces se usó cada uno.',
             'Reportes sobre una carpeta compartida: el motivo, los detalles que escribe quien reporta, el enlace y la fecha.',
+            'Decisiones sobre enlaces reportados: qué se decidió, el identificador de la carpeta, el identificador de la cuenta administradora que decidió, la cantidad de reportes cerrados y la fecha.',
             'Datos técnicos: el espacio que usas, un conteo de cambios recientes, y la dirección IP, el navegador y la hora de las solicitudes en los registros del servicio de acceso y del alojamiento.',
             'Para evitar abusos, nuestro servidor cuenta las solicitudes de cada dirección IP a las carpetas compartidas y a la lista de espera, de un minuto en un minuto. La cuenta se queda en su memoria y no se guarda en la base de datos ni en registros.',
           ],
@@ -91,7 +92,7 @@ export const legalEs: LegalMessages = {
         {
           title: 'Cuánto tiempo lo conservamos',
           paragraphs: [
-            'Tu contenido se conserva hasta que lo borres o borres tu cuenta. Algunos archivos de contenido borrado pueden quedar hasta que borres la cuenta. Los reportes se conservan hasta que se borre la carpeta.',
+            'Tu contenido se conserva hasta que lo borres o borres tu cuenta. Algunos archivos de contenido borrado pueden quedar hasta que borres la cuenta. Los reportes se conservan hasta que se borre la carpeta. El registro de decisiones sobre enlaces reportados no tiene una fecha límite y se conserva aunque se borre la carpeta o la cuenta.',
             'Los registros de las solicitudes se conservan alrededor de 1 hora en nuestro alojamiento (Vercel) y 1 día en el servicio de base de datos e inicio de sesión (Supabase). Los correos que enviamos y sus registros permanecen 30 días en Resend.',
             'Usamos los planes gratuitos de estos proveedores. El plan de la base de datos no incluye respaldos automáticos y nosotros no guardamos respaldos propios.',
             'El servicio de inicio de sesión también puede guardar en nuestra base de datos un historial de la actividad de la cuenta, sin un plazo fijo. Los proveedores pueden conservar más tiempo sus propias copias de seguridad, según sus políticas.',
@@ -104,7 +105,7 @@ export const legalEs: LegalMessages = {
             'Elige “Eliminar cuenta” y escribe tu contraseña.',
           ],
           paragraphs: [
-            'El borrado es inmediato y no se puede deshacer. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
+            'El borrado es inmediato y no se puede deshacer. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. El registro de decisiones sobre enlaces reportados se conserva. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
             'Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta y pide que la borremos. Después escribimos a ese correo y no borramos nada hasta que contestes.',
           ],
         },

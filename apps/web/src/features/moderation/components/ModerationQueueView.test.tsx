@@ -22,6 +22,8 @@ describe('ModerationQueueView', () => {
       screen.getByRole('button', { name: 'Unblock the link of Copies' }),
     );
 
+    expect(await screen.findByText('Decision saved.')).toHaveRole('status');
+    expect(screen.getByRole('heading', { name: 'Open reports' })).toHaveFocus();
     expect(decide.mock.calls).toEqual([
       [{ binderId: 'reported', decision: 'block' }],
       [{ binderId: 'blocked', decision: 'unblock' }],
