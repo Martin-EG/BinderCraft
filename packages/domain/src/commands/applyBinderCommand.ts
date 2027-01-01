@@ -8,6 +8,7 @@ import { movePlacements } from './movePlacements';
 import { placeCard } from './placeCard';
 import { removeLeaf } from './removeLeaf';
 import { removePlacement } from './removePlacement';
+import { replaceFace } from './replaceFace';
 import { setCover } from './setCover';
 
 export const applyBinderCommand = (
@@ -30,6 +31,8 @@ export const applyBinderCommand = (
       return moveLeaf(binder, command.leafId, command.toIndex);
     case 'removeLeaf':
       return removeLeaf(binder, command);
+    case 'replaceFace':
+      return replaceFace(binder, command);
     case 'setCover':
       return setCover(binder, command.cover);
   }

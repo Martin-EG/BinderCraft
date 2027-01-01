@@ -38,6 +38,7 @@ export const createCloudBinderRepository = (
     const { data, error } = await getClient()
       .from('binders')
       .select(BINDER_COLUMNS)
+      .eq('leaves.faces.is_current', true)
       .order('name');
     if (error) throw error;
     return data.map(toBinder);
@@ -47,6 +48,7 @@ export const createCloudBinderRepository = (
     const { data, error } = await getClient()
       .from('binders')
       .select(BINDER_COLUMNS)
+      .eq('leaves.faces.is_current', true)
       .eq('id', id);
     if (error) throw error;
     const [row] = data;

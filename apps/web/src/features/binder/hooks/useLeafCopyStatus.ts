@@ -8,9 +8,17 @@ export const useLeafCopyStatus = () => {
   const { binder } = useWorkspaceBinder();
   const statuses = useMutationState({
     filters: { mutationKey: binderKeys.leafCopy(binder.id) },
-    select: ({ state }) => state.status,
+    select: ({ meta, state }) => ({
+      isFaceCopy: meta?.isFaceCopy === true,
+      status: state.status,
+    }),
   });
-  const isCopying = statuses.includes('pending');
+  const isCopying = statuses.some(({ status }) => status === 'pending');
+  const last = statuses.at(-1);
 
-  return { hasError: !isCopying && statuses.at(-1) === 'error', isCopying };
+  return {
+    hasError: !isCopying && last?.status === 'error',
+    isCopying,
+    isFaceCopy: last?.isFaceCopy ?? false,
+  };
 };

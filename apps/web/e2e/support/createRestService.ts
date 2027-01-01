@@ -21,7 +21,7 @@ const SELECT_BINDERS = `
                 'userCardId', user_card_id, 'sampleCardKey', sample_card_key
               )), '[]') from pocket_placements where page_face_id = page_faces.id
             )
-          )) from page_faces where leaf_id = binder_leaves.id
+          )) from page_faces where leaf_id = binder_leaves.id and is_current
         )
       )) from binder_leaves where binder_id = binders.id
     )
@@ -123,6 +123,12 @@ export const createRestService = (database: TestDatabase): RestHandler => {
           const sql = 'select save_binder($1::jsonb) as result';
           return { status: 200, body: await run(userId, sql, [document]) };
         }
+        case 'POST /rpc/stage_face_copy':
+          await run(userId, 'select stage_face_copy($1, $2)', [
+            body.target_face,
+            body.copy_face,
+          ]);
+          return { status: 204 };
         case 'POST /rpc/delete_account':
           await run(userId, 'select delete_account()');
           return { status: 204 };

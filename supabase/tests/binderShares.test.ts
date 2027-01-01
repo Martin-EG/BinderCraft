@@ -170,6 +170,38 @@ describe('share links', () => {
     );
   });
 
+  it('publishes only the active artwork version through copy, undo and redo', async () => {
+    const [first, second] = binder.leaves;
+    if (!first || !second) throw new Error('Expected two leaves');
+    const copy = { ...first.front, id: createId() };
+    const stage = (userId: string) =>
+      run(userId, 'select public.stage_face_copy($1, $2)', [first.front.id, copy.id]);
+    await expect(stage(await database.addUser())).rejects.toMatchObject({
+      code: '42501',
+    });
+    await stage(owner);
+    const copyArt = await addDesign(copy.id);
+    const token = await share();
+
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([artId]);
+    expect(await openPreviews(token)).not.toContain(`${owner}/${copyArt}/preview`);
+
+    const edited = {
+      ...binder,
+      revision: 1,
+      leaves: [{ ...first, front: copy }, second],
+    };
+    await saveBinder({ ...edited, revision: 1 });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([copyArt]);
+    expect(await openPreviews(token)).not.toContain(`${owner}/${artId}/preview`);
+
+    await saveBinder({ ...binder, revision: 2 });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([artId]);
+
+    await saveBinder({ ...edited, revision: 3 });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([copyArt]);
+  });
+
   it('opens previews but never originals or unused files', async () => {
     const token = await share();
 

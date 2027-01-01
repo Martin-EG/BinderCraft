@@ -19,13 +19,21 @@ it('reports running copies and the outcome of the last one', async () => {
     }),
     status: useLeafCopyStatus(),
   }));
-  expect(result.current.status).toEqual({ hasError: false, isCopying: false });
+  expect(result.current.status).toEqual({
+    hasError: false,
+    isCopying: false,
+    isFaceCopy: false,
+  });
 
   act(() => result.current.copy.mutate(promise));
   await waitFor(() => expect(result.current.status.isCopying).toBe(true));
   reject(new Error('Offline'));
   await waitFor(() =>
-    expect(result.current.status).toEqual({ hasError: true, isCopying: false }),
+    expect(result.current.status).toEqual({
+      hasError: true,
+      isCopying: false,
+      isFaceCopy: false,
+    }),
   );
 
   act(() => result.current.copy.mutate(Promise.resolve(null)));

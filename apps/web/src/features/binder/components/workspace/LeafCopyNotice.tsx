@@ -6,9 +6,10 @@ import { useLeafCopyStatus } from '../../hooks/useLeafCopyStatus';
 
 export const LeafCopyNotice = () => {
   const { workspace } = useMessages();
-  const { hasError, isCopying } = useLeafCopyStatus();
+  const { hasError, isCopying, isFaceCopy } = useLeafCopyStatus();
   useLeaveWarning(isCopying);
 
   if (isCopying) return <p role="status">{workspace.copyingArtwork}</p>;
-  return hasError ? <Notice role="alert">{workspace.copyArtworkError}</Notice> : null;
+  const error = isFaceCopy ? workspace.copyFaceError : workspace.copyArtworkError;
+  return hasError ? <Notice role="alert">{error}</Notice> : null;
 };
