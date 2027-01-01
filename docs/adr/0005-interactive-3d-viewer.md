@@ -53,6 +53,10 @@ and answers 404 in production. It needs no account and sends nothing.
 
 Frame rates from an emulated phone or a computer without a graphics card do not count.
 
+A check of the page on 2027-01-01, in a production build, with Chromium emulating a Pixel 7
+without a graphics card: 82 textures, 144 MB and 208 buffers after each of the three 3D
+passes, with 360 cards. The frame rates of that run are not results.
+
 Results on a midrange phone are pending.
 
 ## Known gaps
