@@ -57,6 +57,8 @@ export interface BenchmarkStage {
 export interface PhaseResult {
   readonly frames: FrameSummary;
   readonly memory: readonly MemorySample[];
+  // One summary for each pass shows a device that slows down as it heats.
+  readonly passes: readonly FrameSummary[];
   readonly pixelRatio: number | null;
   readonly turns: number;
 }

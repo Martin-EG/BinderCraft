@@ -45,6 +45,15 @@ describe('readDevice', () => {
     });
   });
 
+  it('goes on when the browser refuses the details', async () => {
+    stubGraphics(null);
+    define('userAgentData', {
+      getHighEntropyValues: () => Promise.reject(new Error('NotAllowedError')),
+    });
+
+    await expect(readDevice()).resolves.toMatchObject({ model: null });
+  });
+
   it('accepts a model without a system version', async () => {
     stubGraphics(null);
     define('userAgentData', {

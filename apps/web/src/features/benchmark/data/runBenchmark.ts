@@ -3,6 +3,7 @@ import type {
   BenchmarkResults,
   BenchmarkStage,
   BenchmarkStep,
+  FrameSummary,
   MemorySample,
   PhaseResult,
 } from '../types/benchmark';
@@ -32,6 +33,7 @@ export const runBenchmark = async (
 
   const runPhase = async (input: PhaseInput): Promise<PhaseResult> => {
     const intervals: number[] = [];
+    const passes: FrameSummary[] = [];
     const memory: MemorySample[] = [];
     const forward = Array.from({ length: input.pages - 1 }, (_, index) => index + 1);
     const backward = forward.map((index) => input.pages - 1 - index);
@@ -39,6 +41,7 @@ export const runBenchmark = async (
 
     for (let cycle = 1; cycle <= input.cycles; cycle += 1) {
       onStep({ cycle, phase: input.phase });
+      const passStart = intervals.length;
       for (const index of [...forward, ...backward]) {
         const recorder = stage.recordFrames();
         // The first interval starts on a frame, so it holds the cost of the change.
@@ -54,10 +57,12 @@ export const runBenchmark = async (
       }
       await stage.wait(SETTLE_MS);
       memory.push(stage.readMemory());
+      passes.push(summarizeFrames(intervals.slice(passStart)));
     }
     return {
       frames: summarizeFrames(intervals),
       memory,
+      passes,
       pixelRatio: input.pixelRatio,
       turns,
     };

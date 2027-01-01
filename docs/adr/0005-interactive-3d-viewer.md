@@ -56,6 +56,10 @@ and answers 404 in production. It needs no account and sends nothing.
    Its JavaScript heap, and that of 3D, is in the report where the browser offers it, but
    is not judged. Safari offers none.
 
+The report also has the frame rate of each pass, which shows a phone that slows down as it
+heats. The reduced pass runs last, when the phone is warmest, so compare it with the last
+full pass.
+
 Leaving or rotating the screen marks the run as one to repeat.
 
 Frame rates from an emulated phone or a computer without a graphics card do not count.
