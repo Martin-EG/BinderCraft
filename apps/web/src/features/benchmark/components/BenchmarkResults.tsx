@@ -5,7 +5,7 @@ import { useMessages } from '@i18n/useMessages';
 
 import { describeResults } from '../data/describeResults';
 import type { BenchmarkReport } from '../types/benchmark';
-import { ReportText } from './BenchmarkResults.styles';
+import { ReportText, Results } from './BenchmarkResults.styles';
 
 interface BenchmarkResultsProps {
   readonly report: BenchmarkReport;
@@ -28,11 +28,11 @@ export const BenchmarkResults = ({ report }: BenchmarkResultsProps) => {
   const copyLabel = isCopied ? messages.benchmark.copied : messages.benchmark.copy;
 
   return (
-    <section>
+    <Results>
       <h2>{messages.benchmark.results}</h2>
       <ul>{lineElements}</ul>
       <Button onClick={copy}>{copyLabel}</Button>
       <ReportText aria-label={messages.benchmark.report} readOnly value={text} />
-    </section>
+    </Results>
   );
 };
