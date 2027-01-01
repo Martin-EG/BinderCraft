@@ -239,7 +239,8 @@ check that the email arrives. When it does not, this shows the answer of Resend:
 select status_code, content, error_msg from net._http_response order by created desc limit 5;
 ```
 
-A binder sends one email until you decide its reports.
+A binder sends one email until you decide its reports, so dismiss them before you test
+the same binder again.
 
 ### Without the screen
 

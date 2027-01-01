@@ -1,6 +1,6 @@
-export type Decision = 'block' | 'dismiss' | 'unblock';
+import type { ReportReason } from '@features/common/types/report';
 
-export type ReportReason = 'inappropriate' | 'other' | 'personal' | 'rights';
+export type Decision = 'block' | 'dismiss' | 'unblock';
 
 export interface Report {
   readonly createdAt: string;

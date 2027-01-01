@@ -64,12 +64,16 @@ test('reports a shared binder and lets an administrator block it', async ({
   await blocked.getByRole('button', { name: /^Unblock/ }).click();
   await expect(blocked).toHaveCount(0);
   await expect(admin.getByText(/^Unblocked: /).first()).toBeVisible();
+  await admin.goto('/binders');
+  await admin.getByRole('link', { name: 'Reports' }).click();
+  await expect(admin.getByRole('heading', { name: 'Review reports' })).toBeVisible();
   await context.close();
 });
 
 test('keeps the reports from other accounts', async ({ page }) => {
-  await page.goto('/admin/reports');
-
-  await expect(page.getByText('Your account cannot review reports.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Create binder' }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Reports' })).toHaveCount(0);
+
+  await page.goto('/admin/reports');
+  await expect(page.getByText('Your account cannot review reports.')).toBeVisible();
 });
