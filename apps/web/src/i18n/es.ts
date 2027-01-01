@@ -437,6 +437,7 @@ export const es: Messages = {
       spatial: 'Vista 3D',
       reduced: 'Vista 3D, calidad reducida',
     },
+    idleRate: (fps) => `Sin nada en movimiento, este navegador entrega ${fps} FPS.`,
     results: 'Resultados',
     passes: 'Llega a 30 FPS.',
     below: 'No llega a 30 FPS.',

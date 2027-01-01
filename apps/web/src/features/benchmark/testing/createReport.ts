@@ -24,6 +24,7 @@ export const createReport = (
     viewport: '390x800',
   },
   flat: createPhase(60),
+  idleFps: 60,
   isInterrupted: false,
   leaves: 20,
   reduced: createPhase(45),
