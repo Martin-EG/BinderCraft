@@ -425,6 +425,7 @@ export const en = {
       spatial: '3D view',
       reduced: '3D view, reduced quality',
     },
+    idleRate: (fps: number) => `With nothing moving, this browser gives ${fps} FPS.`,
     results: 'Results',
     passes: 'Reaches 30 FPS.',
     below: 'Below 30 FPS.',

@@ -60,6 +60,10 @@ The report also has the frame rate of each pass, which shows a phone that slows 
 heats. The reduced pass runs last, when the phone is warmest, so compare it with the last
 full pass.
 
+Before the turns, the page reads how many frames the browser hands out while nothing
+moves, and shows it before the start. A frame rate near that number is a cap of the
+browser, not the cost of the page.
+
 Leaving or rotating the screen marks the run as one to repeat.
 
 Frame rates from an emulated phone or a computer without a graphics card do not count.
@@ -68,7 +72,20 @@ A check of the page on 2027-01-01, in a production build, with Chromium emulatin
 without a graphics card: 82 textures, 144 MB and 208 buffers after each of the three 3D
 passes, with 360 cards. The frame rates of that run are not results.
 
-Results on a midrange phone are pending.
+### iPhone 17 Pro, 2027-01-01
+
+Chrome 159 on iOS 27.2.1, viewport 402 × 780, pixel ratio 3, on the preview deployment.
+
+| Run            | Flat     | 3D       | 3D at 1.5 | 3D memory after each pass |
+| -------------- | -------- | -------- | --------- | ------------------------- |
+| Low Power Mode | 30.1 FPS | 29.2 FPS | 29.2 FPS  | 46 textures, 119 MB       |
+| Normal mode    | 30.1 FPS | 29.6 FPS | 29.6 FPS  | 46 textures, 119 MB       |
+
+- Memory was stable: textures, megabytes and 208 buffers did not change in three passes.
+- Both runs stayed near one frame every 33 ms in every view, also the flat one. These runs
+  did not read the still frame rate, so the source of that cap is not known.
+- The lower pixel ratio gained nothing, so the application keeps its limit of 2.
+- This is a high-end phone. 30 FPS on a midrange phone is not verified.
 
 ## Known gaps
 

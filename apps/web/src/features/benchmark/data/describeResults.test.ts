@@ -9,8 +9,9 @@ describe('describeResults', () => {
   it('compares each view with the target', () => {
     const lines = describeResults(en, createReport());
 
-    expect(lines[0]).toBe('Flat view: 60 FPS, p95 20 ms. Reaches 30 FPS.');
-    expect(lines[1]).toContain('Below 30 FPS.');
+    expect(lines[0]).toMatch(/gives 60 FPS/);
+    expect(lines[1]).toBe('Flat view: 60 FPS, p95 20 ms. Reaches 30 FPS.');
+    expect(lines[2]).toContain('Below 30 FPS.');
     expect(lines.at(-1)).toBe('3D memory stayed stable.');
   });
 

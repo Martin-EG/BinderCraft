@@ -65,6 +65,7 @@ export interface PhaseResult {
 
 export interface BenchmarkResults {
   readonly flat: PhaseResult;
+  readonly idleFps: number;
   readonly isInterrupted: boolean;
   readonly reduced: PhaseResult | null;
   readonly spatial: PhaseResult | null;

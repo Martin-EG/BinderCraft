@@ -13,7 +13,7 @@ it('shows the verdicts and copies the whole report', async () => {
   const report = createReport();
   const { container } = renderFeature(<BenchmarkResults report={report} />);
 
-  expect(screen.getAllByRole('listitem')).toHaveLength(4);
+  expect(screen.getAllByRole('listitem')).toHaveLength(5);
   await user.click(screen.getByRole('button', { name: 'Copy the report' }));
 
   expect(await screen.findByRole('button', { name: 'Copied' })).toBeVisible();

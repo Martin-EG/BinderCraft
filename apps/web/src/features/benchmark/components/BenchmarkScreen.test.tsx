@@ -10,6 +10,7 @@ import type { BenchmarkSetup } from '../types/benchmark';
 import { BenchmarkScreen } from './BenchmarkScreen';
 
 vi.mock('../hooks/useBenchmarkSetup', () => ({ useBenchmarkSetup: vi.fn() }));
+vi.mock('../hooks/useIdleRate', () => ({ useIdleRate: () => 30 }));
 vi.mock('./BenchmarkRun', () => ({ BenchmarkRun: () => <p>Running</p> }));
 
 const prepare = vi.fn();
@@ -24,6 +25,7 @@ it('explains the measurement and starts it', async () => {
   const { container } = show({ status: 'idle' });
 
   expect(screen.getByText(/20 leaves/)).toBeVisible();
+  expect(screen.getByText(/gives 30 FPS/)).toBeVisible();
   expect(await getAxeViolations(container)).toEqual([]);
   await userEvent.click(screen.getByRole('button', { name: 'Start measurement' }));
   expect(prepare).toHaveBeenCalled();

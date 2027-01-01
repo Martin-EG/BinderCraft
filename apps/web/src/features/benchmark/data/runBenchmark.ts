@@ -7,6 +7,7 @@ import type {
   MemorySample,
   PhaseResult,
 } from '../types/benchmark';
+import { measureIdleRate } from './measureIdleRate';
 import { summarizeFrames } from './summarizeFrames';
 
 interface PhaseInput {
@@ -88,6 +89,7 @@ export const runBenchmark = async (
     return stage.hasFailed() ? null : result;
   };
 
+  const idleFps = await measureIdleRate(stage);
   const flat = await runPhase({
     cycles,
     pages: stage.flatPages,
@@ -100,5 +102,5 @@ export const runBenchmark = async (
   const spatial = await runSpatial('spatial', PIXEL_RATIOS.full, cycles);
   const reduced = await runSpatial('reduced', PIXEL_RATIOS.reduced, 1);
 
-  return { flat, isInterrupted, reduced, spatial };
+  return { flat, idleFps, isInterrupted, reduced, spatial };
 };

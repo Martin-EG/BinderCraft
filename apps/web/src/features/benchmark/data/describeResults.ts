@@ -23,5 +23,7 @@ export const describeResults = (messages: Messages, report: BenchmarkReport) => 
 
   const motion = report.device.isMotionReduced ? [benchmark.reducedMotion] : [];
 
-  return [...rates, memory, ...interruption, ...motion];
+  const idle = benchmark.idleRate(report.idleFps);
+
+  return [idle, ...rates, memory, ...interruption, ...motion];
 };

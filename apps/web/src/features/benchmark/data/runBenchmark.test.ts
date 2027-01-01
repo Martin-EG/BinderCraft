@@ -37,6 +37,7 @@ describe('runBenchmark', () => {
     expect(results.reduced).toMatchObject({ pixelRatio: 1.5, turns: 4 });
     expect(results.spatial?.frames.fps).toBe(50);
     expect(results.isInterrupted).toBe(false);
+    expect(results.idleFps).toBe(50);
     expect(onStep).toHaveBeenLastCalledWith({ cycle: 1, phase: 'reduced' });
   });
 
@@ -56,7 +57,7 @@ describe('runBenchmark', () => {
 
     await runBenchmark(stage, 1, vi.fn());
 
-    expect(calls.slice(0, 7)).toEqual([
+    expect(calls.slice(3, 10)).toEqual([
       'record',
       'frame',
       'show',
@@ -72,7 +73,7 @@ describe('runBenchmark', () => {
     const stage = createStage({
       flatPages: 2,
       recordFrames: () => {
-        const interval = (turns += 1) > 2 ? 40 : 20;
+        const interval = (turns += 1) > 3 ? 40 : 20;
         return { stop: () => [interval] };
       },
     });
