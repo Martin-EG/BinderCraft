@@ -412,6 +412,33 @@ export const en = {
     image: 'Image',
     englishImage: 'In English',
   },
+  benchmark: {
+    title: 'Performance measurement',
+    intro: (leaves: number) =>
+      `This builds a binder with ${leaves} leaves of made-up cards and turns its pages. It takes about eight minutes. Keep this screen on and do not leave it. Nothing is saved or sent.`,
+    start: 'Start measurement',
+    preparing: (done: number, total: number) => `Preparing cards: ${done} of ${total}`,
+    prepareError: 'The cards could not be prepared on this device.',
+    running: (phase: string, cycle: number) => `Measuring: ${phase}, pass ${cycle}`,
+    phases: {
+      flat: 'Flat view',
+      spatial: '3D view',
+      reduced: '3D view, reduced quality',
+    },
+    results: 'Results',
+    passes: 'Reaches 30 FPS.',
+    below: 'Below 30 FPS.',
+    lost: (phase: string) => `${phase}: the view was lost.`,
+    memoryStable: '3D memory stayed stable.',
+    memoryGrew: '3D memory grew between passes.',
+    memoryUnknown: '3D memory needs two full passes to be judged.',
+    interrupted: 'The screen was left during the run. Measure again.',
+    reducedMotion:
+      'Reduced motion is on, so pages did not animate. Turn it off and measure again.',
+    copy: 'Copy the report',
+    copied: 'Copied',
+    report: 'Full report',
+  },
   viewer: {
     view: 'View',
     flat: 'Flat',

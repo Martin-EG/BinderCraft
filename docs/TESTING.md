@@ -153,6 +153,9 @@ Performance tests must cover repeated browsing of a 20-leaf binder, zooming,
 switching between 2D and 3D, page turns, mobile memory and thermal behavior,
 concurrent high-resolution exports and queue load.
 
+ADR 0005 describes the `/performance` page, which measures a 20-leaf binder on a real
+device.
+
 Use the PRD targets as release signals:
 
 - Aim for 60 FPS on representative desktop hardware during page turns.

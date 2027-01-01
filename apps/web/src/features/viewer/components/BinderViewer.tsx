@@ -12,6 +12,7 @@ import { useMessages } from '@i18n/useMessages';
 import { getCoverSize } from '../data/coverSize';
 import { getViewerHint } from '../data/getViewerHint';
 import { useBinderGestures } from '../hooks/useBinderGestures';
+import { usePixelRatioLimit } from '../hooks/usePixelRatioLimit';
 import type { BinderMotion, SceneControls } from '../types/viewer';
 import { BinderScene } from './BinderScene';
 import { DraggedCard, Hint, Surface, Viewer } from './BinderViewer.styles';
@@ -24,12 +25,12 @@ interface BinderViewerProps {
 }
 
 const CAMERA = { far: 60, fov: 35, near: 0.1 };
-const PIXEL_RATIO: [number, number] = [1, 2];
 
 export const BinderViewer = ({ onFailure, target = null }: BinderViewerProps) => {
   const messages = useMessages();
   const { binder, template } = useWorkspaceBinder();
   const { index } = useSpread();
+  const pixelRatioLimit = usePixelRatioLimit();
   const { placedCardId, selectedAddresses } = usePlacementSelection();
   const [isOpen, setIsOpen] = useState(true);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -75,7 +76,7 @@ export const BinderViewer = ({ onFailure, target = null }: BinderViewerProps) =>
         <Canvas
           aria-label={messages.viewer.canvas(binder.name)}
           camera={CAMERA}
-          dpr={PIXEL_RATIO}
+          dpr={[1, pixelRatioLimit]}
           flat
           frameloop="demand"
           role="img"

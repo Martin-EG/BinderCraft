@@ -6,6 +6,7 @@ const ALLOWED_FEATURES = {
   account: ['auth', 'common', 'images'],
   artwork: ['auth', 'cards', 'common', 'images'],
   auth: ['common'],
+  benchmark: ['artwork', 'binder', 'cards', 'common', 'viewer', 'workspace'],
   binder: [
     'artwork',
     'auth',

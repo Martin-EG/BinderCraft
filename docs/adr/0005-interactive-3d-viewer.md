@@ -39,6 +39,22 @@ its layout.
 Production build, Chrome, Apple M5, 20 turns of a 10-leaf empty Standard 9 binder:
 median frame 16.7 ms, 95th percentile 17.4 ms, one 200 ms frame.
 
+## Repeatable measurement
+
+`/performance` builds a 20-leaf Standard 9 binder in the browser: 360 cards, each with its
+own 600 × 825 picture. It exists on preview deployments and where `BENCHMARK_ENABLED=1`,
+and answers 404 in production. It needs no account and sends nothing.
+
+1. It turns every page forward and back three times in the flat view, then in 3D.
+2. It repeats one 3D pass with the drawing limited to 1.5 pixels for each point, instead
+   of 2, to show what that setting would gain.
+3. It counts frames only while a page moves, and reads the live textures and buffers after
+   each pass. Memory is stable when no later pass uses over 5% more than the first.
+
+Frame rates from an emulated phone or a computer without a graphics card do not count.
+
+Results on a midrange phone are pending.
+
 ## Known gaps
 
 - Performance and memory on phones are not measured.
