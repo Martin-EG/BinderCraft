@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { renderFeature } from '@features/common/testing/renderFeature';
+import { usePixelRatioLimit } from '@features/viewer/hooks/usePixelRatioLimit';
 
 import { useBenchmarkRun } from '../hooks/useBenchmarkRun';
 import { createReport } from '../testing/createReport';
@@ -9,7 +10,9 @@ import { BenchmarkRun } from './BenchmarkRun';
 
 vi.mock('../hooks/useBenchmarkRun', () => ({ useBenchmarkRun: vi.fn() }));
 vi.mock('@features/binder/components/workspace/SpreadPages', () => ({
-  SpreadPages: () => <p>Pages</p>,
+  SpreadPages: function Pages() {
+    return <p>Pages at {usePixelRatioLimit()}</p>;
+  },
 }));
 
 const fixture = { binder: {} as never, cards: [], pictures: {} };
@@ -23,20 +26,21 @@ it('waits for the binder before it shows pages', () => {
   renderFeature(<BenchmarkRun cycles={1} fixture={fixture} />);
 
   expect(screen.getByRole('status')).toHaveTextContent('Loading');
-  expect(screen.queryByText('Pages')).not.toBeInTheDocument();
+  expect(screen.queryByText(/Pages/)).not.toBeInTheDocument();
 });
 
 it('names the step while the pages turn', () => {
   vi.mocked(useBenchmarkRun).mockReturnValue({
     ...idle,
     isOpen: true,
+    pixelRatio: 1.5,
     step: { cycle: 2, phase: 'spatial' },
   });
 
   renderFeature(<BenchmarkRun cycles={3} fixture={fixture} />);
 
   expect(screen.getByRole('status')).toHaveTextContent('3D view, pass 2');
-  expect(screen.getByText('Pages')).toBeVisible();
+  expect(screen.getByText('Pages at 1.5')).toBeVisible();
 });
 
 it('shows the results when the run ends', () => {

@@ -444,7 +444,8 @@ export const es: Messages = {
     memoryStable: 'La memoria en 3D se mantuvo estable.',
     memoryGrew: 'La memoria en 3D creció entre vueltas.',
     memoryUnknown: 'Faltan dos vueltas completas para juzgar la memoria en 3D.',
-    interrupted: 'Saliste de la pantalla durante la medición. Mide otra vez.',
+    interrupted:
+      'Saliste de la pantalla o la giraste durante la medición. Mide otra vez.',
     reducedMotion:
       'La reducción de movimiento está activa y las páginas no se animaron. Desactívala y mide otra vez.',
     copy: 'Copiar el reporte',

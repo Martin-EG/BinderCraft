@@ -12,7 +12,7 @@ const createStage = (isPhone = false, signal = new AbortController().signal) => 
   const setPixelRatio = vi.fn();
   store().open(buildBinder(), { isReadOnly: true });
   const stage = createBenchmarkStage({
-    isHidden: () => false,
+    isDisturbed: () => false,
     isPhone,
     leafCount: 2,
     setPixelRatio,
@@ -31,7 +31,7 @@ describe('createBenchmarkStage', () => {
   it('browses spreads on a wide screen', () => {
     const { stage } = createStage();
 
-    expect(stage).toMatchObject({ flatPages: 3, spreads: 3 });
+    expect(stage).toMatchObject({ flatPages: 3, flatTurnMs: 0, spreads: 3 });
     stage.showFlatPage(1);
     expect(store().spreadIndex).toBe(1);
     stage.showSpread(0);
@@ -41,7 +41,7 @@ describe('createBenchmarkStage', () => {
   it('browses single pages on a phone', () => {
     const { stage } = createStage(true);
 
-    expect(stage.flatPages).toBe(4);
+    expect(stage).toMatchObject({ flatPages: 4, flatTurnMs: 200 });
     stage.showFlatPage(2);
     expect(store()).toMatchObject({ side: 'right', spreadIndex: 1 });
   });
@@ -67,6 +67,10 @@ describe('createBenchmarkStage', () => {
     });
     expect(stage.readMemory().heapMegabytes).toBe(3);
     Reflect.deleteProperty(performance, 'memory');
+  });
+
+  it('resolves on the next frame', async () => {
+    await expect(createStage().stage.nextFrame()).resolves.toBeUndefined();
   });
 
   it('waits, and stops waiting when the run is cancelled', async () => {

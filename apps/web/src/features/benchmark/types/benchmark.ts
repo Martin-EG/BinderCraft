@@ -41,9 +41,11 @@ export interface BenchmarkStep {
 
 export interface BenchmarkStage {
   readonly flatPages: number;
+  readonly flatTurnMs: number;
   readonly spreads: number;
   readonly hasFailed: () => boolean;
-  readonly isHidden: () => boolean;
+  readonly isDisturbed: () => boolean;
+  readonly nextFrame: () => Promise<void>;
   readonly readMemory: () => MemorySample;
   readonly recordFrames: () => FrameRecorder;
   readonly showFlatPage: (index: number) => void;

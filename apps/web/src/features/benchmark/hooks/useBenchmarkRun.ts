@@ -18,7 +18,9 @@ const getGraphics = (): GraphicsPrototype =>
   (globalThis.WebGL2RenderingContext?.prototype ?? {}) as unknown as GraphicsPrototype;
 
 export const useBenchmarkRun = ({ binder, cards }: BenchmarkFixture, cycles: number) => {
-  const isPhone = useIsBelow('tablet');
+  const isBelowTablet = useIsBelow('tablet');
+  // Rotating must not restart the run, so the layout of its start is kept.
+  const [isPhone] = useState(isBelowTablet);
   const [pixelRatio, setPixelRatio] = useState(PIXEL_RATIOS.full);
   const [step, setStep] = useState<BenchmarkStep | null>(null);
   const [report, setReport] = useState<BenchmarkReport | null>(null);
@@ -35,22 +37,25 @@ export const useBenchmarkRun = ({ binder, cards }: BenchmarkFixture, cycles: num
     if (!isOpen) return undefined;
     const controller = new AbortController();
     const tracker = trackGpuResources(getGraphics());
-    let wasHidden = document.hidden;
+    const startWidth = window.innerWidth;
+    let wasDisturbed = document.hidden;
     const watch = () => {
-      wasHidden ||= document.hidden;
+      wasDisturbed ||= document.hidden || window.innerWidth !== startWidth;
     };
     document.addEventListener('visibilitychange', watch);
+    window.addEventListener('resize', watch);
     const lock = navigator.wakeLock?.request('screen').catch(() => null);
 
     const run = async () => {
       const stage = createBenchmarkStage({
-        isHidden: () => wasHidden,
+        isDisturbed: () => wasDisturbed,
         isPhone,
         leafCount: binder.leaves.length,
         setPixelRatio,
         signal: controller.signal,
         tracker,
       });
+      useWorkspaceStore.getState().setView('flat');
       stage.showFlatPage(0);
       const results = await runBenchmark(stage, cycles, setStep);
       const device = await readDevice();
@@ -70,6 +75,7 @@ export const useBenchmarkRun = ({ binder, cards }: BenchmarkFixture, cycles: num
       controller.abort();
       tracker.restore();
       document.removeEventListener('visibilitychange', watch);
+      window.removeEventListener('resize', watch);
       void lock?.then((sentinel) => sentinel?.release());
     };
   }, [binder, cards, cycles, isOpen, isPhone]);

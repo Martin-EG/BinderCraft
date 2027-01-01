@@ -48,8 +48,15 @@ and answers 404 in production. It needs no account and sends nothing.
 1. It turns every page forward and back three times in the flat view, then in 3D.
 2. It repeats one 3D pass with the drawing limited to 1.5 pixels for each point, instead
    of 2, to show what that setting would gain.
-3. It counts frames only while a page moves, and reads the live textures and buffers after
-   each pass. Memory is stable when no later pass uses over 5% more than the first.
+3. It counts frames only while a page moves: 900 ms of each 3D turn, and the 200 ms slide
+   of a phone in the flat view. A wider flat view animates nothing, so only the frames that
+   draw the change are counted there.
+4. After each 3D pass it reads the live textures and buffers. Memory is stable when no
+   later pass uses over 5% more than the first. The flat view draws no graphics objects.
+   Its JavaScript heap, and that of 3D, is in the report where the browser offers it, but
+   is not judged. Safari offers none.
+
+Leaving or rotating the screen marks the run as one to repeat.
 
 Frame rates from an emulated phone or a computer without a graphics card do not count.
 

@@ -41,11 +41,15 @@ export const runBenchmark = async (
       onStep({ cycle, phase: input.phase });
       for (const index of [...forward, ...backward]) {
         const recorder = stage.recordFrames();
+        // The first interval starts on a frame, so it holds the cost of the change.
+        await stage.nextFrame();
         input.show(index);
         await stage.wait(input.turnMs);
+        // A stalled turn ends on the next frame, which must still be counted.
+        await stage.nextFrame();
         intervals.push(...recorder.stop());
         await stage.wait(input.restMs);
-        isInterrupted ||= stage.isHidden();
+        isInterrupted ||= stage.isDisturbed();
         turns += 1;
       }
       await stage.wait(SETTLE_MS);
@@ -85,7 +89,7 @@ export const runBenchmark = async (
     phase: 'flat',
     pixelRatio: null,
     show: stage.showFlatPage,
-    turnMs: 400,
+    turnMs: stage.flatTurnMs,
     restMs: 200,
   });
   const spatial = await runSpatial('spatial', PIXEL_RATIOS.full, cycles);

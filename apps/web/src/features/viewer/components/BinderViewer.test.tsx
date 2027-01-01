@@ -9,6 +9,7 @@ import { renderWithCards } from '@features/cards/testing/renderWithCards';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import { useBinderGestures } from '../hooks/useBinderGestures';
+import { PixelRatioLimitContext } from '../hooks/usePixelRatioLimit';
 import { BinderScene } from './BinderScene';
 import { BinderViewer } from './BinderViewer';
 
@@ -16,11 +17,13 @@ vi.mock('@react-three/fiber', () => ({
   Canvas: ({
     'aria-label': label,
     children,
+    dpr,
   }: {
     'aria-label': string;
     children: ReactNode;
+    dpr: readonly number[];
   }) => (
-    <div aria-label={label} role="img">
+    <div aria-label={label} data-dpr={dpr.join(' ')} role="img">
       {children}
     </div>
   ),
@@ -45,6 +48,16 @@ describe('BinderViewer', () => {
 
     expect(screen.getByRole('img')).toHaveAccessibleName(/3D view of Test binder.*flat/);
     expect(await getAxeViolations(container)).toEqual([]);
+  });
+
+  it('draws within the pixel ratio limit', () => {
+    renderWithCards(
+      <PixelRatioLimitContext value={1.5}>
+        <BinderViewer onFailure={vi.fn()} />
+      </PixelRatioLimitContext>,
+    );
+
+    expect(screen.getByRole('img')).toHaveAttribute('data-dpr', '1 1.5');
   });
 
   it('opens the binder again when the spread changes', async () => {

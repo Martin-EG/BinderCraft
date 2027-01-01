@@ -1,10 +1,11 @@
+import { theme } from '@bindercraft/shared/design';
 import { useWorkspaceStore } from '@features/workspace/data/workspaceStore';
 
 import type { BenchmarkStage, GpuTracker } from '../types/benchmark';
 import { recordFrames } from './recordFrames';
 
 interface StageInput {
-  readonly isHidden: () => boolean;
+  readonly isDisturbed: () => boolean;
   readonly isPhone: boolean;
   readonly leafCount: number;
   readonly setPixelRatio: (pixelRatio: number) => void;
@@ -22,7 +23,7 @@ const readHeap = (): number | null => {
 };
 
 export const createBenchmarkStage = ({
-  isHidden,
+  isDisturbed,
   isPhone,
   leafCount,
   setPixelRatio,
@@ -36,7 +37,10 @@ export const createBenchmarkStage = ({
     flatPages: isPhone ? leafCount * 2 : leafCount + 1,
     spreads: leafCount + 1,
     hasFailed: () => store().hasViewFailed,
-    isHidden,
+    // Only the phone layout slides its pages; a wider one draws the change at once.
+    flatTurnMs: isPhone ? parseFloat(theme.motion.duration.regular) : 0,
+    isDisturbed,
+    nextFrame: () => new Promise((resolve) => requestAnimationFrame(() => resolve())),
     readMemory: () => ({ ...tracker.read(), heapMegabytes: readHeap() }),
     recordFrames,
     showFlatPage: (index) =>
