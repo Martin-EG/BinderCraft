@@ -59,6 +59,7 @@ export const en = {
     loadError: 'The reports could not be loaded. Refresh the page to try again.',
     actionError: 'The decision was not saved. Try again.',
     openTitle: 'Open reports',
+    saved: 'Decision saved.',
     noReports: 'There are no open reports.',
     owner: (email: string) => `Owner: ${email}`,
     view: 'View binder',

@@ -22,5 +22,6 @@ export const useModerationQueue = () => {
     hasLoadError: isError,
     isPending: decision.isPending,
     queue,
+    savedAt: decision.isSuccess ? decision.submittedAt : null,
   };
 };
