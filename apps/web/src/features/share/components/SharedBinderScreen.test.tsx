@@ -29,9 +29,13 @@ describe('SharedBinderScreen', () => {
 
   it('explains links that are off', async () => {
     vi.mocked(fetchSharedBinder).mockResolvedValue(null);
-    renderFeature(<SharedBinderScreen />);
+    const { container } = renderFeature(<SharedBinderScreen />);
 
     expect(await screen.findByText(/owner may have turned it off/)).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'This link does not work' }),
+    ).toBeVisible();
+    expect(container).toHaveTextContent('???');
     expect(screen.getByRole('link', { name: 'Privacy' })).toBeVisible();
   });
 

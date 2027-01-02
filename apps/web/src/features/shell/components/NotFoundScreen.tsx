@@ -1,19 +1,17 @@
-import { PageTitle } from '@bindercraft/shared/ui';
 import { NavigationLink } from '@features/common/components/NavigationLink';
+import { PocketNotice } from '@features/common/components/PocketNotice';
 import { useMessages } from '@i18n/useMessages';
-
-import { EmptyPocketArt } from './EmptyPocketArt';
-import { NotFoundDescription, NotFoundPage } from './NotFoundScreen.styles';
 
 export const NotFoundScreen = () => {
   const messages = useMessages();
 
   return (
-    <NotFoundPage>
-      <EmptyPocketArt />
-      <PageTitle>{messages.shell.notFoundTitle}</PageTitle>
-      <NotFoundDescription>{messages.shell.notFoundDescription}</NotFoundDescription>
+    <PocketNotice
+      description={messages.shell.notFoundDescription}
+      symbols={['4', '0', '4']}
+      title={messages.shell.notFoundTitle}
+    >
       <NavigationLink href="/binders">{messages.workspace.back}</NavigationLink>
-    </NotFoundPage>
+    </PocketNotice>
   );
 };
