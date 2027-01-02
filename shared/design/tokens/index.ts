@@ -3,6 +3,7 @@ export { breakpoints } from './breakpoints';
 export { darkColors, lightColors } from './colors';
 export type { SemanticColors } from './colors';
 export { motion } from './motion';
+export { opacity } from './opacity';
 export { radius } from './radius';
 export { shadows } from './shadows';
 export { sizes } from './sizes';

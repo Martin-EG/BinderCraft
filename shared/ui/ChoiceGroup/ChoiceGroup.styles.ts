@@ -9,7 +9,7 @@ export const Fieldset = styled.fieldset`
   border: 0;
 
   &:disabled {
-    opacity: 0.5;
+    opacity: ${({ theme }) => theme.opacity.disabled};
   }
 `;
 

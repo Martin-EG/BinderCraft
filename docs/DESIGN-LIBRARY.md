@@ -27,6 +27,7 @@ This applies to:
 - Shadows and elevation.
 - Breakpoints and responsive behavior.
 - Motion durations, easing and reduced-motion behavior.
+- Opacity for disabled, muted, hidden and loading skeleton states.
 - Binder-specific physical and visual dimensions where applicable.
 
 New visual values must be added to the appropriate token layer first, reviewed
@@ -61,8 +62,8 @@ visual value that cannot be expressed by existing semantic tokens.
 
 ## 3. Token usage rules
 
-- Do not hardcode colors, spacing, typography, radii, shadows, breakpoints or
-  motion values in component files.
+- Do not hardcode colors, spacing, typography, radii, shadows, breakpoints,
+  opacity or motion values in component files.
 - Do not use arbitrary CSS values to fix a local layout problem without first
   checking whether a token is missing or the component boundary is wrong.
 - Do not reference primitive tokens in feature code when a semantic token exists.
@@ -95,6 +96,7 @@ shared/
       shadows.ts
       breakpoints.ts
       motion.ts
+      opacity.ts
       index.ts
     theme.ts
 ```

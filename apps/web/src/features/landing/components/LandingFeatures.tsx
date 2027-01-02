@@ -1,3 +1,4 @@
+import { breakpoints } from '@bindercraft/shared/design';
 import { useMessages } from '@i18n/useMessages';
 
 import { plannedPage } from '../data/pocketCards';
@@ -16,7 +17,7 @@ import {
   Screenshot,
 } from './LandingFeatures.styles';
 
-const HALF_SCREEN = '(min-width: 48rem) 50vw, 100vw';
+const HALF_SCREEN = `(min-width: ${breakpoints.tablet}) 50vw, 100vw`;
 
 export const LandingFeatures = () => {
   const { landing } = useMessages();

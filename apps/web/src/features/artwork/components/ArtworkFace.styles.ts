@@ -38,7 +38,7 @@ export const ArtPocket = styled.button<{ readonly $rect: RelativeRect }>`
 `;
 
 export const MutedPocket = styled(ArtPocket)`
-  opacity: 0.55;
+  opacity: ${({ theme }) => theme.opacity.muted};
 
   &:hover,
   &:focus-visible {
