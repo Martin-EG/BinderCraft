@@ -21,9 +21,8 @@ production:
 By 2026-12-31, the owner had also deployed the image check of PR 40 (finding 3) and changed
 the settings of Supabase and Vercel (findings 5, 10 and 12).
 
-**A restore has not been rehearsed.** Daily backups were added after this review, as
-`adr/0050-daily-backups.md` explains. This is not one of the findings, see
-[Not checked](#not-checked).
+**Backups were added after this review,** as `adr/0050-daily-backups.md` explains, and a
+restore was rehearsed on 2027-01-02. This is not one of the findings.
 
 | #   | Severity | Finding                                               | State                       |
 | --- | -------- | ----------------------------------------------------- | --------------------------- |
@@ -246,5 +245,6 @@ Repeat them after a change to the projects or the storage policies.
 
 ## Not checked
 
-- **Restoring a backup:** section 20 of `PRD.md` asks for a tested restore, which is still
-  missing. It needs a backup first, and the owner confirmed on 2026-12-31 that none exist.
+- **Restoring a backup:** there was none to restore on 2026-12-31. The tested restore that
+  section 20 of `PRD.md` asks for was done on 2027-01-02, and its result is in the table of
+  `HOSTING.md`.

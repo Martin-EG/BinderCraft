@@ -474,9 +474,12 @@ Rehearse after the setup, then every three months and after a change to the sche
    create a new photo. **Stop the timer** and write the result in the table below.
 9. Delete the test project and the variables file, and put back your `.env.local`.
 
-| Date    | Copy restored | Accounts | Files | Time | Problems |
-| ------- | ------------- | -------- | ----- | ---- | -------- |
-| Pending |               |          |       |      |          |
+| Date       | Copy restored        | Files | Time                             | Problems |
+| ---------- | -------------------- | ----- | -------------------------------- | -------- |
+| 2027-01-02 | 2027-01-02T09-04-55Z | 55    | 73 s to restore, under 11 min in all | None     |
+
+The first copy took 354 s. The total runs from the end of that copy until the application
+had been checked in the test project.
 
 ### Restore after a loss
 
