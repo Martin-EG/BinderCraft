@@ -14,12 +14,14 @@ interface RenderedDesign {
 export const renderPrintDesign = async (
   { openLayers, plan }: PrintDesign,
   hasMaster: boolean,
+  onMaster?: (canvas: HTMLCanvasElement) => void,
 ): Promise<RenderedDesign> => {
   const { ppi } = standardInsertProfile;
   const { layers, release } = await openLayers();
   try {
     await loadTextFonts(layers);
     const canvas = renderMaster(layers, plan);
+    onMaster?.(canvas);
     const inserts = await Promise.all(
       plan.windows.map(({ pixels }) => encodePng(canvas, pixels, ppi)),
     );

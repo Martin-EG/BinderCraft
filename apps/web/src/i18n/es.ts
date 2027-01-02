@@ -697,6 +697,17 @@ export const es: Messages = {
     downloadPdf: 'Descargar PDF',
     downloadZip: 'Descargar PNG y PDF',
     exportError: 'No se pudieron crear los archivos. Inténtalo de nuevo.',
+    mapTitle: (leaf, side) => `Hoja ${leaf} ${sides[side]} · mapa de bolsillos`,
+    mapNote: 'Bolsillos numerados de esta página. Solo referencia.',
+    mapPocket: (pocket) => `Bolsillo ${pocket}`,
+    mapPlace: (row, column) => `Fila ${row}, columna ${column}`,
+    mapStatuses: {
+      insert: 'Inserto',
+      reserved: 'Carta, sin inserto',
+      unused: 'No se exporta',
+    },
+    previewTitle: (leaf, side) => `Hoja ${leaf} ${sides[side]} · vista previa del armado`,
+    previewNote: 'Solo referencia. No la imprimas ni la recortes como inserto.',
     pdfTitle: 'Impresión de prueba de BinderCraft',
     pdfInstructions:
       'Imprime a tamaño real (100%). Desactiva el ajuste a la página. El ajuste al bolsillo no está comprobado.',

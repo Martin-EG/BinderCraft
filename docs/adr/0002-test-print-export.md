@@ -21,11 +21,16 @@ fit test needs printed panels, so a clearly labeled test export is required firs
 - One master is rendered at 300 PPI and cropped without resizing. PDF trim comes
   from millimeters, not raster dimensions.
 - Transparent artwork prints on white. Bleed is zero.
+- The ZIP adds a numbered pocket map and an assembly preview as 150 PPI PNG files of
+  the whole page. Both state that they are references. Cards are never drawn in them,
+  so the export does not print official card images.
+- Manifest version 3 lists both files, the status of every pocket and that the preview
+  is reference only.
 
 ## Known gaps
 
 - Designs were not saved in this delivery. See `0004-saved-artwork-designs.md`.
-- The ZIP does not yet contain the pocket map or assembly preview.
+- The assembly preview leaves reserved pockets blank instead of showing their cards.
 
 ## Release gate
 

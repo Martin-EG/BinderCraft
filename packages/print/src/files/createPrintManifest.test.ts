@@ -33,6 +33,18 @@ describe('createPrintManifest', () => {
         pocket: 2,
         window,
       })),
+      references: {
+        pocketMapFile: 'map.png',
+        pockets: [
+          {
+            fileName: null,
+            pocket: 1,
+            position: { row: 0, column: 0 },
+            status: 'reserved',
+          },
+        ],
+        previewFile: 'preview.png',
+      },
     });
 
     expect(manifest).toMatchObject({
@@ -40,6 +52,14 @@ describe('createPrintManifest', () => {
       profile: { key: 'standard-insert', version: 1, verificationStatus: 'unverified' },
       artworks: [{ masterPixels: { width: 1500, height: 1050 } }],
       sheetCount: 1,
+    });
+    expect(manifest.pocketMap).toEqual({
+      file: 'map.png',
+      pockets: [{ pocket: 1, row: 1, column: 1, status: 'reserved', fileName: null }],
+    });
+    expect(manifest.assemblyPreview).toEqual({
+      file: 'preview.png',
+      referenceOnly: true,
     });
     expect(manifest.panels).toEqual([
       {

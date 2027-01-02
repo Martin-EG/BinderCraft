@@ -2,11 +2,12 @@ import { unzipSync } from 'fflate';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
+import type { PaperKey } from '@bindercraft/print';
 import { readPngSize } from '@bindercraft/print';
 import { en } from '@i18n/en';
 import { es } from '@i18n/es';
 
-import { artworkBinder } from '../testing/artworkFixture';
+import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createPrintDesign } from '../testing/createPrintDesign';
 import type { ExportFormat } from '../types/artwork';
 import type { PrintDesign } from '../types/print';
@@ -24,14 +25,15 @@ const createExport = (
   format: ExportFormat,
   designs: readonly PrintDesign[] = [wide],
   messages = en,
+  paper: PaperKey = 'letter',
 ) =>
   createArtworkExport(messages, {
     binder: artworkBinder,
     designs,
+    face: artworkFace,
     format,
     leafNumber: 1,
-    paper: 'letter',
-    side: 'front',
+    paper,
   });
 
 const readZip = (bytes: Uint8Array) => {
@@ -62,10 +64,12 @@ describe('createArtworkExport', () => {
     const inserts = Object.keys(files).filter((name) => name.startsWith('inserts/'));
 
     expect(Object.keys(files).toSorted()).toEqual([
+      'assembly-preview-reference.png',
       'inserts/leaf-01-front-row-1-column-1.png',
       'inserts/leaf-01-front-row-1-column-2.png',
       'manifest.json',
       'master.png',
+      'pocket-map.png',
       'print.pdf',
     ]);
     inserts.forEach((name) =>
@@ -81,6 +85,50 @@ describe('createArtworkExport', () => {
       panels: [{ pocket: 1 }, { pocket: 2 }],
     });
   });
+
+  it.each(['a4', 'letter'] as const)(
+    'adds a numbered pocket map and a reference preview on %s',
+    async (paper) => {
+      const file = await createExport('zip', [wide], en, paper);
+      const { files, manifest } = readZip(file.bytes);
+
+      // The face is 164 x 198 mm plus an 18 mm header, at 150 PPI.
+      ['pocket-map.png', 'assembly-preview-reference.png'].forEach((name) =>
+        expect(readPngSize(files[name] ?? new Uint8Array())).toEqual({
+          width: 969,
+          height: 1276,
+        }),
+      );
+      expect(manifest).toMatchObject({
+        paper,
+        assemblyPreview: {
+          file: 'assembly-preview-reference.png',
+          referenceOnly: true,
+        },
+      });
+      expect(manifest.pocketMap).toEqual({
+        file: 'pocket-map.png',
+        pockets: [
+          {
+            pocket: 1,
+            row: 1,
+            column: 1,
+            status: 'insert',
+            fileName: 'leaf-01-front-row-1-column-1.png',
+          },
+          {
+            pocket: 2,
+            row: 1,
+            column: 2,
+            status: 'insert',
+            fileName: 'leaf-01-front-row-1-column-2.png',
+          },
+          { pocket: 3, row: 2, column: 1, status: 'reserved', fileName: null },
+          { pocket: 4, row: 2, column: 2, status: 'unused', fileName: null },
+        ],
+      });
+    },
+  );
 
   it('shares sheets between artworks in pocket order', async () => {
     const last = createPrintDesign({ region: [{ row: 1, column: 1 }] });

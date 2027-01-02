@@ -108,9 +108,7 @@ export const ExportPanel = ({
           disabled={!isReady || isPending}
           isLoading={isPending && variables.format === format}
           key={format}
-          onClick={() =>
-            mutate({ binder, designs, format, leafNumber, paper, side: face.side })
-          }
+          onClick={() => mutate({ binder, designs, face, format, leafNumber, paper })}
           variant={variant}
         >
           {label}
