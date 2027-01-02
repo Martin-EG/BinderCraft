@@ -27,7 +27,7 @@ This applies to:
 - Shadows and elevation.
 - Breakpoints and responsive behavior.
 - Motion durations, easing and reduced-motion behavior.
-- Opacity for disabled, muted, hidden and placeholder states.
+- Opacity for disabled, muted, hidden and loading skeleton states.
 - Binder-specific physical and visual dimensions where applicable.
 
 New visual values must be added to the appropriate token layer first, reviewed
