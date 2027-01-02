@@ -40,7 +40,7 @@ const badgeStyles = css<BadgeProps>`
   width: ${({ theme }) => theme.sizes.controlCompact};
   height: ${({ theme }) => theme.sizes.controlCompact};
   border-radius: ${({ theme }) => theme.radius.xs};
-  opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0.4)};
+  opacity: ${({ $isVisible, theme }) => ($isVisible ? 1 : theme.opacity.hidden)};
 `;
 
 export const LayerSwatch = styled.span.attrs<BadgeProps & { readonly $color?: string }>(
