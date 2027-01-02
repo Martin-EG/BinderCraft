@@ -2,6 +2,7 @@ import type { FileBytes } from '@bindercraft/print';
 import { standardInsertProfile } from '@bindercraft/print';
 
 import type { PrintDesign } from '../types/print';
+import { encodeCanvas } from './encodeCanvas';
 import { encodePng } from './encodePng';
 import { loadTextFonts } from './loadTextFonts';
 import { renderMaster } from './renderMaster';
@@ -25,8 +26,7 @@ export const renderPrintDesign = async (
     const inserts = await Promise.all(
       plan.windows.map(({ pixels }) => encodePng(canvas, pixels, ppi)),
     );
-    const bounds = { left: 0, top: 0, right: canvas.width, bottom: canvas.height };
-    const master = hasMaster ? await encodePng(canvas, bounds, ppi) : null;
+    const master = hasMaster ? await encodeCanvas(canvas, ppi) : null;
     return { inserts, master };
   } finally {
     release();

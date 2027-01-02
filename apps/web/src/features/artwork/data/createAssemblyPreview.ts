@@ -6,7 +6,7 @@ import type { Messages } from '@i18n/types/messages';
 import type { PageLayout } from '../types/reference';
 import { createReferenceSheet, REFERENCE_PPI } from './createReferenceSheet';
 import { drawPocketBox } from './drawPocketBox';
-import { encodePng } from './encodePng';
+import { encodeCanvas } from './encodeCanvas';
 
 export const createAssemblyPreview = (
   messages: Messages,
@@ -50,11 +50,7 @@ export const createAssemblyPreview = (
     });
   };
 
-  const toPng = (): Promise<FileBytes> => {
-    const { height, width } = sheet.canvas;
-    const bounds = { left: 0, top: 0, right: width, bottom: height };
-    return encodePng(sheet.canvas, bounds, REFERENCE_PPI);
-  };
+  const toPng = (): Promise<FileBytes> => encodeCanvas(sheet.canvas, REFERENCE_PPI);
 
   return { addInserts, toPng };
 };

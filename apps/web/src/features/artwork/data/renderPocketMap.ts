@@ -4,7 +4,7 @@ import type { Messages } from '@i18n/types/messages';
 import type { MappedPocket, PageLayout } from '../types/reference';
 import { createReferenceSheet, REFERENCE_PPI } from './createReferenceSheet';
 import { drawPocketBox } from './drawPocketBox';
-import { encodePng } from './encodePng';
+import { encodeCanvas } from './encodeCanvas';
 
 const getPocketLines = (
   messages: Messages,
@@ -30,7 +30,5 @@ export const renderPocketMap = (
   layout.pockets.forEach((pocket) =>
     drawPocketBox(sheet, pocket, getPocketLines(messages, pocket)),
   );
-  const { height, width } = sheet.canvas;
-  const bounds = { left: 0, top: 0, right: width, bottom: height };
-  return encodePng(sheet.canvas, bounds, REFERENCE_PPI);
+  return encodeCanvas(sheet.canvas, REFERENCE_PPI);
 };

@@ -50,4 +50,31 @@ describe('createAssemblyPreview', () => {
     drawImage.mockRestore();
     expect(readPngSize(await preview.toPng())).toEqual({ width: 390, height: 644 });
   });
+
+  it('marks the sheet as reference and labels pockets without an insert', () => {
+    const context = document.createElement('canvas').getContext('2d');
+    const fillText = vi.spyOn(Object.getPrototypeOf(context), 'fillText');
+    createAssemblyPreview(
+      en,
+      {
+        sizeMm: { width: 198, height: 91 },
+        pockets: [
+          createPocket({ status: 'insert' }),
+          createPocket({ pocket: 2, status: 'reserved' }),
+          createPocket({ pocket: 3, status: 'unused' }),
+        ],
+      },
+      'Preview',
+    );
+
+    expect(fillText.mock.calls.map(([line]) => line)).toEqual([
+      'Preview',
+      en.artwork.previewNote,
+      'Pocket 2',
+      'Card, no insert',
+      'Pocket 3',
+      'Not exported',
+    ]);
+    fillText.mockRestore();
+  });
 });
