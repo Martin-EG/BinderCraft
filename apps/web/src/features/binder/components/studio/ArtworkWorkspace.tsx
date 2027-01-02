@@ -9,6 +9,7 @@ import { NavigationLink } from '@features/common/components/NavigationLink';
 import { useMessages } from '@i18n/useMessages';
 
 import { useSavedBinder } from '../../hooks/useSavedBinder';
+import { MissingBinder } from '../workspace/MissingBinder';
 
 interface ArtworkWorkspaceProps {
   readonly binderId: string;
@@ -40,23 +41,18 @@ export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) =>
     );
   }
 
-  const problem = binder
-    ? {
-        title: messages.artwork.faceMissing,
-        description: messages.artwork.faceMissingDescription,
-      }
-    : {
-        title: messages.workspace.missingTitle,
-        description: messages.workspace.missingDescription,
-      };
+  if (!binder) return <MissingBinder />;
 
-  const href = binder ? `/binders/${binder.id}` : '/binders';
-  const linkLabel = binder ? messages.artwork.back : messages.workspace.back;
   return (
     <Page>
       <EmptyState
-        action={<NavigationLink href={href}>{linkLabel}</NavigationLink>}
-        {...problem}
+        action={
+          <NavigationLink href={`/binders/${binder.id}`}>
+            {messages.artwork.back}
+          </NavigationLink>
+        }
+        description={messages.artwork.faceMissingDescription}
+        title={messages.artwork.faceMissing}
       />
     </Page>
   );
