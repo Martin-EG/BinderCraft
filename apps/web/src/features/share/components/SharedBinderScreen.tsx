@@ -30,7 +30,6 @@ export const SharedBinderScreen = () => {
     return (
       <PocketNotice
         description={messages.share.unavailableDescription}
-        symbols={['?', '?', '?']}
         title={messages.share.unavailableTitle}
       >
         <LegalLinks />

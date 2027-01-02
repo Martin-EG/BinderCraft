@@ -41,18 +41,25 @@ export const ArtworkWorkspace = ({ binderId, faceId }: ArtworkWorkspaceProps) =>
     );
   }
 
-  if (!binder) return <MissingBinder />;
+  if (binder === null) return <MissingBinder />;
+
+  const problem = binder
+    ? {
+        title: messages.artwork.faceMissing,
+        description: messages.artwork.faceMissingDescription,
+      }
+    : {
+        title: messages.workspace.errorTitle,
+        description: messages.workspace.errorDescription,
+      };
+  const href = binder ? `/binders/${binder.id}` : '/binders';
+  const linkLabel = binder ? messages.artwork.back : messages.workspace.back;
 
   return (
     <Page>
       <EmptyState
-        action={
-          <NavigationLink href={`/binders/${binder.id}`}>
-            {messages.artwork.back}
-          </NavigationLink>
-        }
-        description={messages.artwork.faceMissingDescription}
-        title={messages.artwork.faceMissing}
+        action={<NavigationLink href={href}>{linkLabel}</NavigationLink>}
+        {...problem}
       />
     </Page>
   );

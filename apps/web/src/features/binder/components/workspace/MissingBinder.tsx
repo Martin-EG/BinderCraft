@@ -8,7 +8,6 @@ export const MissingBinder = () => {
   return (
     <PocketNotice
       description={messages.workspace.missingDescription}
-      symbols={['?', '?', '?']}
       title={messages.workspace.missingTitle}
     >
       <NavigationLink href="/binders">{messages.workspace.back}</NavigationLink>

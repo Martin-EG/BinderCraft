@@ -9,14 +9,14 @@ import { NoticeDescription, NoticePage } from './PocketNotice.styles';
 interface PocketNoticeProps {
   readonly children: ReactNode;
   readonly description: string;
-  readonly symbols: PocketSymbols;
+  readonly symbols?: PocketSymbols;
   readonly title: string;
 }
 
 export const PocketNotice = ({
   children,
   description,
-  symbols,
+  symbols = ['?', '?', '?'],
   title,
 }: PocketNoticeProps) => (
   <NoticePage>
