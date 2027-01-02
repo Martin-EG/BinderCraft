@@ -91,11 +91,27 @@ Chrome 159 (viewport 402 × 780). The owner ran every measurement.
   (144, 119 and 132 MB) and 208 buffers, never above the first pass. In both Chrome runs
   every pass ended with 46 textures, 119 MB and 208 buffers.
 - The lower pixel ratio gained nothing, so the application keeps its limit of 2.
-- This is a high-end phone. 30 FPS on a midrange phone is not verified.
+- This is a high-end phone.
+
+### Redmi Note 9S, 2027-01-02
+
+Midrange: Snapdragon 720G (Adreno 618), 4 GB, Android 12, Chrome 159, viewport 392 × 788,
+pixel ratio 2.75, on the preview deployment. The owner ran the measurement.
+
+| Still    | Flat     | 3D       | 3D at 1.5 |
+| -------- | -------- | -------- | --------- |
+| 58.9 FPS | 45.4 FPS | 49.3 FPS | 49.7 FPS  |
+
+- The phone reaches the 30 FPS target in every view, so no quality setting is needed.
+- Memory was stable: 82 textures, 144 MB and 208 buffers after each of the three 3D passes,
+  and a JavaScript heap between 28 and 36 MB.
+- Half of the 3D frames and 95% of them took at most 17 ms. The longest took 251 ms.
+- The flat view stutters more: its 95th percentile is 67 ms.
 
 ## Known gaps
 
-- No midrange or Android phone has been measured.
+- The cause of the single long frames in 3D, and of the slower frames of the flat view on
+  the midrange phone, is not known.
 - Why Chrome on the measured iPhone hands out only 30 FPS is not known.
 - Firefox and Safari are not tested.
 - There are no shadows.
