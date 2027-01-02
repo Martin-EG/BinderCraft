@@ -12,7 +12,7 @@ export default defineConfig({
       include: [
         '{apps,packages}/*/src/**/*.{ts,tsx}',
         'shared/{design,history,identity,images,saving,ui}/**/*.{ts,tsx}',
-        'supabase/functions/**/*.ts',
+        'supabase/{backup,functions}/**/*.ts',
       ],
       exclude: [
         '**/*.{test,stories,types,d}.*',

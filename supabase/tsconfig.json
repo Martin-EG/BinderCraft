@@ -3,8 +3,8 @@
   "compilerOptions": {
     "paths": { "@features/*": ["../apps/web/src/features/*"] },
     "types": ["node"],
-    "lib": ["ES2023", "DOM"]
+    "lib": ["ES2024", "DOM"]
   },
-  "include": ["functions", "testing", "tests"],
-  "exclude": ["functions/*/bundle"]
+  "include": ["backup", "functions", "testing", "tests"],
+  "exclude": ["backup/dist", "functions/*/bundle"]
 }

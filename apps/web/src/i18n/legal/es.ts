@@ -56,6 +56,8 @@ export const legalEs: LegalMessages = {
             'Supabase: base de datos, inicio de sesión y almacenamiento de archivos.',
             'Vercel: aloja el sitio y recibe las solicitudes que tu navegador le hace.',
             'Resend: envía los correos de confirmación y de contraseña, así que recibe tu correo y el mensaje.',
+            'GitHub: ejecuta la copia de seguridad diaria, así que los datos pasan por sus servidores mientras se cifran.',
+            'Backblaze: guarda las copias de seguridad cifradas y no tiene la clave para leer la base de datos ni las imágenes.',
             'TCGdex: el catálogo de cartas. Tu navegador le pide directamente búsquedas, datos, precios e imágenes de cartas, así que recibe tu dirección IP y lo que buscas. Esto también pasa con quien visita una carpeta compartida que tenga cartas del catálogo.',
             'Las personas con tu enlace compartido, como se explica abajo.',
             'Quien opera BinderCraft, que puede acceder a los datos guardados para dar el servicio, ayudarte y revisar reportes.',
@@ -94,7 +96,9 @@ export const legalEs: LegalMessages = {
           paragraphs: [
             'Tu contenido se conserva hasta que lo borres o borres tu cuenta. Algunos archivos de contenido borrado pueden quedar hasta que borres la cuenta. Los reportes se conservan hasta que se borre la carpeta. El registro de decisiones sobre enlaces reportados no tiene una fecha límite y se conserva aunque se borre la carpeta o la cuenta.',
             'Los registros de las solicitudes se conservan alrededor de 1 hora en nuestro alojamiento (Vercel) y 1 día en el servicio de base de datos e inicio de sesión (Supabase). Los correos que enviamos y sus registros permanecen 30 días en Resend.',
-            'Usamos los planes gratuitos de estos proveedores. El plan de la base de datos no incluye respaldos automáticos y nosotros no guardamos respaldos propios.',
+            'Cada día guardamos una copia de seguridad cifrada de la base de datos y de las imágenes en un almacenamiento aparte. La usamos solo para recuperar el servicio.',
+            'Cada copia se borra unos 30 días después de hacerse. Si las copias nuevas fallan, conservamos la última completa hasta que haya otra. Por eso, lo que borres puede seguir en las copias unos 30 días, y volver por un tiempo si restauramos una.',
+            'La lista de archivos de cada copia no va cifrada: contiene identificadores internos y tipos de archivo, sin nombres, correos ni imágenes.',
             'El servicio de inicio de sesión también puede guardar en nuestra base de datos un historial de la actividad de la cuenta, sin un plazo fijo. Los proveedores pueden conservar más tiempo sus propias copias de seguridad, según sus políticas.',
           ],
         },
@@ -105,7 +109,7 @@ export const legalEs: LegalMessages = {
             'Elige “Eliminar cuenta” y escribe tu contraseña.',
           ],
           paragraphs: [
-            'El borrado es inmediato y no se puede deshacer. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. El registro de decisiones sobre enlaces reportados se conserva. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
+            'El borrado es inmediato y no se puede deshacer, aunque las copias de seguridad conservan los datos hasta que vencen. Elimina tu cuenta, carpetas, cartas, fotos, diseños, enlaces compartidos, códigos de invitación y los reportes sobre tus carpetas. El registro de decisiones sobre enlaces reportados se conserva. Las cuentas creadas con tus códigos se quedan. Descarga antes los diseños que quieras conservar.',
             'Si no puedes iniciar sesión, escríbenos desde el correo de tu cuenta y pide que la borremos. Después escribimos a ese correo y no borramos nada hasta que contestes.',
           ],
         },

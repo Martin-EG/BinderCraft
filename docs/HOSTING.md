@@ -351,17 +351,159 @@ The number of rate limit rules depends on the plan. See the
    delete it at `/privacy`.
 8. Request a password reset in each language and follow the link in the email.
 
+## 12. Back up and restore
+
+`.github/workflows/backup.yml` copies the database and the stored files every day to
+storage outside Supabase, encrypted with [age](https://age-encryption.org). See
+`docs/adr/0050-daily-backups.md`. The targets of `PRD.md` are at most 24 hours of lost data
+and 4 hours to restore.
+
+### Set it up once
+
+Do steps 1 to 5 and [rehearse a restore](#rehearse-a-restore) before merging the change
+that adds or alters the privacy text, which already says that backups exist.
+
+1. **Create the key.** On your own computer, [install age](https://age-encryption.org) and
+   run the command below outside the repository. Save the whole file in a password manager
+   and keep a second copy offline. Without it, no backup can be read. Only the line that
+   starts with `age1`, the public key, goes to GitHub.
+
+   ```bash
+   age-keygen -o ~/bindercraft-backup-key.txt
+   ```
+
+   To change the key later, replace the variable. The next run copies every file again.
+   Keep the old key until a run with the new one passes, and then 30 more days.
+
+2. **Create the storage.** These steps use [Backblaze B2](https://www.backblaze.com); any
+   S3 compatible storage works, but then change its name in the privacy notice.
+   - Create a **private** bucket without Object Lock.
+   - In its lifecycle settings, choose **Keep only the last version**. Otherwise B2 only
+     hides deleted files and keeps them.
+   - Note the endpoint of the bucket, such as `s3.us-west-004.backblazeb2.com`. Its second
+     part is the region.
+   - Create an application key limited to this bucket, with read and write access.
+3. **Collect the access to production.**
+   - In Supabase, choose **Connect** and copy the **Session pooler** address. GitHub cannot
+     reach the direct connection. Replace the password, and percent-encode characters such
+     as `@`, `#` or `/`.
+   - In **Project Settings > API Keys**, create a secret key named `backups`.
+4. **Create the GitHub environment.** In the repository, open **Settings > Environments**,
+   create `backup` and limit its deployment branches to `main`.
+
+   | Kind     | Name                   | Value                                 |
+   | -------- | ---------------------- | ------------------------------------- |
+   | Secret   | `BACKUP_DATABASE_URL`  | Session pooler address with password  |
+   | Secret   | `BACKUP_SECRET_KEY`    | Secret key of production              |
+   | Secret   | `BACKUP_S3_KEY_ID`     | Key ID of the storage                 |
+   | Secret   | `BACKUP_S3_SECRET`     | Application key of the storage        |
+   | Variable | `BACKUP_SUPABASE_URL`  | Project URL of production             |
+   | Variable | `BACKUP_S3_ENDPOINT`   | Endpoint, starting with `https://`    |
+   | Variable | `BACKUP_S3_REGION`     | Region of the bucket                  |
+   | Variable | `BACKUP_S3_BUCKET`     | Name of the bucket                    |
+   | Variable | `BACKUP_AGE_RECIPIENT` | Public key, which starts with `age1`  |
+
+5. **Make the first copy** from your computer, as the rehearsal explains.
+6. **After the merge,** open **Actions > Backup > Run workflow** and check that it passes.
+
+### Know when it fails
+
+A run that fails or times out opens an issue named `Backup failed`, assigned to the
+repository owner, and later failures add a comment. Check that GitHub emails you about
+issues. Close the issue when a run passes again.
+
+GitHub can delay or skip a scheduled run, and it turns off the schedule of a public
+repository after 60 days without activity. Neither one opens an issue. To be told about
+missing runs, create a daily check in a monitor such as
+[Healthchecks.io](https://healthchecks.io) and add its address as the secret
+`BACKUP_HEARTBEAT_URL`.
+
+### What is kept
+
+- `snapshots/<time>/` holds the encrypted rows of the application tables, of the accounts
+  and of their sign-in identities, and a list of the stored files.
+- `files/` holds each stored file once, encrypted. Only new or replaced files are copied.
+- Copies expire after 30 days, and the newest complete one always stays. Change the period
+  in `supabase/backup/pruneBackups.ts` together with the privacy notice.
+
+The schema comes from `supabase/migrations`, not from the backup. A change made only in the
+dashboard is not saved. Dashboard settings are not saved either: addresses, SMTP, email
+templates, rate limits, Vercel variables and the keys themselves. Neither is Supabase Vault,
+which holds the values of the [report emails](#get-an-email-for-new-reports).
+
+### Rehearse a restore
+
+Rehearse after the setup, then every three months and after a change to the schema.
+
+1. Create **a new Supabase project** for the test. It receives real personal data, so share
+   it with nobody and delete it at the end. The free plan limits how many projects you have.
+2. Install `psql` and `pg_dump` 17, and run `pnpm install` in the repository.
+3. Write the variables in a file **outside the repository**, such as
+   `~/bindercraft-restore.env`, and load it with `source`. Each line starts with `export`.
+   - The `BACKUP_` variables of the table above, without the heartbeat.
+   - `RESTORE_DATABASE_URL`: Session pooler address of the **test** project.
+   - `RESTORE_SUPABASE_URL` and `RESTORE_SECRET_KEY`: the same for the test project.
+   - `RESTORE_AGE_KEY_FILE`: full path of the key file.
+4. Without a copy yet, make one now. Do not run it while the workflow runs:
+
+   ```bash
+   pnpm --filter @bindercraft/database backups create
+   ```
+
+5. **Start the timer.** Create the schema of the test project:
+
+   ```bash
+   npx supabase db push --db-url "$RESTORE_DATABASE_URL"
+   ```
+
+6. Restore. Use a folder name of `snapshots/` instead of `latest` for an older copy:
+
+   ```bash
+   pnpm --filter @bindercraft/database backups restore latest
+   ```
+
+   It refuses a project that already has accounts. When it stops halfway, run it again.
+   If the rows do not load, check out the `commit` in the `manifest.json` of that copy,
+   create another test project and repeat from step 5. A copy made on a computer records
+   `unknown`, so use the `main` of that day.
+
+7. Deploy `store-image` to the test project, as [section 6](#6-deploy-the-image-check)
+   explains. Run the application with the address and publishable key of the test project
+   in `apps/web/.env.local`. Put your usual file aside first.
+8. Sign in with an existing account, open a binder with photos and a saved design, and
+   create a new photo. **Stop the timer** and write the result in the table below.
+9. Delete the test project and the variables file, and put back your `.env.local`.
+
+| Date       | Copy restored        | Files | Time                             | Problems |
+| ---------- | -------------------- | ----- | -------------------------------- | -------- |
+| 2027-01-02 | 2027-01-02T09-04-55Z | 55    | 73 s to restore, under 11 min in all | None     |
+
+The first copy took 354 s. The total runs from the end of that copy until the application
+had been checked in the test project.
+
+### Restore after a loss
+
+Follow the rehearsal with a new project as the new production. Then repeat sections 2 to 6
+of this guide and [save the values of the report emails](#get-an-email-for-new-reports)
+again, or reports arrive without an email. Set the new URL and keys in Vercel and in the
+`backup` environment. People must sign in again, with the same password.
+
+A copy brings back what people deleted after it was made. Before opening the site, delete
+again the accounts and waitlist emails that you know were removed since, and turn off share
+links that their owners reported as turned off.
+
 ## Before a public launch
 
 - Review the rights to card images. See `docs/adr/0006-pokemon-card-catalog.md`.
 - Decide who reviews reports of shared binders and how often.
 - Have the privacy notice and the terms reviewed, ideally with legal advice.
 - The privacy notice states how long the free plans of Vercel, Supabase and Resend keep
-  records, and that there are no backups. Update it when you change a plan or add backups.
+  records, and that backups last about 30 days. Update it when you change a plan, the
+  storage of the backups or their period.
 - Check the limit for each address, as [section 10](#10-limit-requests-from-one-address)
   explains. Pictures of shared binders pass through the host and count as its traffic.
 - Work through the open points of `docs/SECURITY-REVIEW.md`.
-- Set up error monitoring and database backups.
+- Set up error monitoring, and [rehearse a restore](#rehearse-a-restore).
 
 ## Database migrations
 

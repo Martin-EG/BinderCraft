@@ -28,8 +28,8 @@ People store photos and designs, but could not delete their account. Section 10 
 
 ## Retention
 
-- BinderCraft keeps no copy. Backups and logs of the Supabase project can contain the
-  data until they expire. The privacy notice must name that period.
+- The daily backups of `0050-daily-backups.md` keep the data for about 30 days. Logs of
+  the Supabase project can also contain it. The privacy notice names these periods.
 
 ## Known gaps
 
