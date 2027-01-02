@@ -107,6 +107,9 @@ test('exports aligned inserts from one image', async ({ page }) => {
   );
 
   expect(name).toBe('bindercraft-leaf-1-front.zip');
+  expect(Object.keys(files)).toEqual(
+    expect.arrayContaining(['pocket-map.png', 'assembly-preview-reference.png']),
+  );
   const edges = await page.evaluate(
     async (images) =>
       Promise.all(

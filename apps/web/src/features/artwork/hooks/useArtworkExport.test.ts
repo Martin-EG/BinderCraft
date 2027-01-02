@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderFeatureHook } from '@features/common/testing/renderFeature';
 
 import { downloadFile } from '../data/downloadFile';
-import { artworkBinder } from '../testing/artworkFixture';
+import { artworkBinder, artworkFace } from '../testing/artworkFixture';
 import { createPrintDesign } from '../testing/createPrintDesign';
 import type { PrintDesign } from '../types/print';
 import { useArtworkExport } from './useArtworkExport';
@@ -14,10 +14,10 @@ const createInput = (design: PrintDesign) =>
   ({
     binder: artworkBinder,
     designs: [design],
+    face: artworkFace,
     format: 'pdf',
     leafNumber: 1,
     paper: 'a4',
-    side: 'front',
   }) as const;
 
 beforeEach(() => vi.mocked(downloadFile).mockClear());

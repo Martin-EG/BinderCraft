@@ -6,9 +6,10 @@ export const createPrintManifest = ({
   panels,
   paper,
   profile,
+  references,
   template,
 }: ManifestInput) => ({
-  schemaVersion: 2,
+  schemaVersion: 3,
   unit: 'mm',
   template: { key: template.key, version: template.version },
   profile: {
@@ -34,4 +35,15 @@ export const createPrintManifest = ({
     trim: window.trim,
     masterCrop: window.pixels,
   })),
+  pocketMap: {
+    file: references.pocketMapFile,
+    pockets: references.pockets.map(({ fileName, pocket, position, status }) => ({
+      pocket,
+      row: position.row + 1,
+      column: position.column + 1,
+      status,
+      fileName,
+    })),
+  },
+  assemblyPreview: { file: references.previewFile, referenceOnly: true },
 });

@@ -30,7 +30,9 @@ const setup = (width: number) => {
 describe('renderPrintDesign', () => {
   it('renders inserts and an optional master', async () => {
     const { design, release } = setup(10);
-    const { inserts, master } = await renderPrintDesign(design, true);
+    const onMaster = vi.fn();
+    const { inserts, master } = await renderPrintDesign(design, true, onMaster);
+    expect(onMaster).toHaveBeenCalledExactlyOnceWith(expect.any(HTMLCanvasElement));
 
     expect(inserts.map(readPngSize)).toEqual([{ width: 750, height: 1050 }]);
     expect(master && readPngSize(master)).toEqual({ width: 750, height: 1050 });

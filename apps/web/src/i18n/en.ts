@@ -675,6 +675,19 @@ export const en = {
     downloadPdf: 'Download PDF',
     downloadZip: 'Download PNGs and PDF',
     exportError: 'The files could not be created. Try again.',
+    mapTitle: (leaf: number, side: 'front' | 'back') =>
+      `Leaf ${leaf} ${side} · pocket map`,
+    mapNote: 'Numbered pockets of this page. Reference only.',
+    mapPocket: (pocket: number) => `Pocket ${pocket}`,
+    mapPlace: (row: number, column: number) => `Row ${row}, column ${column}`,
+    mapStatuses: {
+      insert: 'Insert',
+      reserved: 'Card, no insert',
+      unused: 'Not exported',
+    },
+    previewTitle: (leaf: number, side: 'front' | 'back') =>
+      `Leaf ${leaf} ${side} · assembly preview`,
+    previewNote: 'Reference only. Do not print or cut as an insert.',
     pdfTitle: 'BinderCraft test print',
     pdfInstructions:
       'Print at actual size (100%). Turn off fit to page. Pocket fit is not yet verified.',

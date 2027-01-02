@@ -37,6 +37,13 @@ export interface PrintLabels {
   readonly calibration: string;
 }
 
+export interface ManifestPocket {
+  readonly fileName: string | null;
+  readonly pocket: number;
+  readonly position: { readonly row: number; readonly column: number };
+  readonly status: 'insert' | 'reserved' | 'unused';
+}
+
 export interface ManifestInput {
   readonly template: { readonly key: string; readonly version: number };
   readonly profile: PrintProfile;
@@ -53,4 +60,9 @@ export interface ManifestInput {
     readonly pocket: number;
     readonly window: CropWindow;
   }[];
+  readonly references: {
+    readonly pocketMapFile: string;
+    readonly pockets: readonly ManifestPocket[];
+    readonly previewFile: string;
+  };
 }
