@@ -12,6 +12,7 @@ const show = (status: Partial<ReturnType<typeof useLeafCopyStatus>> = {}) => {
   vi.mocked(useLeafCopyStatus).mockReturnValue({
     hasError: false,
     isCopying: false,
+    isFaceCopy: false,
     ...status,
   });
   renderWithDesign(<LeafCopyNotice />);
@@ -37,6 +38,11 @@ describe('LeafCopyNotice', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('may be missing artwork');
     expect(isLeavingBlocked()).toBe(false);
+  });
+
+  it('reports a failed face copy', () => {
+    show({ hasError: true, isFaceCopy: true });
+    expect(screen.getByRole('alert')).toHaveTextContent('The face could not be copied');
   });
 
   it('stays hidden otherwise', () => {

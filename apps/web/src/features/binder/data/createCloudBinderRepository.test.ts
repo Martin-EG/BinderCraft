@@ -22,6 +22,7 @@ describe('createCloudBinderRepository', () => {
     expect(await repository.list()).toEqual([binder]);
     expect(readRequest().url.pathname).toBe('/rest/v1/binders');
     expect(readRequest().url.searchParams.get('order')).toBe('name.asc');
+    expect(readRequest().url.searchParams.get('leaves.faces.is_current')).toBe('eq.true');
   });
 
   it('reads one binder or reports it missing', async () => {

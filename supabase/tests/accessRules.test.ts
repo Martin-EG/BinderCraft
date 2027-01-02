@@ -31,6 +31,7 @@ const privateTables = [
   'moderation.decisions',
   'moderation.open_reports',
   'moderation.reports',
+  'public.staged_face_copies',
   'waitlist.activity',
   'waitlist.entries',
 ];
@@ -40,6 +41,7 @@ const accountFunctions = {
   'limits.has_storage_space': 'select limits.has_storage_space()',
   'public.create_invitation': 'select create_invitation()',
   'public.delete_account': 'select delete_account()',
+  'public.discard_staged_face_copy': 'select discard_staged_face_copy(gen_random_uuid())',
   'public.get_account_usage': 'select get_account_usage()',
   'public.get_moderation_queue': 'select get_moderation_queue()',
   'public.is_admin': 'select is_admin()',
@@ -47,6 +49,7 @@ const accountFunctions = {
   'public.save_binder': `select save_binder('{}')`,
   'public.save_face_design': `select save_face_design('{}')`,
   'public.share_binder': 'select share_binder(gen_random_uuid())',
+  'public.stage_face_copy': `select stage_face_copy(gen_random_uuid(), gen_random_uuid(), '{}')`,
 };
 const visitorFunctions = {
   'public.get_shared_binder': `select get_shared_binder('unknown')`,
@@ -66,6 +69,8 @@ const privateFunctions = {
   'moderation.dismiss_reports': 'select moderation.dismiss_reports(gen_random_uuid())',
   'moderation.record_decision': `select moderation.record_decision(gen_random_uuid(), 'block', 0)`,
   'moderation.unblock_binder': 'select moderation.unblock_binder(gen_random_uuid())',
+  'public.face_artwork_versions':
+    'select public.face_artwork_versions(gen_random_uuid())',
   'sharing.find_binder': `select sharing.find_binder('unknown')`,
   'sharing.list_previews':
     'select sharing.list_previews(gen_random_uuid(), gen_random_uuid())',
@@ -76,6 +81,7 @@ const triggerFunctions = [
   'limits.check_count',
   'limits.count_change',
   'moderation.notify_report',
+  'public.guard_historical_face_design',
   'public.use_invitation',
 ];
 

@@ -8,6 +8,7 @@ import { useMessages } from '@i18n/useMessages';
 import { useDuplicateLeaf } from '../../hooks/useDuplicateLeaf';
 import { useLeafActions } from '../../hooks/useLeafActions';
 import { LeafLabel, Toolbar } from './LeafToolbar.styles';
+import { PageFaceCopyAction } from './PageFaceCopyAction';
 
 interface LeafToolbarProps {
   readonly artworkHref: string;
@@ -92,6 +93,7 @@ export const LeafToolbar = ({
           {label}
         </Button>
       ))}
+      <PageFaceCopyAction leafIndex={leafIndex} onCopy={onDuplicate} side={side} />
       {confirmation}
     </Toolbar>
   );

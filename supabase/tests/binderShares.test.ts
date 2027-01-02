@@ -170,6 +170,105 @@ describe('share links', () => {
     );
   });
 
+  it('publishes only the active artwork version through copy, undo and redo', async () => {
+    const [first, second] = binder.leaves;
+    if (!first || !second) throw new Error('Expected two leaves');
+    const copy = { ...first.front, id: createId() };
+    const [artwork] = await run<{ id: string; revision: number }>(
+      owner,
+      'select id, revision from public.face_designs where page_face_id = $1',
+      [first.front.id],
+    );
+    if (!artwork) throw new Error('Expected existing artwork');
+    const stage = (userId: string, versions = { [artwork.id]: artwork.revision }) =>
+      run(userId, 'select public.stage_face_copy($1, $2, $3::jsonb)', [
+        first.front.id,
+        copy.id,
+        JSON.stringify(versions),
+      ]);
+    await expect(stage(await database.addUser())).rejects.toMatchObject({
+      code: '42501',
+    });
+    await expect(stage(owner, {})).rejects.toMatchObject({ code: 'PT409' });
+    await stage(owner);
+    const copyArt = await addDesign(copy.id);
+    const token = await share();
+
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([artId]);
+    expect(await openPreviews(token)).not.toContain(`${owner}/${copyArt}/preview`);
+    const readFaces = () =>
+      run<{ id: string }>(
+        owner,
+        'select id from public.page_faces where leaf_id = $1 order by side',
+        [first.id],
+      );
+    expect(await readFaces()).toEqual([{ id: first.back.id }, { id: first.front.id }]);
+
+    const edited = {
+      ...binder,
+      revision: 1,
+      leaves: [{ ...first, front: copy }, second],
+    };
+    await saveBinder(edited);
+    expect(
+      await run(owner, 'select public.discard_staged_face_copy($1) as discarded', [
+        copy.id,
+      ]),
+    ).toEqual([{ discarded: false }]);
+    expect(await readFaces()).toEqual([{ id: first.back.id }, { id: copy.id }]);
+    await expect(
+      run(owner, 'delete from public.face_designs where id = $1', [artwork.id]),
+    ).rejects.toMatchObject({ code: 'PT409' });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([copyArt]);
+    expect(await openPreviews(token)).not.toContain(`${owner}/${artId}/preview`);
+
+    await saveBinder({ ...binder, revision: 2 });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([artId]);
+
+    await saveBinder({ ...edited, revision: 3 });
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([copyArt]);
+  });
+
+  it('keeps concurrent destination artwork when the staged copy is saved', async () => {
+    const [first, second] = binder.leaves;
+    if (!first || !second) throw new Error('Expected two leaves');
+    const copy = { ...second.back, id: createId() };
+    await run(owner, 'select public.stage_face_copy($1, $2, $3::jsonb)', [
+      second.back.id,
+      copy.id,
+      '{}',
+    ]);
+    const edited = { ...binder, revision: 1, leaves: [first, { ...second, back: copy }] };
+    await expect(saveBinder(edited)).rejects.toMatchObject({ code: 'PT409' });
+
+    const copyArt = await addDesign(copy.id);
+    const concurrentArt = await addDesign(second.back.id);
+    await expect(saveBinder(edited)).rejects.toMatchObject({ code: 'PT409' });
+
+    const discard = (userId: string) =>
+      run<{ discarded: boolean }>(
+        userId,
+        'select public.discard_staged_face_copy($1) as discarded',
+        [copy.id],
+      );
+    expect(await discard(await database.addUser())).toEqual([{ discarded: false }]);
+    expect(await discard(owner)).toEqual([{ discarded: true }]);
+    expect(await discard(owner)).toEqual([{ discarded: true }]);
+    expect(
+      await run(owner, 'select id from public.face_designs where page_face_id = $1', [
+        copy.id,
+      ]),
+    ).toEqual([]);
+    await expect(saveBinder(edited)).rejects.toMatchObject({ code: 'PT409' });
+
+    const token = await share();
+    expect((await view(token))?.designs.map(({ assetId }) => assetId)).toEqual([
+      artId,
+      concurrentArt,
+    ]);
+    expect(await openPreviews(token)).not.toContain(`${owner}/${copyArt}/preview`);
+  });
+
   it('opens previews but never originals or unused files', async () => {
     const token = await share();
 
