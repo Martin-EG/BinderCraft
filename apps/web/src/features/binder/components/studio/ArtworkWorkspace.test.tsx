@@ -35,6 +35,17 @@ describe('ArtworkWorkspace', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', href);
   });
 
+  it('does not call a binder that fails to load missing', async () => {
+    localStorage.setItem('cloud:bindercraft:binder:broken', '{');
+    renderWithCards(<ArtworkWorkspace binderId="broken" faceId="leaf-0-front" />);
+
+    expect(
+      await screen.findByRole('heading', { name: 'This binder could not be opened' }),
+    ).toBeVisible();
+    expect(screen.queryByText('Binder not found')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'My binders' })).toBeVisible();
+  });
+
   it('does not open an empty editor over a design that failed to load', async () => {
     const list = vi
       .spyOn(designRepository, 'list')

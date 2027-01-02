@@ -12,6 +12,7 @@ import { CardPicker } from '../picker/CardPicker';
 import { CardSheet } from '../picker/CardSheet';
 import { WorkspaceLayout } from './BinderWorkspace.styles';
 import { CoverButton } from './CoverButton';
+import { MissingBinder } from './MissingBinder';
 import { PlacementConflictDialog } from './PlacementConflictDialog';
 import { SelectionBar } from './SelectionBar';
 import { SpreadView } from './SpreadView';
@@ -35,22 +36,17 @@ export const BinderWorkspace = ({ binderId, headerActions }: BinderWorkspaceProp
     );
   }
 
+  if (status === 'missing') return <MissingBinder />;
+
   if (status !== 'ready') {
-    const isMissing = status === 'missing';
     return (
       <Page>
         <EmptyState
           action={
             <NavigationLink href="/binders">{messages.workspace.back}</NavigationLink>
           }
-          description={
-            isMissing
-              ? messages.workspace.missingDescription
-              : messages.workspace.errorDescription
-          }
-          title={
-            isMissing ? messages.workspace.missingTitle : messages.workspace.errorTitle
-          }
+          description={messages.workspace.errorDescription}
+          title={messages.workspace.errorTitle}
         />
       </Page>
     );

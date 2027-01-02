@@ -1,3 +1,4 @@
+import type { PocketSymbols } from '../types/pocket';
 import {
   BinderHole,
   BinderHoles,
@@ -7,7 +8,13 @@ import {
   StripPocket,
 } from './EmptyPocketArt.styles';
 
-export const EmptyPocketArt = () => (
+interface EmptyPocketArtProps {
+  readonly symbols: PocketSymbols;
+}
+
+export const EmptyPocketArt = ({
+  symbols: [left, middle, right],
+}: EmptyPocketArtProps) => (
   <BinderStrip aria-hidden="true">
     <BinderHoles>
       <BinderHole />
@@ -16,15 +23,15 @@ export const EmptyPocketArt = () => (
     </BinderHoles>
     <StripPocket>
       <StripCard $tone="coral">
-        <StripNumber>4</StripNumber>
+        <StripNumber>{left}</StripNumber>
       </StripCard>
     </StripPocket>
     <StripPocket>
-      <StripNumber>0</StripNumber>
+      <StripNumber>{middle}</StripNumber>
     </StripPocket>
     <StripPocket>
       <StripCard $tone="sky">
-        <StripNumber>4</StripNumber>
+        <StripNumber>{right}</StripNumber>
       </StripCard>
     </StripPocket>
   </BinderStrip>
