@@ -1,8 +1,10 @@
 import styled, { keyframes } from 'styled-components';
 
+import { opacity } from '../../design/tokens';
+
 const pulse = keyframes`
   50% {
-    opacity: 0.28;
+    opacity: ${opacity.skeletonPeak};
   }
 `;
 
@@ -11,7 +13,7 @@ export const Placeholder = styled.span`
   inset: 0;
   border-radius: inherit;
   background: currentcolor;
-  opacity: 0.12;
+  opacity: ${({ theme }) => theme.opacity.skeleton};
   animation: ${pulse} ${({ theme }) => theme.motion.duration.pulse} ease-in-out infinite;
   pointer-events: none;
 `;

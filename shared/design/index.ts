@@ -4,7 +4,7 @@ export { useIsBelow } from './media/useIsBelow';
 export { useMediaQuery } from './media/useMediaQuery';
 export { visuallyHidden } from './css/visuallyHidden.styles';
 export { theme } from './theme';
-export { darkColors, lightColors, typography } from './tokens';
+export { breakpoints, darkColors, lightColors, typography } from './tokens';
 export type { SemanticColors } from './tokens';
 export type { AppTheme } from './theme';
 export type { ColorMode } from './types/colorMode';

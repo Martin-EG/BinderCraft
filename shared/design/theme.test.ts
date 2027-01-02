@@ -12,4 +12,10 @@ describe('theme', () => {
       true,
     );
   });
+
+  it('exposes opacity tokens as fractions between zero and one', () => {
+    const values = Object.values(theme.opacity);
+
+    expect(values.every((value) => value > 0 && value < 1)).toBe(true);
+  });
 });

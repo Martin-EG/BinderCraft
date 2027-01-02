@@ -73,7 +73,7 @@ export const buttonStyles = css<ButtonStyleProps>`
   }
 
   &:disabled:not([aria-busy='true']) {
-    opacity: 0.5;
+    opacity: ${({ theme }) => theme.opacity.disabled};
   }
 
   &[aria-busy='true'] {

@@ -28,7 +28,7 @@ export const Input = styled.input`
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: ${({ theme }) => theme.opacity.disabled};
   }
 `;
 
